@@ -125,6 +125,7 @@ Tokens are placeholders that expand to live values. Type `%` followed by a name,
 | `%size` | File size | *2 KB* |
 | `%added` | Date added, from the file's own date | *2024-03-09* |
 | `%opened` | Date the book was last opened | *2024-07-03* |
+| `%published` | Publication year: calibre's, Bookshelf's (a date you set there, or an OPDS catalogue's), else the book file's own | *1965* |
 | `%favourite` | A star when the book is in Favourites, empty otherwise | *★* |
 | `%quote` | A highlight from this book, in quotation marks | *"The spice must flow."* |
 | `%quote_source` | Title and author, to caption `%quote` | *Dune, Frank Herbert* |
@@ -329,6 +330,7 @@ Comparison operators: `=` (equals), `!=` (not equals), `<` (less than), `>` (gre
 | `series_name` | string | Series name without index (matches `%series_name`) |
 | `series_num` | string | Series index, e.g. `"2"` (matches `%series_num`) |
 | `lang` | string | Document language code, e.g. `"en"` (matches `%lang`) |
+| `published` | string | Publication year (matches `%published`); `[if:not published]` means none was found |
 | `genre` | string | First genre (matches `%genre`) |
 | `genres` | string | All genres, comma-separated (matches `%genres`). `[if:not genres]` means "no genres set" |
 | `filename` | string | File name without extension (matches `%filename`) |
