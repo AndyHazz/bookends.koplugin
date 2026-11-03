@@ -186,6 +186,9 @@ function Bookends:init()
     -- that has gained or lost files since last time is re-counted; nothing else
     -- would notice, and the rebuild only happens if a preset uses the tokens.
     Tokens.flushFolderCache()
+    -- %published looks once per book open, so a date set in bookshelf since
+    -- shows next time.
+    require("bookends_published").forget()
     self.session_elapsed = 0
     self.session_resume_time = os.time()
     self.session_start_page = nil -- set on first onPageUpdate (stable or raw per setting)

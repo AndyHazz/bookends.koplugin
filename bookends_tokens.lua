@@ -5,6 +5,7 @@ local BAR_PLACEHOLDER = require("bookends_overlay_widget").BAR_PLACEHOLDER
 local SPACER_PLACEHOLDER = require("bookends_overlay_widget").SPACER_PLACEHOLDER
 local Semantics = require("token_semantics")
 local CalibreMeta = require("calibre_metadata")
+local Published = require("bookends_published")
 -- gettext, bound to T rather than the conventional `_`: this file uses `_` as
 -- a throwaway elsewhere, and one careless rebinding would silently turn every
 -- translated string back into its msgid.
@@ -1864,6 +1865,11 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
             state.genre  = genre_list[1] or ""
             state.genres = table.concat(genre_list, ", ")
         end
+        -- [if:published] / [if:published<1900]: may read the file the first
+        -- time, so only for a template that asks.
+        if refs("published") then
+            state.published = Published.forDocument(doc)
+        end
     end
 
     -- Chapter titles (reuses the helper already called for state.chap_num/chap_count)
@@ -2314,6 +2320,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
             favourite = "[favourite]",
             quote = "[quote]", quote_source = "[quote.source]",
             added = "[added]", opened = "[opened]",
+            published = "[year]",
             size = "[size]",
             file_num = "[file.num]", file_count = "[file.count]",
             book_pct_read = "[read%]",
@@ -3363,6 +3370,13 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         description_str = description_str:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
     end
 
+    -- %published: the publication year (bookends_published). Gated: the
+    -- first lookup for a book may read its file.
+    local published_str = ""
+    if needs("published") then
+        published_str = Published.forDocument(doc)
+    end
+
     local size_str, added_str, opened_str = "", "", ""
     if needs("size", "added") then
         local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
@@ -3561,6 +3575,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         size          = size_str,
         added         = added_str,
         opened        = opened_str,
+        published     = published_str,
         favourite     = favourite_str,
         favorite      = favourite_str,   -- US spelling alias, as in bookshelf
         quote         = quote_str,
