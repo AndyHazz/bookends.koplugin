@@ -76,7 +76,12 @@ for pair in $RENAMED; do
     a=${pair%%:*}; b=${pair#*:}
     if [ -f "$ours_dir/$a" ]; then mine="$ours_dir/$a"; other="$theirs_dir/$b"
     else mine="$ours_dir/$b"; other="$theirs_dir/$a"; fi
-    if [ ! -f "$mine" ] || [ ! -f "$other" ]; then
+    # The bookends name absent: bookends has not adopted it (yet), so there
+    # is nothing to drift. The bookshelf name absent while bookends has it:
+    # the source is gone, which is a failure.
+    if [ ! -f "$ours_dir/$a" ] && [ ! -f "$theirs_dir/$a" ]; then
+        echo "skip  $a not in bookends"
+    elif [ ! -f "$mine" ] || [ ! -f "$other" ]; then
         echo "FAIL  $a / $b is MISSING from one side"
         status=1
     elif diff_out=$(diff -u "$mine" "$other" 2>&1); then
