@@ -587,27 +587,6 @@ function Bookends:setupTouchZones()
                 self:_observeAutoHideTap()
                 return false
             end,
-            -- Run before every zone that consumes a tap. Without overrides a
-            -- zone sorts by insertion, and tap_forward/tap_backward already
-            -- exist as nodes (ReaderConfig's overrides create them at init),
-            -- so this observer landed after the page-turn zones and never saw
-            -- a tap. Being first is safe: the handler never consumes.
-            overrides = {
-                "bookends_footer_tap",
-                "tap_link",
-                "readerhighlight_tap",
-                "readerfooter_tap",
-                "readerconfigmenu_ext_tap",
-                "readerconfigmenu_tap",
-                "readermenu_ext_tap",
-                "readermenu_tap",
-                "tap_top_left_corner",
-                "tap_top_right_corner",
-                "tap_left_bottom_corner",
-                "tap_right_bottom_corner",
-                "tap_forward",
-                "tap_backward",
-            },
         },
         {
             id = "bookends_hold",
