@@ -494,7 +494,20 @@ function ColourPaletteWidget:update()
     self.layout = LibraryModal._buildLayout(focus_rows)
     self.selected = LibraryModal._clampSelected(self.layout, self.selected)
 
-    UIManager:setDirty(self, "ui")
+    self._movable = movable
+    self:_dirty()
+end
+
+-- _dirty(): repaint the picker and refresh only its own box. The widget spans
+-- the screen (to catch taps outside the frame), so a bare setDirty(self, "ui")
+-- refreshed the whole screen on every swatch tap (bookshelf STYLE.md,
+-- Refresh, names this case). Refresh functions run after the repaint, so the
+-- MovableContainer's dimen is the one just painted.
+function ColourPaletteWidget:_dirty()
+    UIManager:setDirty(self, function()
+        local d = self._movable and self._movable.dimen
+        return "ui", (d and d.w and d.w > 0) and d or nil
+    end)
 end
 
 -- Mid-edit hook: revalidates the typed hex and, when it forms a fresh valid
@@ -540,7 +553,7 @@ function ColourPaletteWidget:onHexSubmit()
 end
 
 function ColourPaletteWidget:onShow()
-    UIManager:setDirty(self, "ui")
+    self:_dirty()
     return true
 end
 

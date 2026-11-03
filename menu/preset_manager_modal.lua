@@ -923,7 +923,9 @@ function PresetManagerModal.show(bookends)
     lm.page = activePresetPage(bookends, "latest")
     self.modal_widget = lm
     UIManager:show(lm)
-    UIManager:setDirty("all", "flashui")
+    -- Its own box, no flash: what was under it (the menu that closed) is
+    -- refreshed by its own close (bookshelf STYLE.md, Refresh).
+    lm:_dirty()
 end
 
 --- Open the format-rule preset picker for file extension `ext` (uppercase).
@@ -1053,13 +1055,15 @@ function PresetManagerModal.showFormatRulePicker(bookends, ext, on_done)
     lm.onCloseWidget = function(widget, ...)
         if self._hidden_menu_container then
             UIManager:show(self._hidden_menu_container)
-            UIManager:setDirty(self._hidden_menu_container, "flashui")
+            UIManager:setDirty(self._hidden_menu_container, "ui")
             self._hidden_menu_container = nil
         end
         if lm_onCloseWidget then return lm_onCloseWidget(widget, ...) end
     end
     UIManager:show(lm)
-    UIManager:setDirty("all", "flashui")
+    -- Its own box, no flash: what was under it (the menu that closed) is
+    -- refreshed by its own close (bookshelf STYLE.md, Refresh).
+    lm:_dirty()
 end
 
 function PresetManagerModal._close(self, restore)

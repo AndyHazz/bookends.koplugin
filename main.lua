@@ -3208,18 +3208,29 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
 
         local list_group = VerticalGroup:new{ align = "left" }
 
+        -- Section headings (bookshelf STYLE.md): grey, bold, upper case, a
+        -- step smaller than the rows, no rule. Upper-cased per codepoint:
+        -- string.upper leaves accented letters alone ("FONTS DE FAMILLé").
+        local function sectionHeading(text)
+            local ok, up = pcall(function()
+                return require("ffi/utf8proc").uppercase_dumb(require("util").fixUtf8(text, "?"))
+            end)
+            return TextWidget:new{
+                text = ok and up or text,
+                face = Font:getFace("cfont", math.max(10, font_size - 4)),
+                bold = true,
+                forced_height = row_height,
+                forced_baseline = math.floor(row_height * 0.65),
+                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+            }
+        end
+
         -- Page 1: prepend "Font-family fonts" header + family rows + "Fonts" header
         if page == 1 and #family_entries > 0 then
             local baseline = math.floor(row_height * 0.65)
             -- Family section header (rendered in dark-grey so it reads as a
             -- passive label rather than a tappable row).
-            local family_header = TextWidget:new{
-                text = "\xE2\x94\x80\xE2\x94\x80 " .. _("Font-family fonts") .. " \xE2\x94\x80\xE2\x94\x80",
-                face = Font:getFace("cfont", font_size),
-                forced_height = row_height,
-                forced_baseline = baseline,
-                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
-            }
+            local family_header = sectionHeading(_("Font-family fonts"))
             table.insert(list_group, LeftContainer:new{
                 dimen = Geom:new{ w = width, h = row_height },
                 HorizontalGroup:new{
@@ -3278,13 +3289,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
 
             -- "Fonts" section header (separates family block from specific fonts).
             -- Dark-grey to match the family header and read as a passive label.
-            local fonts_header = TextWidget:new{
-                text = "\xE2\x94\x80\xE2\x94\x80 " .. _("Fonts") .. " \xE2\x94\x80\xE2\x94\x80",
-                face = Font:getFace("cfont", font_size),
-                forced_height = row_height,
-                forced_baseline = baseline,
-                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
-            }
+            local fonts_header = sectionHeading(_("Fonts"))
             table.insert(list_group, LeftContainer:new{
                 dimen = Geom:new{ w = width, h = row_height },
                 HorizontalGroup:new{
@@ -3439,20 +3444,20 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
             page_last,
         }
 
-        local hairline = CenterContainer:new{
+        -- The footer runs edge to edge under a full-width line and closes the
+        -- frame; the only line inside is that one (bookshelf STYLE.md). Its
+        -- labels are the guide's font picker footer: Cancel | Default | Done.
+        local footer_line = LineWidget:new{
+            background = Blitbuffer.COLOR_GRAY,
             dimen = Geom:new{ w = width, h = Size.line.thin },
-            LineWidget:new{
-                background = Blitbuffer.COLOR_DARK_GRAY,
-                dimen = Geom:new{ w = width - 2 * Size.padding.default, h = Size.line.thin },
-            },
         }
 
         -- Bottom action buttons
         local action_buttons = ButtonTable:new{
-            width = width - 2 * Size.padding.default,
+            width = width,
             buttons = {{
                 {
-                    text = _("Close"),
+                    text = _("Cancel"),
                     callback = function()
                         -- Revert to original font
                         if selected ~= original_face then
@@ -3462,7 +3467,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                     end,
                 },
                 {
-                    text = _("Reset"),
+                    text = _("Default"),
                     enabled = selected ~= default_face,
                     callback = function()
                         selected = default_face
@@ -3471,7 +3476,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                     end,
                 },
                 {
-                    text = _("Set font"),
+                    text = _("Done"),
                     is_enter_default = true,
                     callback = function()
                         UIManager:close(picker)
@@ -3491,17 +3496,14 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                 dimen = Geom:new{ w = width, h = list_height },
                 list_group,
             },
-            hairline,
             VerticalSpan:new{ width = Size.span.vertical_default },
             CenterContainer:new{
                 dimen = Geom:new{ w = width, h = page_nav:getSize().h },
                 page_nav,
             },
             VerticalSpan:new{ width = Size.span.vertical_default },
-            CenterContainer:new{
-                dimen = Geom:new{ w = width, h = action_buttons:getSize().h },
-                action_buttons,
-            },
+            footer_line,
+            action_buttons,
         }
 
         return FrameContainer:new{
@@ -3543,7 +3545,47 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
             frame,
         }
         self.frame = frame
-        UIManager:setDirty(self, "ui")
+        self:_dirty()
+    end
+
+    -- Repaint and refresh the picker's own box. It spans the screen to catch
+    -- taps outside, so a bare setDirty(self, "ui") refreshed the whole screen
+    -- on every page and pick. Refresh functions run after the repaint, so the
+    -- frame's dimen is the one just painted.
+    function picker:_dirty()
+        UIManager:setDirty(self, function()
+            local d = self.frame and self.frame.dimen
+            if d and d.w and d.w > 0 then
+                self._shown = Geom:new{ x = d.x, y = d.y, w = d.w, h = d.h }
+                return "ui", self._shown
+            end
+            return "ui"
+        end)
+    end
+
+    -- Keys: Back cancels (reverting, as a tap outside does), the page keys
+    -- turn pages. It had none, and a keys-only device could not leave it.
+    if Device:hasKeys() then
+        picker.key_events = {
+            Close = { { Device.input.group.Back } },
+            NextPage = { { Device.input.group.PgFwd } },
+            PrevPage = { { Device.input.group.PgBack } },
+        }
+    end
+    function picker:onClose()
+        if selected ~= original_face then
+            on_select(original_face)
+        end
+        UIManager:close(self)
+        return true
+    end
+    function picker:onNextPage()
+        if page < total_pages then page = page + 1; self:rebuild() end
+        return true
+    end
+    function picker:onPrevPage()
+        if page > 1 then page = page - 1; self:rebuild() end
+        return true
     end
 
     function picker:onSwipe(_, ges_ev)
@@ -3575,12 +3617,13 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
     end
 
     function picker:onShow()
-        UIManager:setDirty(self, "ui")
+        self:_dirty()
         return true
     end
 
+    -- Repaint what was under it, there only.
     function picker:onCloseWidget()
-        UIManager:setDirty(nil, "ui")
+        UIManager:setDirty("all", "ui", self._shown)
     end
 
     picker:rebuild()

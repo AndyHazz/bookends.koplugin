@@ -210,7 +210,38 @@ function LibraryModal:onCloseWidget()
     if input and input:isKeyboardVisible() then
         input:onCloseKeyboard()
     end
-    UIManager:setDirty("all", "ui")
+    -- Bounded to where the modal was: the windows underneath are repainted
+    -- there, and nowhere else needs it (bookshelf STYLE.md, Refresh).
+    local r = self._shown_rect
+    UIManager:setDirty("all", "ui", r and Geom:new{ x = r.x, y = r.y, w = r.w, h = r.h } or nil)
+end
+
+-- _dirty(): repaint the modal and refresh only its own box. Naming the window
+-- limits what is painted, not what is refreshed: with no region a "ui"
+-- refresh covers the whole screen. Ported from bookshelf's LibraryModal.
+function LibraryModal:_dirty()
+    UIManager:setDirty(self, function()
+        local r = self._shown_rect
+        return "ui", r and Geom:new{ x = r.x, y = r.y, w = r.w, h = r.h } or nil
+    end)
+end
+
+-- _recordShownRect(): where the frame sits now, centred as the
+-- CenterContainer centres it. frame.dimen will not do: FrameContainer sizes it
+-- once at its first paint and only moves it after. When the size changed, the
+-- part of the old box the new one leaves uncovered is repainted from the
+-- windows underneath, and frame.dimen is dropped so taps outside are judged
+-- by the new size. From bookshelf's LibraryModal:_repaintIfResized.
+function LibraryModal:_recordShownRect()
+    local old = self._shown_rect
+    local size = self.frame:getSize()
+    local Screen = Device.screen
+    self._shown_rect = { x = math.floor((Screen:getWidth() - size.w) / 2),
+                         y = math.floor((Screen:getHeight() - size.h) / 2),
+                         w = size.w, h = size.h }
+    if not old or (size.w == old.w and size.h == old.h) then return end
+    self.frame.dimen = nil
+    UIManager:setDirty("all", "ui", Geom:new{ x = old.x, y = old.y, w = old.w, h = old.h })
 end
 
 function LibraryModal:onClose()
@@ -230,7 +261,7 @@ function LibraryModal:_dismissKeyboard()
         -- which is the visible "focus border" the user is asking for.
         -- Setting input.focused = false alone wouldn't update the colour.
         input:unfocus()
-        UIManager:setDirty(self, "ui")
+        self:_dirty()
     end
 end
 
@@ -530,7 +561,7 @@ function LibraryModal:_renderSearchInput(content_width)
             if not this.focused or this._frame_textwidget.color ~= Blitbuffer.COLOR_BLACK then
                 this:focus()
             end
-            UIManager:setDirty(self, "ui")
+            self:_dirty()
             return r
         end
         -- Slightly rounded corners on the input border distinguish the
@@ -1141,10 +1172,11 @@ function LibraryModal:refresh()
     -- change (which rebuilds with a different layout) the cursor lands at the
     -- clamped previous position rather than resetting to {1,1}. Intended.
     self.selected = LibraryModal._clampSelected(self.layout, self.selected)
-    -- Self-bounded dirty rect is sufficient now that the modal is a fixed,
-    -- content-derived size. setDirty(nil, ...) was triggering full-screen
-    -- repaints that stacked ~1s each on e-ink.
-    UIManager:setDirty(self, "ui")
+    -- Refresh the modal's own box only. setDirty(self, "ui") with no region
+    -- still refreshed the whole screen (it bounds what is painted, not what is
+    -- refreshed), and setDirty(nil, ...) before it repainted everything.
+    self:_recordShownRect()
+    self:_dirty()
 end
 
 return LibraryModal
