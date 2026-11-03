@@ -97,6 +97,24 @@ LibraryModal.FOCUS_BORDER = FOCUS_BORDER
 --- fields here. `ic.focusable = true` marks it for FocusManager.
 function LibraryModal._attachFocus(ic, frame)
     ic.focusable = true
+    if frame._kit_card then
+        -- A kit card (grey, no border): the keys' focus is a ring drawn over
+        -- it at the card's corner, so it neither resizes the card nor reads
+        -- as the card being selected (bookshelf STYLE.md, Cards).
+        local Kit = require("kit/popup_kit")
+        local paint = frame.paintTo
+        function frame:paintTo(bb, x, y)
+            paint(self, bb, x, y)
+            if self._focus_ring then
+                local sz = self:getSize()
+                bb:paintBorder(x, y, self.width or sz.w, self.height or sz.h,
+                    Kit.focusWidth(), Blitbuffer.COLOR_BLACK, Kit.RADIUS)
+            end
+        end
+        function ic:onFocus() frame._focus_ring = true; return true end
+        function ic:onUnfocus() frame._focus_ring = false; return true end
+        return
+    end
     local orig_border = frame.bordersize or 0
     local orig_color = frame.color
     function ic:onFocus()

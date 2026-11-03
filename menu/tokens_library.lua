@@ -221,7 +221,8 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
         -- COLOR_DARK_GRAY (0x88) read as too faded — bumping to GRAY_5
         -- (0x55) for clearer contrast against white while staying
         -- visibly subordinate to the bold-black description above.
-        fgcolor = Blitbuffer.COLOR_GRAY_5,
+        -- Grey on the grey card (STYLE.md: Kit.DIM_ON_GREY, 0x55).
+        fgcolor = require("kit/popup_kit").DIM_ON_GREY,
         max_width = content_w,
     }
 
@@ -246,6 +247,8 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
             stack,
         },
     }
+    -- A grey card with a hairline shadow, no outline (bookshelf STYLE.md).
+    require("kit/popup_kit").cardify(card_frame)
     local card = InputContainer:new{
         dimen = Geom:new{ w = card_outer_w, h = card_h },
         card_frame,

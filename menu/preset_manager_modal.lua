@@ -1193,8 +1193,12 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     -- at the older DARK_GRAY (0x88), matched the tokens picker bump.
     -- On LIGHT_GRAY (selected state) we darken to pure black for
     -- readable contrast.
-    local secondary_fg = opts.is_selected and Blitbuffer.COLOR_BLACK
-        or Blitbuffer.COLOR_GRAY_5
+    -- Cards are grey with a hairline shadow, black when selected (bookshelf
+    -- STYLE.md, Cards; kit/popup_kit). Grey text on the grey card is
+    -- Kit.DIM_ON_GREY; on the black card, light grey (Kit.headInk).
+    local Kit = require("kit/popup_kit")
+    local ink = opts.is_selected and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK
+    local secondary_fg = Kit.headInk(ink)
 
     -- Title line: "Title" + optional " by Author" in smaller lighter type.
     -- Both widgets get the same forced_height + forced_baseline so the 18pt
@@ -1208,7 +1212,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         forced_height = title_h,
         forced_baseline = title_bl,
         max_width = content_w,
-        fgcolor = opts.is_virtual and Blitbuffer.COLOR_DARK_GRAY or Blitbuffer.COLOR_BLACK,
+        fgcolor = opts.is_virtual and Blitbuffer.COLOR_DARK_GRAY or ink,
     }
     local title_line = HorizontalGroup:new{ title_widget }
     if not opts.is_virtual and opts.author and opts.author ~= "" then
@@ -1263,9 +1267,8 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
 
     -- Card frame: solid thin border for real cards; bordersize 0 for virtual
     -- placeholders so the dashed-border overlay below is the only outline.
-    local card_bg = opts.is_selected
-        and (Blitbuffer.COLOR_LIGHT_GRAY or Blitbuffer.gray(0.92))
-        or Blitbuffer.COLOR_WHITE
+    local card_bg = opts.is_virtual and Blitbuffer.COLOR_WHITE
+        or (opts.is_selected and Blitbuffer.COLOR_BLACK or Kit.STRIP_BG)
     local card_frame = FrameContainer:new{
         bordersize = opts.is_virtual and 0 or Size.border.thin,
         radius = Size.radius.default,
@@ -1278,6 +1281,11 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         background = card_bg,
         content_row,
     }
+    if not opts.is_virtual then
+        -- No outline (it is a card, not an outlined choice), the kit's corner
+        -- and its shadow; keep_bg keeps the selected card black.
+        Kit.cardify(card_frame, { keep_bg = true })
+    end
 
     -- Overlay the ColourFlag in the top-right corner of the card, flush
     -- inside the rounded border. OverlapGroup supports an overlap_offset

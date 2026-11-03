@@ -309,7 +309,9 @@ function IconsLibrary._renderCell(item, dimen)
         VerticalSpan:new{ width = Size.span.vertical_default or 4 },
         label_w,
     }
-    return FrameContainer:new{
+    -- A grey card with a hairline shadow, no outline (bookshelf STYLE.md);
+    -- the glyph is drawn on the card's grey.
+    return require("kit/popup_kit").cardify(FrameContainer:new{
         bordersize = Size.border.thin,
         radius = Size.radius.default,
         padding = 0,
@@ -319,7 +321,7 @@ function IconsLibrary._renderCell(item, dimen)
             dimen = Geom:new{ w = dimen.w, h = dimen.h },
             stack,
         },
-    }
+    })
 end
 
 -- Brief notification with the canonical name + codepoint on long-tap.
