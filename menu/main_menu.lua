@@ -609,10 +609,10 @@ function Bookends:buildFormatPresetRulesMenu()
             text = ext .. " \xE2\x86\x92 " .. formatRuleTargetLabel(self, target), -- "->"
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                local ButtonDialogTitle = require("ui/widget/buttondialogtitle")
+                local ButtonDialog = require("ui/widget/buttondialog")
                 local UIManager = require("ui/uimanager")
                 local dlg
-                dlg = ButtonDialogTitle:new{
+                dlg = ButtonDialog:new(require("bookends_dialog_helpers").withClose{
                     title = ext,
                     buttons = {
                         {{ text = _("Change"), callback = function()
@@ -635,9 +635,8 @@ function Bookends:buildFormatPresetRulesMenu()
                                 touchmenu_instance:updateItems()
                             end
                         end }},
-                        {{ text = _("Cancel"), callback = function() UIManager:close(dlg) end }},
                     },
-                }
+                })
                 UIManager:show(dlg)
             end,
         })

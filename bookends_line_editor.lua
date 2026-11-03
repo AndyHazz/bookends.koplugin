@@ -366,18 +366,11 @@ function LineEditor.attach(Bookends)
                 }})
             end
 
-            -- Final row: Back navigates to the parent Bar style menu.
-            table.insert(sub_rows, {{
-                text = _("Back"),
-                callback = function()
-                    UIManager:close(_bar_style_dialog); openBarStyleMenu()
-                end,
-            }})
-
-            _bar_style_dialog = ButtonDialog:new{
+            -- Back to Bar style is the chevron in the title, not a row.
+            _bar_style_dialog = ButtonDialog:new(DialogHelpers.withClose({
                 title = _("Bar colours"),
                 buttons = sub_rows,
-            }
+            }, openBarStyleMenu))
             UIManager:show(_bar_style_dialog)
         end
 
@@ -395,11 +388,9 @@ function LineEditor.attach(Bookends)
                 {{ text = slotLabel("bottom", _("Bottom marker")), callback = function()
                     UIManager:close(_bar_style_dialog); openMarkerSlotMenu("bottom")
                 end }},
-                {{ text = _("Back"), callback = function()
-                    UIManager:close(_bar_style_dialog); openBarStyleMenu()
-                end }},
             }
-            _bar_style_dialog = ButtonDialog:new{ title = _("Markers"), buttons = rows }
+            _bar_style_dialog = ButtonDialog:new(DialogHelpers.withClose(
+                { title = _("Markers"), buttons = rows }, openBarStyleMenu))
             UIManager:show(_bar_style_dialog)
         end
 
@@ -507,12 +498,8 @@ function LineEditor.attach(Bookends)
                 end,
             }})
 
-            table.insert(rows, {{
-                text = _("Back"),
-                callback = function() UIManager:close(_bar_style_dialog); openMarkersMenu() end,
-            }})
-
-            _bar_style_dialog = ButtonDialog:new{ title = title, buttons = rows }
+            _bar_style_dialog = ButtonDialog:new(DialogHelpers.withClose(
+                { title = title, buttons = rows }, openMarkersMenu))
             UIManager:show(_bar_style_dialog)
         end
 
@@ -656,16 +643,10 @@ function LineEditor.attach(Bookends)
                 end,
             }})
 
-            -- Close row
-            table.insert(rows, {{
-                text = _("Close"),
-                callback = function() UIManager:close(_bar_style_dialog) end,
-            }})
-
-            _bar_style_dialog = ButtonDialog:new{
+            _bar_style_dialog = ButtonDialog:new(DialogHelpers.withClose({
                 title = _("Bar style"),
                 buttons = rows,
-            }
+            }))
             UIManager:show(_bar_style_dialog)
         end
 

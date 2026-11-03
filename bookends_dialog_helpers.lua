@@ -36,6 +36,48 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
     end
 end
 
+--- withClose(spec, on_back) -> a ButtonDialog spec with an X at the right of
+--- its title, and with on_back a back chevron at the left, in place of a
+--- Close, Cancel or Back row at its foot (bookshelf STYLE.md: "Close alone is
+--- not a footer"; a menu inside a menu has a back chevron and an X). Adapted
+--- from bookshelf's ModuleKit.withClose.
+---
+--- The X does what a tap outside does (onClose). ButtonDialog has no place
+--- for either button, so the spec's own init (Widget:new calls it in place
+--- of the class's) builds the dialog as usual, then lays them over the title
+--- line, the same height, so nothing below moves. With no title there is no
+--- line to put them on, and the spec is returned as it was given.
+function DialogHelpers.withClose(spec, on_back)
+    if not spec.title then return spec end
+    -- ButtonDialog left-aligns a title by default, under where the chevron
+    -- goes; centred, a short title clears both buttons.
+    if on_back and not spec.title_align then spec.title_align = "center" end
+    function spec:init()
+        require("ui/widget/buttondialog").init(self)
+        local group = self.title_group and self.title_group[1]
+        local title = group and group[1]
+        if not (title and title.getSize) then return end
+        local sz = title:getSize()
+        local Geom = require("ui/geometry")
+        local IconButton = require("ui/widget/iconbutton")
+        local dimen = Geom:new{ w = sz.w, h = sz.h }
+        local overlay = require("ui/widget/overlapgroup"):new{ dimen = dimen, title,
+            require("ui/widget/container/rightcontainer"):new{ dimen = dimen,
+                IconButton:new{ icon = "close", width = sz.h, height = sz.h,
+                    callback = function() self:onClose() end } } }
+        if on_back then
+            table.insert(overlay, require("ui/widget/container/leftcontainer"):new{ dimen = dimen,
+                IconButton:new{ icon = "chevron.left", width = sz.h, height = sz.h,
+                    callback = function()
+                        UIManager:close(self)
+                        on_back()
+                    end } })
+        end
+        group[1] = overlay
+    end
+    return spec
+end
+
 --- Build one nudge row: [ -big | -small | label:value | +small | +big ].
 local function makeNudgeRow(label, field, get_value, nudge_fn, steps)
     local small, big = steps[1], steps[2]

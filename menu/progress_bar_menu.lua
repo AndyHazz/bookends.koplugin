@@ -96,17 +96,11 @@ function Bookends:buildProgressBarMenu()
                     }})
                 end
                 if #buttons == 0 then return end
-                table.insert(buttons, {{
-                    text = _("Cancel"),
-                    callback = function()
-                        UIManager:close(self._bar_manage_dialog)
-                    end,
-                }})
                 local ButtonDialog = require("ui/widget/buttondialog")
-                self._bar_manage_dialog = ButtonDialog:new{
+                self._bar_manage_dialog = ButtonDialog:new(DialogHelpers.withClose({
                     title = T(_("Bar %1"), idx),
                     buttons = buttons,
-                }
+                }))
                 UIManager:show(self._bar_manage_dialog)
             end,
             sub_item_table_func = function()
