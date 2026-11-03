@@ -1,4 +1,6 @@
 -- Regression test for issue #57: inline custom-colour nudge stacked dialogs.
+-- Greyscale screens now get the colour picker (grey chips) rather than a
+-- "% black" nudge; the contract is the same: reopen on close, not per change.
 --
 -- The inline `%bar` line editor reuses _buildColorItems for its Custom
 -- colours list. When a colour row opens a nudge dialog, the colour list
@@ -36,9 +38,11 @@ test("greyscale colour nudge reopens on close, not per change (issue #57)", func
 
     -- Capture how _buildColorItems wires the nudge callbacks.
     local captured = {}
-    function Bookends:showNudgeDialog(title, value, min, max, def, unit, on_change, on_close)
-        captured.on_change = on_change
+    function Bookends:showColourPicker(title, current_hex, default_hex, on_apply, on_default, on_revert,
+                                       tmi, null_label, white_hex, on_close, opts)
+        captured.on_change = on_apply
         captured.on_close = on_close
+        captured.opts = opts
     end
 
     local saveCount, reopenCount = 0, 0
@@ -54,15 +58,31 @@ test("greyscale colour nudge reopens on close, not per change (issue #57)", func
     assert(captured.on_close, "nudge on_close (reopen hook) must be wired")
 
     -- Three +/- increments: persists each time, but must NOT reopen the list.
-    captured.on_change(80)
-    captured.on_change(81)
-    captured.on_change(82)
+    captured.on_change("#333333")
+    captured.on_change("#444444")
+    captured.on_change("#555555")
     eq(reopenCount, 0, "must NOT reopen the colour list on value change")
     assert(saveCount >= 3, "each value change should persist")
 
     -- Closing the nudge reopens the colour list exactly once.
     captured.on_close()
     eq(reopenCount, 1, "reopen exactly once when the nudge closes")
+end)
+
+test("greyscale keeps Transparent (issue #43) as a tile in the picker", function()
+    local Bookends = {}
+    attach(Bookends)
+    local captured = {}
+    function Bookends:showColourPicker(...)
+        captured.opts = select(11, ...)
+    end
+    local bc = { }
+    local items = Bookends:_buildColorItems(bc, function() end, nil)
+    items[1].callback(nil)
+    local tile = captured.opts and captured.opts.special_tile
+    assert(tile and tile.label == "Transparent", "a Transparent tile on greyscale")
+    tile.on_tap()
+    eq(bc[next(bc)], false, "Transparent is stored as false")
 end)
 
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))

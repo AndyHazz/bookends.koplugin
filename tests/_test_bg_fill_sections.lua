@@ -174,9 +174,10 @@ local function menuFor(initial)
     }
     inst.markDirty = function() end
     local nudge = {}
-    inst.showNudgeDialog = function(_s, title, current, _lo, _hi, _def, _unit, on_save, ...)
-        local rest = { ... }
-        nudge.title, nudge.current, nudge.save, nudge.default = title, current, on_save, rest[5]
+    -- The picker on every screen now (grey chips on a greyscale one): its
+    -- on_apply gets a hex, which toStorageShape turns into {grey = N}.
+    inst.showColourPicker = function(_s, title, current_hex, _def_hex, on_apply)
+        nudge.title, nudge.current, nudge.save = title, current_hex, on_apply
     end
     local rows = {}
     for _i, item in ipairs(inst:buildTextColourMenu()) do
@@ -202,7 +203,7 @@ end)
 test("saving a colour in one row keeps the other section's colour", function()
     local rows, data, nudge = menuFor({ background_color = { grey = 0xBF } })
     rows["Top background"].item.callback(nil)
-    nudge.save(75)                                                  -- 75% black
+    nudge.save("#404040")                                           -- 75% black
     eqv(data, { background_color_top = { grey = 0x40 }, background_color_bottom = { grey = 0xBF } })
 end)
 

@@ -17,67 +17,48 @@ return function(Bookends)
 -- to saveColors — saveColors fires on every nudge increment, and reopening
 -- the list mid-nudge stacks dialogs (issue #57).
 function Bookends:_buildColorItems(bc, saveColors, on_reopen)
-    local function colorNudge(title, field, default_pct, touchmenu_instance)
-        if Screen:isColorEnabled() then
-            -- Colour device: show palette picker. Hex-shape takes priority; if
-            -- the field still holds a legacy raw byte or {grey=N}, render
-            -- the equivalent greyscale hex so the picker opens on the
-            -- user's currently-stored value.
-            local v = bc[field]
-            local original = v  -- capture verbatim for revert
-            local current_hex
-            if type(v) == "table" and v.hex then
-                current_hex = v.hex
-            elseif type(v) == "table" and v.grey then
-                local g = string.format("%02X", v.grey)
-                current_hex = "#" .. g .. g .. g
-            elseif type(v) == "number" then
-                local g = string.format("%02X", v)
-                current_hex = "#" .. g .. g .. g
-            end
-            local default_hex = Colour.defaultHexFor(field)
-            self:showColourPicker(title, current_hex, default_hex,
-                function(new_hex)
-                    bc[field] = Colour.toStorageShape(new_hex)
-                    saveColors()
-                end,
-                function()
-                    bc[field] = nil
-                    saveColors()
-                end,
-                function()
-                    bc[field] = original  -- restore exact pre-picker shape
-                    saveColors()
-                end,
-                touchmenu_instance, nil, nil, on_reopen)
-            return
-        end
-        -- Greyscale device: nudge dialog. 0% renders pure white (since
-        -- v5.10.2); Transparent is the separate explicit no-fill sentinel
-        -- (issue #43) — stored as `false` and handled at the paint layer.
+    -- One picker on every screen: on a greyscale one it shows grey chips
+    -- (kit/color_palette), stored as {grey = N} as the "% black" nudge stored
+    -- them. Transparent (issue #43, stored as false and handled at the paint
+    -- layer) is a tile of its own there, where the nudge had it.
+    local function colorNudge(title, field, _default_pct, touchmenu_instance)
         local v = bc[field]
-        local byte
-        if type(v) == "table" and v.grey then byte = v.grey
-        elseif type(v) == "number" then byte = v
+        local original = v  -- capture verbatim for revert
+        local current_hex
+        if type(v) == "table" and v.hex then
+            current_hex = v.hex
+        elseif type(v) == "table" and v.grey then
+            local g = string.format("%02X", v.grey)
+            current_hex = "#" .. g .. g .. g
+        elseif type(v) == "number" then
+            local g = string.format("%02X", v)
+            current_hex = "#" .. g .. g .. g
         end
-        local current = byte and math.floor((0xFF - byte) * 100 / 0xFF + 0.5) or default_pct
-        self:showNudgeDialog(title, current, 0, 100, default_pct, "%",
-            function(val)
-                bc[field] = { grey = 0xFF - math.floor(val * 0xFF / 100 + 0.5) }
-                saveColors()
-            end,
-            on_reopen, nil, nil, touchmenu_instance,
-            function()
-                bc[field] = nil; saveColors()
-            end,
-            _("Default (per style)"),
-            {
-                text = _("Transparent"),
-                callback = function()
+        local special_tile
+        if not Screen:isColorEnabled() then
+            special_tile = {
+                label = _("Transparent"),
+                selected = (v == false),
+                on_tap = function()
                     bc[field] = false
                     saveColors()
                 end,
-            })
+            }
+        end
+        self:showColourPicker(title, current_hex, Colour.defaultHexFor(field),
+            function(new_hex)
+                bc[field] = Colour.toStorageShape(new_hex)
+                saveColors()
+            end,
+            function()
+                bc[field] = nil
+                saveColors()
+            end,
+            function()
+                bc[field] = original  -- restore exact pre-picker shape
+                saveColors()
+            end,
+            touchmenu_instance, nil, nil, on_reopen, { special_tile = special_tile })
     end
 
     local function pctLabel(field)
@@ -111,7 +92,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                colorNudge(_("Progress bar colour (% black)"), "fill", 75, touchmenu_instance)
+                colorNudge(_("Progress bar colour"), "fill", 75, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.fill = nil; saveColors()
@@ -124,7 +105,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                colorNudge(_("Progress bar track colour (% black)"), "bg", 25, touchmenu_instance)
+                colorNudge(_("Progress bar track colour"), "bg", 25, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.bg = nil; saveColors()
@@ -137,7 +118,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                colorNudge(_("Tick color (% black)"), "tick", 100, touchmenu_instance)
+                colorNudge(_("Tick color"), "tick", 100, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.tick = nil; saveColors()
@@ -162,7 +143,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                colorNudge(_("Border color (% black)"), "border", 100, touchmenu_instance)
+                colorNudge(_("Border color"), "border", 100, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.border = nil; saveColors()
@@ -198,7 +179,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                colorNudge(_("Tick inversion color (% black)"), "invert", 0, touchmenu_instance)
+                colorNudge(_("Tick inversion color"), "invert", 0, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.invert = nil; saveColors()
@@ -220,62 +201,38 @@ function Bookends:buildTextColourMenu()
             clear = function() self.settings:delSetting(field) end,
         }
         local stored = access.read()
-        if Screen:isColorEnabled() then
-            local original = stored  -- capture verbatim for revert
-            local current_hex
-            if stored and stored.hex then
-                current_hex = stored.hex
-            elseif stored and stored.grey then
-                local g = string.format("%02X", stored.grey)
-                current_hex = "#" .. g .. g .. g
-            end
-            local is_bg = (field == "background_color")
-            local null_tile_label = is_bg and _("No background") or nil
-            local white_hex = is_bg and "#FFFFFF" or nil
-            self:showColourPicker(title, current_hex, Colour.defaultHexFor(field),
-                function(new_hex)
-                    access.save(Colour.toStorageShape(new_hex))
-                    self:markDirty()
-                end,
-                function()
-                    access.clear()
-                    self:markDirty()
-                end,
-                function()
-                    if original == nil then
-                        access.clear()
-                    else
-                        access.save(original)
-                    end
-                    self:markDirty()
-                end,
-                touchmenu_instance,
-                null_tile_label,
-                white_hex)
-            return
+        -- The picker on every screen (grey chips on a greyscale one).
+        local original = stored  -- capture verbatim for revert
+        local current_hex
+        if stored and stored.hex then
+            current_hex = stored.hex
+        elseif stored and stored.grey then
+            local g = string.format("%02X", stored.grey)
+            current_hex = "#" .. g .. g .. g
         end
-        local byte = (stored and stored.grey) or nil
-        local current = byte and math.floor((0xFF - byte) * 100 / 0xFF + 0.5) or 100
-        -- background_color gets a one-tap "White" shortcut (val=0 → grey=0xFF),
-        -- mirroring the colour-picker's White footer button. Distinct from
-        -- "Default (off)": Off draws no fill (page shows through); White paints
-        -- solid white pixels, masking dark page content like CBZ artwork.
-        local extra_button
-        if field == "background_color" then
-            extra_button = { text = _("White"), value = 0 }
-        end
-        self:showNudgeDialog(title, current, 0, 100, 100, "%",
-            function(val)
-                access.save({ grey = 0xFF - math.floor(val * 0xFF / 100 + 0.5) })
+        local is_bg = (field == "background_color")
+        local null_tile_label = is_bg and _("No background") or nil
+        local white_hex = is_bg and "#FFFFFF" or nil
+        self:showColourPicker(title, current_hex, Colour.defaultHexFor(field),
+            function(new_hex)
+                access.save(Colour.toStorageShape(new_hex))
                 self:markDirty()
             end,
-            nil, nil, nil, touchmenu_instance,
             function()
                 access.clear()
                 self:markDirty()
             end,
-            default_label,
-            extra_button)
+            function()
+                if original == nil then
+                    access.clear()
+                else
+                    access.save(original)
+                end
+                self:markDirty()
+            end,
+            touchmenu_instance,
+            null_tile_label,
+            white_hex)
     end
 
     local function textPctLabel()

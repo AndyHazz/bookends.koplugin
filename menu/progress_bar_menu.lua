@@ -538,22 +538,12 @@ function Bookends:buildBarMarkerMenu(bar_cfg, saveBar)
                 enabled_func = enabledSlot,
                 keep_menu_open = true,
                 callback = function(tmi)
-                    if Screen:isColorEnabled() then
-                        self:showColourPicker(_("Marker colour"),
-                            markerHex(getS(slot) and getS(slot).color), "#000000",
-                            function(new_hex) if getS(slot) then getS(slot).color = Colour.toStorageShape(new_hex); saveBar() end end,
-                            function() if getS(slot) then getS(slot).color = nil; saveBar() end end,
-                            nil, tmi)
-                    else
-                        local v = getS(slot) and getS(slot).color
-                        local byte = (type(v) == "table" and v.grey) or nil
-                        local current = byte and math.floor((0xFF - byte) * 100 / 0xFF + 0.5) or 100
-                        self:showNudgeDialog(_("Marker colour"), current, 0, 100, 100, "%",
-                            function(val) if getS(slot) then getS(slot).color = { grey = 0xFF - math.floor(val * 0xFF / 100 + 0.5) }; saveBar() end end,
-                            nil, nil, nil, tmi,
-                            function() if getS(slot) then getS(slot).color = nil; saveBar() end end,
-                            _("Default (tick colour)"))
-                    end
+                    -- The picker on every screen (grey chips on a greyscale one).
+                    self:showColourPicker(_("Marker colour"),
+                        markerHex(getS(slot) and getS(slot).color), "#000000",
+                        function(new_hex) if getS(slot) then getS(slot).color = Colour.toStorageShape(new_hex); saveBar() end end,
+                        function() if getS(slot) then getS(slot).color = nil; saveBar() end end,
+                        nil, tmi)
                 end,
             },
         }

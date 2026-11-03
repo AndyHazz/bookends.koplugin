@@ -460,41 +460,24 @@ function LineEditor.attach(Bookends)
                 end,
             }})
 
-            -- Colour. Gated like the bar colour rows: palette on colour devices,
-            -- a % black nudge on greyscale. nil = inherit the bar's tick colour.
+            -- Colour: the picker on every screen (grey chips on a greyscale
+            -- one, stored as {grey = N}). nil = inherit the bar's tick colour.
             table.insert(rows, {{
                 text = (s and s.color) and (_("Colour") .. " \u{2713}") or _("Colour"),
                 enabled = enabled,
                 callback = function()
                     UIManager:close(_bar_style_dialog)
                     local ctitle = (slot == "top") and _("Top marker colour") or _("Bottom marker colour")
-                    if Screen:isColorEnabled() then
-                        self:showColourPicker(ctitle,
-                            markerHex(mk[slot] and mk[slot].color), "#000000",
-                            function(new_hex)
-                                if mk[slot] then mk[slot].color = Colour.toStorageShape(new_hex); saveMarkers() end
-                            end,
-                            function()
-                                if mk[slot] then mk[slot].color = nil; saveMarkers() end
-                            end,
-                            nil, nil, nil, nil,
-                            function() openMarkerSlotMenu(slot) end)
-                    else
-                        local v = mk[slot] and mk[slot].color
-                        local byte = (type(v) == "table" and v.grey) or nil
-                        local current = byte and math.floor((0xFF - byte) * 100 / 0xFF + 0.5) or 100
-                        self:showNudgeDialog(ctitle, current, 0, 100, 100, "%",
-                            function(val)
-                                if mk[slot] then
-                                    mk[slot].color = { grey = 0xFF - math.floor(val * 0xFF / 100 + 0.5) }
-                                    saveMarkers()
-                                end
-                            end,
-                            function() openMarkerSlotMenu(slot) end,
-                            nil, nil, nil,
-                            function() if mk[slot] then mk[slot].color = nil; saveMarkers() end end,
-                            _("Default (tick colour)"))
-                    end
+                    self:showColourPicker(ctitle,
+                        markerHex(mk[slot] and mk[slot].color), "#000000",
+                        function(new_hex)
+                            if mk[slot] then mk[slot].color = Colour.toStorageShape(new_hex); saveMarkers() end
+                        end,
+                        function()
+                            if mk[slot] then mk[slot].color = nil; saveMarkers() end
+                        end,
+                        nil, nil, nil, nil,
+                        function() openMarkerSlotMenu(slot) end)
                 end,
             }})
 
