@@ -158,6 +158,16 @@ function LibraryModal:init()
                 },
             },
         },
+        -- Swipe to page (west = next, east = prev), as bookshelf's port of
+        -- this modal and bookends' own font picker do.
+        SwipeNextPage = {
+            GestureRange:new{ ges = "swipe", direction = "west",
+                range = Geom:new{ x = 0, y = 0, w = Device.screen:getWidth(), h = Device.screen:getHeight() } },
+        },
+        SwipePrevPage = {
+            GestureRange:new{ ges = "swipe", direction = "east",
+                range = Geom:new{ x = 0, y = 0, w = Device.screen:getWidth(), h = Device.screen:getHeight() } },
+        },
     }
     -- Physical Back closes the modal (issue #61 — non-touch users were trapped
     -- with no dismiss path). Guard on hasKeys (not hasDPad) so ANY device with
@@ -995,6 +1005,7 @@ function LibraryModal:_renderPagination(content_width)
         per_page = per_page()
     end
     local total_pages = math.max(1, math.ceil(total / per_page))
+    self._total_pages = total_pages
 
     local chev_size = Screen:scaleBySize(32)
 
@@ -1090,6 +1101,24 @@ function LibraryModal:_renderFooter(content_width)
         table.insert(hg, btn)
     end
     return hg
+end
+
+-- A swipe at either end is a no-op; true consumes it either way, so it does
+-- not fall through to the reader behind and turn its page.
+function LibraryModal:onSwipeNextPage()
+    if self.page < (self._total_pages or 1) then
+        self.page = self.page + 1
+        self:refresh()
+    end
+    return true
+end
+
+function LibraryModal:onSwipePrevPage()
+    if self.page > 1 then
+        self.page = self.page - 1
+        self:refresh()
+    end
+    return true
 end
 
 function LibraryModal:refresh()
