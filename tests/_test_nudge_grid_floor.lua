@@ -12,12 +12,10 @@ local function permissive()
     return setmetatable(t, mt)
 end
 local shown
-package.loaded["ui/widget/buttondialog"] = {
-    new = function(_self, o)
+package.loaded["kit/page_dialog"] = {
+    show = function(o)
         shown = o
-        o.key_events = o.key_events or {}
-        o.reinit = function() end
-        o.refocusWidget = function() end
+        o.refresh = function() end
         return o
     end,
 }
@@ -52,41 +50,43 @@ local function grid(rows, values, min_val)
         get_value = function(f) return values[f] end,
         set_value = function(f, v) values[f] = v end,
     }
-    assert(shown and shown.buttons, "no dialog was built")
-    return shown.buttons
+    assert(shown and shown.page, "no dialog was built")
+    return shown
 end
-local function press(buttons, row, text)
-    for _i, b in ipairs(buttons[row]) do
-        if b.text == text then b.callback(); return end
-    end
-    error("no " .. text .. " button on row " .. row)
+-- press(dialog, row, "-10"): the row's stepper, its big step down.
+local function press(dlg, row, what)
+    local b = dlg.page().blocks[row]
+    assert(b and b.type == "stepper", "no stepper on row " .. row)
+    local fn = ({ ["-10"] = b.on_big_dec, ["+10"] = b.on_big_inc, ["-1"] = b.on_dec, ["+1"] = b.on_inc })[what]
+    assert(fn, "no " .. what .. " on row " .. row)
+    fn()
 end
 
 test("a row with its own floor can go below the grid's", function()
     local v = { off = 0, left = 0 }
     local b = grid({ { label = "V", field = "off", min_val = -50 }, { label = "L", field = "left" } }, v)
-    press(b, 1, "\u{2212}10")
+    press(b, 1, "-10")
     eq(v.off, -10, "the offset row should allow negative")
 end)
 
 test("a row without one keeps the grid's floor", function()
     local v = { off = 0, left = 0 }
     local b = grid({ { label = "V", field = "off", min_val = -50 }, { label = "L", field = "left" } }, v)
-    press(b, 2, "\u{2212}10")
+    press(b, 2, "-10")
     eq(v.left, 0, "the margin row must stay at 0")
 end)
 
 test("a row's floor still stops it", function()
     local v = { off = -45 }
     local b = grid({ { label = "V", field = "off", min_val = -50 } }, v)
-    press(b, 1, "\u{2212}10")
+    press(b, 1, "-10")
     eq(v.off, -50)
 end)
 
 test("no row floors: the grid behaves as before", function()
     local v = { a = 5 }
     local b = grid({ { label = "A", field = "a" } }, v, nil)
-    press(b, 1, "\u{2212}10")
+    press(b, 1, "-10")
     eq(v.a, 0)
 end)
 

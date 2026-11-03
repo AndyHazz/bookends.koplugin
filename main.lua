@@ -2830,154 +2830,151 @@ function Bookends:hideMenu(touchmenu_instance)
     return DialogHelpers.hideParentMenu(touchmenu_instance)
 end
 
---- @param extra_button table|nil  Optional shortcut button rendered between
----   Default and Apply, shape `{ text = string, value = number }`. When tapped,
----   the dialog sets `value` to the supplied number, fires on_change, then
----   closes — matching the one-tap-commit feel of the colour picker's White
----   shortcut on the greyscale nudge for background_color.
---- @param medium_step number|nil  Optional middle increment. When set, the
----   nudge row gets six step buttons around the value (-large, -medium, -small,
----   +small, +medium, +large). Callers that omit it keep the original five.
-function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, unit, on_change, on_close, small_step, large_step, touchmenu_instance, on_default, default_label, extra_button, medium_step)
-    local ButtonDialog = require("ui/widget/buttondialog")
+--- showNudgeDialog: a value over a range, as bookshelf's size pages (STYLE.md):
+--- a slim panel (centred, clear of the overlay at the screen's edges), a
+--- slider (tap or drag the track; grey cards step by small_step beside it and
+--- by large_step outside it; the range's ends and Default ticked under it),
+--- or for a wide range a stepper with the same two steps,
+--- the value in the title, and Cancel | Default | Done.
+---
+--- Each step shows at once in the panel; on_change (the caller's preview
+--- and save) runs once the taps pause, so rapid taps never queue behind
+--- whole-screen repaints. Cancel, the X and Back put the opening value back;
+--- a tap outside is Done (the reader can be looked at behind it). on_close
+--- runs on every way out, after the menu behind is back.
+---
+--- @param large_step number|false|nil  the big step (nil: 10; false: none)
+--- @param on_default function|nil  Default's own action (the caller resets
+---   to "no value", e.g. a per-style default); the panel closes after it.
+---   Without it Default sets default_val, and is greyed at it.
+--- @param default_label string|nil  Default's label, with on_default
+--- @param extra_button table|nil  `{ text, value | callback }`: a footer
+---   button between Default and Done that sets value (or runs callback,
+---   for a non-numeric choice such as transparent) and closes.
+--- @param medium_step number|nil  Kept for callers; the slider has a fine and
+---   a big step, and a tap on the track covers the rest.
+function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, unit, on_change, on_close, small_step, large_step, touchmenu_instance, on_default, default_label, extra_button, medium_step) -- luacheck: ignore medium_step
     local restoreMenu = self:hideMenu(touchmenu_instance)
-    local orig_on_close = on_close
-    on_close = function()
-        restoreMenu()
-        if orig_on_close then orig_on_close() end
-    end
-    local dialog
-    local original_value = value
     small_step = small_step or 1
     if large_step == nil then large_step = 10 end
+    unit = unit or ""
+    local original = value
+    local current = value     -- what the panel shows
+    local applied = value     -- what on_change last saw
+    local dialog
+    local closed = false
 
-    -- ButtonDialog:reinit() keeps a stale self.layout (buttondialog.lua:267),
-    -- stranding the d-pad cursor on freed widgets after a nudge. Discard it so
-    -- init() rebuilds, then re-anchor focus next tick. No-op on touch.
-    -- The title carries the value, so it follows each nudge (it kept the
-    -- opening value: reinit reuses self.title).
-    local function titleFor(v)
-        return T(_("%1: %2"), title, tostring(v) .. unit)
-    end
-    local function rebuild()
-        dialog.layout = nil
-        dialog.title = titleFor(value)
-        dialog:reinit()
-        dialog:refocusWidget(true)
-        -- reinit() replaces every button. Their dimens are only computed during
-        -- paintTo, so without a repaint the new buttons have empty touch ranges
-        -- and the dialog stops responding until something else forces a paint.
-        -- Mark the dialog itself dirty (not ReaderUI) so it repaints over its
-        -- own region without writing underneath it.
-        UIManager:setDirty(dialog, function()
-            return "ui", dialog.movable.dimen
-        end)
-    end
-
-    local function update(delta)
-        value = math.max(min_val, math.min(max_val, value + delta))
-        on_change(value)
-        rebuild()
-    end
-
-    -- Default, from the footer or a tap on the value (bookshelf STYLE.md: "a
-    -- tap on a value resets it"; a greyed button is never a label).
-    local function applyDefault()
-        if on_default then
-            on_default()
-            UIManager:close(dialog)
-            if on_close then on_close() end
-        else
-            value = default_val; on_change(value); rebuild()
+    local function apply()
+        if current ~= applied then
+            applied = current
+            on_change(current)
         end
     end
+    local function flush()
+        UIManager:unschedule(apply)
+        apply()
+    end
+    local function setValue(v)
+        v = math.max(min_val, math.min(max_val, v))
+        if v == current then return end
+        current = v
+        UIManager:unschedule(apply)
+        UIManager:scheduleIn(0.35, apply)
+        if dialog then dialog:refresh() end
+    end
+    local function finish()
+        if closed then return end
+        closed = true
+        restoreMenu()
+        if on_close then on_close() end
+    end
+    local function revert()
+        UIManager:unschedule(apply)
+        current = original
+        if applied ~= original then
+            applied = original
+            on_change(original)
+        end
+    end
+    local function show(v) return tostring(v) .. unit end
+    -- STYLE.md: an amount over a range is a slider, a number a stepper. A
+    -- range of more than 50 big steps (an offset up to 999 px, a delay up to
+    -- an hour) is a number: a slider across it is too coarse to aim.
+    local span_steps = (max_val - min_val) / ((large_step or small_step) > 0 and (large_step or small_step) or 1)
+    local use_stepper = span_steps > 50
 
-    -- U+2212, the minus sign: the hyphen sits low and narrow beside a "+".
-    local MINUS = "\u{2212}"
-    local nudge_buttons = {}
-    if large_step then
-        table.insert(nudge_buttons, { text = MINUS .. large_step, callback = function() update(-large_step) end })
-    end
-    if medium_step then
-        table.insert(nudge_buttons, { text = MINUS .. medium_step, callback = function() update(-medium_step) end })
-    end
-    table.insert(nudge_buttons, { text = MINUS .. small_step, callback = function() update(-small_step) end })
-    table.insert(nudge_buttons, { text_func = function() return tostring(value) .. unit end, callback = applyDefault })
-    table.insert(nudge_buttons, { text = "+" .. small_step, callback = function() update(small_step) end })
-    if medium_step then
-        table.insert(nudge_buttons, { text = "+" .. medium_step, callback = function() update(medium_step) end })
-    end
-    if large_step then
-        table.insert(nudge_buttons, { text = "+" .. large_step, callback = function() update(large_step) end })
-    end
-
-    dialog = ButtonDialog:new{
-        dismissable = false,
-        title = titleFor(value),
-        tap_close_callback = function()
-            -- Revert to original value on tap-outside
-            if value ~= original_value then
-                value = original_value
-                on_change(value)
-            end
-            if on_close then on_close() end
-        end,
-        buttons = (function()
-            local footer = {
-                {
-                    text = _("Cancel"),
-                    callback = function()
-                        if value ~= original_value then
-                            value = original_value
-                            on_change(value)
-                        end
-                        UIManager:close(dialog)
-                        if on_close then on_close() end
-                    end,
-                },
-                { text = default_label or T(_("Default %1"), tostring(default_val) .. unit),
-                  callback = applyDefault },
-            }
-            if extra_button then
-                table.insert(footer, {
-                    text = extra_button.text,
-                    callback = function()
-                        -- callback wins over value so non-numeric sentinels
-                        -- (e.g. `false` for explicit-transparent colour) can
-                        -- bypass the on_change(value) numeric pipeline.
-                        if extra_button.callback then
-                            extra_button.callback()
-                        else
-                            value = extra_button.value
-                            on_change(value)
-                        end
-                        UIManager:close(dialog)
-                        if on_close then on_close() end
-                    end,
-                })
-            end
-            table.insert(footer, {
-                text = _("Apply"),
-                is_enter_default = true,
-                callback = function()
-                    UIManager:close(dialog)
-                    if on_close then on_close() end
-                end,
-            })
-            return { nudge_buttons, footer }
-        end)(),
+    local footer = {
+        { text = _("Cancel"), callback = function()
+            revert(); UIManager:close(dialog); finish()
+        end },
     }
-    -- dismissable=false makes ButtonDialog skip its own Back binding
-    -- (buttondialog.lua:98), trapping keyed/d-pad users. Re-add only the Back
-    -- key (taps outside stay ignored). Back → ButtonDialog:onClose → our
-    -- tap_close_callback (revert) then close, i.e. Back == Cancel.
-    if Device:hasKeys() then
-        local back_group = util.tableDeepCopy(Device.input.group.Back)
-        table.insert(back_group, Device:hasFewKeys() and "Left" or "Menu")
-        dialog.key_events.Close = { { back_group } }
+    if on_default then
+        footer[#footer + 1] = { text = default_label or _("Default"), callback = function()
+            UIManager:unschedule(apply)
+            on_default()
+            UIManager:close(dialog); finish()
+        end }
+    else
+        footer[#footer + 1] = { text = default_label or _("Default"),
+            enabled_func = function() return current ~= default_val end,
+            callback = function() setValue(default_val) end }
     end
-    UIManager:show(dialog)
+    if extra_button then
+        footer[#footer + 1] = { text = extra_button.text, callback = function()
+            UIManager:unschedule(apply)
+            -- callback wins over value, so a non-numeric choice (false for an
+            -- explicit transparent colour) bypasses on_change's numbers.
+            if extra_button.callback then
+                extra_button.callback()
+            else
+                current = extra_button.value
+                applied = current
+                on_change(current)
+            end
+            UIManager:close(dialog); finish()
+        end }
+    end
+    footer[#footer + 1] = { text = _("Done"), primary = true, callback = function()
+        flush(); UIManager:close(dialog); finish()
+    end }
+
+    dialog = require("kit/page_dialog").show{
+        -- The stepper shows the value itself; the slider's is in the title.
+        title = function()
+            if use_stepper then return title end
+            return T(_("%1: %2"), title, show(current))
+        end,
+        page = function()
+            if use_stepper then
+                return { blocks = {
+                    { type = "stepper", label = title, value = show(current),
+                      on_dec = function() setValue(current - small_step) end,
+                      on_inc = function() setValue(current + small_step) end,
+                      big = large_step or nil,
+                      on_big_dec = large_step and function() setValue(current - large_step) end or nil,
+                      on_big_inc = large_step and function() setValue(current + large_step) end or nil },
+                } }
+            end
+            return { blocks = {
+                { type = "slider", value = current, min = min_val, max = max_val,
+                  step = small_step, big = large_step or nil,
+                  default = (default_val and default_val >= min_val and default_val <= max_val) and default_val or nil,
+                  format = show, on_change = setValue, no_value = true },
+            } }
+        end,
+        -- Centred, not low on the screen as bookshelf's are: bookends' preview
+        -- is at the top and bottom edges, where a low panel would cover the
+        -- very line being adjusted.
+        footer = footer,
+        on_tap_outside = function()
+            flush(); UIManager:close(dialog); finish()
+        end,
+        -- The X and Back (closed already): put the value back.
+        on_close = function() revert(); finish() end,
+    }
+    return dialog
 end
+
 
 -- showFontPicker(current_face, on_select, default_face, opts)
 -- opts (optional table):

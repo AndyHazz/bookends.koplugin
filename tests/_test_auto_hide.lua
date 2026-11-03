@@ -231,28 +231,28 @@ test("markOverlayDirty does nothing while auto-hidden", function()
     s:markOverlayDirty()
 end)
 
-test("auto-hide nudge offers 1s, 10s and 60s steps", function()
+test("auto-hide nudge is a stepper, 1 s and 60 s steps, with Off", function()
     local captured
-    package.loaded["ui/widget/buttondialog"] = {
-        new = function(_, opts)
+    package.loaded["kit/page_dialog"] = {
+        show = function(opts)
             captured = opts
-            return {
-                buttons = opts.buttons,
-                movable = { dimen = {} },
-                reinit = function() end,
-                refocusWidget = function() end,
-            }
+            return { refresh = function() end }
         end,
     }
     local s = newSelf({ hideMenu = function() return function() end end })
     s:showNudgeDialog("Auto-hide", 0, 0, 3600, 0, " s",
         function() end, nil, 1, 60, nil, nil, nil,
         { text = "Off", value = 0 }, 10)
+    -- 3600 s is 60 big steps: a number, so a stepper (STYLE.md).
+    local st = captured.page().blocks[1]
+    eq(st.type, "stepper", "a stepper")
+    eq(st.big, 60, "big step")
+    st.on_inc(); eq(captured.page().blocks[1].value, "1 s", "+1")
+    st = captured.page().blocks[1]; st.on_big_inc(); eq(captured.page().blocks[1].value, "61 s", "+60")
     local texts = {}
-    for _, button in ipairs(captured.buttons[1]) do
-        texts[#texts + 1] = button.text_func and button.text_func() or button.text
-    end
-    eq(table.concat(texts, ","), "\u{2212}60,\u{2212}10,\u{2212}1,0 s,+1,+10,+60", "nudge row")
+    for _i, f in ipairs(captured.footer) do texts[#texts + 1] = f.text end
+    eq(table.concat(texts, ","), "Cancel,Default,Off,Done", "footer")
+    eq(type(captured.title), "function", "the title follows the value")
 end)
 
 test("tap observer is ordered before the zones that consume taps", function()
