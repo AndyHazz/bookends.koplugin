@@ -255,5 +255,27 @@ test("auto-hide nudge offers 1s, 10s and 60s steps", function()
     eq(table.concat(texts, ","), "-60,-10,-1,0 s,+1,+10,+60", "nudge row")
 end)
 
+test("tap observer is ordered before the zones that consume taps", function()
+    -- Device stub is touch-less by default; the zone list is what matters.
+    local Device = package.loaded["device"]
+    Device.isTouchDevice = function() return true end
+    _G.G_defaults = { readSetting = function() return { x = 0, y = 0.9, w = 1, h = 0.1 } end }
+    local zones
+    local s = newSelf({ ui = { registerTouchZones = function(_, z) zones = z end } })
+    s:setupTouchZones()
+    local observer
+    for _, z in ipairs(zones) do
+        if z.id == "bookends_auto_hide_tap" then observer = z end
+    end
+    assert(observer, "observer zone registered")
+    local o = {}
+    for _, id in ipairs(observer.overrides or {}) do o[id] = true end
+    for _, id in ipairs({ "tap_forward", "tap_backward", "readermenu_tap",
+                          "readerconfigmenu_tap", "bookends_footer_tap" }) do
+        assert(o[id], "observer must override " .. id)
+    end
+    eq(observer.handler(), false, "observer never consumes the tap")
+end)
+
 print(pass .. " pass / " .. fail .. " fail")
 os.exit(fail == 0 and 0 or 1)
