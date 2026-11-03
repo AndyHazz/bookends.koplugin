@@ -328,6 +328,27 @@ function LibraryModal:_buildFrame()
     self:refresh()
 end
 
+-- _splitActions() -> close, help, footer
+-- bookshelf STYLE.md: "Close alone is not a footer: it is the X at the right
+-- of the title", and a footer "holds only the way out". So the footer action
+-- keyed "close" or "done" (the way out of a picker that applies as you go)
+-- becomes the title's X, "help" (a screen action, not a way out) an info icon
+-- beside it, and only the rest stay in the footer.
+local TITLE_CLOSE_KEYS = { close = true, done = true }
+function LibraryModal:_splitActions()
+    local close_a, help_a, rest = nil, nil, {}
+    for _i, a in ipairs(self.config.footer_actions or {}) do
+        if not close_a and TITLE_CLOSE_KEYS[a.key] then
+            close_a = a
+        elseif not help_a and a.key == "help" then
+            help_a = a
+        else
+            rest[#rest + 1] = a
+        end
+    end
+    return close_a, help_a, rest
+end
+
 function LibraryModal:_renderTitleBar(content_width, modal_w)
     local Font = require("ui/font")
     local HorizontalGroup = require("ui/widget/horizontalgroup")
@@ -358,14 +379,31 @@ function LibraryModal:_renderTitleBar(content_width, modal_w)
         right_widget = HorizontalSpan:new{ width = 0 }
     end
 
+    -- The X (and Help) at the right end, after any tabs.
+    local close_a, help_a = self:_splitActions()
+    local icons = HorizontalGroup:new{ align = "center" }
+    local icon_sz = title_w:getSize().h
+    local IconButton = require("ui/widget/iconbutton")
+    if help_a then
+        table.insert(icons, HorizontalSpan:new{ width = bar_pad })
+        table.insert(icons, IconButton:new{ icon = "info", width = icon_sz, height = icon_sz,
+            callback = function() help_a.on_tap() end, show_parent = self })
+    end
+    if close_a then
+        table.insert(icons, HorizontalSpan:new{ width = bar_pad })
+        table.insert(icons, IconButton:new{ icon = "close", width = icon_sz, height = icon_sz,
+            callback = function() close_a.on_tap() end, show_parent = self })
+    end
+
     -- Title left, tab segments right, with the gap absorbed by a flexible spacer.
     local row = HorizontalGroup:new{
         align = "center",
         LeftContainer:new{
-            dimen = Geom:new{ w = content_width - right_widget:getSize().w, h = title_bar_h },
+            dimen = Geom:new{ w = content_width - right_widget:getSize().w - icons:getSize().w, h = title_bar_h },
             title_w,
         },
         right_widget,
+        icons,
     }
 
     -- Separator runs the full frame width (modal_w) so it spans edge-to-edge,
@@ -976,9 +1014,10 @@ function LibraryModal:_renderPagination(content_width)
 
     local first_btn = chev("chevron.first", self.page > 1,          function() self.page = 1;              self:refresh() end)
     local prev_btn  = chev("chevron.left",  self.page > 1,          function() self.page = self.page - 1;  self:refresh() end)
-    local page_btn  = Button:new{
+    -- A label, not a button that does nothing (bookshelf STYLE.md).
+    local page_btn  = require("ui/widget/textwidget"):new{
         text = T(_("Page %1 of %2"), self.page, total_pages),
-        text_font_size = 15, bordersize = 0, callback = function() end, show_parent = self,
+        face = require("ui/font"):getFace("cfont", 15), bold = true,
     }
     local next_btn  = chev("chevron.right", self.page < total_pages, function() self.page = self.page + 1; self:refresh() end)
     local last_btn  = chev("chevron.last",  self.page < total_pages, function() self.page = total_pages;   self:refresh() end)
@@ -991,42 +1030,15 @@ function LibraryModal:_renderPagination(content_width)
         self:_pushFocusRow({ first_btn, prev_btn, next_btn, last_btn })
     end
 
-    local function divider()
-        -- Fresh widget per slot; sharing one across paint positions corrupts
-        -- KOReader's geometry calculations. Line spans the full content_width
-        -- so its endpoints align with the card rows above and below.
-        return LineWidget:new{
-            background = Blitbuffer.COLOR_DARK_GRAY,
-            dimen = Geom:new{ w = content_width, h = Size.line.thin },
-        }
-    end
-
-    -- Single-page lists (incl. empty / cold-gallery / single-page-fits-all)
-    -- hide the chevrons + top divider but keep the BOTTOM divider so the
-    -- footer (Close/Manage/Install) still has a separator line above it.
-    -- Reserve equivalent total height so the modal stays the same size.
+    -- No rules around the pager: lines belong to the frame (the title's, the
+    -- footer's), and space separates the rest (bookshelf STYLE.md). A single
+    -- page keeps the pager's height so the modal does not change size.
     if total_pages <= 1 then
-        local nav_h = page_nav:getSize().h
-        return VerticalGroup:new{
-            align = "left",
-            VerticalSpan:new{ width = Size.line.thin + MARGIN + nav_h + MARGIN },
-            divider(),
-        }
+        return VerticalSpan:new{ width = page_nav:getSize().h }
     end
-
-    -- Pagination: divider above + MARGIN breathing room + chevron row + MARGIN
-    -- + divider below. The lower divider visually separates the pagination
-    -- from the footer action buttons.
-    return VerticalGroup:new{
-        align = "left",
-        divider(),
-        VerticalSpan:new{ width = MARGIN },
-        CenterContainer:new{
-            dimen = Geom:new{ w = content_width, h = page_nav:getSize().h },
-            page_nav,
-        },
-        VerticalSpan:new{ width = MARGIN },
-        divider(),
+    return CenterContainer:new{
+        dimen = Geom:new{ w = content_width, h = page_nav:getSize().h },
+        page_nav,
     }
 end
 
@@ -1036,7 +1048,7 @@ function LibraryModal:_renderFooter(content_width)
     local HorizontalGroup = require("ui/widget/horizontalgroup")
     local LineWidget = require("ui/widget/linewidget")
 
-    local actions = self.config.footer_actions or {}
+    local _close, _help, actions = self:_splitActions()
     if #actions == 0 then return nil end
 
     -- Width must be passed at construction; Button bakes it into inner
@@ -1065,12 +1077,14 @@ function LibraryModal:_renderFooter(content_width)
     self:_pushFocusRow(btns)
     if #btns == 1 then return btns[1] end
 
+    -- Separators the full height of the buttons, as the footer's own line.
+    local sep_h = btns[1]:getSize().h
     local hg = HorizontalGroup:new{ align = "center" }
     for i, btn in ipairs(btns) do
         if i > 1 then
             table.insert(hg, LineWidget:new{
-                background = Blitbuffer.COLOR_DARK_GRAY,
-                dimen = Geom:new{ w = Size.line.thin, h = Device.screen:scaleBySize(28) },
+                background = Blitbuffer.COLOR_GRAY,
+                dimen = Geom:new{ w = Size.line.thin, h = sep_h },
             })
         end
         table.insert(hg, btn)
@@ -1141,7 +1155,8 @@ function LibraryModal:refresh()
     -- top→bottom screen order (content sits above pagination/footer). The
     -- visible body assembly below still places them in the same spots.
     local pagination = self:_renderPagination(cw)
-    local footer = self:_renderFooter(cw)
+    -- The footer spans the frame (edge to edge), not the inset content.
+    local footer = self:_renderFooter(self.modal_w)
 
     local body = VerticalGroup:new{
         align = "left",
@@ -1158,8 +1173,17 @@ function LibraryModal:refresh()
     table.insert(body, VerticalSpan:new{ width = MARGIN })
     table.insert(body, padded(pagination))
     if footer then
+        -- A full-width line above the footer, which closes the frame: no
+        -- bottom padding under it (bookshelf STYLE.md, Lines and edges).
         table.insert(body, VerticalSpan:new{ width = MARGIN })
-        table.insert(body, padded(footer))
+        table.insert(body, require("ui/widget/linewidget"):new{
+            background = Blitbuffer.COLOR_GRAY,
+            dimen = Geom:new{ w = self.modal_w, h = Size.line.thin },
+        })
+        table.insert(body, footer)
+        self.frame.padding_bottom = 0
+    else
+        self.frame.padding_bottom = MARGIN
     end
 
     self.frame[1] = body
