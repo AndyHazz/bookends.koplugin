@@ -65,28 +65,28 @@ end
 test("a row with its own floor can go below the grid's", function()
     local v = { off = 0, left = 0 }
     local b = grid({ { label = "V", field = "off", min_val = -50 }, { label = "L", field = "left" } }, v)
-    press(b, 1, "-10")
+    press(b, 1, "\u{2212}10")
     eq(v.off, -10, "the offset row should allow negative")
 end)
 
 test("a row without one keeps the grid's floor", function()
     local v = { off = 0, left = 0 }
     local b = grid({ { label = "V", field = "off", min_val = -50 }, { label = "L", field = "left" } }, v)
-    press(b, 2, "-10")
+    press(b, 2, "\u{2212}10")
     eq(v.left, 0, "the margin row must stay at 0")
 end)
 
 test("a row's floor still stops it", function()
     local v = { off = -45 }
     local b = grid({ { label = "V", field = "off", min_val = -50 } }, v)
-    press(b, 1, "-10")
+    press(b, 1, "\u{2212}10")
     eq(v.off, -50)
 end)
 
 test("no row floors: the grid behaves as before", function()
     local v = { a = 5 }
     local b = grid({ { label = "A", field = "a" } }, v, nil)
-    press(b, 1, "-10")
+    press(b, 1, "\u{2212}10")
     eq(v.a, 0)
 end)
 

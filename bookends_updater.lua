@@ -3,6 +3,12 @@ local Device = require("device")
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local _ = require("bookends_i18n").gettext
+-- ffi/util's template, inline: the updater is also the recovery path, so it
+-- takes no load-time dependency it can do without.
+local function T(fmt, ...)
+    local args = { ... }
+    return (fmt:gsub("%%(%d)", function(i) return tostring(args[tonumber(i)]) end))
+end
 
 local Updater = {}
 
@@ -318,7 +324,7 @@ function Updater.check(on_success)
         if #new_releases == 0 then
             UIManager:show(InfoMessage:new{
                 text = _("Bookends is up to date.") .. "\n\n" ..
-                    _("Version: ") .. "v" .. installed_version,
+                    T(_("Version: v%1"), installed_version),
                 timeout = 3,
             })
             return
@@ -369,8 +375,8 @@ function Updater.check(on_success)
         }
         viewer = TextViewer:new{
             title = _("Update available!"),
-            text = _("Installed: ") .. "v" .. installed_version .. "\n" ..
-                _("Latest: ") .. "v" .. latest_version .. "\n\n" ..
+            text = T(_("Installed: v%1"), installed_version) .. "\n" ..
+                T(_("Latest: v%1"), latest_version) .. "\n\n" ..
                 all_notes,
             buttons_table = buttons,
             add_default_buttons = false,
@@ -552,7 +558,7 @@ function Updater.install(zip_url, old_version, new_version, on_success, error_la
 
         if not ok then
             UIManager:show(InfoMessage:new{
-                text = error_label or (_("Installation failed: ") .. tostring(err)),
+                text = error_label or T(_("Installation failed: %1"), tostring(err)),
                 timeout = 5,
             })
             return
@@ -569,7 +575,7 @@ function Updater.install(zip_url, old_version, new_version, on_success, error_la
 
         -- Restart KOReader to load the new version
         UIManager:show(ConfirmBox:new{
-            text = _("Bookends updated to v") .. new_version .. ".\n\n" ..
+            text = T(_("Bookends updated to v%1."), new_version) .. "\n\n" ..
                 _("Restart KOReader now?"),
             ok_text = _("Restart"),
             ok_callback = function()

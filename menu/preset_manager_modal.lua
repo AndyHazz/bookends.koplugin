@@ -1210,7 +1210,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     if not opts.is_virtual and opts.author and opts.author ~= "" then
         table.insert(title_line, HorizontalSpan:new{ width = Screen:scaleBySize(6) })
         table.insert(title_line, TextWidget:new{
-            text = _("by") .. " " .. opts.author,
+            text = T(_("by %1"), opts.author),
             face = Font:getFace("cfont", 12),
             forced_height = title_h,
             forced_baseline = title_bl,
@@ -1691,7 +1691,7 @@ function PresetManagerModal._editAuthor(self, entry)
 end
 
 function PresetManagerModal._duplicate(self, entry)
-    local suggested = entry.name .. " (" .. _("copy") .. ")"
+    local suggested = T(_("%1 (copy)"), entry.name)
     local dlg
     dlg = InputDialog:new{
         title = _("Duplicate preset"),

@@ -70,7 +70,7 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
             function()
                 bc[field] = nil; saveColors()
             end,
-            _("Default") .. " (" .. _("per style") .. ")",
+            _("Default (per style)"),
             {
                 text = _("Transparent"),
                 callback = function()
@@ -213,7 +213,7 @@ function Bookends:buildTextColourMenu()
     -- `access` is optional: {read(), save(value), clear()} for a colour that is
     -- not a single settings key. The background rows use it (#102), because a
     -- section's colour is resolved from up to two keys and saved as a pair.
-    local function textColorNudge(field, title, default_label_suffix, touchmenu_instance, access)
+    local function textColorNudge(field, title, default_label, touchmenu_instance, access)
         access = access or {
             read  = function() return self.settings:readSetting(field) end,
             save  = function(v) self.settings:saveSetting(field, v) end,
@@ -274,7 +274,7 @@ function Bookends:buildTextColourMenu()
                 access.clear()
                 self:markDirty()
             end,
-            _("Default") .. " (" .. default_label_suffix .. ")",
+            default_label,
             extra_button)
     end
 
@@ -349,7 +349,7 @@ function Bookends:buildTextColourMenu()
             end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                textColorNudge("text_color", _("Text color"), _("book"), touchmenu_instance)
+                textColorNudge("text_color", _("Text color"), _("Default (book)"), touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 self.settings:delSetting("text_color")
@@ -364,7 +364,7 @@ function Bookends:buildTextColourMenu()
             help_text = _("Applies to Nerd Font and FontAwesome icon glyphs (the Private Use Area range, e.g. %W, %B, %k). Unicode symbols in the regular text ranges (like the hourglass \"⌛\") follow the text color instead.\n\nAn inline [c=#RRGGBB]…[/c] tag in a line overrides the icon colour for any glyphs inside it."),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                textColorNudge("symbol_color", _("Icon color"), _("text"), touchmenu_instance)
+                textColorNudge("symbol_color", _("Icon color"), _("Default (text)"), touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 self.settings:delSetting("symbol_color")
@@ -379,7 +379,7 @@ function Bookends:buildTextColourMenu()
             help_text = _("Solid fill drawn behind this overlay region, edge to edge across the screen. Choose a colour to enable, hold this row or tap Default in the picker to turn off."),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                textColorNudge("background_color", _("Top background"), _("off"), touchmenu_instance, bgAccess("top"))
+                textColorNudge("background_color", _("Top background"), _("Default (off)"), touchmenu_instance, bgAccess("top"))
             end,
             hold_callback = function(touchmenu_instance)
                 bgAccess("top").clear()
@@ -394,7 +394,7 @@ function Bookends:buildTextColourMenu()
             help_text = _("Solid fill drawn behind this overlay region, edge to edge across the screen. Choose a colour to enable, hold this row or tap Default in the picker to turn off."),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
-                textColorNudge("background_color", _("Bottom background"), _("off"), touchmenu_instance, bgAccess("bottom"))
+                textColorNudge("background_color", _("Bottom background"), _("Default (off)"), touchmenu_instance, bgAccess("bottom"))
             end,
             hold_callback = function(touchmenu_instance)
                 bgAccess("bottom").clear()

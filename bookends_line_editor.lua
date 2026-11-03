@@ -440,7 +440,7 @@ function LineEditor.attach(Bookends)
                 enabled = enabled,
                 callback = function()
                     UIManager:close(_bar_style_dialog)
-                    self:showNudgeDialog(title .. " \xE2\x80\x94 " .. _("size"),
+                    self:showNudgeDialog((slot == "top") and _("Top marker size") or _("Bottom marker size"),
                         (mk[slot] and mk[slot].size) or 50, 10, 400, 50, "%",
                         function(val) if mk[slot] then mk[slot].size = val; saveMarkers() end end,
                         function() openMarkerSlotMenu(slot) end)
@@ -453,7 +453,7 @@ function LineEditor.attach(Bookends)
                 enabled = enabled,
                 callback = function()
                     UIManager:close(_bar_style_dialog)
-                    self:showNudgeDialog(title .. " \xE2\x80\x94 " .. _("offset"),
+                    self:showNudgeDialog((slot == "top") and _("Top marker offset") or _("Bottom marker offset"),
                         (mk[slot] and mk[slot].offset) or 0, -50, 200, 0, "px",
                         function(val) if mk[slot] then mk[slot].offset = val; saveMarkers() end end,
                         function() openMarkerSlotMenu(slot) end)
@@ -467,7 +467,7 @@ function LineEditor.attach(Bookends)
                 enabled = enabled,
                 callback = function()
                     UIManager:close(_bar_style_dialog)
-                    local ctitle = title .. " \xE2\x80\x94 " .. _("colour")
+                    local ctitle = (slot == "top") and _("Top marker colour") or _("Bottom marker colour")
                     if Screen:isColorEnabled() then
                         self:showColourPicker(ctitle,
                             markerHex(mk[slot] and mk[slot].color), "#000000",
@@ -493,7 +493,7 @@ function LineEditor.attach(Bookends)
                             function() openMarkerSlotMenu(slot) end,
                             nil, nil, nil,
                             function() if mk[slot] then mk[slot].color = nil; saveMarkers() end end,
-                            _("Default") .. " (" .. _("tick colour") .. ")")
+                            _("Default (tick colour)"))
                     end
                 end,
             }})
@@ -616,7 +616,7 @@ function LineEditor.attach(Bookends)
                                 line_bar_unread_height = nil
                                 applyLivePreview()
                             end,
-                            default_text = _("Default") .. " (" .. _("auto") .. ")",
+                            default_text = _("Default (auto)"),
                             on_close = function() openBarStyleMenu() end,
                         }
                     end,
@@ -665,7 +665,7 @@ function LineEditor.attach(Bookends)
         size_button.callback = function()
             format_dialog:onCloseKeyboard()
             local current = line_size or self:getPositionSetting(pos.key, "font_size")
-            self:showNudgeDialog(_("Font size") .. " " .. _("line") .. " " .. line_idx,
+            self:showNudgeDialog(T(_("Font size, line %1"), line_idx),
                 current, 1, 36, self:getPositionSetting(pos.key, "font_size"), "px",
                 function(val)
                     line_size = val
@@ -845,7 +845,7 @@ function LineEditor.attach(Bookends)
         self._live_edit_position = pos.key
         self._live_edit_line_idx = line_idx
         format_dialog = InputDialog:new{
-            title = pos.label .. " \xE2\x80\x94 " .. _("Line") .. " " .. line_idx,
+            title = T(_("%1, line %2"), pos.label, line_idx),
             input = current_text,
             allow_newline = true,
             text_height = input_text_height,
@@ -1020,7 +1020,7 @@ function LineEditor.attach(Bookends)
             if p.key ~= pos.key then
                 table.insert(other_buttons, {
                     {
-                        text = _("Move to") .. " " .. p.label,
+                        text = T(_("Move to %1"), p.label),
                         callback = function()
                             moveToRegion(p.key)
                         end,

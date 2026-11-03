@@ -299,7 +299,7 @@ function Bookends:buildSingleBarMenu(bar_idx, bar_cfg)
                         bar_cfg.unread_height = nil
                         saveBar()
                     end,
-                    default_text = _("Default") .. " " .. default .. "px",
+                    default_text = T(_("Default %1"), default .. "px"),
                     parent_menu = touchmenu_instance,
                 }
             end,
@@ -552,7 +552,7 @@ function Bookends:buildBarMarkerMenu(bar_cfg, saveBar)
                             function(val) if getS(slot) then getS(slot).color = { grey = 0xFF - math.floor(val * 0xFF / 100 + 0.5) }; saveBar() end end,
                             nil, nil, nil, tmi,
                             function() if getS(slot) then getS(slot).color = nil; saveBar() end end,
-                            _("Default") .. " (" .. _("tick colour") .. ")")
+                            _("Default (tick colour)"))
                     end
                 end,
             },

@@ -79,12 +79,15 @@ function DialogHelpers.withClose(spec, on_back)
 end
 
 --- Build one nudge row: [ -big | -small | label:value | +small | +big ].
+local MINUS = "\u{2212}"  -- the minus sign, level with the "+"
 local function makeNudgeRow(label, field, get_value, nudge_fn, steps)
     local small, big = steps[1], steps[2]
     return {
-        { text = "-" .. big, callback = function() nudge_fn(field, -big) end },
-        { text = "-" .. small, callback = function() nudge_fn(field, -small) end },
-        { text_func = function() return label .. ": " .. tostring(get_value(field)) end, enabled = false },
+        { text = MINUS .. big, callback = function() nudge_fn(field, -big) end },
+        { text = MINUS .. small, callback = function() nudge_fn(field, -small) end },
+        { text_func = function()
+            return require("ffi/util").template(_("%1: %2"), label, tostring(get_value(field)))
+        end, enabled = false },
         { text = "+" .. small, callback = function() nudge_fn(field, small) end },
         { text = "+" .. big, callback = function() nudge_fn(field, big) end },
     }

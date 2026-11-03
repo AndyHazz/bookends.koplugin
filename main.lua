@@ -2851,8 +2851,14 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
     -- ButtonDialog:reinit() keeps a stale self.layout (buttondialog.lua:267),
     -- stranding the d-pad cursor on freed widgets after a nudge. Discard it so
     -- init() rebuilds, then re-anchor focus next tick. No-op on touch.
+    -- The title carries the value, so it follows each nudge (it kept the
+    -- opening value: reinit reuses self.title).
+    local function titleFor(v)
+        return T(_("%1: %2"), title, tostring(v) .. unit)
+    end
     local function rebuild()
         dialog.layout = nil
+        dialog.title = titleFor(value)
         dialog:reinit()
         dialog:refocusWidget(true)
         -- reinit() replaces every button. Their dimens are only computed during
@@ -2871,15 +2877,29 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
         rebuild()
     end
 
+    -- Default, from the footer or a tap on the value (bookshelf STYLE.md: "a
+    -- tap on a value resets it"; a greyed button is never a label).
+    local function applyDefault()
+        if on_default then
+            on_default()
+            UIManager:close(dialog)
+            if on_close then on_close() end
+        else
+            value = default_val; on_change(value); rebuild()
+        end
+    end
+
+    -- U+2212, the minus sign: the hyphen sits low and narrow beside a "+".
+    local MINUS = "\u{2212}"
     local nudge_buttons = {}
     if large_step then
-        table.insert(nudge_buttons, { text = "-" .. large_step, callback = function() update(-large_step) end })
+        table.insert(nudge_buttons, { text = MINUS .. large_step, callback = function() update(-large_step) end })
     end
     if medium_step then
-        table.insert(nudge_buttons, { text = "-" .. medium_step, callback = function() update(-medium_step) end })
+        table.insert(nudge_buttons, { text = MINUS .. medium_step, callback = function() update(-medium_step) end })
     end
-    table.insert(nudge_buttons, { text = "-" .. small_step, callback = function() update(-small_step) end })
-    table.insert(nudge_buttons, { text_func = function() return tostring(value) .. unit end, enabled = false })
+    table.insert(nudge_buttons, { text = MINUS .. small_step, callback = function() update(-small_step) end })
+    table.insert(nudge_buttons, { text_func = function() return tostring(value) .. unit end, callback = applyDefault })
     table.insert(nudge_buttons, { text = "+" .. small_step, callback = function() update(small_step) end })
     if medium_step then
         table.insert(nudge_buttons, { text = "+" .. medium_step, callback = function() update(medium_step) end })
@@ -2890,7 +2910,7 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
 
     dialog = ButtonDialog:new{
         dismissable = false,
-        title = title .. ": " .. value .. unit,
+        title = titleFor(value),
         tap_close_callback = function()
             -- Revert to original value on tap-outside
             if value ~= original_value then
@@ -2912,15 +2932,8 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
                         if on_close then on_close() end
                     end,
                 },
-                { text = default_label or (_("Default") .. " " .. default_val .. unit), callback = function()
-                    if on_default then
-                        on_default()
-                        UIManager:close(dialog)
-                        if on_close then on_close() end
-                    else
-                        value = default_val; on_change(value); rebuild()
-                    end
-                end },
+                { text = default_label or T(_("Default %1"), tostring(default_val) .. unit),
+                  callback = applyDefault },
             }
             if extra_button then
                 table.insert(footer, {
@@ -3641,7 +3654,7 @@ function Bookends:backgroundUpdateCheck()
     if not self.check_updates then return end
     Updater.checkBackground(function(ver)
         local Notification = require("ui/widget/notification")
-        Notification:notify(_("Bookends update available: v") .. ver,
+        Notification:notify(T(_("Bookends update available: v%1"), ver),
             Notification.SOURCE_ALWAYS_SHOW)
     end)
 end
