@@ -15,7 +15,7 @@
 -- Bookshelf's Hardcover year is left out: bookends has no Hardcover client.
 --
 -- Nothing here runs unless a template names %published. One lookup per book
--- per document open (forget() on open and close), so a date corrected in
+-- per document open (forget() on each open), so a date corrected in
 -- bookshelf shows the next time the book is opened.
 
 local Pubdate = require("bookends_pubdate")
