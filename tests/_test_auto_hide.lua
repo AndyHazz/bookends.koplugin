@@ -205,6 +205,15 @@ test("a tap while disabled or format-hidden is left alone", function()
     eq(s:_onAutoHideTap(), false, "format-hidden: not consumed")
 end)
 
+test("Tap shows it again off: the tap is left to turn the page", function()
+    local s = newSelf({ _auto_hidden = true, auto_hide_tap_reveal = false })
+    eq(s:_onAutoHideTap(), false, "not consumed")
+    eq(s._auto_hidden, true, "still hidden")
+    eq(s._md, 0, "no repaint")
+    s:onToggleBookends()
+    eq(s._auto_hidden, false, "the toggle still brings it back")
+end)
+
 test("the tap zone runs before the page-turn and menu zones", function()
     local src = io.open("main.lua"):read("*a")
     local zone = src:match('id = "bookends_auto_hide_tap",(.-)\n        },')
@@ -228,7 +237,7 @@ test("markOverlayDirty does nothing while auto-hidden", function()
     s:markOverlayDirty()
 end)
 
-test("auto-hide nudge is a stepper, 1 s and 60 s steps, with Off", function()
+test("a nudge over a wide range is a stepper, with its big step and an extra button", function()
     local captured
     package.loaded["kit/page_dialog"] = {
         show = function(opts)
@@ -250,6 +259,25 @@ test("auto-hide nudge is a stepper, 1 s and 60 s steps, with Off", function()
     for _i, f in ipairs(captured.footer) do texts[#texts + 1] = f.text end
     eq(table.concat(texts, ","), "Cancel,Default,Off,Done", "footer")
     eq(type(captured.title), "function", "the title follows the value")
+end)
+
+test("the nudge takes extra blocks under the value, and Cancel reverts them", function()
+    local captured
+    package.loaded["kit/page_dialog"] = {
+        show = function(opts) captured = opts; return { refresh = function() end } end,
+    }
+    local s = newSelf({ hideMenu = function() return function() end end })
+    local reverted = false
+    s:showNudgeDialog("Auto-hide", 0, 0, 3600, 0, " s",
+        function() end, nil, 1, 60, nil, nil, nil,
+        { text = "Off", value = 0 }, 10,
+        { blocks = function() return { { type = "segmented", label = "Tap shows it again" } } end,
+          on_revert = function() reverted = true end })
+    local blocks = captured.page().blocks
+    eq(#blocks, 2, "stepper and the extra block")
+    eq(blocks[2].label, "Tap shows it again", "extra block under the value")
+    captured.footer[1].callback() -- Cancel
+    eq(reverted, true, "Cancel reverts the extra setting")
 end)
 
 print(pass .. " pass / " .. fail .. " fail")

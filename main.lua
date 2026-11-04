@@ -780,6 +780,9 @@ function Bookends:loadSettings()
 
     self.skim_on_hold = self.settings:readSetting("skim_on_hold", true)
     self.auto_hide_seconds = tonumber(self.settings:readSetting("auto_hide_seconds", 0)) or 0
+    -- Whether a tap brings an auto-hidden overlay back (on by default); off,
+    -- only the visibility toggle does.
+    self.auto_hide_tap_reveal = self.settings:readSetting("auto_hide_tap_reveal") ~= false
     self.disable_auto_refresh = self.settings:isTrue("disable_auto_refresh")
     self.check_updates = self.settings:readSetting("check_updates", false)
     self.dev_branch = self.settings:readSetting("dev_branch", "")
@@ -2846,6 +2849,9 @@ end
 --- to the page-turn, menu and link zones as usual.
 function Bookends:_onAutoHideTap()
     if not self.enabled or self._format_hidden or not self._auto_hidden then return false end
+    -- "Tap shows it again" off: the tap is a normal tap (it turns the page),
+    -- and only the visibility toggle brings the overlay back.
+    if self.auto_hide_tap_reveal == false then return false end
     self:revealOverlay()
     return true
 end
@@ -2879,7 +2885,15 @@ end
 ---   for a non-numeric choice such as transparent) and closes.
 --- @param medium_step number|nil  Kept for callers; the slider has a fine and
 ---   a big step, and a tap on the track covers the rest.
-function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, unit, on_change, on_close, small_step, large_step, touchmenu_instance, on_default, default_label, extra_button, medium_step) -- luacheck: ignore medium_step
+--- @param opts table|nil  opts.blocks(refresh) -> more page blocks under the
+---   value (a related setting on the same panel: auto-hide's "Tap shows it
+---   again"); refresh() redraws the panel. opts.on_revert(): Cancel, the X
+---   and Back undo those too. opts.label: the stepper's label, when the
+---   title names the whole panel rather than the number. opts.format(v):
+---   the value as shown (0 as "Never"). opts.no_default_tick: no "Default"
+---   tick under the slider (when Default has a name of its own).
+function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, unit, on_change, on_close, small_step, large_step, touchmenu_instance, on_default, default_label, extra_button, medium_step, opts) -- luacheck: ignore medium_step
+    opts = opts or {}
     local restoreMenu = self:hideMenu(touchmenu_instance)
     small_step = small_step or 1
     if large_step == nil then large_step = 10 end
@@ -2916,13 +2930,17 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
     end
     local function revert()
         UIManager:unschedule(apply)
+        if opts.on_revert then opts.on_revert() end
         current = original
         if applied ~= original then
             applied = original
             on_change(original)
         end
     end
-    local function show(v) return tostring(v) .. unit end
+    local function show(v)
+        if opts.format then return opts.format(v) end
+        return tostring(v) .. unit
+    end
     -- STYLE.md: an amount over a range is a slider, a number a stepper. A
     -- range of more than 50 big steps (an offset up to 999 px, a delay up to
     -- an hour) is a number: a slider across it is too coarse to aim.
@@ -2971,22 +2989,31 @@ function Bookends:showNudgeDialog(title, value, min_val, max_val, default_val, u
             return T(_("%1: %2"), title, show(current))
         end,
         page = function()
+            local blocks
             if use_stepper then
-                return { blocks = {
-                    { type = "stepper", label = title, value = show(current),
+                blocks = {
+                    { type = "stepper", label = opts.label or title, value = show(current),
                       on_dec = function() setValue(current - small_step) end,
                       on_inc = function() setValue(current + small_step) end,
                       big = large_step or nil,
                       on_big_dec = large_step and function() setValue(current - large_step) end or nil,
                       on_big_inc = large_step and function() setValue(current + large_step) end or nil },
-                } }
+                }
+            else
+                blocks = {
+                    { type = "slider", value = current, min = min_val, max = max_val,
+                      step = small_step, big = large_step or nil,
+                      default = (not opts.no_default_tick and default_val
+                          and default_val >= min_val and default_val <= max_val) and default_val or nil,
+                      format = show, on_change = setValue, no_value = true },
+                }
             end
-            return { blocks = {
-                { type = "slider", value = current, min = min_val, max = max_val,
-                  step = small_step, big = large_step or nil,
-                  default = (default_val and default_val >= min_val and default_val <= max_val) and default_val or nil,
-                  format = show, on_change = setValue, no_value = true },
-            } }
+            if opts.blocks then
+                for _i, bl in ipairs(opts.blocks(function() if dialog then dialog:refresh() end end)) do
+                    blocks[#blocks + 1] = bl
+                end
+            end
+            return { blocks = blocks }
         end,
         -- Centred, not low on the screen as bookshelf's are: bookends' preview
         -- is at the top and bottom edges, where a low panel would cover the

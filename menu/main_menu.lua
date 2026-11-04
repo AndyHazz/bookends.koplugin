@@ -291,17 +291,21 @@ function Bookends:buildBookendsSettingsMenu()
                 local label = _("Auto-hide overlay after inactivity")
                 return label .. " (" .. formatAutoHideDelay(seconds) .. ")"
             end,
-            help_text = _("Hides the Bookends overlay after this many seconds without screen input. A tap on the reading screen, or the visibility toggle gesture, brings it back; page turns leave it hidden."),
+            help_text = _("Hides the Bookends overlay after this many seconds without screen input. A tap brings it back (unless Tap shows it again is off), as does the visibility toggle gesture; swipes and page-turn buttons leave it hidden."),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 -- Stop the timer while the dialog is open. Restarting it from
                 -- the nudge callback used to start a countdown under the
                 -- dialog, and some devices froze when it fired mid-edit.
                 self:stopAutoHideTimer()
+                -- A slider over 0 to 5 minutes (maintainer): an hour's range
+                -- was a stepper, a slider across it too coarse to aim. A
+                -- longer delay saved before opens at the slider's end.
+                local MAX_S = 300
                 self:showNudgeDialog(
                     _("Auto-hide overlay after inactivity"),
-                    tonumber(self.auto_hide_seconds) or 0,
-                    0, 3600, 0, " s",
+                    math.min(tonumber(self.auto_hide_seconds) or 0, MAX_S),
+                    0, MAX_S, 0, " s",
                     function(val)
                         self.auto_hide_seconds = val
                         self.settings:saveSetting("auto_hide_seconds", val)
@@ -313,12 +317,47 @@ function Bookends:buildBookendsSettingsMenu()
                             self:stopAutoHideTimer()
                         end
                     end,
-                    -- 1 s fine adjustment, 10 s for small jumps, 60 s for
-                    -- whole minutes.
-                    1, 60, touchmenu_instance,
-                    nil, nil,
-                    { text = _("Off"), value = 0 },
-                    10
+                    -- 1 s beside the track (a second or two is a common
+                    -- choice, maintainer), 10 s outside it.
+                    1, 10, touchmenu_instance,
+                    -- 0 never hides: Default is called Never, and 0 reads
+                    -- Never ("Off" would clash with the switch's On | Off).
+                    nil, _("Never"), nil, nil,
+                    {
+                        label = _("Hide after"),
+                        format = function(v)
+                            if v == 0 then return _("Never") end
+                            return v .. " s"
+                        end,
+                        no_default_tick = true,
+                        -- How it comes back, on the same panel: a tap
+                        -- anywhere (taken, so it doesn't turn the page), or
+                        -- only the visibility toggle. Saved as it is picked;
+                        -- Cancel, the X and Back put it back.
+                        blocks = function(refresh)
+                            return {
+                                { type = "segmented", label = _("Tap shows it again"),
+                                  items = { { key = "on", label = _("On") }, { key = "off", label = _("Off") } },
+                                  active = (self.auto_hide_tap_reveal ~= false) and "on" or "off",
+                                  on_pick = function(key)
+                                      local on = key == "on"
+                                      self.auto_hide_tap_reveal = on
+                                      self.settings:saveSetting("auto_hide_tap_reveal", on)
+                                      refresh()
+                                  end },
+                                { type = "hint", text = self.auto_hide_tap_reveal ~= false
+                                    and _("The first tap brings Bookends back; it doesn't turn the page. The visibility toggle gesture works too.")
+                                    or _("Taps turn the page as usual. Only the visibility toggle gesture brings Bookends back.") },
+                            }
+                        end,
+                        on_revert = (function()
+                            local was = self.auto_hide_tap_reveal ~= false
+                            return function()
+                                self.auto_hide_tap_reveal = was
+                                self.settings:saveSetting("auto_hide_tap_reveal", was)
+                            end
+                        end)(),
+                    }
                 )
             end,
         },
