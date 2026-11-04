@@ -7,6 +7,7 @@ local Config = require("bookends_config")
 local Device = require("device")
 local DialogHelpers = require("bookends_dialog_helpers")
 local Font = require("ui/font")
+local Geom = require("ui/geometry")
 local InputDialog = require("ui/widget/inputdialog")
 local Tokens = require("bookends_tokens")
 local UIManager = require("ui/uimanager")
@@ -766,8 +767,21 @@ function LineEditor.attach(Bookends)
                     -- check). Sparing this clear lets typing in the editor
                     -- skip the per-keystroke TOC walk on books with many
                     -- chapters or hidden flows.
+                    --
+                    -- The refresh covers this line's band (top or bottom), not
+                    -- the whole page: where the band was painted before and
+                    -- where it is painted now (read after the repaint, so a
+                    -- line that grew or shrank is covered), as one rectangle.
+                    -- No band known yet: the whole page, as before.
                     self.dirty = true
-                    UIManager:setDirty(self.ui, "fast")
+                    local field = (pos.key:sub(1, 1) == "t") and "_top_paint_rect" or "_bottom_paint_rect"
+                    local before = self[field]
+                    before = before and Geom:new{ x = before.x, y = before.y, w = before.w, h = before.h }
+                    UIManager:setDirty(self.ui, function()
+                        local now = self[field]
+                        if not (before and now) then return "fast" end
+                        return "fast", before:combine(now)
+                    end)
                 end
             end,
             buttons = buildDialogButtons(),
