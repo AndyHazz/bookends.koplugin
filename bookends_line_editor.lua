@@ -659,10 +659,32 @@ function LineEditor.attach(Bookends)
         end
 
         local function buildDialogButtons()
+            -- Icons and Tokens insert into the line, as the bar buttons do, so
+            -- they sit with them; the footer holds only the way out, Cancel |
+            -- Save (bookshelf STYLE.md, Lines and edges).
+            local icons_button = {
+                text = _("Icons"),
+                callback = function()
+                    format_dialog:onCloseKeyboard()
+                    IconsLibrary:show(function(value)
+                        format_dialog:addTextToInput(value)
+                    end)
+                end,
+            }
+            local tokens_button = {
+                text = _("Tokens"),
+                callback = function()
+                    format_dialog:onCloseKeyboard()
+                    local TokensLibrary = require("menu.tokens_library")
+                    TokensLibrary:show(self, function(token)
+                        format_dialog:addTextToInput(token)
+                    end)
+                end,
+            }
             local rows = {
                 { style_button, size_button, font_button, case_button, page_filter_button },
                 { nudge_left, nudge_right, nudge_label, nudge_up, nudge_down },
-                { bar_insert_button, bar_style_menu_button },
+                { tokens_button, icons_button, bar_insert_button, bar_style_menu_button },
             }
             table.insert(rows, {
                 {
@@ -679,25 +701,6 @@ function LineEditor.attach(Bookends)
                             touchmenu_instance.item_table = self:buildPositionMenu(pos)
                         end
                         restoreMenu()
-                    end,
-                },
-                {
-                    text = _("Icons"),
-                    callback = function()
-                        format_dialog:onCloseKeyboard()
-                        IconsLibrary:show(function(value)
-                            format_dialog:addTextToInput(value)
-                        end)
-                    end,
-                },
-                {
-                    text = _("Tokens"),
-                    callback = function()
-                        format_dialog:onCloseKeyboard()
-                        local TokensLibrary = require("menu.tokens_library")
-                        TokensLibrary:show(self, function(token)
-                            format_dialog:addTextToInput(token)
-                        end)
                     end,
                 },
                 {
