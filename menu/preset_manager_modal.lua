@@ -651,29 +651,38 @@ local function buildPresetLibraryConfig(self)
             end
             return nil
         end,
+        -- Manage acts on the picked preset of My presets: a screen action,
+        -- so a header button (STYLE.md), not a footer one.
+        header_actions = function(tab)
+            if tab ~= "local" then return nil end
+            -- The picked card: the previewed preset, else the active one (with
+            -- nothing previewed the active preset's card is the black one).
+            local function target()
+                if self.previewing then
+                    return self.previewing.kind == "local" and self.previewing.filename or nil
+                end
+                return self.bookends:getActivePresetFilename()
+            end
+            return { {
+                text = _("Manage…"),
+                on_tap = function()
+                    local filename = target()
+                    if not filename then return end
+                    for _i, p in ipairs(self.bookends:readPresetFiles()) do
+                        if p.filename == filename then
+                            PresetManagerModal._openOverflow(self, p)
+                            return
+                        end
+                    end
+                end,
+                enabled_when = function() return target() ~= nil end,
+            } }
+        end,
         footer_actions = {
             {
                 key   = "close",
                 label = _("Close"),
                 on_tap = function() self.close(true) end,
-            },
-            {
-                key   = "manage",
-                label = _("Manage…"),
-                on_tap = function()
-                    if not self.previewing then return end
-                    -- Convert self.previewing to the preset_entry shape _openOverflow expects.
-                    if self.previewing.kind == "local" then
-                        local presets = self.bookends:readPresetFiles()
-                        for _i, p in ipairs(presets) do
-                            if p.filename == self.previewing.filename then
-                                PresetManagerModal._openOverflow(self, p)
-                                return
-                            end
-                        end
-                    end
-                end,
-                enabled_when = function() return self.previewing ~= nil and self.previewing.kind == "local" end,
             },
             {
                 key      = "install",

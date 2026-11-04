@@ -795,6 +795,38 @@ function LibraryModal:_renderChipStrip(content_width)
     end
     table.insert(rows, current_row)
     table.insert(focus_rows_local, current_focus)
+
+    -- config.header_actions(active_tab) -> { { text, icon, on_tap,
+    -- enabled_when } }: the screen's own actions (bookshelf STYLE.md:
+    -- Kit.headerButton, label then icon, greyed when they can't act), at the
+    -- right end of the chips' first row, on the keys' row with them. Not in
+    -- the footer, which holds only the way out.
+    local header = self.config.header_actions and self.config.header_actions(self.active_tab)
+    local header_btns = {}
+    if header and #header > 0 then
+        local Kit = require("kit/popup_kit")
+        local hg = HorizontalGroup:new{ align = "center" }
+        for i, a in ipairs(header) do
+            local enabled = true
+            if a.enabled_when then enabled = a.enabled_when() end
+            local btn = Kit.headerButton{ text = a.text, icon = a.icon, font_size = 16,
+                enabled = enabled, on_tap = function() if enabled then a.on_tap() end end }
+            if i > 1 then table.insert(hg, HorizontalSpan:new{ width = Screen:scaleBySize(8) }) end
+            table.insert(hg, btn)
+            header_btns[#header_btns + 1] = btn
+        end
+        local row1 = rows[1]
+        local row1_w = row1:getSize().w
+        local spare = content_width - row1_w - hg:getSize().w
+        if spare >= Screen:scaleBySize(8) then
+            rows[1] = HorizontalGroup:new{ align = "center", row1, HorizontalSpan:new{ width = spare }, hg }
+        else
+            table.insert(rows, 2, hg)
+            table.insert(focus_rows_local, 2, {})
+        end
+        local into = (spare >= Screen:scaleBySize(8)) and 1 or 2
+        for _i, b in ipairs(header_btns) do table.insert(focus_rows_local[into], b) end
+    end
     for _r = 1, #focus_rows_local do self:_pushFocusRow(focus_rows_local[_r]) end
 
     -- Optional inline status text rendered alongside the chips on the first
@@ -805,7 +837,7 @@ function LibraryModal:_renderChipStrip(content_width)
     -- bespoke chrome used for the approval-queue count.
     local status_text = self.config.chip_strip_status
         and self.config.chip_strip_status(self.active_tab) or nil
-    if status_text and #status_text > 0 and rows[1] then
+    if status_text and #status_text > 0 and rows[1] and #header_btns == 0 then
         local row1 = rows[1]
         local row1_w = 0
         for _i, child in ipairs(row1) do
