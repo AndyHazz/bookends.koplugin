@@ -573,10 +573,14 @@ function Bookends:setupTouchZones()
             },
         },
         {
-            -- Observe taps without consuming them: returning false lets page
-            -- turns, links, highlights, menus, and gestures keep their normal
-            -- handlers. The reveal is deferred so a tap that turns the page
-            -- can be recognised and ignored (see _observeAutoHideTap).
+            -- While the overlay is auto-hidden, the first tap anywhere brings
+            -- it back and is used up doing so: no page turn, menu or link.
+            -- The next tap is handled as normal. When the overlay is showing
+            -- the handler returns false and every other zone works as usual.
+            -- It has to run before every zone that takes a tap: the page-turn
+            -- zones cover the whole screen, and as the last zone it never saw
+            -- a tap at all (maintainer, PW5). Swipes and page-turn keys are
+            -- not taps, so they still turn the page and leave it hidden.
             id = "bookends_auto_hide_tap",
             ges = "tap",
             screen_zone = {
@@ -584,9 +588,26 @@ function Bookends:setupTouchZones()
                 ratio_w = 1, ratio_h = 1,
             },
             handler = function()
-                self:_observeAutoHideTap()
-                return false
+                return self:_onAutoHideTap()
             end,
+            overrides = {
+                "inertial_scrolling_tap",
+                "tap_link",
+                "readerhighlight_tap_select_mode",
+                "readerhighlight_tap",
+                "tap_top_left_corner",
+                "tap_top_right_corner",
+                "tap_left_bottom_corner",
+                "tap_right_bottom_corner",
+                "bookends_footer_tap",
+                "readerfooter_tap",
+                "readerconfigmenu_ext_tap",
+                "readerconfigmenu_tap",
+                "readermenu_ext_tap",
+                "readermenu_tap",
+                "tap_forward",
+                "tap_backward",
+            },
         },
         {
             id = "bookends_hold",
@@ -1280,11 +1301,6 @@ end
 
 -- Event handlers
 function Bookends:onPageUpdate()
-    -- A tap that turns the page must not reveal an auto-hidden overlay. The
-    -- deferred reveal reads this flag before deciding (see _observeAutoHideTap).
-    if self._auto_hide_reveal_pending then
-        self._page_changed_since_tap = true
-    end
     local current = self:getSessionPageNumber()
     if current then
         if not self.session_start_page then
@@ -1317,9 +1333,6 @@ function Bookends:onPageUpdate()
     self._tick_cache = nil
 end
 function Bookends:onPosUpdate()
-    if self._auto_hide_reveal_pending then
-        self._page_changed_since_tap = true
-    end
     self.dirty = true
     self._tick_cache = nil
 end
@@ -2772,35 +2785,13 @@ function Bookends:onInputEvent()
     self:startAutoHideTimer()
 end
 
---- Observe a tap without consuming it. A tap that turns the page must leave
---- the overlay hidden, so the reveal is deferred one tick and cancelled by
---- onPageUpdate/onPosUpdate. This is independent of touch-zone ordering: it
---- works whether this observer runs before or after the page-turn zone.
-function Bookends:_observeAutoHideTap()
+--- A tap while auto-hidden: bring the overlay back and take the tap
+--- (true), so it doesn't also turn the page. Otherwise false: the tap goes on
+--- to the page-turn, menu and link zones as usual.
+function Bookends:_onAutoHideTap()
     if not self.enabled or self._format_hidden or not self._auto_hidden then return false end
-    if self._auto_hide_reveal_pending then return false end
-    self._auto_hide_reveal_pending = true
-    self._page_changed_since_tap = false
-    UIManager:nextTick(function()
-        if not self._auto_hide_reveal_pending then return end
-        self._auto_hide_reveal_pending = false
-        local page_changed = self._page_changed_since_tap
-        self._page_changed_since_tap = false
-        if page_changed then return end
-        -- The tap opened a menu/dialog. Reveal in memory, but leave the paint
-        -- to the repaint that follows the menu closing: writing underneath it
-        -- is the #114 race. The existing deferral refreshes our bands then.
-        local top = UIManager:getTopmostVisibleWidget()
-        if top and top ~= self.ui then
-            self._auto_hidden = false
-            self.dirty = true
-            self._deferred_overlay_repaint = true
-            self:startAutoHideTimer()
-            return
-        end
-        self:revealOverlay()
-    end)
-    return false
+    self:revealOverlay()
+    return true
 end
 
 -- ─── Menu ────────────────────────────────────────────────
