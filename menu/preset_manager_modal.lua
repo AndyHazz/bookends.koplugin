@@ -1202,11 +1202,13 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     -- at the older DARK_GRAY (0x88), matched the tokens picker bump.
     -- On LIGHT_GRAY (selected state) we darken to pure black for
     -- readable contrast.
-    -- Cards are grey with a hairline shadow, black when selected (bookshelf
-    -- STYLE.md, Cards; kit/popup_kit). Grey text on the grey card is
-    -- Kit.DIM_ON_GREY; on the black card, light grey (Kit.headInk).
+    -- Cards are grey with a hairline shadow (bookshelf STYLE.md, Cards;
+    -- kit/popup_kit). The selected one keeps its grey and takes the heavy
+    -- outline rather than turning black: a whole card inverting on each tap
+    -- flashed on e-ink, an outline changes far fewer pixels (maintainer).
+    -- Grey text on the grey card is Kit.DIM_ON_GREY (Kit.headInk).
     local Kit = require("kit/popup_kit")
-    local ink = opts.is_selected and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK
+    local ink = Blitbuffer.COLOR_BLACK
     local secondary_fg = Kit.headInk(ink)
 
     -- Title line: "Title" + optional " by Author" in smaller lighter type.
@@ -1276,8 +1278,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
 
     -- Card frame: solid thin border for real cards; bordersize 0 for virtual
     -- placeholders so the dashed-border overlay below is the only outline.
-    local card_bg = opts.is_virtual and Blitbuffer.COLOR_WHITE
-        or (opts.is_selected and Blitbuffer.COLOR_BLACK or Kit.STRIP_BG)
+    local card_bg = opts.is_virtual and Blitbuffer.COLOR_WHITE or Kit.STRIP_BG
     local card_frame = FrameContainer:new{
         bordersize = opts.is_virtual and 0 or Size.border.thin,
         radius = Size.radius.default,
@@ -1291,9 +1292,9 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         content_row,
     }
     if not opts.is_virtual then
-        -- No outline (it is a card, not an outlined choice), the kit's corner
-        -- and its shadow; keep_bg keeps the selected card black.
-        Kit.cardify(card_frame, { keep_bg = true })
+        -- The kit's corner and shadow; the heavy outline marks the selected
+        -- card (the one previewed, else the one in use).
+        Kit.cardify(card_frame, { keep_bg = true, outline = opts.is_selected })
     end
 
     -- Overlay the ColourFlag in the top-right corner of the card, flush
