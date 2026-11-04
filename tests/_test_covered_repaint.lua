@@ -184,7 +184,12 @@ test("with no band painted yet the catch-up falls back to a full repaint", funct
     self._deferred_overlay_repaint = true
     self:paintTo({}, 0, 0)
     drainTicks()
-    eq(#dirtied, 1, "one full repaint")
+    -- markDirty flags ReaderUI once; its refresh covers the overlay's edge
+    -- strips (a second, refresh-only setDirty for the other strip), or the
+    -- whole screen when no band was ever painted.
+    local repaints = 0
+    for _i, d in ipairs(dirtied) do if d.widget == reader_ui then repaints = repaints + 1 end end
+    eq(repaints, 1, "one full repaint")
     eq(dirtied[1].widget, reader_ui, "the fallback repaints ReaderUI")
 end)
 

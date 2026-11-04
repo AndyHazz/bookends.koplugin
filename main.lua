@@ -1141,10 +1141,57 @@ function Bookends:_scheduleRepaint(dispatcher)
     UIManager:scheduleIn(2, self._pending_autosave)
 end
 
+-- _edgeStrips() -> top, bottom: the full-width strips the overlay painted
+-- at the last paint, from the screen's edge to the inner edge of its band
+-- (text, bars and the background fill, which runs edge to edge), as Geoms,
+-- or nil for a side with nothing painted.
+function Bookends:_edgeStrips()
+    if not (self._top_paint_rect or self._bottom_paint_rect
+            or self._top_fill_end or self._bottom_fill_start) then
+        return nil, nil
+    end
+    local sw, sh = Screen:getWidth(), Screen:getHeight()
+    local top_end = 0
+    if self._top_paint_rect then
+        local r = self._top_paint_rect
+        top_end = math.max(top_end, r.y + r.h)
+    end
+    if self._top_fill_end then top_end = math.max(top_end, self._top_fill_end) end
+    local bot_start = sh
+    if self._bottom_paint_rect then bot_start = math.min(bot_start, self._bottom_paint_rect.y) end
+    if self._bottom_fill_start then bot_start = math.min(bot_start, self._bottom_fill_start) end
+    local top = top_end > 0 and Geom:new{ x = 0, y = 0, w = sw, h = math.min(sh, top_end) } or nil
+    local bot = bot_start < sh and Geom:new{ x = 0, y = math.max(0, bot_start), w = sw, h = sh - math.max(0, bot_start) } or nil
+    return top, bot
+end
+
+-- markDirty: repaint the reader with the overlay rebuilt. The refresh covers
+-- the strips at the top and bottom edges where the overlay was painted
+-- before and where it is painted now (read after the repaint), not the
+-- whole screen: a whole-screen "ui" merged with a dialog's closing flashui
+-- into a whole-screen flash (maintainer, PW5). With no band painted on
+-- either side, before or after, the whole screen as before.
 function Bookends:markDirty(refresh_mode)
     local mode = refresh_mode or "ui"
     self:_scheduleRepaint(function()
-        UIManager:setDirty(self.ui, mode)
+        local top0, bot0 = self:_edgeStrips()
+        local function side(before, pick)
+            return function()
+                local top1, bot1 = self:_edgeStrips()
+                if not (top0 or bot0 or top1 or bot1) then
+                    -- Nothing known on either side: the whole screen, once.
+                    if pick == 1 then return mode end
+                    return nil
+                end
+                local now = pick == 1 and top1 or bot1
+                if before and now then return mode, before:combine(now) end
+                if before or now then return mode, before or now end
+                return nil
+            end
+        end
+        UIManager:setDirty(self.ui, side(top0, 1))
+        -- Refresh only: ReaderUI is already flagged for the repaint above.
+        UIManager:setDirty(nil, side(bot0, 2))
     end)
 end
 
@@ -2181,6 +2228,8 @@ function Bookends:_paintToInner(bb, x, y)
         local bottom_bg = Colour.backgroundFor(read, "bottom")
         local top_color = top_bg and Colour.parseColorValue(top_bg, is_colour)
         local bottom_color = bottom_bg and Colour.parseColorValue(bottom_bg, is_colour)
+        -- Where the fills reach, for markDirty's edge strips (_edgeStrips).
+        self._top_fill_end, self._bottom_fill_start = nil, nil
         if top_color or bottom_color then
             local extents = band_extents
             if top_color and extents.top_any_enabled and extents.top_y > 0 then
@@ -2200,11 +2249,13 @@ function Bookends:_paintToInner(bb, x, y)
                 local fill_h = extents.top_y
                 if fill_h > 0 then
                     OverlayWidget.bbPaintRect(bb, x, y + strip_h, screen_w, fill_h, top_color)
+                    self._top_fill_end = strip_h + fill_h
                 end
             end
             if bottom_color and extents.bottom_any_enabled and extents.bottom_y < screen_h then
                 local h = screen_h - extents.bottom_y
                 OverlayWidget.bbPaintRect(bb, x, y + extents.bottom_y, screen_w, h, bottom_color)
+                self._bottom_fill_start = extents.bottom_y
             end
         end
     end
@@ -2618,6 +2669,7 @@ function Bookends:onCloseWidget()
     end
     self._top_paint_rect = nil
     self._bottom_paint_rect = nil
+    self._top_fill_end, self._bottom_fill_start = nil, nil
     if self.settings then
         self.settings:flush()
     end
