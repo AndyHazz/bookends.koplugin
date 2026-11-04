@@ -837,7 +837,29 @@ function LineEditor.attach(Bookends)
             -- reinit checks isKeyboardVisible (returns true for layout),
             -- then calls onShowKeyboard if true. Suppress that when kb was actually hidden.
             local was_visible = real_kb_visible
-            orig_reinit(self, ...)
+            -- InputDialog:reinit ends with setDirty("all", "flashui") and no
+            -- region: a whole-screen flash after every Size, Font, Style...
+            -- (maintainer, PW5). The editor keeps its place, so refresh the
+            -- box it had and the box it has now, without the flash. The
+            -- overlay's live preview refreshes its own bands.
+            local function box()
+                local d = self.movable and self.movable.dimen
+                return d and d.x and Geom:new{ x = d.x, y = d.y, w = d.w, h = d.h } or nil
+            end
+            local before = box()
+            local setDirty = UIManager.setDirty
+            UIManager.setDirty = function(um, widget, mode, region, ...)
+                if widget == "all" and mode == "flashui" and region == nil and before then
+                    return setDirty(um, "all", function()
+                        local after = box()
+                        return "ui", after and before:combine(after) or before
+                    end)
+                end
+                return setDirty(um, widget, mode, region, ...)
+            end
+            local ok, err = pcall(orig_reinit, self, ...)
+            UIManager.setDirty = setDirty
+            if not ok then error(err, 0) end
             if not was_visible then
                 self._input_widget:onCloseKeyboard()
                 real_kb_visible = false
