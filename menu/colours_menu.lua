@@ -166,7 +166,8 @@ function Bookends:_buildColorItems(bc, saveColors, on_reopen)
                         bc.border_thickness = (val ~= default_val) and val or nil
                         saveColors()
                     end,
-                    on_reopen, nil, nil, touchmenu_instance)
+                    -- 0-10 px: steps of 1, no +-10 card (it only jumped to an end).
+                    on_reopen, 1, false, touchmenu_instance)
             end,
             hold_callback = function(touchmenu_instance)
                 bc.border_thickness = nil; saveColors()

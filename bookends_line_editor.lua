@@ -348,7 +348,7 @@ function LineEditor.attach(Bookends)
                                 self._tick_cache = nil
                                 saveColors()
                             end,
-                            function() openColoursMenu() end, 1)
+                            function() openColoursMenu() end, 1, false)
                     end) }
                 return { blocks = blocks }
             end
@@ -371,10 +371,13 @@ function LineEditor.attach(Bookends)
 
         openMarkerSlotMenu = function(slot)
             local Colour = require("bookends_colour")
-            line_bar_markers = line_bar_markers or {}
-            local mk = line_bar_markers
+            -- The markers table is read afresh on every change: saveMarkers
+            -- drops an empty one (line_bar_markers = nil), so a table held from
+            -- before a slot went Off was no longer the stored one, and what was
+            -- set after that was lost.
+            local function marker() return line_bar_markers and line_bar_markers[slot] end
             local function page()
-                local s = mk[slot]
+                local s = marker()
                 local cur_type = (s and s.type) or "off"
                 local blocks = { { type = "heading", text = _("Type") } }
                 local chips = {}
@@ -382,10 +385,11 @@ function LineEditor.attach(Bookends)
                     chips[#chips + 1] = { text = MARKER_TYPE_LABELS[t], on = (t == cur_type),
                         callback = function()
                             if t == "off" then
-                                mk[slot] = nil
+                                if line_bar_markers then line_bar_markers[slot] = nil end
                             else
-                                mk[slot] = mk[slot] or { size = 50, offset = 0 }
-                                mk[slot].type = t
+                                line_bar_markers = line_bar_markers or {}
+                                line_bar_markers[slot] = line_bar_markers[slot] or { size = 50, offset = 0 }
+                                line_bar_markers[slot].type = t
                             end
                             saveMarkers()
                             refreshPage()
@@ -399,21 +403,21 @@ function LineEditor.attach(Bookends)
                               { key = "solid", label = MARKER_STYLE_LABELS.solid } },
                     active = (s.style == "solid") and "solid" or "chevron",
                     on_pick = function(k)
-                        if mk[slot] then mk[slot].style = k; saveMarkers() end
+                        if marker() then marker().style = k; saveMarkers() end
                         refreshPage()
                     end }
                 blocks[#blocks + 1] = { type = "row", label = _("Size"), value = (s.size or 50) .. "%",
                     callback = leave(function()
                         self:showNudgeDialog((slot == "top") and _("Top marker size") or _("Bottom marker size"),
-                            (mk[slot] and mk[slot].size) or 50, 10, 400, 50, "%",
-                            function(val) if mk[slot] then mk[slot].size = val; saveMarkers() end end,
+                            (marker() and marker().size) or 50, 10, 400, 50, "%",
+                            function(val) if marker() then marker().size = val; saveMarkers() end end,
                             function() openMarkerSlotMenu(slot) end)
                     end) }
                 blocks[#blocks + 1] = { type = "row", label = _("Offset"), value = (s.offset or 0) .. "px",
                     callback = leave(function()
                         self:showNudgeDialog((slot == "top") and _("Top marker offset") or _("Bottom marker offset"),
-                            (mk[slot] and mk[slot].offset) or 0, -50, 200, 0, "px",
-                            function(val) if mk[slot] then mk[slot].offset = val; saveMarkers() end end,
+                            (marker() and marker().offset) or 0, -50, 200, 0, "px",
+                            function(val) if marker() then marker().offset = val; saveMarkers() end end,
                             function() openMarkerSlotMenu(slot) end)
                     end) }
                 -- nil = the bar's tick colour; the picker on every screen
@@ -421,15 +425,21 @@ function LineEditor.attach(Bookends)
                 blocks[#blocks + 1] = { type = "row", label = _("Colour"),
                     value = s.color and (markerHex(s.color) or _("Custom")) or _("Tick colour"),
                     callback = leave(function()
+                        local original = marker() and marker().color
                         self:showColourPicker((slot == "top") and _("Top marker colour") or _("Bottom marker colour"),
-                            markerHex(mk[slot] and mk[slot].color), "#000000",
+                            markerHex(original), "#000000",
                             function(new_hex)
-                                if mk[slot] then mk[slot].color = Colour.toStorageShape(new_hex); saveMarkers() end
+                                if marker() then marker().color = Colour.toStorageShape(new_hex); saveMarkers() end
                             end,
                             function()
-                                if mk[slot] then mk[slot].color = nil; saveMarkers() end
+                                if marker() then marker().color = nil; saveMarkers() end
                             end,
-                            nil, nil, nil, nil,
+                            -- Cancel, the X, Back: the colour it had (each
+                            -- swatch tap was saved as a preview).
+                            function()
+                                if marker() then marker().color = original; saveMarkers() end
+                            end,
+                            nil, nil, nil,
                             function() openMarkerSlotMenu(slot) end)
                     end) }
                 return { blocks = blocks }
@@ -505,6 +515,10 @@ function LineEditor.attach(Bookends)
                 blocks[#blocks + 1] = { type = "row", label = _("Thickness"), value = thickness,
                     callback = leave(function()
                         local default = 12
+                        -- What Cancel puts back: the stored values, nil (Auto)
+                        -- included. The grid's own revert sets what get_value
+                        -- showed, which is 12 for Auto.
+                        local raw_h, raw_u = line_bar_height, line_bar_unread_height
                         DialogHelpers.showNudgeGrid{
                             title = _("Bar thickness"),
                             rows = {
@@ -525,7 +539,10 @@ function LineEditor.attach(Bookends)
                                 applyLivePreview()
                             end,
                             on_row_change = function() applyLivePreview() end,
-                            on_cancel = function() applyLivePreview() end,
+                            on_cancel = function()
+                                line_bar_height, line_bar_unread_height = raw_h, raw_u
+                                applyLivePreview()
+                            end,
                             on_default = function()
                                 line_bar_height = nil
                                 line_bar_unread_height = nil
@@ -566,7 +583,10 @@ function LineEditor.attach(Bookends)
             self:showNudgeDialog(T(_("Font size, line %1"), line_idx),
                 current, 1, 36, self:getPositionSetting(pos.key, "font_size"), "px",
                 function(val)
-                    line_size = val
+                    -- The position's own size is no override (nil), so Cancel or
+                    -- Default on a line that had none leaves it following the
+                    -- position, not pinned to today's number.
+                    line_size = (val ~= self:getPositionSetting(pos.key, "font_size")) and val or nil
                     applyLivePreview()
                 end,
                 function()

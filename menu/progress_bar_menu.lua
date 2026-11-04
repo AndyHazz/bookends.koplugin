@@ -539,11 +539,15 @@ function Bookends:buildBarMarkerMenu(bar_cfg, saveBar)
                 keep_menu_open = true,
                 callback = function(tmi)
                     -- The picker on every screen (grey chips on a greyscale one).
+                    -- Cancel, the X and Back put back the colour it had: each
+                    -- swatch tap is saved as a preview.
+                    local original = getS(slot) and getS(slot).color
                     self:showColourPicker(_("Marker colour"),
-                        markerHex(getS(slot) and getS(slot).color), "#000000",
+                        markerHex(original), "#000000",
                         function(new_hex) if getS(slot) then getS(slot).color = Colour.toStorageShape(new_hex); saveBar() end end,
                         function() if getS(slot) then getS(slot).color = nil; saveBar() end end,
-                        nil, tmi)
+                        function() if getS(slot) then getS(slot).color = original; saveBar() end end,
+                        tmi)
                 end,
             },
         }
