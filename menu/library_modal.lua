@@ -797,6 +797,20 @@ function LibraryModal:_renderStrip(cw)
         end
     end
     for _i, r in ipairs(self._strip_focus) do self:_pushFocusRow(r) end
+    -- A modal with header buttons on some tabs only (Manage... on My
+    -- presets, none on Gallery) keeps the chips' row at the buttons' height
+    -- on every tab: the taller button made the strip, and so the whole
+    -- window, change height on a tab switch, and on e-ink the jump shows
+    -- (maintainer, PW5).
+    if chips and self.config.header_actions then
+        local LeftContainer = require("ui/widget/container/leftcontainer")
+        local probe = Kit.headerButton{ text = "Hg", font_size = 16 }
+        local h = math.max(chips:getSize().h, probe:getSize().h)
+        if chips:getSize().h < h then
+            chips = LeftContainer:new{
+                dimen = Geom:new{ w = chips:getSize().w, h = h }, chips }
+        end
+    end
     return Kit.headerRow{ width = self.modal_w, inset = MARGIN,
         top = search, left = chips, buttons = buttons,
         pad_top = MARGIN, pad_bottom = MARGIN }
