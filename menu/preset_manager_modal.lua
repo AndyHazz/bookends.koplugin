@@ -1196,7 +1196,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     -- left edge sits flush with the slot's left edge so it lines up with
     -- the search box / chip strip / pagination divider above and below.
     local card_outer_w = width - star_gap - star_width
-    local content_w = card_outer_w - 2 * inner_pad - 2 * Size.border.thin
+    local content_w = card_outer_w - 2 * inner_pad
 
     -- Secondary text colour: GRAY_5 (0x55) on WHITE — read as too faded
     -- at the older DARK_GRAY (0x88), matched the tokens picker bump.
@@ -1263,15 +1263,20 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         table.insert(content_group, description_widget)
     end
 
+    -- The card has no border (Kit.cardify, or the virtual tile's dashed
+    -- overlay), so its content is the slot's full height: sized for a border
+    -- it was 2 px short of the accent column (64 px), and a gallery row with
+    -- an installed tick was taller than one without, so switching Latest /
+    -- Popular moved the rows (maintainer, PW5).
     local content_row
     if opts.is_virtual then
         content_row = CenterContainer:new{
-            dimen = Geom:new{ w = content_w, h = card_height - 2 * Size.border.thin },
+            dimen = Geom:new{ w = content_w, h = card_height },
             content_group,
         }
     else
         content_row = LeftContainer:new{
-            dimen = Geom:new{ w = content_w, h = card_height - 2 * Size.border.thin },
+            dimen = Geom:new{ w = content_w, h = card_height },
             content_group,
         }
     end
