@@ -27,7 +27,36 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
     -- The UIManager stack holds show_parent (a CenterContainer), not the TouchMenu itself.
     local container = touchmenu_instance.show_parent or touchmenu_instance
     if type(container.paintTo) ~= "function" then return refresh end
-    UIManager:close(container, "ui")
+    -- Step the menu aside without a flash. TouchMenu:onCloseWidget asks for
+    -- a whole-screen flashui (against ghosting, as the menu closes for good),
+    -- and with this close's own refresh that was a whole-screen flash every
+    -- time a slider, picker or colour opened from the menu (maintainer,
+    -- PW5); bookshelf does the same. The menu is coming back over the same
+    -- place, so its own box, "ui", is all that needs refreshing: the dialog
+    -- refreshes its own. KOReader's flash when the menu really closes stays.
+    local d = touchmenu_instance.dimen
+    local region
+    if d and d.w then
+        local Screen = require("device").screen
+        local Geom = require("ui/geometry")
+        local m = Screen:scaleBySize(8)
+        local x0, y0 = math.max(0, d.x - m), math.max(0, d.y - m)
+        region = Geom:new{ x = x0, y = y0,
+            w = math.min(Screen:getWidth(), d.x + d.w + m) - x0,
+            h = math.min(Screen:getHeight(), d.y + d.h + m) - y0 }
+    end
+    if region then
+        local setDirty = UIManager.setDirty
+        UIManager.setDirty = function(um, widget, mode, r, ...)
+            if widget == nil and mode == "flashui" and r == nil then return end
+            return setDirty(um, widget, mode, r, ...)
+        end
+        local ok, err = pcall(UIManager.close, UIManager, container, "ui", region)
+        UIManager.setDirty = setDirty
+        if not ok then error(err, 0) end
+    else
+        UIManager:close(container, "ui")
+    end
     return function()
         UIManager:show(container)
         refresh()
