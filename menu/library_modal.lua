@@ -1058,53 +1058,29 @@ function LibraryModal:_renderPagination(content_width)
 end
 
 function LibraryModal:_renderFooter(content_width)
-    local Button = require("ui/widget/button")
-    local Font = require("ui/font")
-    local HorizontalGroup = require("ui/widget/horizontalgroup")
-    local LineWidget = require("ui/widget/linewidget")
-
     local _close, _help, actions = self:_splitActions()
     if #actions == 0 then return nil end
-
-    -- Width must be passed at construction; Button bakes it into inner
-    -- containers in :init, so post-assigning self.width has no effect.
-    local btn_width = #actions > 1 and math.floor(content_width / #actions) or content_width
-
-    local btns = {}
+    -- The kit's footer (bookshelf STYLE.md, Lines and edges): edge to edge
+    -- under its own full-width line, the UI font at 20 bold with the kit's
+    -- padding, full-height separators, and the end buttons' corners rounded
+    -- as the frame's. A stock Button with square corners painted its white
+    -- over the frame's rounded bottom corners, and its padding was thinner.
+    local items = {}
     for _i, action in ipairs(actions) do
         local enabled = true
         if action.enabled_when then enabled = action.enabled_when() end
         -- Dynamic label needed for Apply/Install switching in preset modal;
         -- label_func() takes precedence over the static label fallback.
-        local btn_text = action.label_func and action.label_func() or action.label
-        table.insert(btns, Button:new{
-            text = btn_text,
-            face = Font:getFace("cfont", 16),
-            bold = action.primary == true,
-            bordersize = 0,
-            radius = 0,
-            width = btn_width,
-            callback = function() if enabled then action.on_tap() end end,
+        items[#items + 1] = {
+            text = action.label_func and action.label_func() or action.label,
             enabled = enabled,
-        })
+            callback = action.on_tap,
+        }
     end
-
+    local row, btns = require("kit/popup_kit").footerRow(items, content_width,
+        { radius = self.frame.radius, show_parent = self })
     self:_pushFocusRow(btns)
-    if #btns == 1 then return btns[1] end
-
-    -- Separators the full height of the buttons, as the footer's own line.
-    local sep_h = btns[1]:getSize().h
-    local hg = HorizontalGroup:new{ align = "center" }
-    for i, btn in ipairs(btns) do
-        if i > 1 then
-            table.insert(hg, LineWidget:new{
-                background = Blitbuffer.COLOR_GRAY,
-                dimen = Geom:new{ w = Size.line.thin, h = sep_h },
-            })
-        end
-        table.insert(hg, btn)
-    end
-    return hg
+    return row
 end
 
 -- A swipe at either end is a no-op; true consumes it either way, so it does
@@ -1202,11 +1178,8 @@ function LibraryModal:refresh()
     if footer then
         -- A full-width line above the footer, which closes the frame: no
         -- bottom padding under it (bookshelf STYLE.md, Lines and edges).
+        -- (Kit.footerRow draws the full-width line over it.)
         table.insert(body, VerticalSpan:new{ width = MARGIN })
-        table.insert(body, require("ui/widget/linewidget"):new{
-            background = Blitbuffer.COLOR_GRAY,
-            dimen = Geom:new{ w = self.modal_w, h = Size.line.thin },
-        })
         table.insert(body, footer)
         self.frame.padding_bottom = 0
     else
