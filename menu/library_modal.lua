@@ -1217,4 +1217,17 @@ function LibraryModal:refresh()
     self:_dirty()
 end
 
+-- KOReader's own gestures (the menu, brightness edge swipes) keep working
+-- around it, as around bookshelf's library modal (kit/gesture_zones).
+function LibraryModal:handleEvent(event)
+    return require("kit/gesture_zones").overlayEvent(self, event, FocusManager,
+        function(pos)
+            -- The keyboard up: every tap is the search box's business.
+            local input = self._search_input
+            if input and input.isKeyboardVisible and input:isKeyboardVisible() then return true end
+            local d = self.frame and self.frame.dimen
+            return not (d and d.x) or not pos:notIntersectWith(d)
+        end)
+end
+
 return LibraryModal

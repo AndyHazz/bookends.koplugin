@@ -242,6 +242,10 @@ function Bookends:init()
     -- Register hold-to-skim touch zone
     self:setupTouchZones()
 
+    -- Tag broadcast events, so a popup passing an action on to the reader
+    -- (kit/gesture_zones) never delivers one the reader already had.
+    pcall(function() require("kit/gesture_zones").installBroadcastTag() end)
+
     -- Watch every input frame so the auto-hide deadline follows real activity.
     -- registerWidget() also unregisters the hook from onCloseWidget.
     if not self._auto_hide_input_hook and UIManager.event_hook
@@ -3641,6 +3645,16 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
     function picker:onShow()
         self:_dirty()
         return true
+    end
+
+    -- KOReader's own gestures (the menu, brightness edge swipes) keep
+    -- working around it, as around bookshelf's popups (kit/gesture_zones).
+    function picker:handleEvent(event)
+        local GZ = require("kit/gesture_zones")
+        return GZ.overlayEvent(self, event, InputContainer, GZ.onWindow(event, function(pos)
+            local d = self.frame and self.frame.dimen
+            return not (d and d.x) or not pos:notIntersectWith(d)
+        end))
     end
 
     -- Repaint what was under it, there only.
