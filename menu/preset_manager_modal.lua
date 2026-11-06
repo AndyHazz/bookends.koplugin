@@ -452,6 +452,7 @@ local function renderPresetCard(self, item, slot_dimen)
             on_preview  = withKeyboardDismiss(function() PresetManagerModal._previewGallery(self, captured) end),
             is_selected = is_selected,
             installed   = item._installed == true,
+            gallery     = true,
         })
     end
 
@@ -1195,8 +1196,16 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     -- Row fills the full slot width: [card][gap][star_column]. The card's
     -- left edge sits flush with the slot's left edge so it lines up with
     -- the search box / chip strip / pagination divider above and below.
-    local card_outer_w = width - star_gap - star_width
+    -- Gallery rows have no star, so the card takes the whole row and an
+    -- installed tick sits inside it, at the right. A column kept beside the
+    -- card for the tick read as unexplained space on a page with none
+    -- installed (maintainer, PW5). Text stops short of the tick's slot on
+    -- every gallery card, installed or not, so the two look alike.
+    local gallery = opts.gallery == true
+    local card_outer_w = gallery and width or (width - star_gap - star_width)
     local content_w = card_outer_w - 2 * inner_pad
+    local tick_w = gallery and Screen:scaleBySize(32) or 0
+    local text_w = content_w - tick_w
 
     -- Secondary text colour: GRAY_5 (0x55) on WHITE — read as too faded
     -- at the older DARK_GRAY (0x88), matched the tokens picker bump.
@@ -1222,7 +1231,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         bold = opts.is_selected or opts.is_virtual or false,
         forced_height = title_h,
         forced_baseline = title_bl,
-        max_width = content_w,
+        max_width = text_w,
         fgcolor = opts.is_virtual and Blitbuffer.COLOR_DARK_GRAY or ink,
     }
     local title_line = HorizontalGroup:new{ title_widget }
@@ -1233,7 +1242,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
             face = Font:getFace("cfont", 12),
             forced_height = title_h,
             forced_baseline = title_bl,
-            max_width = content_w - title_widget:getWidth(),
+            max_width = text_w - title_widget:getWidth(),
             fgcolor = secondary_fg,
         })
     end
@@ -1250,7 +1259,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         description_widget = TextWidget:new{
             text = opts.description,
             face = Font:getFace("cfont", 12),
-            max_width = content_w,
+            max_width = text_w,
             fgcolor = secondary_fg,
         }
     end
@@ -1279,6 +1288,25 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
             dimen = Geom:new{ w = content_w, h = card_height },
             content_group,
         }
+        if gallery and opts.installed then
+            -- KOReader's own check icon, crisper than a font's tick and in
+            -- the same set as the rest of KOReader's icons (maintainer).
+            local side = Screen:scaleBySize(24)
+            local tick = require("ui/widget/iconwidget"):new{
+                icon = "check", width = side, height = side,
+            }
+            -- Below the colour flag's corner (top 14 px) when both show.
+            tick.overlap_offset = {
+                content_w - tick:getSize().w,
+                math.floor((card_height - tick:getSize().h) / 2),
+            }
+            content_row = OverlapGroup:new{
+                dimen = Geom:new{ w = content_w, h = card_height },
+                allow_mirroring = false,
+                content_row,
+                tick,
+            }
+        end
     end
 
     -- Card frame: solid thin border for real cards; bordersize 0 for virtual
@@ -1417,6 +1445,8 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         local key = opts.star_key
         accent_ic.onTapSelect = function() self.toggleStar(key); return true end
         LibraryModal._attachFocus(accent_ic, star_frame)
+    elseif gallery then
+        accent_ic = nil
     elseif opts.installed then
         local check_widget = TextWidget:new{
             text = "\xE2\x9C\x93",  -- ✓
@@ -1432,12 +1462,11 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         accent_ic = HorizontalSpan:new{ width = star_width }
     end
 
-    local row_hgroup = HorizontalGroup:new{
-        align = "center",
-        card,
-        HorizontalSpan:new{ width = star_gap },
-        accent_ic,
-    }
+    local row_hgroup = HorizontalGroup:new{ align = "center", card }
+    if accent_ic then
+        table.insert(row_hgroup, HorizontalSpan:new{ width = star_gap })
+        table.insert(row_hgroup, accent_ic)
+    end
     -- Tell LibraryModal._renderListArea which inner widget(s) are focusable
     -- (the wrapper HorizontalGroup itself is not). Local rows expose two cells
     -- — the card body (preview) and the star toggle (favourite) — so d-pad
