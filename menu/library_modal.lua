@@ -294,8 +294,23 @@ function LibraryModal:_dismissKeyboard()
         -- which is the visible "focus border" the user is asking for.
         -- Setting input.focused = false alone wouldn't update the colour.
         input:unfocus()
-        self:_dirty()
+        self:_dirtyInput()
     end
+end
+
+-- _dirtyInput(): refresh only the search field (its border goes black or
+-- grey as it takes or loses the keyboard). The keyboard flashes its own box
+-- as it opens and closes; a refresh of the whole modal at the same moment
+-- overlapped it, and UIManager merged the two into one flash over the modal
+-- and the keyboard together (maintainer, PW5).
+function LibraryModal:_dirtyInput()
+    local input = self._search_input
+    UIManager:setDirty(self, function()
+        local d = input and input.dimen
+        if d and d.x then return "ui", Geom:new{ x = d.x, y = d.y, w = d.w, h = d.h } end
+        local r = self._shown_rect
+        return "ui", r and Geom:new{ x = r.x, y = r.y, w = r.w, h = r.h } or nil
+    end)
 end
 
 function LibraryModal:onTapDismissKeyboard(_arg, ges)
@@ -632,7 +647,7 @@ function LibraryModal:_renderSearchInput(content_width)
             if not this.focused or this._frame_textwidget.color ~= Blitbuffer.COLOR_BLACK then
                 this:focus()
             end
-            self:_dirty()
+            self:_dirtyInput()
             return r
         end
         -- The kit's corner on the field (the inner FrameContainer is what
