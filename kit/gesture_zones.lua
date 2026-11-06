@@ -129,10 +129,31 @@ function M.onWindow(event, inside)
     end
 end
 
+-- isTop(widget): the topmost window that takes input (toasts, such as the
+-- dogear and bookends' halo, never stop an event, so they don't count).
+-- UIManager offers an event the top window leaves to the windows below it
+-- too; one reaching the popup that way is not its to pass on.
+local function isTop(widget)
+    local stack = require("ui/uimanager")._window_stack
+    for i = #stack, 1, -1 do
+        local w = stack[i].widget
+        if not w.toast then return w == widget end
+    end
+    return false
+end
+
 function M.overlayEvent(widget, event, base, on_window)
     installBroadcastTag()
     if event.handler == "onGesture" then
         local ev = event.args and event.args[1]
+        -- Not the top window: a gesture the window above left. A swipe down
+        -- from the top comes as a pan then a swipe; the pan opened KOReader's
+        -- menu over the popup, the menu left the swipe, it reached the popup
+        -- underneath and opened a second menu, and the first was left open
+        -- with nothing to close it (maintainer, PW5).
+        if not isTop(widget) then
+            return base.handleEvent(widget, event) and true or false
+        end
         if on_window then
             local off = ev and ev.pos and not on_window(ev.pos)
             if off and M.tryReaderZones(ev) then return true end
