@@ -1289,11 +1289,13 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
             content_group,
         }
         if gallery and opts.installed then
-            -- KOReader's own check icon, crisper than a font's tick and in
-            -- the same set as the rest of KOReader's icons (maintainer).
-            local side = Screen:scaleBySize(24)
-            local tick = require("ui/widget/iconwidget"):new{
-                icon = "check", width = side, height = side,
+            -- The symbols font's bold check (U+F42E, "check.2" in the icons
+            -- library), in black on the card's grey: KOReader's check.svg
+            -- was faint and brought a white box with it (maintainer, PW5).
+            local tick = TextWidget:new{
+                text = "\xEF\x90\xAE",
+                face = Font:getFace("symbols", 22),
+                fgcolor = ink,
             }
             -- Below the colour flag's corner (top 14 px) when both show.
             tick.overlap_offset = {

@@ -638,8 +638,20 @@ function LibraryModal:_renderSearchInput(content_width)
         -- The kit's corner on the field (the inner FrameContainer is what
         -- InputText draws its border through, inputtext.lua:569), and white:
         -- it sits on the grey strip.
-        input._frame_textwidget.radius = require("kit/popup_kit").RADIUS
-        input._frame_textwidget.background = Blitbuffer.COLOR_WHITE
+        -- InputText builds a new frame on every keystroke (initTextBox), so
+        -- set them again after each: once only, typing left the field square
+        -- with the grey strip round a white text box (maintainer, PW5).
+        local function styleField(this)
+            this._frame_textwidget.radius = require("kit/popup_kit").RADIUS
+            this._frame_textwidget.background = Blitbuffer.COLOR_WHITE
+        end
+        local orig_initTextBox = input.initTextBox
+        input.initTextBox = function(this, ...)
+            local r = orig_initTextBox(this, ...)
+            styleField(this)
+            return r
+        end
+        styleField(input)
     else
         local desired = self.search_query or ""
         if self._search_input:getText() ~= desired then
