@@ -932,7 +932,9 @@ function LibraryModal:_renderGridArea(content_width, area_height)
     end
     local rows = math.ceil(cells_per_page / cols)
     -- Cell height divides the area after subtracting inter-row MARGIN gaps.
-    local cell_w = math.floor(content_width / cols)
+    -- Columns are MARGIN apart, as rows are: cards side by side with no gap
+    -- ran their shadows into each other (maintainer, PW5).
+    local cell_w = math.floor((content_width - (cols - 1) * MARGIN) / cols)
     local cell_h = math.floor((area_height - (rows - 1) * MARGIN) / rows)
 
     local start_idx = (self.page - 1) * cells_per_page + 1
@@ -980,6 +982,9 @@ function LibraryModal:_renderGridArea(content_width, area_height)
                 LibraryModal._attachFocus(ic, ic[1])
                 cell_widget = ic
                 focus_row[#focus_row + 1] = ic
+            end
+            if in_row > 0 then
+                table.insert(hg, require("ui/widget/horizontalspan"):new{ width = MARGIN })
             end
             table.insert(hg, cell_widget)
             in_row = in_row + 1

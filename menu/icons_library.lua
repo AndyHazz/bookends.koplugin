@@ -317,8 +317,10 @@ function IconsLibrary._renderCell(item, dimen)
         padding = 0,
         margin = 0,
         background = Blitbuffer.COLOR_WHITE,
+        -- Inside the border, so the card is the cell's size, not 2 px over.
         CenterContainer:new{
-            dimen = Geom:new{ w = dimen.w, h = dimen.h },
+            dimen = Geom:new{ w = dimen.w - 2 * Size.border.thin,
+                              h = dimen.h - 2 * Size.border.thin },
             stack,
         },
     })
