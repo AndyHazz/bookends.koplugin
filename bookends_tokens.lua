@@ -1218,9 +1218,43 @@ function Tokens.getChapterRangeByDepth(ui, pageno, depth)
     return { start = start_page, stop = stop_page }
 end
 
+--- read / pages / pages_left of a depth range in stable page numbers, or nil
+-- when the book has none or an index cannot be resolved.
+-- Mirrors ReaderToc:getChapterPagesDone / getChapterPageCount /
+-- getChapterPagesLeft, which is what the flat %chap_read / %chap_pages /
+-- %chap_pages_left tokens use, with the depth range's boundaries in place of
+-- the deepest chapter's. At the book's deepest level the two agree exactly.
+local function stableDepthProgress(ui, pageno, range)
+    local toc, pagemap = ui.toc, ui.pagemap
+    if not (pagemap and pagemap.wantsPageLabels and pagemap:wantsPageLabels()
+            and toc.getPagePagemapIndex) then
+        return nil
+    end
+    local cur_idx = toc:getPagePagemapIndex(pageno)
+    local start_idx = toc:getPagePagemapIndex(range.start) or 1
+    local next_idx, starts_new
+    local total = ui.document and ui.document:getPageCount()
+    if total and range.stop <= total then
+        next_idx, starts_new = toc:getPagePagemapIndex(range.stop)
+    else
+        -- Last chapter: KOReader uses the last label's props here (and its
+        -- second value, a page number, is always truthy).
+        next_idx, starts_new = pagemap:getPageLabelProps()
+    end
+    if not (cur_idx and next_idx) then return nil end
+    local done = (pageno == range.start) and 0 or (cur_idx - start_idx)
+    return {
+        read       = math.max(0, done) + 1,
+        pages      = next_idx - start_idx + (starts_new and 0 or 1),
+        pages_left = math.max(0, next_idx - cur_idx - (starts_new and 1 or 0)),
+    }
+end
+
 --- Chapter progress at a given TOC depth, derived from getChapterRangeByDepth.
 -- Formulas mirror the flat chapter tokens (see expand()): the current page is
--- counted in `read`, so read + pages_left == pages.
+-- counted in `read`, page counts follow stable page numbers when the book has
+-- them, pages_left honours pages_left_includes_current, and pct stays on
+-- screen pages for per-flip accuracy, as %chap_pct does.
 -- @return { read, pages, pages_left, pct, pct_left } (numbers), or nil when no
 --         range is available.
 function Tokens.getChapterProgressByDepth(ui, pageno, depth)
@@ -1230,6 +1264,9 @@ function Tokens.getChapterProgressByDepth(ui, pageno, depth)
     if pages < 1 then return nil end
     local read = pageno - range.start + 1
     local pages_left = math.max(0, range.stop - 1 - pageno)
+    -- Kept apart for the time-left tokens: avg_time is per SCREEN page, so
+    -- time must never be computed from the stable count below (#134).
+    local screen_pages_left = pages_left
     local pct
     if pages > 1 then
         pct = math.floor((pageno - range.start) / (pages - 1) * 100)
@@ -1237,10 +1274,17 @@ function Tokens.getChapterProgressByDepth(ui, pageno, depth)
         pct = 100
     end
     pct = math.max(0, math.min(100, pct))
+    -- Counts switch to stable pages only after pct has used screen pages.
+    local stable = stableDepthProgress(ui, pageno, range)
+    if stable then
+        read, pages, pages_left = stable.read, stable.pages, stable.pages_left
+    end
+    if Tokens.pages_left_includes_current then pages_left = pages_left + 1 end
     return {
         read       = read,
         pages      = pages,
         pages_left = pages_left,
+        screen_pages_left = screen_pages_left,
         pct        = pct,
         pct_left   = math.max(0, math.min(100, 100 - pct)),
     }
@@ -1688,8 +1732,8 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     local doc = ui.document
     if pageno and doc then
         -- Page number / count / remaining — exposed as conditional state so
-        -- users can write [if:page_num=page_count]last page![/if] or compare
-        -- via @-ref (e.g. [if:page_num!=@page_count]). Mirrors the tokens of
+        -- users can write [if:page_num=@page_count]last page![/if] (the @
+        -- makes the right-hand side a key; bare page_count is literal text). Mirrors the tokens of
         -- the same name that render in overlay output. Uses flow-aware totals
         -- when available so hidden-flow books report the reading sequence.
         local page_count_val
@@ -1714,6 +1758,22 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         end
         if state.book_pct ~= nil then
             state.book_pct_left = math.max(0, math.min(100, 100 - state.book_pct))
+        end
+        -- Stable page numbers: page_num / page_count / pages_left follow the
+        -- pagemap index exactly as the %page_num / %page_count / %pages_left
+        -- tokens do, so [if:pages_left<10] agrees with the number on screen.
+        -- The index (not the label) keeps the value numeric: a label can be
+        -- "xii". Several screens share one printed page, so the last-page test
+        -- [if:page_num=@page_count] holds on every screen of the final printed
+        -- page - the same span over which %page_num shows the last number.
+        -- book_pct stays on screen pages above, like the %book_pct token.
+        if ui.pagemap and ui.pagemap:wantsPageLabels() then
+            local _label, idx, count = ui.pagemap:getCurrentPageLabel(true)
+            if idx and count and count > 0 then
+                state.page_num = idx
+                state.page_count = count
+                page_count_val = count
+            end
         end
         if page_count_val and state.page_num then
             local left = page_count_val - state.page_num
@@ -1832,10 +1892,9 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         -- document, matching how %chap_read itself behaves there. Unset only
         -- when chap_read is, i.e. no TOC at all, so [if:chap_page=odd] reads
         -- false rather than inventing a parity from nothing.
-        -- Caveat inherited from that fallback: the condition state falls back
-        -- to state.page_num while the %chap_read TOKEN falls back to page_idx,
-        -- which honours an EPUB's pagemap labels. On a chapterless pagemap
-        -- book the two can differ, and so can this parity.
+        -- On a chapterless book with stable page numbers, page_num is the
+        -- pagemap index (see above), the same fallback the %chap_read token
+        -- uses, so the two agree there too.
         if state.chap_read then
             state.chap_page = (state.chap_read % 2 == 1) and "odd" or "even"
         end
@@ -2614,6 +2673,14 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
             chapter_pages_left = math.max(0, left + pages_left_offset)
         elseif pages_left_book ~= "" then
             chapter_pages_left = pages_left_book
+        elseif page_idx == nil then
+            -- pages_left_book is only computed when a book-page token is in
+            -- the line, so on its own %chap_pages_left was blank in a book's
+            -- last chapter. Stock's footer falls back to getTotalPagesLeft.
+            local doc_left = doc.getTotalPagesLeft and doc:getTotalPagesLeft(pageno)
+            if doc_left then
+                chapter_pages_left = math.max(0, doc_left + pages_left_offset)
+            end
         end
         -- chap_pct fallback: when the chapter API didn't yield a value,
         -- use book percent (matches stock's getChapterProgress get_percentage path).
@@ -3724,8 +3791,9 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     -- Values come from the plugin's own TOC walk (getChapterProgressByDepth) so
     -- they can be scoped to any TOC depth, unlike the flat tokens which only see
     -- the deepest chapter. Falls back to the flat values when no depth range is
-    -- available (chapterless book / page before the first entry), so
-    -- %chap_read_<maxdepth> tracks %chap_read.
+    -- available (chapterless book / page before the first entry). Page
+    -- counts follow stable page numbers like the flat tokens, so
+    -- %chap_read_<maxdepth> tracks %chap_read with or without them.
     local depth_chap_cache = {}
     local function depthChap(depth_str)
         local d = tonumber(depth_str)
@@ -3776,7 +3844,8 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
             p and tostring(p.read) or tostring(chapter_pages_done))
     end)
     -- Depth-variant chapter time-left. Minutes via the statistics plugin;
-    -- eta = now + pages_left_N × avg_time. The eta pass runs first so the plain
+    -- eta = now + screen pages left x avg_time (screen, not stable, pages:
+    -- avg_time is per screen page, see #134). The eta pass runs first so the plain
     -- pass doesn't consume "%chap_time_left_1" out of "%chap_time_left_1_eta{…}".
     -- Both render empty (auto-hide) when statistics are unavailable or no depth
     -- range applies — depth time is inherently a with-TOC feature.
@@ -3785,7 +3854,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         local p = depthChap(depth_str)
         local avg = ui.statistics and ui.statistics.avg_time
         if p and avg and avg > 0 then
-            local epoch = os.time() + math.floor(p.pages_left * avg + 0.5)
+            local epoch = os.time() + math.floor(p.screen_pages_left * avg + 0.5)
             local val = formatEtaEpoch(epoch, brace:sub(2, -2))
             if val ~= "" then all_empty = false end
             return val
@@ -3796,7 +3865,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         local p = depthChap(depth_str)
         local val = ""
         if p and ui.statistics and ui.statistics.getTimeForPages then
-            local r = ui.statistics:getTimeForPages(math.max(0, p.pages_left))
+            local r = ui.statistics:getTimeForPages(math.max(0, p.screen_pages_left))
             if r and r ~= "N/A" then val = r end
         end
         return emitDepth("chap_time_left", depth_str, val)
