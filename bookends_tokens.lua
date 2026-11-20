@@ -1721,7 +1721,13 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
             state.pages_left = math.max(0, left)
             -- Time-left in book, in minutes (numeric so [if:book_time_left>30] works).
             if ui.statistics and ui.statistics.avg_time and ui.statistics.avg_time > 0 then
-                state.book_time_left = math.floor(state.pages_left * ui.statistics.avg_time / 60)
+                -- Count screen pages exactly as the %book_time_left token does
+                -- (doc:getTotalPagesLeft, no current-page offset). avg_time is
+                -- seconds per SCREEN page; see the chap_time_left note below
+                -- (#134) for what goes wrong when the two counts differ.
+                local time_pages = doc.getTotalPagesLeft and doc:getTotalPagesLeft(pageno)
+                time_pages = math.max(0, time_pages or state.pages_left)
+                state.book_time_left = math.floor(time_pages * ui.statistics.avg_time / 60)
                 -- Split hours/minutes, matching the %book_time_left_h / _m
                 -- tokens (#104). Without these, the natural way to hide an
                 -- empty hour segment - [if:book_time_left_h>0] - is an unknown
@@ -1780,9 +1786,24 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
             -- avg_time directly to keep this a pure numeric, vs the token
             -- form which renders a formatted duration string. Falls back to
             -- whole-book time-left when chapter pages-left isn't available.
-            if state.chap_pages_left and ui.statistics and ui.statistics.avg_time
+            --
+            -- The page count is NOT state.chap_pages_left (#134). That one
+            -- follows %chap_pages_left, which honours KOReader's stable page
+            -- numbers (pagemap) and so counts publisher pages when they are
+            -- on. avg_time is seconds per screen page, so multiplying the two
+            -- gave a figure that could be far below what %chap_time_left
+            -- displays: the token said "1:30" while [if:chap_time_left_h>0]
+            -- saw 0 hours. Count screen pages the way the time tokens do
+            -- (getChapterPagesLeft(pageno, true), whole-book fallback, no
+            -- current-page offset) so the condition always matches the text.
+            local time_pages = ui.toc:getChapterPagesLeft(pageno, true)
+            if not time_pages and doc.getTotalPagesLeft then
+                time_pages = doc:getTotalPagesLeft(pageno)
+            end
+            if time_pages and ui.statistics and ui.statistics.avg_time
                 and ui.statistics.avg_time > 0 then
-                state.chap_time_left = math.floor(state.chap_pages_left * ui.statistics.avg_time / 60)
+                time_pages = math.max(0, time_pages)
+                state.chap_time_left = math.floor(time_pages * ui.statistics.avg_time / 60)
                 -- Split hours/minutes to match the %chap_time_left_h / _m
                 -- tokens — see the book_time_left_h note above (#104).
                 state.chap_time_left_h = math.floor(state.chap_time_left / 60)
