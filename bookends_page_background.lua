@@ -212,16 +212,32 @@ function M.ramp(i, a0, a1, before, after, soft)
 end
 
 -- ── Brightness and contrast ───────────────────────────────────────────────
--- levelsLUT, median and applyLUT follow bookshelf.koplugin's
--- lib/bookshelf_image_contrast.lua (wallpaperLUT, levels, applyLUT), so a
--- picture adjusted the same in both looks the same.
+-- levelsLUT, greys and applyLUT follow bookshelf.koplugin's
+-- lib/bookshelf_image_contrast.lua (wallpaperLUT, levels, applyLUT), except
+-- that more contrast goes further here on faint images: a wallpaper is a
+-- picture, but what suits text is nearly white.
 
 -- Contrast scales each grey's distance from the image's median; brightness
 -- then moves every grey that share of the way to white or black.
-function M.levelsLUT(med, brightness, contrast)
+--
+-- Full contrast doubles those distances, or stretches a faint image (paper
+-- grain spans two e-ink greys) to CONTRAST_SPREAD, by CONTRAST_MAX at most.
+-- Where that would push the bulk of the image past white, everything moves
+-- darker to make room, or the pattern would be lost in it; likewise at black.
+-- g: M.greys' table.
+local CONTRAST_SPREAD, CONTRAST_MAX = 110, 6
+function M.levelsLUT(g, brightness, contrast)
     local lut, b, k = {}, brightness / 100, 1 + contrast / 100
+    local med, centre = g.med, g.med
+    if contrast > 0 then
+        local full = g.spread > 0 and CONTRAST_SPREAD / g.spread or 2
+        k = 1 + contrast / 100 * (math.max(2, math.min(CONTRAST_MAX, full)) - 1)
+        local lo, hi = med + (g.lo - med) * k, med + (g.hi - med) * k
+        if hi > 255 then centre = centre - math.min(hi - 255, math.max(0, lo))
+        elseif lo < 0 then centre = centre + math.min(-lo, 255 - hi) end
+    end
     for i = 0, 255 do
-        local v = math.max(0, math.min(255, med + (i - med) * k))
+        local v = math.max(0, math.min(255, centre + (i - med) * k))
         if b > 0 then v = v + (255 - v) * b else v = v * (1 + b) end
         lut[i] = math.floor(v + 0.5)
     end
@@ -249,7 +265,10 @@ local function isGrey(bb)
     return bb:getType() == require("ffi/blitbuffer").TYPE_BB8
 end
 
-function M.median(bb)
+-- greys(bb) -> { med, lo, hi, spread }: the median grey, the greys that a
+-- tenth of the image is darker and lighter than, and the width of the range
+-- it uses, leaving out the odd stray pixel.
+function M.greys(bb)
     local p, stride = pixels(bb)
     local w, h, grey = bb:getWidth(), bb:getHeight(), isGrey(bb)
     local hist, n = {}, 0
@@ -269,12 +288,15 @@ function M.median(bb)
             n = n + 1
         end
     end
-    local acc = 0
-    for i = 0, 255 do
-        acc = acc + hist[i]
-        if acc * 2 >= n then return i end
+    local function at(share)
+        local acc = 0
+        for i = 0, 255 do
+            acc = acc + hist[i]
+            if acc >= n * share then return i end
+        end
+        return 255
     end
-    return 128
+    return { med = at(0.5), lo = at(0.1), hi = at(0.9), spread = at(0.995) - at(0.005) }
 end
 
 -- applyLUT(bb, lut, areas, soft): in place. areas nil = the whole image,
@@ -715,7 +737,7 @@ function Background:prepared(w, h, btype)
     local bb = M.load(file.path, w, h, scaling, btype, plan.invert and 0 or 255)
     if not bb then error("cannot read image " .. file.path) end
     if adjust then
-        M.applyLUT(bb, M.levelsLUT(M.median(bb), brightness, contrast), areas, soft)
+        M.applyLUT(bb, M.levelsLUT(M.greys(bb), brightness, contrast), areas, soft)
     end
     if plan.invert then bb:invertRect(0, 0, w, h) end
     if dither then
