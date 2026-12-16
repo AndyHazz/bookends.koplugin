@@ -164,5 +164,24 @@ test("the page's own blit is held back, everything else passes through", functio
     eq(table.concat(log, ";"), "blit other;rect 9")
 end)
 
+test("a changed background asks for the whole page until it is drawn", function()
+    local set = { enabled = true }
+    local settings = { isTrue = function(_s, k) return set[k] == true end,
+        readSetting = function(_s, k) return set[k] end }
+    local view = { drawPageView = function() end, drawScrollView = function() end }
+    local bg = PB.attach({ settings = settings, ui = { rolling = true, view = view, document = {} } })
+    bg.paint = function() return true end
+    local function draw() view:drawPageView({}, 0, 0) end
+    draw(); eq(bg:needsWholePage(), false, "none set")
+    set[PB.KEY_IMAGE] = "a.png"; bg:changed()
+    eq(bg:needsWholePage(), true, "picked"); draw(); eq(bg:needsWholePage(), false, "drawn")
+    set[PB.KEY_IMAGE] = "b.png"; bg:changed()
+    eq(bg:needsWholePage(), true, "another picked"); draw()
+    set.enabled = false
+    eq(bg:needsWholePage(), true, "Bookends turned off"); draw(); eq(bg:needsWholePage(), false, "off, drawn")
+    set.enabled = true
+    eq(bg:needsWholePage(), true, "Bookends turned on")
+end)
+
 io.write(string.format("%d passed, %d failed\n", pass, fail))
 os.exit(fail == 0 and 0 or 1)
