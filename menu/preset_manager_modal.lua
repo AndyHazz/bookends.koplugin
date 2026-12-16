@@ -1115,6 +1115,9 @@ function PresetManagerModal._previewLocal(self, entry)
     end
     self.previewing = { kind = "local", name = entry.name, filename = entry.filename, data = entry.preset }
     self.bookends:markDirty()
+    -- "ui", not "partial": partial is REAGL on the PW5, and REAGL updates
+    -- are full updates there, so the whole library flashed on every pick
+    -- (maintainer, PW5).
     self.rebuild()
 end
 
@@ -1229,7 +1232,11 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     local title_widget = TextWidget:new{
         text = opts.display,
         face = Font:getFace("cfont", 18),
-        bold = opts.is_selected or opts.is_virtual or false,
+        -- Not bold when selected: the outline marks it. A bold title redrew
+        -- the whole line (and shifted "by Author") on both the old and the
+        -- new card, so changing selection flickered more of the old card
+        -- than the outline does (maintainer, PW5).
+        bold = opts.is_virtual or false,
         forced_height = title_h,
         forced_baseline = title_bl,
         max_width = text_w,
