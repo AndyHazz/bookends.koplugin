@@ -336,6 +336,7 @@ function Bookends:buildBookendsSettingsMenu()
                 end, Font.fontmap["ffont"])
             end,
         },
+        self:pageBackgroundMenuItem(),
         {
             text_func = function()
                 local action = self.settings:readSetting("bottom_center_tap_action")

@@ -172,6 +172,7 @@ Bookends.DEFAULT_TICK_WIDTH_MULTIPLIER = Config.DEFAULT_TICK_WIDTH_MULTIPLIER
 require("bookends_line_editor").attach(Bookends)
 require("preset_manager").attach(Bookends)
 require("menu.colours_menu")(Bookends)
+require("menu.page_background_menu")(Bookends)
 require("menu.main_menu")(Bookends)
 require("menu.position_menu")(Bookends)
 require("menu.progress_bar_menu")(Bookends)
@@ -184,6 +185,7 @@ function Bookends:init()
     self.ui.menu:registerToMainMenu(self)
     self.ui.view:registerViewModule("bookends", self)
     self:registerFolderShortcut()
+    self.page_background = require("bookends_page_background").attach(self)
     -- The folder listing behind %file_num / %file_count (#89) is memoised for
     -- the folder it was built from. Drop it on every document open so a folder
     -- that has gained or lost files since last time is re-counted; nothing else
@@ -270,6 +272,10 @@ function Bookends:init()
 end
 
 function Bookends:onCloseDocument()
+    if self.page_background then
+        self.page_background:detach()
+        self.page_background = nil
+    end
     if self._flipping_halo then
         UIManager:close(self._flipping_halo)
         self._flipping_halo = nil
@@ -317,6 +323,15 @@ function Bookends:registerFolderShortcut()
             -- nil rather than a path that isn't there yet: KOReader's
             -- add-shortcut dialog does `enabled = folder ~= nil`.
             if dir and lfs.attributes(dir, "mode") == "directory" then return dir end
+        end,
+    })
+    shortcuts.registerShortcut({
+        provider = "bookends_backgrounds",
+        name = _("Bookends page backgrounds folder"),
+        get = function()
+            local lfs = require("libs/libkoreader-lfs")
+            local dir = require("bookends_page_background").dir()
+            if lfs.attributes(dir, "mode") == "directory" then return dir end
         end,
     })
 end
@@ -2561,6 +2576,7 @@ function Bookends:deletePluginSettings()
         UIManager:unschedule(self._pending_autosave)
         self._pending_autosave = nil
     end
+    pcall(require("bookends_page_background").removeStarters, self.settings)
     self.settings = nil
     self.today_marker_settings = nil
 

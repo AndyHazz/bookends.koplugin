@@ -1060,7 +1060,7 @@ function LibraryModal:refresh()
     local cw = self.content_w
     -- modal_w is passed so _renderTitleBar can draw an edge-to-edge separator.
     local title = self:_renderTitleBar(cw, self.modal_w)
-    local search = self:_renderSearchInput(cw)
+    local search = not self.config.no_search and self:_renderSearchInput(cw) or nil
     local chips = self:_renderChipStrip(cw)
 
     -- Sized to fit content rather than a screen fraction, so the dialog isn't
@@ -1076,7 +1076,8 @@ function LibraryModal:refresh()
     -- landscape so the modal doesn't dominate the shorter dimension. Same
     -- shave applies to list-mode if its config returned the same value in
     -- both orientations (no-op when the caller already varies by orientation).
-    rows_per_page = rows_per_page or 5
+    -- grid_area_rows: for a grid that needs a taller or shorter area.
+    rows_per_page = rows_per_page or self.config.grid_area_rows or 5
     local landscape = Screen:getWidth() > Screen:getHeight()
     if landscape and self.config.cell_renderer then
         rows_per_page = math.max(2, rows_per_page - 1)
@@ -1116,9 +1117,11 @@ function LibraryModal:refresh()
         align = "left",
         title,                                       -- spans full modal_w (separator inside)
         VerticalSpan:new{ width = MARGIN },
-        padded(search),
-        VerticalSpan:new{ width = MARGIN },
     }
+    if search then
+        table.insert(body, padded(search))
+        table.insert(body, VerticalSpan:new{ width = MARGIN })
+    end
     if chips then
         table.insert(body, padded(chips))
         table.insert(body, VerticalSpan:new{ width = MARGIN })
