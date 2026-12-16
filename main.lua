@@ -1070,7 +1070,12 @@ function Bookends:_scheduleRepaint(dispatcher)
         self._repaint_scheduled = true
         UIManager:nextTick(function()
             self._repaint_scheduled = false
-            if self.dirty then dispatcher() end
+            if not self.dirty then return end
+            if self.page_background and self.page_background:needsWholePage() then
+                UIManager:setDirty(self.ui, "ui")
+            else
+                dispatcher()
+            end
         end)
     end
 

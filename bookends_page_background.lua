@@ -553,7 +553,8 @@ function M.attach(plugin)
         -- own hook on this instance is called through and put back.
         local previous, original = rawget(view, name), view[name]
         local hook = function(v, bb, x, y)
-            if not self:isOn() then
+            self.stale, self.shown = nil, self:isOn()
+            if not self.shown then
                 if self.image then self:free() end
                 return original(v, bb, x, y)
             end
@@ -595,6 +596,15 @@ end
 function Background:changed()
     self.failed = nil
     self.files_memo = nil
+    self.stale = true
+end
+
+-- needsWholePage() -> true when the next repaint changes the page itself and
+-- not only the overlay: the background's settings changed, or it came on or
+-- went off, since the page was last drawn. A refresh of the overlay's own
+-- bands would leave the rest of the old page on an e-ink screen.
+function Background:needsWholePage()
+    return self.stale == true or self:isOn() ~= (self.shown or false)
 end
 
 function Background:bufferTag()
