@@ -120,15 +120,42 @@ test("hard edge stops dead; soft edge falls steadily to nothing", function()
     assert(PB.ramp(0, 60, 960, 60, 40, true) < 4, "the screen's edge is all but untouched")
 end)
 
+local function greys(med, lo, hi, spread) return { med = med, lo = lo, hi = hi, spread = spread } end
+local MID = greys(128, 60, 200, 200)
+
 test("brightness and contrast curves", function()
-    local id = PB.levelsLUT(128, 0, 0)
+    local id = PB.levelsLUT(MID, 0, 0)
     for i = 0, 255 do eq(id[i], i) end
-    local white = PB.levelsLUT(128, 100, 0)
+    local white = PB.levelsLUT(MID, 100, 0)
     eq(white[0], 255); eq(white[255], 255)
-    local black = PB.levelsLUT(128, -100, 0)
+    local black = PB.levelsLUT(MID, -100, 0)
     eq(black[255], 0)
-    local flat = PB.levelsLUT(90, 0, -100)
+    local flat = PB.levelsLUT(greys(90, 60, 200, 200), 0, -100)
     eq(flat[0], 90); eq(flat[255], 90)
+end)
+
+test("more contrast shows on an image that is nearly all one grey", function()
+    -- The numbers of the supplied Paper grain.
+    local paper = greys(242, 232, 251, 33)
+    local lut = PB.levelsLUT(paper, 0, 100)
+    assert(lut[251] >= 250, "the light end stays white, got " .. lut[251])
+    assert(lut[251] - lut[232] >= 51, "three e-ink greys between light and dark")
+    -- The same at the dark end, for a night image.
+    local night = PB.levelsLUT(greys(13, 4, 23, 33), 0, 100)
+    assert(night[4] <= 5, "the dark end stays black, got " .. night[4])
+    assert(night[23] - night[4] >= 51)
+    -- It comes in steadily from no change.
+    for c = 5, 100, 5 do
+        local a, b = PB.levelsLUT(paper, 0, c - 5), PB.levelsLUT(paper, 0, c)
+        assert(b[251] - b[232] >= a[251] - a[232], "at " .. c)
+        assert(math.abs(b[242] - a[242]) <= 4, "jump at " .. c)
+    end
+end)
+
+test("more contrast on a full-range image turns about its middle grey", function()
+    local lut = PB.levelsLUT(MID, 0, 100)
+    eq(lut[128], 128); eq(lut[138], 148); eq(lut[118], 108)
+    eq(PB.levelsLUT(greys(255, 254, 255, 0), 0, 100)[255], 255, "all one grey")
 end)
 
 test("a page is blended again only when CREngine drew it again", function()
