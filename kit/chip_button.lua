@@ -62,6 +62,8 @@ local ChipButton = {}
 -- (pixel-inverted to black/white when opts.inverted), containing an optional
 -- leading icon and/or a centered text label.
 --   opts.text       label text (optional if icon-only)
+--   opts.label      a label widget built already, in place of opts.text (a
+--                   shelf's name with its icons and pictures)
 --   opts.face       label font face (required when opts.text is set)
 --   opts.bold       label bold (default false)
 --   opts.icon       stock icon name, e.g. "close" (resources/icons/mdlight)
@@ -86,6 +88,8 @@ local ChipButton = {}
 --   opts.instant    act at once, with no pressed look first: a tap whose
 --                   result shows at once (a nudge's value), where the pressed
 --                   frame was one more refresh for every tap (maintainer)
+--   opts.flash      a nudge: shown inverted at once in a black and white
+--                   refresh, then the tap acts (Kit.flashThen)
 --   opts.enabled    false: grey border, label and icon, and a tap does nothing
 function ChipButton.build(opts)
     -- Can't act now: light grey all over, the border lighter still. Dark
@@ -108,8 +112,8 @@ function ChipButton.build(opts)
             dim = opts.enabled == false or nil,
         }
     end
-    local label_widget
-    if opts.text then
+    local label_widget = opts.label
+    if not label_widget and opts.text then
         label_widget = require("kit/cap_centre").centre(TextWidget:new{
             text = opts.text, face = opts.face, bold = opts.bold or false,
             fgcolor = fg,
@@ -163,6 +167,7 @@ function ChipButton.build(opts)
     btn.onTapSelect = function()
         if opts.on_tap and opts.enabled ~= false then
             if opts.instant then opts.on_tap()
+            elseif opts.flash then require("kit/popup_kit").flashThen(btn, frame, opts.on_tap)
             else require("kit/popup_kit").pressThen(btn, frame, opts.on_tap) end
         end
         return true
@@ -172,7 +177,7 @@ function ChipButton.build(opts)
         btn.onHoldSelect = function()
             if opts.enabled ~= false then
                 -- A nudge's hold (its big step) acts at once too.
-                if opts.instant then opts.on_hold()
+                if opts.instant or opts.flash then opts.on_hold()
                 else require("kit/popup_kit").pressThen(btn, frame, opts.on_hold) end
             end
             return true

@@ -8,15 +8,16 @@
 # change: require("lib/bookshelf_<x>") becomes require("kit/<x>"), plus a
 # header line naming its source. Nothing else is edited by hand, so the
 # check is exact. Modules bookends does not want whole (the shelf's fonts
-# setting, chip bar, widget, cover progress, gesture zones) are small
+# setting, chip bar, widget, cover progress, gesture zones, anti-ghosting,
+# night mode repair) are small
 # bookends-authored shims in kit/ under the same names, NOT synced: see the
 # SHIMS list, and each shim's header.
 #
 # A missing bookshelf checkout is a SKIP, not a failure (contributors clone
 # one repo), like check_token_parity.sh.
 
-MODULES="popup_kit color colour_text space text_segments chip_button cap_centre text_fit slider editor_page page_dialog color_palette"
-SHIMS="fonts i18n chip_bar widget cover_progress gesture_zones"
+MODULES="popup_kit color colour_text colour_runs space text_segments chip_button cap_centre text_fit slider editor_page page_dialog color_palette"
+SHIMS="fonts i18n chip_bar widget cover_progress gesture_zones anti_ghost night_mode_sync"
 
 check=0
 if [ "$1" = "--check" ]; then check=1; shift; fi

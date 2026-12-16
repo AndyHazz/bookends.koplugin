@@ -309,8 +309,9 @@ function IconsLibrary._renderCell(item, dimen)
         VerticalSpan:new{ width = Size.span.vertical_default or 4 },
         label_w,
     }
-    -- A grey card with a hairline shadow, no outline (bookshelf STYLE.md);
-    -- the glyph is drawn on the card's grey.
+    -- A tile that shows a picture stays a grey card, the glyph drawn on its
+    -- grey, though a tap only picks it (bookshelf STYLE.md, "Which look a
+    -- button takes").
     return require("kit/popup_kit").cardify(FrameContainer:new{
         bordersize = Size.border.thin,
         radius = Size.radius.default,

@@ -256,7 +256,8 @@ function LineEditor.attach(Bookends)
         -- The bar's style settings are pages of one menu (bookshelf STYLE.md,
         -- Pages), built on the vendored kit's PageDialog: Bar style, and from
         -- it Bar colours and Markers, and from Markers each marker. A choice
-        -- among a few is a segmented control, among many chips; a setting
+        -- among a few is a segmented control, among many the same control
+        -- wrapped to rows (the "pills" block, kit/widget); a setting
         -- that opens something is a row reading its value. A page shows only
         -- what applies (no fill direction for a radial bar, nothing but Type
         -- for a marker that is off). The chevron and Back go back a page;
@@ -314,11 +315,16 @@ function LineEditor.attach(Bookends)
                 if not line_bar_colors then return { blocks = blocks } end
                 for _i, item in ipairs(plugin:_buildColorItems(lc, saveColors, function() openColoursMenu() end)) do
                     if item.checked_func then
-                        -- A saved on/off: its value, not a tick (STYLE.md).
-                        blocks[#blocks + 1] = { type = "row", label = item.text,
-                            value = item.checked_func() and _("On") or _("Off"),
-                            callback = function()
-                                if item.callback then item.callback(nil) end
+                        -- A saved on/off acts in place, so it is an On | Off
+                        -- control, not a grey row that looks like it opens
+                        -- something (STYLE.md).
+                        blocks[#blocks + 1] = { type = "segmented", label = item.text,
+                            items = { { key = "on", label = _("On") }, { key = "off", label = _("Off") } },
+                            active = item.checked_func() and "on" or "off",
+                            on_pick = function(k)
+                                if (k == "on") ~= (item.checked_func() and true or false) and item.callback then
+                                    item.callback(nil)
+                                end
                                 refreshPage()
                             end }
                     else
@@ -380,22 +386,21 @@ function LineEditor.attach(Bookends)
                 local s = marker()
                 local cur_type = (s and s.type) or "off"
                 local blocks = { { type = "heading", text = _("Type") } }
-                local chips = {}
+                local types = { active = cur_type, on_pick = function(t)
+                    if t == "off" then
+                        if line_bar_markers then line_bar_markers[slot] = nil end
+                    else
+                        line_bar_markers = line_bar_markers or {}
+                        line_bar_markers[slot] = line_bar_markers[slot] or { size = 50, offset = 0 }
+                        line_bar_markers[slot].type = t
+                    end
+                    saveMarkers()
+                    refreshPage()
+                end }
                 for _i, t in ipairs(MARKER_TYPE_CYCLE) do
-                    chips[#chips + 1] = { text = MARKER_TYPE_LABELS[t], on = (t == cur_type),
-                        callback = function()
-                            if t == "off" then
-                                if line_bar_markers then line_bar_markers[slot] = nil end
-                            else
-                                line_bar_markers = line_bar_markers or {}
-                                line_bar_markers[slot] = line_bar_markers[slot] or { size = 50, offset = 0 }
-                                line_bar_markers[slot].type = t
-                            end
-                            saveMarkers()
-                            refreshPage()
-                        end }
+                    types[#types + 1] = { key = t, label = MARKER_TYPE_LABELS[t] }
                 end
-                blocks[#blocks + 1] = { type = "chips", items = chips }
+                blocks[#blocks + 1] = { type = "pills", items = types }
                 if cur_type == "off" then return { blocks = blocks } end
                 -- Unknown/legacy styles (a removed "outline") read as Chevron.
                 blocks[#blocks + 1] = { type = "segmented", label = _("Style"),
@@ -486,16 +491,12 @@ function LineEditor.attach(Bookends)
                         on_pick = pick(function(k) line_bar_chapter_ticks = k ~= "off" and k or nil end) }
                 end
                 blocks[#blocks + 1] = { type = "heading", text = _("Style") }
-                local chips = {}
+                local styles = { active = current_style,
+                    on_pick = pick(function(k) line_bar_style = k ~= "bordered" and k or nil end) }
                 for _i, st in ipairs(STYLE_CYCLE) do
-                    chips[#chips + 1] = { text = STYLE_LABELS[st], on = (st == current_style),
-                        callback = function()
-                            line_bar_style = st ~= "bordered" and st or nil
-                            applyLivePreview()
-                            refreshPage()
-                        end }
+                    styles[#styles + 1] = { key = st, label = STYLE_LABELS[st] }
                 end
-                blocks[#blocks + 1] = { type = "chips", items = chips }
+                blocks[#blocks + 1] = { type = "pills", items = styles }
                 -- Fill direction: a radial bar always fills clockwise.
                 if current_style ~= "radial" and current_style ~= "radial_hollow" then
                     blocks[#blocks + 1] = { type = "segmented", label = _("Fill"),

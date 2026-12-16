@@ -1185,7 +1185,7 @@ end
 function PresetManagerModal._addRow(self, vg, width, row_height, font_size, baseline, left_pad, opts)
     -- Row layout:  [ card (title + description/author) ]  [ gap ]  [ star ]
     -- Tap card → preview. Tap star → toggle cycle membership (no preview).
-    -- Selected row gets a light-gray background fill instead of a thick border.
+    -- The selected row gets a heavy outline.
     -- `opts` fields: display (title), star_key, on_preview, on_hold, is_selected,
     --                 description (optional), author (optional), is_virtual (optional)
     local starred = isStarred(self.bookends, opts.star_key)
@@ -1211,11 +1211,12 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
     -- at the older DARK_GRAY (0x88), matched the tokens picker bump.
     -- On LIGHT_GRAY (selected state) we darken to pure black for
     -- readable contrast.
-    -- Cards are grey with a hairline shadow (bookshelf STYLE.md, Cards;
-    -- kit/popup_kit). The selected one keeps its grey and takes the heavy
-    -- outline rather than turning black: a whole card inverting on each tap
-    -- flashed on e-ink, an outline changes far fewer pixels (maintainer).
-    -- Grey text on the grey card is Kit.DIM_ON_GREY (Kit.headInk).
+    -- A tap previews the preset in place and opens nothing, so the card is
+    -- plain and outlined, not grey (bookshelf STYLE.md, "Which look a button
+    -- takes"; Kit.card's plain). The selected one takes the heavy outline
+    -- rather than turning black: a whole card inverting on each tap flashed
+    -- on e-ink, an outline changes far fewer pixels (maintainer).
+    -- Secondary text is Kit.headInk's grey, which reads on white too.
     local Kit = require("kit/popup_kit")
     local ink = Blitbuffer.COLOR_BLACK
     local secondary_fg = Kit.headInk(ink)
@@ -1290,7 +1291,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         }
         if gallery and opts.installed then
             -- The symbols font's bold check (U+F42E, "check.2" in the icons
-            -- library), in black on the card's grey: KOReader's check.svg
+            -- library), in black: KOReader's check.svg
             -- was faint and brought a white box with it (maintainer, PW5).
             local tick = TextWidget:new{
                 text = "\xEF\x90\xAE",
@@ -1311,25 +1312,25 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         end
     end
 
-    -- Card frame: solid thin border for real cards; bordersize 0 for virtual
-    -- placeholders so the dashed-border overlay below is the only outline.
-    local card_bg = opts.is_virtual and Blitbuffer.COLOR_WHITE or Kit.STRIP_BG
-    local card_frame = FrameContainer:new{
-        bordersize = opts.is_virtual and 0 or Size.border.thin,
-        radius = Size.radius.default,
-        padding = 0,
-        padding_left = inner_pad,
-        padding_right = inner_pad,
-        padding_top = 0,
-        padding_bottom = 0,
-        margin = 0,
-        background = card_bg,
-        content_row,
-    }
-    if not opts.is_virtual then
-        -- The kit's corner and shadow; the heavy outline marks the selected
-        -- card (the one previewed, else the one in use).
-        Kit.cardify(card_frame, { keep_bg = true, outline = opts.is_selected })
+    -- Real cards are the kit's plain card; the heavy outline marks the
+    -- selected one (the one previewed, else the one in use). The virtual
+    -- placeholder has no border, so the dashed overlay below is its outline.
+    local card_frame
+    if opts.is_virtual then
+        card_frame = FrameContainer:new{
+            bordersize = 0,
+            radius = Size.radius.default,
+            padding = 0,
+            padding_left = inner_pad,
+            padding_right = inner_pad,
+            margin = 0,
+            background = Blitbuffer.COLOR_WHITE,
+            content_row,
+        }
+    else
+        card_frame = Kit.card{ plain = true, outline = opts.is_selected,
+            padding_left = inner_pad, padding_right = inner_pad,
+            content_row }
     end
 
     -- Overlay the ColourFlag in the top-right corner of the card, flush

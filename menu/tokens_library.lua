@@ -166,7 +166,7 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
     local star_width = Screen:scaleBySize(40)
     local star_gap = Screen:scaleBySize(6)
     local card_outer_w = slot_dimen.w - star_gap - star_width
-    local content_w = card_outer_w - 2 * inner_pad - 2 * Size.border.thin
+    local content_w = card_outer_w - 2 * inner_pad
 
     local line1 = TextWidget:new{
         text = item.description or "",
@@ -219,9 +219,8 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
         text = line2_text,
         face = Font:getFace("cfont", 13),
         -- COLOR_DARK_GRAY (0x88) read as too faded — bumping to GRAY_5
-        -- (0x55) for clearer contrast against white while staying
-        -- visibly subordinate to the bold-black description above.
-        -- Grey on the grey card (STYLE.md: Kit.DIM_ON_GREY, 0x55).
+        -- (0x55, Kit.DIM_ON_GREY) for clearer contrast against white while
+        -- staying visibly subordinate to the bold-black description above.
         fgcolor = require("kit/popup_kit").DIM_ON_GREY,
         max_width = content_w,
     }
@@ -232,23 +231,15 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
         VerticalSpan:new{ width = Screen:scaleBySize(4) },
         line2,
     }
-    local card_frame = FrameContainer:new{
-        bordersize = Size.border.thin,
-        radius = Size.radius.default,
-        padding = 0,
-        padding_left = inner_pad,
-        padding_right = inner_pad,
-        padding_top = 0,
-        padding_bottom = 0,
-        margin = 0,
-        background = Blitbuffer.COLOR_WHITE,
+    -- A pick in a list opens nothing, so the card is plain and outlined
+    -- (bookshelf STYLE.md, "Which look a button takes").
+    local card_frame = require("kit/popup_kit").card{ plain = true,
+        padding_left = inner_pad, padding_right = inner_pad,
         LeftContainer:new{
-            dimen = Geom:new{ w = content_w, h = card_h - 2 * Size.border.thin },
+            dimen = Geom:new{ w = content_w, h = card_h },
             stack,
         },
     }
-    -- A grey card with a hairline shadow, no outline (bookshelf STYLE.md).
-    require("kit/popup_kit").cardify(card_frame)
     local card = InputContainer:new{
         dimen = Geom:new{ w = card_outer_w, h = card_h },
         card_frame,

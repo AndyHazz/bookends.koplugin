@@ -82,7 +82,7 @@ function Slider.new(o)
     end
 
     local btn_h = TextWidget:new{ text = "Hg", face = o.face }:getSize().h + Space.px(12)
-    -- stepButton(d, by): a grey card stepping by d * by, labelled with the
+    -- stepButton(d, by): an outlined nudge stepping by d * by, labelled with the
     -- step ("-10", "+5"): the fine step beside the track, the big one
     -- outside it (maintainer: keep both nudges).
     -- The kit's minus and plus before the number.
@@ -91,8 +91,8 @@ function Slider.new(o)
     local function stepButton(d, by, label)
         local enabled = (d < 0 and value > o.min) or (d > 0 and value < o.max)
         return Kit.button{ text = label, face = o.face, icon_glyph = d < 0 and MINUS or PLUS,
-            icon_face = glyph_face, gap = Space.px(2), pad_h = Space.px(8), card = true,
-            height = btn_h, enabled = enabled, instant = true,
+            icon_face = glyph_face, gap = Space.px(2), pad_h = Space.px(8), nudge = true,
+            height = btn_h, enabled = enabled,
             on_tap = function() commit(value + d * by) end }
     end
     local step = o.step or 1

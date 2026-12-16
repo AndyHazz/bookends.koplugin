@@ -52,6 +52,9 @@ local DEFAULT_HEX = {
     bookmark           = "#404040",
     complete_bookmark  = "#FFFFFF",  -- white centre on the finished badge
     favorite_star      = "#FFD700",  -- yellow on color panels; luminance on B&W
+    -- The top panel's rating stars (issue 594): unset they follow the text
+    -- ink, so this is only the picker's default swatch.
+    rating_star        = "#FFD700",
     badge_fg           = "#000000",
     badge_bg           = "#FFFFFF",
     border             = "#000000",  -- cover frame + pill / badge borders
@@ -301,6 +304,23 @@ end
 function Color.flushCache()
     _hex_cache = {}
     _last_color_mode = nil  -- reset so next parseColorValue re-seeds the mode
+end
+
+-- blendInk(bb, mask, x, y, w, h, ink): paint ink through a coverage mask
+-- (white = ink, black = leave), in colour on a colour screen. colorblitFrom
+-- takes the ink's grey (getColor8A), so a coloured Text ink came out dim grey
+-- wherever text was drawn this way (the top panel over a wallpaper or on a
+-- Dark shelf: TransparentTextBox, Wallpaper.mask) while text drawn the
+-- ordinary way kept its colour.
+function Color.blendInk(bb, mask, x, y, w, h, ink)
+    local blit = bb.colorblitFrom
+    if bb.colorblitFromRGB32 and bb.isRGB and bb:isRGB() then blit = bb.colorblitFromRGB32 end
+    -- In night mode the Lua blit inverts the ink itself; on Android the frame
+    -- is inverted again, which gave a picked ink in its opposite colour.
+    local raw = Color.rawInvertBegin(bb)
+    local ok, err = pcall(blit, bb, mask, x, y, 0, 0, w, h, ink)
+    Color.rawInvertEnd(bb, raw)
+    if not ok then error(err, 0) end
 end
 
 return Color

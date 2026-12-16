@@ -303,8 +303,10 @@ function Kit.segmented(o)
     end
     for i, it in ipairs(items) do
         local on = it.key == o.active
+        -- it.enabled == false: shown greyed, and a tap on it does nothing.
         labels[i] = TextWidget:new{ text = it.label or "", face = o.face, bold = on,
-            fgcolor = on and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK,
+            fgcolor = on and Blitbuffer.COLOR_WHITE
+                or (it.enabled == false and Blitbuffer.COLOR_GRAY) or Blitbuffer.COLOR_BLACK,
             max_width = widths[i] and (widths[i] - 2 * Space.px(6)) or nil }
         label_h = math.max(label_h, labels[i]:getSize().h)
     end
@@ -326,10 +328,11 @@ function Kit.segmented(o)
     for i, it in ipairs(items) do
         if it.key == o.active then sel = i end
         local key = it.key
+        local disabled = it.enabled == false
         local cell = Kit.tapCell(
             CenterContainer:new{ dimen = Geom:new{ w = widths[i], h = h }, labels[i] },
             widths[i], h, function()
-                if not o.on_pick then return end
+                if not o.on_pick or disabled then return end
                 if key ~= o.active then o.on_pick(key)
                 elseif o.allow_none then o.on_pick(nil) end
             end)
@@ -619,12 +622,37 @@ function Kit.pressThen(cell, card, action)
     end)
 end
 
+-- flashThen(cell, frame, action): a nudge's press. The outlined button
+-- shows inverted at once, in a black and white refresh (the quickest e-ink
+-- has, and it suits a black and white button: a grey card could not take
+-- it), then the action runs straight away and the button is let up. The
+-- value it changed is the rest of the feedback, so no wait for the panel.
+-- Without dimen yet (not painted, or headless), just the action.
+function Kit.flashThen(cell, frame, action)
+    if not action then return end
+    local d = cell and cell.dimen
+    if not (frame and d and d.x) then return action() end
+    local UIManager = require("ui/uimanager")
+    local box = Geom:new{ x = d.x, y = d.y, w = d.w + 2, h = d.h + 2 }
+    frame._pressed = true
+    UIManager:widgetRepaint(cell, d.x, d.y)
+    UIManager:setDirty(nil, "fast", box)
+    UIManager:forceRePaint()
+    frame._pressed = false
+    action()
+    -- Let it up: drawn again unpressed and refreshed. Where the action
+    -- rebuilt the page, the page's own repaint comes after and covers it.
+    UIManager:widgetRepaint(cell, d.x, d.y)
+    UIManager:setDirty(nil, "ui", box)
+end
+
 -- card(o) -> a light grey card with a hairline shadow down and right: the
 -- book popup's action cards and the start menu's module rows. Black when on.
 --   o[1] the content, o.width/o.height (optional; else sized to content),
 --   o.on, o.padding (default 0), o.padding_top..., o.radius (Kit.RADIUS),
 --   o.background (Kit.STRIP_BG), o.outline (a heavy black outline: picked)
 function Kit.card(o)
+    if o.plain then return Kit.plainCard(o) end
     local radius = o.radius or Kit.RADIUS
     local card = FrameContainer:new{
         bordersize = 0, margin = 0, radius = radius,
@@ -637,6 +665,35 @@ function Kit.card(o)
     }
     card._kit_card = true
     function card:paintTo(bb, x, y) paintCard(self, bb, x, y, o.outline) end
+    return card
+end
+
+-- plainCard(o) -> Kit.card's options as a plain button's look: white, a
+-- black border, no shadow; black when on (STYLE.md: a tap that acts in place
+-- and opens nothing). The border is drawn over the card's edge, inside its
+-- size, so content laid out for a borderless card fits as it did.
+-- o.enabled == false: the border light grey, as a kit button that can't act.
+function Kit.plainCard(o)
+    local radius = o.radius or Kit.RADIUS
+    local card = FrameContainer:new{
+        bordersize = 0, margin = 0, radius = radius,
+        padding = o.padding or 0,
+        padding_top = o.padding_top, padding_bottom = o.padding_bottom,
+        padding_left = o.padding_left, padding_right = o.padding_right,
+        background = o.on and Blitbuffer.COLOR_BLACK or (o.background or Blitbuffer.COLOR_WHITE),
+        width = o.width, height = o.height,
+        o[1],
+    }
+    card._kit_card = true
+    card._plain = true
+    local ink = o.enabled == false and Blitbuffer.COLOR_LIGHT_GRAY or Blitbuffer.COLOR_BLACK
+    function card:paintTo(bb, x, y)
+        local sz = self:getSize()
+        local w, h = self.width or sz.w, self.height or sz.h
+        FrameContainer.paintTo(self, bb, x, y)
+        bb:paintBorder(x, y, w, h, o.outline and Space.px(4) or Kit.BORDER, ink, radius)
+        if self._pressed then Kit.invertRounded(bb, x, y, w, h, radius) end
+    end
     return card
 end
 
@@ -656,11 +713,12 @@ end
 -- heading(text, font_size, fgcolor) -> a section heading: grey, bold, upper
 -- case, a step smaller than the body, no line (the book popup's
 -- _sectionHeadingBar). fgcolor: on a card, Kit.headInk's.
-function Kit.heading(text, font_size, fgcolor)
+function Kit.heading(text, font_size, fgcolor, max_width)
     local BFont = require("kit/fonts")
     local face, bold = BFont:getFace("cfont", math.max(10, (font_size or 20) - 4), { bold = true })
     return TextWidget:new{ text = require("kit/text_segments").upper(text),
-        face = face, bold = bold, fgcolor = fgcolor or Blitbuffer.COLOR_DARK_GRAY }
+        face = face, bold = bold, fgcolor = fgcolor or Blitbuffer.COLOR_DARK_GRAY,
+        max_width = max_width }
 end
 
 -- headInk(ink) -> a card's heading colour for the card's own ink: on a black
@@ -677,14 +735,18 @@ end
 -- iconHeading(glyph, text, font_size, ink) -> a card's heading with its
 -- icon before it, on a line of their own, so the value under them has the
 -- card's whole width (maintainer). glyph nil: the heading alone.
-function Kit.iconHeading(glyph, text, font_size, ink)
-    local head = Kit.heading(text, font_size, Kit.headInk(ink))
-    if not glyph then return head end
+-- max_width (optional): the heading and its icon fit in it, the heading cut
+-- short with an ellipsis (a half card beside a cross, a long translation).
+function Kit.iconHeading(glyph, text, font_size, ink, max_width)
+    if not glyph then return Kit.heading(text, font_size, Kit.headInk(ink), max_width) end
     local icon = TextWidget:new{ text = glyph,
         face = require("ui/font"):getFace("symbols", math.max(10, (font_size or 20) - 2)),
         fgcolor = ink or Blitbuffer.COLOR_BLACK }
+    local gap = Space.px(8)
+    local head = Kit.heading(text, font_size, Kit.headInk(ink),
+        max_width and math.max(1, max_width - icon:getSize().w - gap) or nil)
     return HorizontalGroup:new{ align = "center", icon,
-        HorizontalSpan:new{ width = Space.px(8) }, head }
+        HorizontalSpan:new{ width = gap }, head }
 end
 
 -- hintText(text, font_size, width, align, o) -> grey secondary text: a hint
@@ -779,11 +841,19 @@ Kit.MINUS, Kit.PLUS = "\xEF\x81\xA8", "\xEF\x91\x8D"
 
 -- button(opts) -> a small rounded button (lib/bookshelf_chip_button) with the
 -- popup's border and corner. Takes ChipButton.build's options, and
--- opts.card: a grey card with no border (STYLE.md: it nudges a value or
--- opens a thing) rather than an outline.
+-- opts.card: a grey card with no border (STYLE.md: it opens a thing) rather
+-- than an outline; opts.nudge: an outline that nudges a value in place,
+-- inverted at once when tapped.
 function Kit.button(opts)
     local card = opts.card
     opts.card = nil
+    -- A nudge (a stepper's - and +, a slider's steps, a d-pad key): an
+    -- outline, shown inverted the moment it is tapped (Kit.flashThen).
+    if opts.nudge then
+        opts.nudge = nil
+        opts.instant = nil
+        opts.flash = true
+    end
     if card then opts.border = 0 end
     opts.border = opts.border or Kit.BORDER
     opts.radius = opts.radius or Kit.RADIUS
@@ -796,7 +866,8 @@ end
 -- a small rounded button, label then icon, the same height as a source
 -- switch, so every tab's top row holds the same control. Tabs put these at
 -- the right end of their first row (headerRow).
---   o.text, o.icon (a symbols-font glyph, optional), o.icon_size (its face
+--   o.text, o.label (a label widget in place of o.text), o.icon (a
+--   symbols-font glyph, optional), o.icon_size (its face
 --   size, default font_size - 2), o.font_size (the popup's), o.inverted
 --   (busy or on), o.enabled (false: greyed), o.on_tap
 function Kit.headerButton(o)
@@ -804,6 +875,7 @@ function Kit.headerButton(o)
     local probe = TextWidget:new{ text = "Hg", face = face }
     return Kit.button{
         text       = o.text,
+        label      = o.label,
         face       = face,
         icon_glyph = o.icon,
         icon_face  = o.icon and require("ui/font"):getFace("symbols",
