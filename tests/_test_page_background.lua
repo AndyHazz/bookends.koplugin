@@ -1,0 +1,168 @@
+-- Page backgrounds: everything in bookends_page_background.lua that can be
+-- decided without KOReader - which file is shown and how at night, how stored
+-- settings read, where the text area and its fade lie, how an image is laid
+-- out, and when a page has to be blended again.
+--
+-- Usage: luajit tests/_test_page_background.lua
+package.path = "./?.lua;" .. package.path
+local PB = dofile("bookends_page_background.lua")
+
+local pass, fail = 0, 0
+local function test(name, fn)
+    local ok, err = pcall(fn)
+    if ok then pass = pass + 1
+    else fail = fail + 1; io.stderr:write("FAIL  " .. name .. "\n  " .. tostring(err) .. "\n") end
+end
+local function eq(a, b, msg)
+    if a ~= b then error((msg or "") .. " expected=" .. tostring(b) .. " got=" .. tostring(a), 2) end
+end
+local function reader(t) return function(k) return t[k] end end
+
+test("a dark file pairs with its image across extensions and is never listed", function()
+    local e = PB.entries({ "paper.png", "paper.dark.jpg", "Dots.PNG", "notes.txt", ".hidden.png", "lone.dark.png" })
+    eq(#e, 2)
+    eq(e[1].file, "Dots.PNG"); eq(e[1].dark, nil)
+    eq(e[2].file, "paper.png"); eq(e[2].dark, "paper.dark.jpg"); eq(e[2].label, "paper")
+end)
+
+test("dots in a name are kept", function()
+    local base, dark = PB.split("v1.2 paper.png")
+    eq(base, "v1.2 paper"); eq(dark, false)
+end)
+
+test("unknown stored choices read as the default", function()
+    eq(PB.choice(reader{ page_bg_scaling = "fit" }, "page_bg_scaling"), "auto")
+    eq(PB.choice(reader{ page_bg_night = 7 }, "page_bg_night"), "invert")
+    eq(PB.choice(reader{}, "page_bg_edge"), "soft")
+    eq(PB.choice(reader{ page_bg_edge = "hard" }, "page_bg_edge"), "hard")
+end)
+
+test("levels are clamped whole numbers", function()
+    eq(PB.level(reader{ k = 250 }, "k"), 100)
+    eq(PB.level(reader{ k = -101 }, "k"), -100)
+    eq(PB.level(reader{ k = "junk" }, "k"), 0)
+    eq(PB.level(reader{}, "k"), 0)
+end)
+
+test("night rules", function()
+    local function p(night, dark, set)
+        local r = PB.nightPlan(night, dark, set)
+        return tostring(r.dark) .. "," .. tostring(r.invert) .. "," .. r.suffix
+    end
+    eq(p(false, true, "invert"), "false,false,", "by day the dark file is ignored")
+    eq(p(true, true, "invert"), "true,true,night_", "a dark file is shown as drawn")
+    eq(p(true, true, "keep"), "true,true,night_")
+    eq(p(true, false, "invert"), "false,false,", "the frame's own inversion does it")
+    eq(p(true, false, "keep"), "false,true,night_")
+    local b, c = PB.levelKeys(PB.nightPlan(true, true, "invert"))
+    eq(b, "page_bg_night_brightness"); eq(c, "page_bg_night_contrast")
+    b = PB.levelKeys(PB.nightPlan(true, false, "invert"))
+    eq(b, "page_bg_brightness", "an inverted image keeps the day values")
+end)
+
+test("automatic scaling tiles small images only", function()
+    eq(PB.resolveScaling("auto", 256, 256, 1236, 1648), "tile")
+    eq(PB.resolveScaling("auto", 618, 824, 1236, 1648), "tile")
+    eq(PB.resolveScaling("auto", 1236, 200, 1236, 1648), "stretch")
+    eq(PB.resolveScaling("auto", nil, nil, 1236, 1648), "stretch")
+    eq(PB.resolveScaling("fill", 10, 10, 1236, 1648), "fill")
+end)
+
+test("fill keeps the centre, in the screen's shape", function()
+    local x, y, w, h = PB.fillCrop(2000, 1000, 500, 1000)
+    eq(x, 750); eq(y, 0); eq(w, 500); eq(h, 1000)
+    x, y, w, h = PB.fillCrop(100, 100, 200, 100)
+    eq(x, 0); eq(y, 25); eq(w, 100); eq(h, 50)
+end)
+
+local M = { left = 90, right = 60, top = 30, bottom = 45 }
+local function area(g)
+    g.w, g.h, g.margins = g.w or 1000, g.h or 1400, g.margins or M
+    return PB.textAreas(g)
+end
+
+test("page mode: the area passes the text by a third of each margin", function()
+    local a = area{ header = 20 }
+    eq(#a, 1); a = a[1]
+    eq(a.x0, 60); eq(a.x1, 960)
+    eq(a.y0, 40); eq(a.y1, 1370)
+    eq(a.fl, 60); eq(a.fr, 40); eq(a.ft, 20); eq(a.fb, 30)
+end)
+
+test("scroll mode: text runs the full height, so the area does", function()
+    local a = area{ header = 20, scroll = true }[1]
+    eq(a.y0, 0); eq(a.y1, 1400); eq(a.x0, 60)
+end)
+
+test("two pages: each has its own area, covering its text", function()
+    local a = area{ page2_x = 470 }
+    eq(#a, 2)
+    eq(a[1].x0, 60); eq(a[1].x1, 1000 - 470 - 60 + 20)
+    eq(a[2].x0, 470 + 60); eq(a[2].x1, 960)
+end)
+
+test("all the text gets the full effect, with no margins too", function()
+    local a = area{ margins = { left = 0, right = 0, top = 0, bottom = 0 } }[1]
+    eq(a.x0, 0); eq(a.x1, 1000); eq(a.y0, 0); eq(a.y1, 1400)
+    for _i, x in ipairs{ 0, 999 } do eq(PB.ramp(x, a.x0, a.x1, a.fl, a.fr, true), 256) end
+end)
+
+test("hard edge stops dead; soft edge falls steadily to nothing", function()
+    eq(PB.ramp(59, 60, 960, 60, 40, false), 0)
+    eq(PB.ramp(60, 60, 960, 60, 40, false), 256)
+    local last = 256
+    for x = 959, 1010 do
+        local v = PB.ramp(x, 60, 960, 60, 40, true)
+        assert(v <= last and v >= 0, "not monotonic at " .. x)
+        last = v
+    end
+    eq(last, 0)
+    assert(PB.ramp(0, 60, 960, 60, 40, true) < 4, "the screen's edge is all but untouched")
+end)
+
+test("brightness and contrast curves", function()
+    local id = PB.levelsLUT(128, 0, 0)
+    for i = 0, 255 do eq(id[i], i) end
+    local white = PB.levelsLUT(128, 100, 0)
+    eq(white[0], 255); eq(white[255], 255)
+    local black = PB.levelsLUT(128, -100, 0)
+    eq(black[255], 0)
+    local flat = PB.levelsLUT(90, 0, -100)
+    eq(flat[0], 90); eq(flat[255], 90)
+end)
+
+test("a page is blended again only when CREngine drew it again", function()
+    eq(PB.needsCompose("p5", "p5", "p5"), false, "menu closing over the same page")
+    eq(PB.needsCompose("p5", "p6", "p5"), true, "page turn")
+    eq(PB.needsCompose(nil, "p5", "p5"), true, "same page, redrawn after a setting changed")
+    eq(PB.needsCompose("p6", "p6", "p5"), true, "drawn while the background was off")
+    eq(PB.needsCompose(nil, nil, nil), true, "no call cache")
+end)
+
+test("image size from the header", function()
+    local png = "\137PNG\r\n\26\n\0\0\0\13IHDR\0\0\4\212\0\0\6\112"
+    local w, h = PB.probeSize(png)
+    eq(w, 1236); eq(h, 1648)
+    local jpg = "\255\216\255\224\0\4ab\255\192\0\17\8\1\2\3\4\1\1\1\1"
+    w, h = PB.probeSize(jpg)
+    eq(w, 772); eq(h, 258)
+    eq(PB.probeSize("GIF89a"), nil)
+    eq(PB.probeSize(""), nil)
+end)
+
+test("the page's own blit is held back, everything else passes through", function()
+    local log = {}
+    local bb = { w = 7,
+        blitFrom = function(_s, src) log[#log + 1] = "blit " .. tostring(src) end,
+        paintRect = function(_s, x) log[#log + 1] = "rect " .. x end }
+    local held
+    local stand_in = PB.holdPage(bb, { buffer = "page" }, function(src, x) held = src .. x end)
+    stand_in:blitFrom("page", 3)
+    stand_in:blitFrom("other")
+    stand_in:paintRect(9)
+    eq(held, "page3"); eq(stand_in.w, 7)
+    eq(table.concat(log, ";"), "blit other;rect 9")
+end)
+
+io.write(string.format("%d passed, %d failed\n", pass, fail))
+os.exit(fail == 0 and 0 or 1)

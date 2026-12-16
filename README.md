@@ -84,6 +84,17 @@ Six positions: **Top-left**, **Top-center**, **Top-right**, **Bottom-left**, **B
 
 ---
 
+### Page backgrounds
+
+Show an image behind the text of the page: a paper texture, fine dots or a decorative border. Go to **Bookends settings** → **Page background** → **Image**.
+
+- Images live in `koreader/settings/bookends_backgrounds/`. Three are included to start you off; add your own PNG or JPEG files beside them. Small images repeat as tiles and larger ones stretch to the screen, or choose under **Scaling**.
+- **Night mode**: `paper.dark.png` is used at night in place of `paper.png`. Without one the image is inverted, or left as it is if you prefer.
+- **Brightness** and **Contrast** apply to the whole image or only behind the text, with a soft or hard edge.
+- Borders need room: widen the book's margins so the text clears them.
+
+Works with EPUB and other reflowable books, not PDF, DjVu or comics. Text does not reflow, and the choice is separate from presets.
+
 ## Reference
 
 Everything below is the full feature reference. Expand any section you need.
