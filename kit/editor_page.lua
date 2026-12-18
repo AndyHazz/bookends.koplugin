@@ -442,12 +442,11 @@ end
 
 -- The stepper's - and + nudge a value in place, so they are plain outlined
 -- buttons, inverted the moment they are tapped (STYLE.md: a grey card opens
--- something; what acts in place is an outline), with the kit's minus and plus
--- (Kit.MINUS, Kit.PLUS; Kit is loaded on the first render, so read where
--- they are used).
+-- something; what acts in place is an outline), with drawn signs
+-- (Kit.button{ sign }; Kit is loaded on the first render, so read where it
+-- is used).
 -- nudgeCard(glyph, callback, h, enabled, size) -> a square outlined nudge
--- with a symbols-font glyph: a stepper's - and +, a Shelf order row's up and
--- down.
+-- with a symbols-font glyph: a Shelf order row's up and down.
 function Ctx:nudgeCard(glyph, callback, h, enabled, size)
     return Kit.button{ icon_glyph = glyph, nudge = true,
         icon_face = Font:getFace("symbols", size or math.max(10, self.fs - 4)), width = h,
@@ -456,8 +455,20 @@ end
 
 function R.stepper(ctx, b)
     local h = ctx:cardH() - Space.px(8)
-    local minus = ctx:nudgeCard(Kit.MINUS, b.on_dec, h)
-    local plus = ctx:nudgeCard(Kit.PLUS, b.on_inc, h)
+    -- The minus and plus drawn (sign), one stroke; with the big step all
+    -- four one width, the widest's (Kit.nudgeWidth), as every stepper's.
+    local big_label = b.big and tostring(b.big) or nil
+    local nudge_w = h
+    local function stepCard(sign, text, callback)
+        return Kit.button{ sign = sign, sign_px = ctx.small.size, text = text,
+            face = text and ctx.small or nil, gap = Space.px(2), pad_h = Kit.NUDGE_PAD,
+            width = nudge_w, centre = true, nudge = true, height = h, on_tap = callback }
+    end
+    if big_label then
+        nudge_w = Kit.nudgeWidth({ stepCard(-1, big_label), stepCard(1, big_label) }, h)
+    end
+    local minus = stepCard(-1, nil, b.on_dec)
+    local plus = stepCard(1, nil, b.on_inc)
     local value = CenterContainer:new{ dimen = Geom:new{ w = Space.px(84), h = h },
         ctx:text(b.value, { bold = true }) }
     -- on_reset: a tap on the value puts it back (as the ornament menu's
@@ -503,16 +514,9 @@ function R.stepper(ctx, b)
         return labelled(ctx, b.label, ctl)
     end
     -- The big step outside, labelled with it ("-10" "+10"), as the slider's.
-    local label = tostring(b.big)
-    local glyph_face = Font:getFace("symbols", math.max(10, ctx.fs - 4))
-    local function bigCard(glyph, callback)
-        return Kit.button{ text = label, face = ctx.small, icon_glyph = glyph,
-            icon_face = glyph_face, gap = Space.px(2), pad_h = Space.px(8), nudge = true,
-            height = h, on_tap = callback }
-    end
-    local big_minus = bigCard(Kit.MINUS, b.on_big_dec)
-    local big_plus = bigCard(Kit.PLUS, b.on_big_inc)
-    local gap = function() return HorizontalSpan:new{ width = Space.px(6) } end
+    local big_minus = stepCard(-1, big_label, b.on_big_dec)
+    local big_plus = stepCard(1, big_label, b.on_big_inc)
+    local gap = function() return HorizontalSpan:new{ width = Kit.NUDGE_GAP } end
     ctx.layout[#ctx.layout + 1] = { big_minus, minus, plus, big_plus }
     local ctl = HorizontalGroup:new{ align = "center",
         big_minus, gap(), minus, value, plus, gap(), big_plus }
