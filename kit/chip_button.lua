@@ -58,6 +58,39 @@ end
 
 local ChipButton = {}
 
+-- A minus or a plus drawn as bars of one stroke (opts.sign), where the
+-- symbols font's minus ran wider and heavier than its plus, so "-10" read
+-- wider than "+10" (maintainer). len: the bar's length; the plus is a
+-- square of it.
+-- (Made on first use: the widget base is loaded then, not with the module.)
+local Sign
+local function signClass()
+    if Sign then return Sign end
+    Sign = require("ui/widget/container/widgetcontainer"):extend{
+        sign = 1, len = 10, stroke = 2, color = nil }
+    function Sign:getSize() return Geom:new{ w = self.len, h = self.len } end
+    function Sign:paintTo(bb, x, y)
+        self.dimen = Geom:new{ x = x, y = y, w = self.len, h = self.len }
+        local Color = require("kit/color")
+        local c = self.color or Blitbuffer.COLOR_BLACK
+        local L, t = self.len, self.stroke
+        local mid = math.floor((L - t) / 2)
+        Color.paintRect(bb, x, y + mid, L, t, c)
+        if self.sign > 0 then Color.paintRect(bb, x + mid, y, t, L, c) end
+    end
+    return Sign
+end
+
+-- sign(sign, px, color) -> the Sign for a label whose face is px pixels:
+-- about a digit's width, its stroke a digit's.
+function ChipButton.sign(sign, px, color)
+    px = px or Space.px(18)
+    local t = math.max(2, math.floor(px / 12 + 0.5))
+    local L = math.floor(px * 0.5 + 0.5)
+    if (L - t) % 2 == 1 then L = L + 1 end
+    return signClass():new{ sign = sign, len = L, stroke = t, color = color }
+end
+
 -- build(opts) -> a tappable widget, opts.height tall, bordered/rounded/white
 -- (pixel-inverted to black/white when opts.inverted), containing an optional
 -- leading icon and/or a centered text label.
@@ -72,6 +105,8 @@ local ChipButton = {}
 --                   priority over opts.icon when both are set)
 --   opts.icon_face  font face for opts.icon_glyph (required when it's set),
 --                   e.g. BFont:getFace("symbols", size)
+--   opts.sign       -1 or 1: a drawn minus or plus as the icon (ChipButton.sign),
+--                   sized to opts.sign_px or the label's face (opts.face)
 --   opts.height     outer row height, required -- match the sibling row
 --   opts.border     border thickness (default Size.border.default)
 --   opts.radius     corner radius (default Size.radius.default)
@@ -80,6 +115,8 @@ local ChipButton = {}
 --   opts.icon_after put the icon after the label instead of before (default false)
 --   opts.width      at least this wide (buttons stacked in a column, one
 --                   width); an icon and a label start at the left, else centred
+--   opts.centre     an icon and a label centred all the same (a row of
+--                   one-width nudges: "-10" beside "-")
 --   opts.inverted   render pixel-inverted (busy/active state)
 --   opts.square_bottom only the top corners rounded: a button flush with the
 --                   bottom of the screen (the layout editor's footer)
@@ -101,7 +138,11 @@ function ChipButton.build(opts)
     local height = opts.height
 
     local icon_widget
-    if opts.icon_glyph then
+    if opts.sign then
+        icon_widget = ChipButton.sign(opts.sign,
+            opts.sign_px or (opts.face and opts.face.size) or nil,
+            opts.enabled == false and fg or nil)
+    elseif opts.icon_glyph then
         icon_widget = TextWidget:new{
             text = opts.icon_glyph, face = opts.icon_face, fgcolor = fg,
         }
@@ -151,7 +192,7 @@ function ChipButton.build(opts)
         square_bottom  = opts.square_bottom or nil,
         -- An icon and a label start at the left, so a column of them lines
         -- up (maintainer); a label or an icon alone is centred.
-        ((icon_widget and label_widget) and LeftContainer or CenterContainer):new{
+        ((icon_widget and label_widget and not opts.centre) and LeftContainer or CenterContainer):new{
             dimen = Geom:new{ w = math.max(row_size.w,
                 (opts.width or 0) - 2 * pad_h - 2 * border), h = inner_h },
             row,

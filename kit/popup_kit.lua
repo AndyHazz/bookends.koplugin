@@ -835,9 +835,25 @@ function Kit.footerRow(actions, w, o)
         hg }, btns
 end
 
--- The steppers' minus and plus: the symbols font's pair (U+F068, U+F44D),
--- one width, where the text minus ran wider than its +.
+-- The symbols font's minus and plus (U+F068, U+F44D). The steppers draw
+-- theirs instead (Kit.button{ sign = -1 / 1 }): this minus ran wider and
+-- heavier than its plus.
 Kit.MINUS, Kit.PLUS = "\xEF\x81\xA8", "\xEF\x91\x8D"
+
+-- Every stepper's nudges (- and +, -10 and +10, chevrons): one width a row
+-- (Kit.nudgeWidth), NUDGE_PAD inside them at the least, NUDGE_GAP between
+-- the big step and the small one (maintainer: one look throughout).
+Kit.NUDGE_PAD = Space.px(10)
+Kit.NUDGE_GAP = Space.px(10)
+
+-- nudgeWidth(buttons, at_least) -> the widest of the built buttons (and
+-- at_least): build each row's nudges once without a width, then again
+-- with this one.
+function Kit.nudgeWidth(buttons, at_least)
+    local w = at_least or 0
+    for _i, b in ipairs(buttons) do w = math.max(w, b:getSize().w) end
+    return w
+end
 
 -- button(opts) -> a small rounded button (lib/bookshelf_chip_button) with the
 -- popup's border and corner. Takes ChipButton.build's options, and
