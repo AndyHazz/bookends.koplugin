@@ -32,6 +32,7 @@ local Font = require("ui/font")
 local InfoMessage = require("ui/widget/infomessage")
 local InputDialog = require("ui/widget/inputdialog")
 local OverlayWidget = require("bookends_overlay_widget")
+local PresetScale = require("bookends_preset_scale")
 local Tokens = require("bookends_tokens")
 local StatusLine = require("status_line")
 local Updater = require("bookends_updater")
@@ -920,10 +921,16 @@ function Bookends:buildPreset()
         preset[key] = self.settings:readSetting(key)
     end
     preset.schema_version = Config.SCHEMA_VERSION
+    -- The scale this screen draws text at, so the preset's pixel values can be
+    -- rescaled on a screen of another size (see bookends_preset_scale.lua).
+    preset.px_scale = PresetScale.currentScale(Device.screen)
     return preset
 end
 
 function Bookends:loadPreset(preset)
+    -- Made on a screen of another size: lay its pixel values out at this one's
+    -- scale. Returns a copy when it rescales, so the caller's table is untouched.
+    preset = PresetScale.adapt(preset, PresetScale.currentScale(Device.screen))
     -- Ignore preset.enabled — it's a global on/off, not a style (kept in
     -- older files but no longer applied on load).
     if preset.defaults then

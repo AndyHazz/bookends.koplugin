@@ -672,6 +672,33 @@ function Bookends:buildPresetAdjustmentsMenu()
         end,
     })
 
+    -- One-shot resize of every pixel value in the preset (margins, bar sizes
+    -- and offsets, nudges, inline bar widths), for a preset made on a screen of
+    -- another size that predates presets recording their scale. Each step
+    -- rescales the snapshot taken on open, never the previous step, so stepping
+    -- up and back down returns exactly to where it started.
+    table.insert(items, {
+        text = _("Scale spacing…"),
+        enabled_func = function() return self.enabled end,
+        keep_menu_open = true,
+        callback = function(touchmenu_instance)
+            local PresetScale = require("bookends_preset_scale")
+            local snapshot = self:buildPreset()
+            self:showNudgeDialog(_("Scale spacing"), 100, 50, 250, 100, "%",
+                function(val)
+                    -- loadPreset keeps references into the table it is given,
+                    -- so hand it a copy and keep the snapshot pristine.
+                    local p = val == 100 and require("util").tableDeepCopy(snapshot)
+                        or PresetScale.rescale(snapshot, val / 100)
+                    self:loadPreset(p)
+                    self:markDirty()
+                end,
+                function()
+                    pcall(self.autosaveActivePreset, self)
+                end, 5, 25, touchmenu_instance)
+        end,
+    })
+
     table.insert(items, {
         text_func = function()
             return _("Truncation gap between regions") .. " (" .. self.defaults.overlap_gap .. ")"
