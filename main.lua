@@ -577,11 +577,32 @@ function Bookends:setupTouchZones()
     })
 end
 
+-- belowText(pos) -> whether pos is in the page's bottom margin, under the
+-- last line of text, where the bottom row is drawn. A long-press there opens
+-- Skim like the stock status bar's, even where nothing is drawn (#137). Never
+-- over text: in scroll mode the text runs to the bottom, and a paged document
+-- (PDF, comic) fills the screen, so there only the bars count.
+-- Measured from the screen's bottom edge, so with KOReader's own status bar
+-- showing the strip is smaller than the real gap, never larger.
+function Bookends:_belowText(pos)
+    local ui = self.ui
+    if not (ui and ui.rolling and ui.document) then return false end
+    if ui.view and ui.view.view_mode == "scroll" then return false end
+    local ok, m = pcall(ui.document.getPageMargins, ui.document)
+    local bottom = ok and type(m) == "table" and tonumber(m.bottom) or 0
+    if bottom <= 0 then return false end
+    return pos.y >= Screen:getHeight() - bottom
+end
+
 function Bookends:onHoldBookends(ges)
-    if not self.enabled or not self.skim_on_hold then return end
+    if not self.enabled or not self.skim_on_hold or self._format_hidden then return end
+    local pos = ges.pos
+    if self:_belowText(pos) then
+        self.ui:handleEvent(require("ui/event"):new("ShowSkimtoDialog"))
+        return true
+    end
     local rects = self._hold_rects
     if not rects or #rects == 0 then return end
-    local pos = ges.pos
     local PAD = Screen:scaleBySize(15)
     for _, r in ipairs(rects) do
         if pos.x >= r.x - PAD and pos.x < r.x + r.w + PAD
