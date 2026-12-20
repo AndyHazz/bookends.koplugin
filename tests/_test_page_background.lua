@@ -210,5 +210,66 @@ test("a changed background asks for the whole page until it is drawn", function(
     eq(bg:needsWholePage(), true, "Bookends turned on")
 end)
 
+-- Images from another folder: a fake file system and folder.
+do
+    local fs = {
+        ["/books/art"] = "directory",
+        ["/books/art/linen.png"] = "file", ["/books/art/linen.dark.jpg"] = "file",
+        ["/books/art/linen.Dark.png"] = "file", ["/books/art/lone.png"] = "file",
+        ["/data/bg"] = "directory", ["/data/bg/paper.png"] = "file",
+    }
+    package.loaded["libs/libkoreader-lfs"] = {
+        attributes = function(path, what)
+            local mode = fs[path]
+            if not mode then return nil end
+            if what == "mode" then return mode end
+            return { mode = mode, size = 1, modification = 1 }
+        end,
+        dir = function(dir)
+            local names = {}
+            for path in pairs(fs) do
+                local d, f = path:match("^(.*)/([^/]+)$")
+                if d == dir then names[#names + 1] = f end
+            end
+            local i = 0
+            return function() i = i + 1; return names[i] end
+        end,
+    }
+    package.loaded["ffi/util"] = { realpath = function(p) return p end }
+    local real_dir = PB.dir
+    PB.dir = function() return "/data/bg" end
+
+    test("an image in the folder is kept by name, one elsewhere by full path", function()
+        eq(PB.stored("/data/bg/paper.png"), "paper.png")
+        eq(PB.stored("/books/art/linen.png"), "/books/art/linen.png")
+        eq(PB.pathOf("paper.png"), "/data/bg/paper.png")
+        eq(PB.pathOf("/books/art/linen.png"), "/books/art/linen.png")
+        eq(PB.label("/books/art/linen.png"), "linen")
+        eq(PB.label("paper.png"), "paper")
+    end)
+
+    test("the night version of an image elsewhere is found beside it, first by name", function()
+        eq(PB.darkBeside("/books/art/linen.png"), "/books/art/linen.Dark.png")
+        eq(PB.darkBeside("/books/art/lone.png"), nil)
+        eq(PB.darkBeside("/nowhere/x.png"), nil)
+    end)
+
+    test("an image elsewhere is shown, with its night version", function()
+        local set = { enabled = true, [PB.KEY_IMAGE] = "/books/art/linen.png" }
+        local settings = { readSetting = function(_s, k) return set[k] end,
+            isTrue = function(_s, k) return set[k] == true end }
+        local view = { drawPageView = function() end, drawScrollView = function() end }
+        local bg = PB.attach({ settings = settings, ui = { rolling = true, view = view, document = {} } })
+        local main, dark = bg:files(set[PB.KEY_IMAGE])
+        eq(main and main.path, "/books/art/linen.png")
+        eq(dark and dark.path, "/books/art/linen.Dark.png")
+        main = bg:files("paper.png")
+        eq(main and main.path, "/data/bg/paper.png")
+        eq((bg:files("/books/art/gone.png")), nil)
+    end)
+
+    PB.dir = real_dir
+end
+
 io.write(string.format("%d passed, %d failed\n", pass, fail))
 os.exit(fail == 0 and 0 or 1)

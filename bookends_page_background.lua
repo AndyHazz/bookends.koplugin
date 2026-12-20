@@ -22,7 +22,8 @@ local M = {}
 -- ── Settings ──────────────────────────────────────────────────────────────
 
 M.SUBDIR = "bookends_backgrounds"
-M.KEY_IMAGE = "page_bg_image"                     -- file name; absent = none
+M.KEY_IMAGE = "page_bg_image"                     -- file name in the folder, or a full path; absent = none
+M.KEY_BROWSE = "page_bg_browse_dir"               -- the folder Browse last chose from
 M.KEY_SEEDED = "page_bg_starters_copied"
 
 -- Every choice setting, its values and its default. A stored value that is
@@ -486,6 +487,41 @@ function M.dir()
     return (DataStorage:getFullDataDir() or DataStorage:getDataDir()) .. "/settings/" .. M.SUBDIR
 end
 
+-- An image is kept as its file name when it is in the folder, and as a full
+-- path when it is anywhere else.
+function M.isPath(name) return name:sub(1, 1) == "/" end
+function M.pathOf(name) return M.isPath(name) and name or M.dir() .. "/" .. name end
+function M.basename(name) return name:match("([^/]+)$") or name end
+-- label(name) -> what the picker and menu call it: the file name without
+-- its extension.
+function M.label(name) return M.split(M.basename(name)) end
+
+-- stored(path) -> what to keep for an image chosen by its full path.
+function M.stored(path)
+    local dir, file = path:match("^(.*)/([^/]+)$")
+    local real = require("ffi/util").realpath
+    if dir and (dir == M.dir() or (real(dir) or dir) == (real(M.dir()) or M.dir())) then return file end
+    return path
+end
+
+-- darkBeside(path) -> the full path of the night version in the same folder,
+-- or nil. The same rule as entries(): the first by name.
+function M.darkBeside(path)
+    local lfs = require("libs/libkoreader-lfs")
+    local dir, file = path:match("^(.*)/([^/]+)$")
+    local base = file and M.split(file)
+    if not base or lfs.attributes(dir, "mode") ~= "directory" then return nil end
+    local found = {}
+    for f in lfs.dir(dir) do
+        local b, is_dark = M.split(f)
+        if is_dark and b == base and lfs.attributes(dir .. "/" .. f, "mode") == "file" then
+            found[#found + 1] = f
+        end
+    end
+    table.sort(found)
+    return found[1] and dir .. "/" .. found[1]
+end
+
 function M.list()
     local lfs = require("libs/libkoreader-lfs")
     local dir, files = M.dir(), {}
@@ -647,17 +683,22 @@ function Background:files(name)
     local memo = self.files_memo
     if memo and memo.name == name then return memo.main, memo.dark end
     local lfs = require("libs/libkoreader-lfs")
-    local function info(file)
-        local path = M.dir() .. "/" .. file
+    local function info(path)
         local a = lfs.attributes(path)
         if not (a and a.mode == "file") then return nil end
         return { path = path, stamp = path .. "|" .. tostring(a.size) .. "|" .. tostring(a.modification) }
     end
     memo = { name = name }
-    for _i, e in ipairs(M.list()) do
-        if e.file == name then
-            memo.main = info(e.file)
-            memo.dark = e.dark and info(e.dark)
+    if name and M.isPath(name) then
+        memo.main = info(name)
+        local dark = memo.main and M.darkBeside(name)
+        memo.dark = dark and info(dark)
+    elseif name then
+        for _i, e in ipairs(M.list()) do
+            if e.file == name then
+                memo.main = info(M.dir() .. "/" .. e.file)
+                memo.dark = e.dark and info(M.dir() .. "/" .. e.dark)
+            end
         end
     end
     self.files_memo = memo

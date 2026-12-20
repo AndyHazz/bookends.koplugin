@@ -1,6 +1,7 @@
 --- Page background picker: the images in settings/bookends_backgrounds/, each
 --- shown as it would lie on this screen. A tap applies it and leaves the
---- window open, so several can be tried.
+--- window open, so several can be tried. Browse picks an image from any
+--- folder; it is kept by its full path and shown first while in use.
 
 local Blitbuffer = require("ffi/blitbuffer")
 local CenterContainer = require("ui/widget/container/centercontainer")
@@ -41,7 +42,7 @@ local function newPreviews(settings)
         local ok, bb = pcall(function()
             local btype = Screen:isColorEnabled() and Blitbuffer.TYPE_BBRGB32 or Blitbuffer.TYPE_BB8
             local sw, sh = Screen:getWidth(), Screen:getHeight()
-            local path = PageBackground.dir() .. "/" .. file
+            local path = PageBackground.pathOf(file)
             -- Laid out at full size and then reduced: a tile or a crop decided
             -- at thumbnail size would not be the one the page gets.
             if PageBackground.scalingFor(path, mode, sw, sh) == "stretch" then
@@ -113,12 +114,35 @@ end
 
 --- settings: the plugin's. on_change() is called after the choice is stored,
 --- on_close() once the window has gone.
+-- helpText() -> what Help shows: this screen's size, the folder and how
+-- night versions are named.
+function BackgroundsLibrary.helpText()
+    local w, h = Screen:getWidth(), Screen:getHeight()
+    return T(_("This screen is %1 × %2 pixels (portrait). An image this size fits exactly. With Scaling on Automatic, an image no more than half this size each way repeats as tiles, and anything larger is stretched to the screen.\n\nImages in this folder are listed here:\n%3\n\nBrowse picks an image from any other folder.\n\nTo use a different image in night mode, put one beside it with .dark before the extension, for example paper.png and paper.dark.png. Without one, the image is inverted at night or left as it is (Page background > At night without a dark version)."),
+        math.min(w, h), math.max(w, h), PageBackground.dir())
+end
+
+-- items(current) -> the folder's images, with an image chosen from another
+-- folder first while it is in use.
+function BackgroundsLibrary.items(current)
+    local items = PageBackground.list()
+    if current and PageBackground.isPath(current) then
+        local dark = PageBackground.darkBeside(current)
+        table.insert(items, 1, {
+            file = current,
+            label = PageBackground.label(current) or PageBackground.basename(current),
+            dark = dark and PageBackground.basename(dark),
+        })
+    end
+    return items
+end
+
 function BackgroundsLibrary.show(settings, on_change, on_close)
     PageBackground.ensureDir(settings)
-    local items = PageBackground.list()
+    local function current() return settings:readSetting(PageBackground.KEY_IMAGE) end
+    local items = BackgroundsLibrary.items(current())
     local previews = newPreviews(settings)
     local modal
-    local function current() return settings:readSetting(PageBackground.KEY_IMAGE) end
     local function choose(file)
         if file == current() then return end
         if file then
@@ -127,7 +151,31 @@ function BackgroundsLibrary.show(settings, on_change, on_close)
             settings:delSetting(PageBackground.KEY_IMAGE)
         end
         on_change()
+        -- An image from another folder leaves the list once it is no longer
+        -- in use, and joins it when chosen.
+        items = BackgroundsLibrary.items(current())
         modal:refresh()
+    end
+    local function browse()
+        local lfs = require("libs/libkoreader-lfs")
+        local start = settings:readSetting(PageBackground.KEY_BROWSE)
+        if not (start and lfs.attributes(start, "mode") == "directory") then
+            start = require("apps/filemanager/filemanagerutil").getHomeFolder() or "/"
+        end
+        UIManager:show(require("ui/widget/pathchooser"):new{
+            select_directory = false,
+            select_file = true,
+            path = start,
+            -- Night versions are found beside the image, not chosen.
+            file_filter = function(name)
+                local base, is_dark = PageBackground.split(name)
+                return base ~= nil and not is_dark
+            end,
+            onConfirm = function(path)
+                settings:saveSetting(PageBackground.KEY_BROWSE, path:match("^(.*)/[^/]+$"))
+                choose(PageBackground.stored(path))
+            end,
+        })
     end
     modal = LibraryModal:new{ config = {
         title = _("Page background"),
@@ -145,20 +193,27 @@ function BackgroundsLibrary.show(settings, on_change, on_close)
             return CenterContainer:new{
                 dimen = Geom:new{ w = content_width, h = area_height },
                 TextBoxWidget:new{
-                    text = T(_("No images yet. Add PNG or JPEG files to:\n%1"), PageBackground.dir()),
+                    text = T(_("No images yet. Add PNG or JPEG files to:\n%1\n\nor use Browse to pick one from any folder."), PageBackground.dir()),
                     face = Font:getFace("cfont", 16),
                     width = math.floor(content_width * 0.9),
                     alignment = "center",
                 },
             }
         end,
+        help_title = _("Page background"),
+        help_text = BackgroundsLibrary.helpText(),
         header_actions = function()
-            return { { text = _("No background"),
-                enabled_when = function() return current() ~= nil end,
-                on_tap = function() choose(nil) end } }
+            return {
+                { text = _("Browse…"), on_tap = browse },
+                { text = _("No background"),
+                  enabled_when = function() return current() ~= nil end,
+                  on_tap = function() choose(nil) end },
+            }
         end,
+        -- Close becomes the title's X and Help an info icon beside it.
         footer_actions = {
             { key = "close", label = _("Close"), on_tap = function() UIManager:close(modal) end },
+            { key = "help", label = _("Help"), on_tap = function() modal:_showHelp() end },
         },
     } }
     -- Open on the page holding the current choice.
