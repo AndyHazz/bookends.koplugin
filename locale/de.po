@@ -764,12 +764,6 @@ msgstr ""
 "Sanduhr \"⌛\") folgen stattdessen der Textfarbe.\n"
 "\n"
 "Ein Inline-Tag [c=#RRGGBB]…[/c] in einer Zeile überschreibt die Symbolfarbe "
-"für alle darin enthaltenen Glyphen.Gilt für Nerd Font und FontAwesome Icon-"
-"Glyphen (der Private Use Area Range, z.B. %W, %B, %k). Unicode-Symbole in "
-"den normalen Textbereichen (wie das Sanduhr-Symbol \"⌛\") folgen "
-"stattdessen der Textfarbe.\n"
-"\n"
-"Ein Inline-[c=#RRGGBB]…[/c]-Tag in einer Zeile überschreibt die Symbol-Farbe "
 "für alle darin enthaltenen Glyphen."
 
 #: menu/colours_menu.lua:377 menu/colours_menu.lua:382
