@@ -24,7 +24,7 @@ function Bookends:pageBackgroundMenuItem()
     return {
         text_func = function()
             local name = self.settings:readSetting(PageBackground.KEY_IMAGE)
-            local label = name and PageBackground.split(name)
+            local label = name and PageBackground.label(name)
             if not label then return _("Page background") end
             return T(_("Page background: %1"), label)
         end,
@@ -93,9 +93,9 @@ function Bookends:buildPageBackgroundMenu()
         {
             text_func = function()
                 local name = read(PageBackground.KEY_IMAGE)
-                return T("%1: %2", _("Image"), name and PageBackground.split(name) or _("None"))
+                return T("%1: %2", _("Image"), name and PageBackground.label(name) or _("None"))
             end,
-            help_text = T(_("Images are read from:\n%1\n\nTo use a different image at night, add one with the same name ending in .dark, for example paper.png and paper.dark.png."), PageBackground.dir()),
+            help_text = T(_("Images are read from:\n%1\n\nBrowse in the picker takes one from any folder. To use a different image at night, add one with the same name ending in .dark, for example paper.png and paper.dark.png."), PageBackground.dir()),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 local restore = self:hideMenu(touchmenu_instance)
