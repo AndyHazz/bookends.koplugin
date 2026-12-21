@@ -1950,9 +1950,11 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     if pageno and ui.toc then
         local titles = Tokens.getChapterTitlesByDepth(ui, pageno)
         state.chap_title      = titles.chapter_title or ""
-        state.chap_title_1    = titles.chapter_titles_by_depth[1] or ""
-        state.chap_title_2    = titles.chapter_titles_by_depth[2] or ""
-        state.chap_title_3    = titles.chapter_titles_by_depth[3] or ""
+        -- Depths 1 to 9, matching the single digit %chap_title_N accepts.
+        -- The titles are already in hand, so the deeper keys cost nothing.
+        for d = 1, 9 do
+            state["chap_title_" .. d] = titles.chapter_titles_by_depth[d] or ""
+        end
         state.chap_title_num  = titles.chapter_title_num or ""
         state.chap_title_name = titles.chapter_title_name or ""
     end
@@ -2628,10 +2630,16 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         or format_str:find("%%chap_pages_left_%d")
         or format_str:find("%%chap_pct_%d")
         or format_str:find("%%chap_pct_left_%d")
+    -- %chap_title_1 to %chap_title_9. Matched by digit, like the replacement
+    -- pass further down, so the gate cannot name fewer depths than that pass
+    -- expands (it used to list 1 to 3 only, leaving 4 to 9 empty unless
+    -- another chapter token on the line opened the gate).
+    local has_depth_title = format_str:find("%%chap_title_%d")
     if (needs("chap_pct", "chap_pct_left", "chap_read", "chap_pages", "chap_pages_left",
              "chap_read_lastdigit", "chap_pages_lastdigit", "chap_pages_left_lastdigit",
-             "chap_title", "chap_title_1", "chap_title_2", "chap_title_3", "chap_num", "chap_count",
-             "chap_title_num", "chap_title_name") or has_depth_chap) and pageno and ui.toc then
+             "chap_title", "chap_num", "chap_count",
+             "chap_title_num", "chap_title_name") or has_depth_chap or has_depth_title)
+            and pageno and ui.toc then
         -- Raw page calculation for %P (percentage)
         local chapter_start = ui.toc:getPreviousChapter(pageno)
         if ui.toc:isChapterStart(pageno) then
@@ -3768,7 +3776,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         end
         return val
     end)
-    -- Depth-specific chapter tokens (%chap_title_1..3). Legacy %C1/%C2/%C3
+    -- Depth-specific chapter tokens (%chap_title_1..9). Legacy %C1/%C2/%C3
     -- are rewritten to %chap_title_1/2/3 by the alias pass at the top of
     -- expand().
     result = result:gsub("%%chap_title_(%d)", function(depth_str)

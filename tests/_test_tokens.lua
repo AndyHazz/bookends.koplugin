@@ -437,6 +437,73 @@ test("state: chap_title / chap_title_1 populated (new v5 names)", function()
     eq(s.chapter_title, nil, "chapter_title should not be set on new-vocab state")
 end)
 
+-- Depths 4 to 9. The README documents %chap_title_1 to %chap_title_9, but
+-- the chapter gate in expand() and the condition state both stopped at 3:
+-- a deep token alone on a line rendered empty (it only resolved when another
+-- chapter token on the same line opened the gate), and [if:chap_title_4]
+-- was always false.
+local function deepTocUi()
+    local toc = {}
+    for d = 1, 9 do toc[d] = { page = d, depth = d, title = "L" .. d } end
+    return stubUi(20, 100, { toc = toc, title = "L9", start = 9, next = 50 })
+end
+
+test("depth: %chap_title_4 to %chap_title_9 render alone on a line", function()
+    for d = 1, 9 do
+        local r, is_empty = Tokens.expand("%chap_title_" .. d, deepTocUi(), 0, 0)
+        eq(r, "L" .. d, "depth " .. d)
+        eq(is_empty, false, "depth " .. d .. " is_empty")
+    end
+end)
+
+test("depth: a deep title beyond the book's TOC is empty and hides the line", function()
+    local ui = stubUi(5, 100, {
+        toc = { { page = 1, depth = 1, title = "C1" } },
+        title = "C1", start = 1, next = 10,
+    })
+    local r, is_empty = Tokens.expand("%chap_title_5", ui, 0, 0)
+    eq(r, "")
+    eq(is_empty, true)
+end)
+
+test("depth: state.chap_title_4 to chap_title_9 populated", function()
+    local s = Tokens.buildConditionState(deepTocUi(), 0, 0)
+    for d = 1, 9 do
+        eq(s["chap_title_" .. d], "L" .. d, "depth " .. d)
+    end
+end)
+
+test("depth: [if:chap_title_N] works for 4 to 9, alone on a line", function()
+    for d = 4, 9 do
+        eq(Tokens.expand("[if:chap_title_" .. d .. "]deep[else]shallow[/if]",
+            deepTocUi(), 0, 0), "deep", "depth " .. d)
+    end
+    local ui = stubUi(5, 100, {
+        toc = { { page = 1, depth = 1, title = "C1" } },
+        title = "C1", start = 1, next = 10,
+    })
+    eq(Tokens.expand("[if:chap_title_4]deep[else]shallow[/if]", ui, 0, 0), "shallow")
+end)
+
+-- Cost guard: a line with no chapter token must not walk the TOC in expand().
+test("depth: a line without chapter tokens does not read the TOC", function()
+    local ui = deepTocUi()
+    local orig = Tokens.getChapterTitlesByDepth
+    local calls = 0
+    Tokens.getChapterTitlesByDepth = function(...)
+        calls = calls + 1
+        return orig(...)
+    end
+    local ok, err = pcall(function()
+        Tokens.expand("plain text %title", ui, 0, 0)
+        eq(calls, 0, "no chapter token")
+        Tokens.expand("%chap_title_7", ui, 0, 0)
+        eq(calls, 1, "deep chapter token")
+    end)
+    Tokens.getChapterTitlesByDepth = orig
+    assert(ok, err)
+end)
+
 test("state: legacy [if:chapters>0] still evaluates via STATE_ALIAS", function()
     local ui = stubUi(5, 100, {
         toc = { { page = 1, depth = 1, title = "C1" }, { page = 10, depth = 1, title = "C2" } },
