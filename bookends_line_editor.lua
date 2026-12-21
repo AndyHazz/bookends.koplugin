@@ -997,36 +997,19 @@ function LineEditor.attach(Bookends)
         local function moveToRegion(target_key)
             local target = self.positions[target_key]
             target.lines = target.lines or {}
-            target.line_style = target.line_style or {}
-            target.line_font_size = target.line_font_size or {}
-            target.line_font_face = target.line_font_face or {}
-            target.line_v_nudge = target.line_v_nudge or {}
-            target.line_h_nudge = target.line_h_nudge or {}
-            target.line_uppercase = target.line_uppercase or {}
-            target.line_bar_type = target.line_bar_type or {}
-            target.line_bar_height = target.line_bar_height or {}
-            target.line_bar_style = target.line_bar_style or {}
-            target.line_bar_chapter_ticks = target.line_bar_chapter_ticks or {}
-            target.line_bar_direction = target.line_bar_direction or {}
-            target.line_bar_unread_height = target.line_bar_unread_height or {}
-            target.line_bar_colors = target.line_bar_colors or {}
 
-            -- Append to target
+            -- Append to target. Every per-line table goes with the line
+            -- (Config.LINE_FIELDS, the same list Delete and Move up/down
+            -- use), so a table added later cannot be left behind here.
             local ti = #target.lines + 1
             target.lines[ti] = ps.lines[line_idx]
-            target.line_style[ti] = ps.line_style and ps.line_style[line_idx] or nil
-            target.line_font_size[ti] = ps.line_font_size and ps.line_font_size[line_idx] or nil
-            target.line_font_face[ti] = ps.line_font_face and ps.line_font_face[line_idx] or nil
-            target.line_v_nudge[ti] = ps.line_v_nudge and ps.line_v_nudge[line_idx] or nil
-            target.line_h_nudge[ti] = ps.line_h_nudge and ps.line_h_nudge[line_idx] or nil
-            target.line_uppercase[ti] = ps.line_uppercase and ps.line_uppercase[line_idx] or nil
-            target.line_bar_type[ti] = ps.line_bar_type and ps.line_bar_type[line_idx] or nil
-            target.line_bar_height[ti] = ps.line_bar_height and ps.line_bar_height[line_idx] or nil
-            target.line_bar_style[ti] = ps.line_bar_style and ps.line_bar_style[line_idx] or nil
-            target.line_bar_chapter_ticks[ti] = ps.line_bar_chapter_ticks and ps.line_bar_chapter_ticks[line_idx] or nil
-            target.line_bar_direction[ti] = ps.line_bar_direction and ps.line_bar_direction[line_idx] or nil
-            target.line_bar_unread_height[ti] = ps.line_bar_unread_height and ps.line_bar_unread_height[line_idx] or nil
-            target.line_bar_colors[ti] = ps.line_bar_colors and ps.line_bar_colors[line_idx] or nil
+            for _i, field in ipairs(Config.LINE_FIELDS) do
+                local value = ps[field] and ps[field][line_idx]
+                if value ~= nil or target[field] then
+                    target[field] = target[field] or {}
+                    target[field][ti] = value
+                end
+            end
 
             -- Remove from source
             removeLine()
