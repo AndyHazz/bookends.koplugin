@@ -577,6 +577,8 @@ function Bookends:setupTouchZones()
             },
         },
         {
+            -- "Show again on: Tap" only (the handler returns false in the
+            -- other two modes, so taps are untouched there).
             -- While the overlay is auto-hidden, the first tap anywhere brings
             -- it back and is used up doing so: no page turn, menu or link.
             -- The next tap is handled as normal. When the overlay is showing
@@ -780,9 +782,9 @@ function Bookends:loadSettings()
 
     self.skim_on_hold = self.settings:readSetting("skim_on_hold", true)
     self.auto_hide_seconds = tonumber(self.settings:readSetting("auto_hide_seconds", 0)) or 0
-    -- Whether a tap brings an auto-hidden overlay back (on by default); off,
-    -- only the visibility toggle does.
-    self.auto_hide_tap_reveal = self.settings:readSetting("auto_hide_tap_reveal") ~= false
+    -- What brings an auto-hidden overlay back: "page" (a page turn, the
+    -- default), "tap" or "gesture" (only the visibility toggle).
+    self.auto_hide_reveal = Bookends.resolveAutoHideReveal(self.settings)
     self.disable_auto_refresh = self.settings:isTrue("disable_auto_refresh")
     self.check_updates = self.settings:readSetting("check_updates", false)
     self.dev_branch = self.settings:readSetting("dev_branch", "")
@@ -1385,10 +1387,12 @@ function Bookends:onPageUpdate()
     -- Calling setDirty here would cause a second e-ink refresh (visible flicker).
     self.dirty = true
     self._tick_cache = nil
+    self:_revealOnPageTurn()
 end
 function Bookends:onPosUpdate()
     self.dirty = true
     self._tick_cache = nil
+    self:_revealOnPageTurn()
 end
 function Bookends:onReaderFooterVisibilityChange()
     -- Just set dirty; KOReader's own paint cycle for the visibility change
@@ -2824,8 +2828,99 @@ function Bookends:_onAutoHideTimeout()
     self:markDirty()
 end
 
+--- What brings an auto-hidden overlay back ("Show again on"):
+---   "page"     any page turn shows it and restarts the countdown, so it is
+---              there briefly on each new page; no tap is taken. The default.
+---   "tap"      the first tap shows it and is used up (no page turn).
+---   "gesture"  only the visibility toggle gesture.
+--- The toggle gesture works in all three.
+local AUTO_HIDE_REVEAL_MODES = { page = true, tap = true, gesture = true }
+local AUTO_HIDE_REVEAL_DEFAULT = "page"
+
+--- The stored mode. Before this choice there was an On | Off switch, "Tap
+--- shows it again" (auto_hide_tap_reveal, on unless stored false). With no
+--- mode stored, that switch decides if it was ever stored: off is "gesture",
+--- on is "tap". Never stored: the default. A value this version doesn't know
+--- (a later version's, or a hand edit) counts as not stored.
+function Bookends.resolveAutoHideReveal(settings)
+    local mode = settings:readSetting("auto_hide_reveal")
+    if AUTO_HIDE_REVEAL_MODES[mode] then return mode end
+    local old = settings:readSetting("auto_hide_tap_reveal")
+    if old == false then return "gesture" end
+    if old == true then return "tap" end
+    return AUTO_HIDE_REVEAL_DEFAULT
+end
+
+--- The live mode, never anything but one of the three.
+function Bookends:_autoHideReveal()
+    local mode = self.auto_hide_reveal
+    if AUTO_HIDE_REVEAL_MODES[mode] then return mode end
+    return AUTO_HIDE_REVEAL_DEFAULT
+end
+
+--- The auto-hide panel's second setting, under the delay: the three-way
+--- choice and a line saying what the picked one does. Saved as it is picked.
+function Bookends:autoHideRevealBlocks(refresh)
+    local mode = self:_autoHideReveal()
+    local hint
+    if mode == "tap" then
+        hint = _("The first tap brings Bookends back; it doesn't turn the page. The visibility toggle gesture works too.")
+    elseif mode == "gesture" then
+        hint = _("Taps turn the page as usual. Only the visibility toggle gesture brings Bookends back.")
+    else
+        hint = _("Bookends shows on each new page, then hides again. The visibility toggle gesture works too.")
+    end
+    return {
+        { type = "segmented", label = _("Show again on"),
+          items = {
+              { key = "page", label = _("Page turn") },
+              { key = "tap", label = _("Tap") },
+              { key = "gesture", label = _("Gesture only") },
+          },
+          active = mode,
+          on_pick = function(key)
+              if not AUTO_HIDE_REVEAL_MODES[key] then return end
+              self.auto_hide_reveal = key
+              self.settings:saveSetting("auto_hide_reveal", key)
+              refresh()
+          end },
+        { type = "hint", text = hint },
+    }
+end
+
+--- For the panel's Cancel, X and Back: a function putting the stored mode
+--- back as it is now. If none is stored it is removed again, not written,
+--- so backing out never pins today's default into the settings.
+function Bookends:autoHideRevealRevert()
+    local stored = self.settings:readSetting("auto_hide_reveal")
+    return function()
+        if stored == nil then
+            self.settings:delSetting("auto_hide_reveal")
+        else
+            self.settings:saveSetting("auto_hide_reveal", stored)
+        end
+        self.auto_hide_reveal = Bookends.resolveAutoHideReveal(self.settings)
+    end
+end
+
+--- "Show again on: Page turn". A page turn while auto-hidden (tap, swipe or
+--- key; PageUpdate in paged view, PosUpdate in scroll view) shows the overlay
+--- and restarts the countdown. It asks for no repaint of its own: the handlers
+--- have just set self.dirty, and the page turn's paint calls our paintTo,
+--- which now draws, so the overlay arrives in the page's own refresh (a
+--- setDirty here would be a second one). Both events also follow a re-render
+--- or a jump made from a menu; showing then is the same as an overlay that
+--- was never hidden, and startAutoHideTimer keeps the countdown waiting until
+--- the reader is uncovered.
+function Bookends:_revealOnPageTurn()
+    if not self._auto_hidden or not self.enabled or self._format_hidden then return end
+    if self:_autoHideReveal() ~= "page" then return end
+    self._auto_hidden = false
+    self:startAutoHideTimer()
+end
+
 --- Clear the transient hidden state and bring the overlay back. Used by the
---- toggle gesture, "set visibility: on", and a non-page-turn tap.
+--- toggle gesture, "set visibility: on", and a tap in "tap" mode.
 function Bookends:revealOverlay()
     local was_hidden = self._auto_hidden
     self._auto_hidden = false
@@ -2838,20 +2933,21 @@ function Bookends:revealOverlay()
 end
 
 --- Any input frame restarts the idle clock, but does not reveal a hidden
---- overlay by itself. Taps have their own observer below.
+--- overlay by itself. Taps have their own observer below, page turns
+--- _revealOnPageTurn above.
 function Bookends:onInputEvent()
     if not self.enabled or self._format_hidden or self._auto_hidden then return end
     self:startAutoHideTimer()
 end
 
---- A tap while auto-hidden: bring the overlay back and take the tap
---- (true), so it doesn't also turn the page. Otherwise false: the tap goes on
---- to the page-turn, menu and link zones as usual.
+--- A tap while auto-hidden, in "tap" mode: bring the overlay back and take
+--- the tap (true), so it doesn't also turn the page. Otherwise false: the tap
+--- goes on to the page-turn, menu and link zones as usual.
 function Bookends:_onAutoHideTap()
     if not self.enabled or self._format_hidden or not self._auto_hidden then return false end
-    -- "Tap shows it again" off: the tap is a normal tap (it turns the page),
-    -- and only the visibility toggle brings the overlay back.
-    if self.auto_hide_tap_reveal == false then return false end
+    -- "page" and "gesture": the tap is a normal tap. In "page" the page turn
+    -- it causes brings the overlay back; in "gesture" only the toggle does.
+    if self:_autoHideReveal() ~= "tap" then return false end
     self:revealOverlay()
     return true
 end
@@ -2886,8 +2982,8 @@ end
 --- @param medium_step number|nil  Kept for callers; the slider has a fine and
 ---   a big step, and a tap on the track covers the rest.
 --- @param opts table|nil  opts.blocks(refresh) -> more page blocks under the
----   value (a related setting on the same panel: auto-hide's "Tap shows it
----   again"); refresh() redraws the panel. opts.on_revert(): Cancel, the X
+---   value (a related setting on the same panel: auto-hide's "Show again
+---   on"); refresh() redraws the panel. opts.on_revert(): Cancel, the X
 ---   and Back undo those too. opts.label: the stepper's label, when the
 ---   title names the whole panel rather than the number. opts.format(v):
 ---   the value as shown (0 as "Never"). opts.no_default_tick: no "Default"
