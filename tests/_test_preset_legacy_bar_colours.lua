@@ -70,5 +70,24 @@ test("a wrongly typed old key is still rejected", function()
     assert(err and err:find("bar_colors", 1, true), "error should name the field")
 end)
 
+test("a bar whose colors is not a table is refused, not raised on", function()
+    local ok, data, err = pcall(PresetManager.validatePreset, {
+        bar_colors = { tick = 76 },
+        progress_bars = { { enabled = true, colors = "red" } },
+    })
+    assert(ok, "validatePreset must not raise")
+    eq(data, nil)
+    assert(err and err:find("colors", 1, true), "error should name the field")
+end)
+
+test("junk in the bar list is skipped", function()
+    local data = PresetManager.validatePreset({
+        bar_colors = { tick = 76 },
+        progress_bars = { "nope", { enabled = true } },
+    })
+    assert(data, "preset should validate")
+    eq(data.progress_bars[2].colors.tick, 76)
+end)
+
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))
 os.exit(fail == 0 and 0 or 1)
