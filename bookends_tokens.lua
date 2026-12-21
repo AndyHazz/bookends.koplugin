@@ -2459,6 +2459,10 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         r = r:gsub("%%chap_time_left_(%d)_eta(%b{})", function(_depth, brace)
             return formatEtaEpoch(os.time() + 30 * 60, brace:sub(2, -2))
         end)
+        -- Bare (no brace): same placeholder as the bare flat token.
+        r = r:gsub("%%chap_time_left_(%d)_eta%f[^%w_]", function(_depth)
+            return preview.chap_time_left_eta
+        end)
         for _, base in ipairs({
             "chap_pages_left", "chap_pct_left", "chap_pages", "chap_pct",
             "chap_read", "chap_time_left",
@@ -3857,17 +3861,24 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     -- pass doesn't consume "%chap_time_left_1" out of "%chap_time_left_1_eta{…}".
     -- Both render empty (auto-hide) when statistics are unavailable or no depth
     -- range applies — depth time is inherently a with-TOC feature.
-    result = result:gsub("%%chap_time_left_(%d)_eta(%b{})", function(depth_str, brace)
+    -- The {strftime} brace is optional: bare, it uses KOReader's clock format
+    -- like the bare %chap_time_left_eta. The braced pass runs first; the bare
+    -- one stops at a word boundary so it cannot take a longer name's prefix.
+    local function depthEta(depth_str, brace)
         has_token = true
         local p = depthChap(depth_str)
         local avg = ui.statistics and ui.statistics.avg_time
         if p and avg and avg > 0 then
             local epoch = os.time() + math.floor(p.screen_pages_left * avg + 0.5)
-            local val = formatEtaEpoch(epoch, brace:sub(2, -2))
+            local val = formatEtaEpoch(epoch, brace and brace:sub(2, -2) or nil)
             if val ~= "" then all_empty = false end
             return val
         end
         return ""
+    end
+    result = result:gsub("%%chap_time_left_(%d)_eta(%b{})", depthEta)
+    result = result:gsub("%%chap_time_left_(%d)_eta%f[^%w_]", function(depth_str)
+        return depthEta(depth_str, nil)
     end)
     result = result:gsub("%%chap_time_left_(%d)", function(depth_str)
         local p = depthChap(depth_str)
