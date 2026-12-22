@@ -1088,6 +1088,23 @@ end
 -- KOReader drops the TOC.
 local _strip_cache = setmetatable({}, { __mode = "k" })
 
+-- Entries per TOC depth, cached the same way: this needs the whole TOC, while
+-- the walk below stops at the current page.
+local _depth_count_cache = setmetatable({}, { __mode = "k" })
+
+local function countEntriesByDepth(full_toc)
+    local counts = _depth_count_cache[full_toc]
+    if not counts then
+        counts = {}
+        for _i, entry in ipairs(full_toc) do
+            local d = entry.depth
+            if d then counts[d] = (counts[d] or 0) + 1 end
+        end
+        _depth_count_cache[full_toc] = counts
+    end
+    return counts
+end
+
 --- Walk the TOC once and return a table of chapter-title data derived from it.
 -- Chapter titles are returned as-is from the TOC. The helper additionally
 -- exposes split parts (chapter_title_num / chapter_title_name) when the
@@ -1100,6 +1117,10 @@ local _strip_cache = setmetatable({}, { __mode = "k" })
 --   chapter_titles_by_depth — { [1]="Part II", [2]="Ch 3", ... } (raw)
 --   chapter_num         — 1-indexed flat position of the current entry
 --   chapter_count       — total TOC entries across all depths
+--   chapter_nums_by_depth   — { [d] = position of the depth-d entry covering the
+--                         page among ALL depth-d entries in the book }; nil where
+--                         no depth-d entry is open (e.g. a part's title page)
+--   chapter_counts_by_depth — { [d] = depth-d entries in the book }
 --   chapter_title_num   — leading number parsed from chapter_title when the
 --                         deepest depth has a strip-safe 1..N sequence; "" otherwise
 --   chapter_title_name  — chapter_title with the parsed leading number removed
@@ -1111,6 +1132,8 @@ function Tokens.getChapterTitlesByDepth(ui, pageno)
         chapter_titles_by_depth = {},
         chapter_num = 0,
         chapter_count = 0,
+        chapter_nums_by_depth = {},
+        chapter_counts_by_depth = {},
         chapter_title_num = "",
         chapter_title_name = "",
     }
@@ -1127,6 +1150,8 @@ function Tokens.getChapterTitlesByDepth(ui, pageno)
     end
 
     out.chapter_count = #full_toc
+    out.chapter_counts_by_depth = countEntriesByDepth(full_toc)
+    local seen_by_depth = {}
     local idx = 0
     local max_depth_seen = 0
     for i, entry in ipairs(full_toc) do
@@ -1138,7 +1163,10 @@ function Tokens.getChapterTitlesByDepth(ui, pageno)
                 -- at depth >= d, so clear them before pushing this one.
                 for dd = d, max_depth_seen do
                     out.chapter_titles_by_depth[dd] = nil
+                    out.chapter_nums_by_depth[dd] = nil
                 end
+                seen_by_depth[d] = (seen_by_depth[d] or 0) + 1
+                out.chapter_nums_by_depth[d] = seen_by_depth[d]
                 out.chapter_titles_by_depth[d] = entry.title or ""
                 if d > max_depth_seen then max_depth_seen = d end
             end
@@ -1878,6 +1906,10 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         local titles = Tokens.getChapterTitlesByDepth(ui, pageno)
         state.chap_num   = titles.chapter_num
         state.chap_count = titles.chapter_count
+        for d = 1, 3 do
+            state["chap_num_" .. d]   = titles.chapter_nums_by_depth[d] or 0
+            state["chap_count_" .. d] = titles.chapter_counts_by_depth[d] or 0
+        end
 
         -- Odd/even page
         state.page = (pageno % 2 == 1) and "odd" or "even"
@@ -2459,7 +2491,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         end)
         for _, base in ipairs({
             "chap_pages_left", "chap_pct_left", "chap_pages", "chap_pct",
-            "chap_read", "chap_time_left",
+            "chap_read", "chap_time_left", "chap_num", "chap_count",
         }) do
             local label = preview[base]
             r = r:gsub("%%" .. base .. "_(%d)(%b{})", function(_depth, brace)
@@ -2620,6 +2652,8 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     local chapter_title_num = ""   -- leading number parsed from title when strip-safe
     local chapter_title_name = ""  -- title with leading number removed when strip-safe; raw title otherwise
     local chapter_titles_by_depth = {}  -- { [1] = "Part II", [2] = "Chapter 1", ... }
+    local chapter_nums_by_depth = {}
+    local chapter_counts_by_depth = {}
     -- Depth-variant chapter tokens (%chap_read_1, %chap_pct_2, …; issue #85).
     -- Detected here so the flat block below still runs — the depth tokens fall
     -- back to the flat values when no TOC range is available (chapterless book).
@@ -2628,6 +2662,8 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         or format_str:find("%%chap_pages_left_%d")
         or format_str:find("%%chap_pct_%d")
         or format_str:find("%%chap_pct_left_%d")
+        or format_str:find("%%chap_num_%d")
+        or format_str:find("%%chap_count_%d")
     if (needs("chap_pct", "chap_pct_left", "chap_read", "chap_pages", "chap_pages_left",
              "chap_read_lastdigit", "chap_pages_lastdigit", "chap_pages_left_lastdigit",
              "chap_title", "chap_title_1", "chap_title_2", "chap_title_3", "chap_num", "chap_count",
@@ -2691,6 +2727,8 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         local titles = Tokens.getChapterTitlesByDepth(ui, pageno)
         if titles.chapter_title ~= "" then chapter_title = titles.chapter_title end
         chapter_titles_by_depth = titles.chapter_titles_by_depth
+        chapter_nums_by_depth   = titles.chapter_nums_by_depth
+        chapter_counts_by_depth = titles.chapter_counts_by_depth
         if titles.chapter_num > 0  then chapter_num   = titles.chapter_num   end
         if titles.chapter_count > 0 then chapter_count = titles.chapter_count end
         chapter_title_num  = titles.chapter_title_num or ""
@@ -3816,6 +3854,18 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         end
         return val
     end
+    -- Position and total at one TOC depth. No fallback to the flat values: those
+    -- count every heading of every level, so they would be a different number.
+    -- Blank when the level isn't open (or the book doesn't have it), like
+    -- %chap_title_N.
+    result = result:gsub("%%chap_num_(%d)", function(depth_str)
+        return emitDepth("chap_num", depth_str,
+            tostring(chapter_nums_by_depth[tonumber(depth_str)] or ""))
+    end)
+    result = result:gsub("%%chap_count_(%d)", function(depth_str)
+        return emitDepth("chap_count", depth_str,
+            tostring(chapter_counts_by_depth[tonumber(depth_str)] or ""))
+    end)
     -- "_left" variants run first so their trailing digit isn't misparsed
     -- (the digit anchor already prevents cross-matching, but keep it explicit).
     result = result:gsub("%%chap_pages_left_(%d)", function(depth_str)

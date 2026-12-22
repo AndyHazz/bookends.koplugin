@@ -112,6 +112,8 @@ Tokens are placeholders that expand to live values. Type `%` followed by a name,
 | `%chap_title_name` | The chapter title with its leading number stripped | *The Valley* |
 | `%chap_num` | Current chapter number | *3* |
 | `%chap_count` | Total chapter count | *24* |
+| `%chap_num_1`…`%chap_num_9` | Chapter number counting only the entries at TOC depth N, through the whole book. Blank where no entry at that depth is open, such as on a part's title page (menu shows 1–2) | `%chap_num_1` → *2*, `%chap_num_2` → *14* |
+| `%chap_count_1`…`%chap_count_9` | Number of TOC entries at depth N in the book | `%chap_count_2` → *32* |
 | `%filename` | File name (no path/extension) | *The_Great_Gatsby* |
 | `%file_num` | This file's position among the documents in its folder | *5* |
 | `%file_count` | Documents in this file's folder | *10* |
@@ -287,6 +289,8 @@ Comparison operators: `=` (equals), `!=` (not equals), `<` (less than), `>` (gre
 | `chap_pct_left` | 0–100 | Chapter percentage remaining (matches `%chap_pct_left`) |
 | `chap_num` | 1–N | Current chapter number (matches `%chap_num`) |
 | `chap_count` | count | Total chapter count, 0 for chapterless books (matches `%chap_count`) |
+| `chap_num_1`…`chap_num_3` | 1–N | Chapter number at that TOC depth, 0 when none is open (matches `%chap_num_1`) |
+| `chap_count_1`…`chap_count_3` | count | TOC entries at that depth in the book (matches `%chap_count_1`) |
 | `chap_read` | count | Pages read in current chapter (matches `%chap_read`) |
 | `chap_pages` | count | Total pages in current chapter (matches `%chap_pages`) |
 | `chap_pages_left` | count | Pages left in current chapter (matches `%chap_pages_left`) |
