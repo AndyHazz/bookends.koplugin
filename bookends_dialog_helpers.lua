@@ -5,6 +5,26 @@ local _ = require("bookends_i18n").gettext
 
 local DialogHelpers = {}
 
+--- watchMenu(container) -> stillOurs(), called before hiding a KOReader menu
+--- that is to be shown again. KOReader's ReaderMenu (and FileManagerMenu)
+--- closes only the menu in its menu_container. KOReader's own gestures work
+--- around bookends' popups, so the reader can swipe down for a menu while ours
+--- is hidden: that one takes over menu_container, and closing it clears it.
+--- Showing ours after that leaves a menu on screen that nothing can close.
+--- stillOurs() is false then: the reader has moved on, leave ours hidden.
+function DialogHelpers.watchMenu(container)
+    local owner
+    for _i, name in ipairs{ "apps/reader/readerui", "apps/filemanager/filemanager" } do
+        local module = package.loaded[name]
+        local instance = type(module) == "table" and module.instance
+        local menu = instance and instance.menu
+        if menu and menu.menu_container == container then owner = menu break end
+    end
+    return function()
+        return owner == nil or owner.menu_container == container
+    end
+end
+
 --- Hide the parent touch menu while a transient dialog is open so the
 --- user can see live visual changes, returning a function that re-shows it.
 ---
@@ -27,6 +47,7 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
     -- The UIManager stack holds show_parent (a CenterContainer), not the TouchMenu itself.
     local container = touchmenu_instance.show_parent or touchmenu_instance
     if type(container.paintTo) ~= "function" then return refresh end
+    local stillOurs = DialogHelpers.watchMenu(container)
     -- Step the menu aside without a flash. TouchMenu:onCloseWidget asks for
     -- a whole-screen flashui (against ghosting, as the menu closes for good),
     -- and with this close's own refresh that was a whole-screen flash every
@@ -58,6 +79,7 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
         UIManager:close(container, "ui")
     end
     return function()
+        if not stillOurs() then return end
         UIManager:show(container)
         refresh()
     end
