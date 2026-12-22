@@ -3274,7 +3274,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                 bold = true,
                 forced_height = row_height,
                 forced_baseline = math.floor(row_height * 0.65),
-                fgcolor = Blitbuffer.COLOR_DARK_GRAY,
+                fgcolor = require("kit/popup_kit").DIM,
             }
         end
 

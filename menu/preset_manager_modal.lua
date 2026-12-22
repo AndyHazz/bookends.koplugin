@@ -1233,7 +1233,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         forced_height = title_h,
         forced_baseline = title_bl,
         max_width = text_w,
-        fgcolor = opts.is_virtual and Blitbuffer.COLOR_DARK_GRAY or ink,
+        fgcolor = opts.is_virtual and Kit.DIM or ink,
     }
     local title_line = HorizontalGroup:new{ title_widget }
     if not opts.is_virtual and opts.author and opts.author ~= "" then

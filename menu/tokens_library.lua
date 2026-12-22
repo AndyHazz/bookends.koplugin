@@ -219,9 +219,9 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
         text = line2_text,
         face = Font:getFace("cfont", 13),
         -- COLOR_DARK_GRAY (0x88) read as too faded — bumping to GRAY_5
-        -- (0x55, Kit.DIM_ON_GREY) for clearer contrast against white while
+        -- (0x55, Kit.DIM) for clearer contrast against white while
         -- staying visibly subordinate to the bold-black description above.
-        fgcolor = require("kit/popup_kit").DIM_ON_GREY,
+        fgcolor = require("kit/popup_kit").DIM,
         max_width = content_w,
     }
 

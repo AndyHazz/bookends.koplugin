@@ -653,7 +653,7 @@ function Ctx:option(b, w, min_h)
     if b.desc then
         vg[#vg + 1] = VerticalSpan:new{ width = Space.px(2) }
         vg[#vg + 1] = require("ui/widget/textboxwidget"):new{ text = b.desc, width = text_w,
-            face = self.small, fgcolor = b.on and Blitbuffer.COLOR_GRAY_E or Kit.DIM_ON_GREY,
+            face = self.small, fgcolor = b.on and Blitbuffer.COLOR_GRAY_E or Kit.DIM,
             bgcolor = b.on and Blitbuffer.COLOR_BLACK or Kit.STRIP_BG }
     end
     local h = math.max(vg:getSize().h, links:getSize().h) + 2 * Space.px(b.desc and 12 or 6)
@@ -722,7 +722,7 @@ function R.slot(ctx, b)
         right[#right + 1] = cross
     end
     local inner = ctx.w - 2 * pad
-    local badge = ctx:text(b.badge or "", { bold = true, fgcolor = Blitbuffer.COLOR_DARK_GRAY })
+    local badge = ctx:text(b.badge or "", { bold = true, fgcolor = Kit.DIM })
     local bw = Space.px(36)
     local label = ctx:text(b.text, { bold = true,
         max_width = math.max(Space.px(40), inner - bw - right:getSize().w - ctx.gap) })
