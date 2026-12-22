@@ -1880,10 +1880,11 @@ end
 --- @param active_line_indices table|nil  per-key array of line indices that
 ---   actually paint (from Phase 1). When supplied, only those lines contribute
 ---   to height_px so the fill matches the rendered band — empty conditional
----   lines and parity-filtered lines drop out. Falls back to walking all
----   #lines when omitted, which preserves the original "fill is invariant
----   under enabled-toggle" property for disabled positions (Phase 1 skips
----   them, so they have no entry in active_line_indices).
+---   lines and parity-filtered lines drop out, and a position with no entry
+---   painted nothing at all, so it counts for nothing. Disabled positions are
+---   the exception: Phase 1 skips them, so they never have an entry, and they
+---   are measured by all their #lines to keep the fill the same height when a
+---   position is switched off. Omitted, every position is measured that way.
 function Bookends:_assembleFillPositionsData(active_line_indices)
     local Screen_local = Device.screen
     local font_scale = self.defaults.font_scale or 100
@@ -1903,7 +1904,10 @@ function Bookends:_assembleFillPositionsData(active_line_indices)
         end
         local total_height = 0
         local first_line_h, last_line_h = 0, 0
-        local indices = active_line_indices and active_line_indices[pos.key]
+        local indices
+        if active_line_indices and not p.disabled then
+            indices = active_line_indices[pos.key] or {}
+        end
         if indices then
             for n, i in ipairs(indices) do
                 local h = line_h_at(i)
@@ -1931,6 +1935,27 @@ function Bookends:_assembleFillPositionsData(active_line_indices)
         }
     end
     return data
+end
+
+--- The edges of the text band, for this paint.
+--- @return fill  extents of the lines that painted: what the background fill
+---   covers. A row with nothing showing has no fill.
+--- @return band  the same, for bars placed relative to the line text
+---   (OverlayWidget.bandBarY), except that a row with nothing showing keeps the
+---   edge its lines would have. Without that, a bar beside a line shown only on
+---   odd pages would jump to a different place on every even one.
+function Bookends:_computeBandExtents(active_line_indices, screen_h)
+    local fill = OverlayWidget.computeEndFillExtents(
+        self:_assembleFillPositionsData(active_line_indices), screen_h)
+    if fill.top_any_enabled and fill.bottom_any_enabled then return fill, fill end
+    local all = OverlayWidget.computeEndFillExtents(
+        self:_assembleFillPositionsData(), screen_h)
+    local top = fill.top_any_enabled and fill or all
+    local bottom = fill.bottom_any_enabled and fill or all
+    return fill, {
+        top_y = top.top_y, top_any_enabled = top.top_any_enabled,
+        bottom_y = bottom.bottom_y, bottom_any_enabled = bottom.bottom_any_enabled,
+    }
 end
 
 --- How much room bookshelf's in-reader status line needs at the top, or 0.
@@ -2109,9 +2134,8 @@ function Bookends:_paintToInner(bb, x, y)
     -- (OverlayWidget.bandBarY). Computed every paint, not only when a fill or a
     -- relative bar needs it: it is arithmetic over six positions, and the bar
     -- menu reads the last value to convert a bar's position without it jumping.
-    local band_extents = OverlayWidget.computeEndFillExtents(
-        self:_assembleFillPositionsData(active_line_indices), screen_h)
-    self._band_extents = band_extents
+    local fill_extents
+    fill_extents, self._band_extents = self:_computeBandExtents(active_line_indices, screen_h)
 
     -- Each section has its own colour (#102). Colour.backgroundFor resolves
     -- one: its own key, else the original shared background_color, so an older
@@ -2124,7 +2148,7 @@ function Bookends:_paintToInner(bb, x, y)
         local top_color = top_bg and Colour.parseColorValue(top_bg, is_colour)
         local bottom_color = bottom_bg and Colour.parseColorValue(bottom_bg, is_colour)
         if top_color or bottom_color then
-            local extents = band_extents
+            local extents = fill_extents
             if top_color and extents.top_any_enabled and extents.top_y > 0 then
                 -- Start BELOW bookshelf's strip and extend by however far
                 -- the top row moved down for it. Two reasons, both real:
