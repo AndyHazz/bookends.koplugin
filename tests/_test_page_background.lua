@@ -135,7 +135,7 @@ test("brightness and contrast curves", function()
 end)
 
 test("more contrast shows on an image that is nearly all one grey", function()
-    -- The numbers of the supplied Paper grain.
+    -- The numbers of a faint paper grain image.
     local paper = greys(242, 232, 251, 33)
     local lut = PB.levelsLUT(paper, 0, 100)
     assert(lut[251] >= 250, "the light end stays white, got " .. lut[251])
