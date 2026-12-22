@@ -616,32 +616,26 @@ function LineEditor.attach(Bookends)
         -- all four directions (mdi range U+E83F-E842), and ButtonTable does
         -- forward `font_face` to text_font_face — so no patches, no shared-
         -- icons-folder workaround, no stylistic split inside the dialog.
-        -- font_size matches the SVG-icon canvas of the previous chevron icons
-        -- so they read as buttons rather than tiny glyphs against the
-        -- adjacent "Position" text label.
-        local NUDGE_GLYPH_SIZE = 28
+        -- They are drawn over by DialogHelpers.drawChevrons, so they keep the
+        -- default font size: a larger one made this row taller than the rest.
         local nudge_up = {
             text = "\xEE\xA1\x82",  -- U+E842 mdi-chevron-up
             font_face = "symbols",
-            font_size = NUDGE_GLYPH_SIZE,
             callback = function() end,
         }
         local nudge_down = {
             text = "\xEE\xA0\xBF",  -- U+E83F mdi-chevron-down
             font_face = "symbols",
-            font_size = NUDGE_GLYPH_SIZE,
             callback = function() end,
         }
         local nudge_left = {
             text = "\xEE\xA1\x80",  -- U+E840 mdi-chevron-left
             font_face = "symbols",
-            font_size = NUDGE_GLYPH_SIZE,
             callback = function() end,
         }
         local nudge_right = {
             text = "\xEE\xA1\x81",  -- U+E841 mdi-chevron-right
             font_face = "symbols",
-            font_size = NUDGE_GLYPH_SIZE,
             callback = function() end,
         }
         local nudge_label = {
@@ -807,6 +801,12 @@ function LineEditor.attach(Bookends)
             end,
             buttons = buildDialogButtons(),
         }
+        -- init runs again on every reinit and keyboard toggle, with new buttons.
+        DialogHelpers.drawChevrons(format_dialog.button_table)
+        function format_dialog:init(...)
+            InputDialog.init(self, ...)
+            DialogHelpers.drawChevrons(self.button_table)
+        end
         -- Allow tap-outside to hide keyboard, but never close dialog
         function format_dialog:onTap(arg, ges)
             if self:isKeyboardVisible() then

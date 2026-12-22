@@ -204,4 +204,42 @@ function DialogHelpers.showNudgeGrid(opts)
     return dialog
 end
 
+--- Draw a ButtonTable's lone chevrons the way the kit draws them in its own
+--- buttons (kit/chip_button.lua), in place of the symbols font's. The label
+--- keeps its size, so the font size alone decides the row's height.
+---
+--- It paints through the label the Button already has, reading its fgcolor:
+--- Button flashes a tap by inverting that colour and its background.
+function DialogHelpers.drawChevrons(button_table)
+    local ChipButton = require("kit/chip_button")
+    local Color = require("kit/color")
+    local Blitbuffer = require("ffi/blitbuffer")
+    for _i, row in ipairs(button_table.buttons_layout) do
+        for _j, button in ipairs(row) do
+            local chevron = button.text and ChipButton.CHEVRONS[button.text]
+            local label = button.label_widget
+            if chevron and label then
+                -- The kit's proportions: ChipButton's loneMark.
+                local sign = math.floor(button:getSize().h * ChipButton.SIGN_SHARE)
+                local stroke = math.max(2, math.floor(sign / 6.5 + 0.5)) * ChipButton.CHEVRON_STROKE
+                local len = math.floor(sign * ChipButton.CHEVRON_SHARE + 0.5)
+                local pixels = ChipButton.chevronPixels(chevron[1], chevron[2], len, stroke)
+                function label:paintTo(bb, x, y)
+                    local size = self:getSize()
+                    self.dimen = size:copy()
+                    self.dimen.x, self.dimen.y = x, y
+                    local ink = self.fgcolor and self.fgcolor:getColor8().a or 0
+                    local paper = 255 - ink
+                    local cx = x + math.floor(size.w / 2)
+                    local cy = y + math.floor(size.h / 2)
+                    for _k, p in ipairs(pixels) do
+                        Color.paintRect(bb, cx + p[1], cy + p[2], 1, 1,
+                            Blitbuffer.Color8(math.floor(paper + (ink - paper) * p[3] + 0.5)))
+                    end
+                end
+            end
+        end
+    end
+end
+
 return DialogHelpers
