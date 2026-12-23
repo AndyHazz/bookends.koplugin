@@ -1050,7 +1050,7 @@ function Bookends:loadPreset(preset)
     -- Made on a screen of another size: lay its pixel values out at this one's
     -- scale. Returns a copy when it rescales, so the caller's table is untouched.
     self._px_layout = PresetScale.layoutOf(Device.screen)
-    preset = PresetScale.adapt(preset, self._px_layout.px_scale)
+    preset = PresetScale.adapt(preset, self._px_layout.px_scale, self._px_layout.px_screen)
     -- Ignore preset.enabled — it's a global on/off, not a style (kept in
     -- older files but no longer applied on load).
     if preset.defaults then

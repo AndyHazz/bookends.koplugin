@@ -10,6 +10,9 @@
 -- A preset records `px_scale`, the scaleBySize factor of the screen it was saved
 -- on. Loading it on a screen with a different factor multiplies every pixel
 -- value by mine / theirs, which lays it out as the author saw it, zoomed to fit.
+-- The exception is where a full-width bar starts and ends: that is a share of the
+-- screen's width, so it follows the widths (px_screen) rather than the text. The
+-- two only differ when a DPI has been set on either side.
 -- A preset without px_scale (everything saved before this existed) is left
 -- alone: it was most likely made on the device that is loading it.
 --
@@ -41,9 +44,9 @@ function M.currentScale(screen)
 end
 
 --- The screen a preset's pixel values are laid out for: its scale, and its size
---- and any DPI the user has set. Only the scale is used on loading. The rest is
---- kept because it can't be recovered later: the scale follows the text, so when
---- a DPI is set it no longer says how much of the width a bar covered.
+--- and any DPI the user has set. The width is kept as well as the scale because
+--- the scale follows the text: when a DPI is set it no longer says how much of
+--- the width a bar covered. The height and DPI are only recorded, not used.
 --- Short side first, so a preset saved in landscape reads the same.
 function M.layoutOf(screen)
     local w, h = screen:getWidth(), screen:getHeight()
@@ -131,7 +134,9 @@ end
 
 --- A copy of `preset` with every pixel value multiplied by `f`. px_scale is left
 --- as it was; the caller decides what the copy now claims to be.
-function M.rescale(preset, f)
+--- `fx`, when given, is used instead for the ends of horizontal full-width bars.
+function M.rescale(preset, f, fx)
+    fx = fx or f
     local p = deepCopy(preset)
     scaleFields(p.defaults, { "margin_top", "margin_bottom", "margin_left",
         "margin_right", "overlap_gap", "v_offset", "h_offset" }, f)
@@ -158,8 +163,10 @@ function M.rescale(preset, f)
     if type(p.progress_bars) == "table" then
         for _i, bar in pairs(p.progress_bars) do
             if type(bar) == "table" then
-                scaleFields(bar, { "height", "margin_v", "margin_left", "margin_right",
-                    "unread_height", "band_offset" }, f)
+                scaleFields(bar, { "height", "margin_v", "unread_height", "band_offset" }, f)
+                -- On a side bar these are the gaps above and below it.
+                local vertical = bar.v_anchor == "left" or bar.v_anchor == "right"
+                scaleFields(bar, { "margin_left", "margin_right" }, vertical and f or fx)
                 scaleMarkers(bar.markers, f)
                 scaleColours(bar.colors, f)
             end
@@ -170,14 +177,25 @@ end
 
 --- The preset as it should be loaded on a screen whose factor is `mine`: a
 --- rescaled copy stamped with `mine` when it was made at a different scale,
---- otherwise the preset itself (unchanged, not copied).
-function M.adapt(preset, mine)
+--- otherwise the preset itself (unchanged, not copied). `my_screen` is this
+--- screen's px_screen; without it, or without the preset's own, bar ends scale
+--- with everything else.
+function M.adapt(preset, mine, my_screen)
     if type(preset) ~= "table" or not valid(preset.px_scale) or not valid(mine) then
         return preset
     end
     local f = mine / preset.px_scale
-    if math.abs(f - 1) < TOLERANCE then return preset end
-    local p = M.rescale(preset, f)
+    local theirs = type(preset.px_screen) == "table" and preset.px_screen.w
+    local fx = f
+    if my_screen and type(theirs) == "number" and theirs > 0 then
+        local ratio = my_screen.w / theirs
+        -- Same sanity check as the scale: a wild ratio is a bad file.
+        if ratio >= MIN_SCALE / MAX_SCALE and ratio <= MAX_SCALE / MIN_SCALE then fx = ratio end
+    end
+    if math.abs(f - 1) < TOLERANCE then f = 1 end
+    if math.abs(fx - 1) < TOLERANCE then fx = 1 end
+    if f == 1 and fx == 1 then return preset end
+    local p = M.rescale(preset, f, fx)
     p.px_scale = mine
     p.px_screen = nil   -- the other screen's; saving writes this one's
     return p

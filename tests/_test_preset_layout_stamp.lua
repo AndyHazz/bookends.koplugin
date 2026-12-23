@@ -83,4 +83,24 @@ test("a rescaled preset doesn't carry the other screen's size", function()
     local p = made(40); p.px_screen = { w = 758, h = 1024 }
     eq(PS.adapt(p, 1.655).px_screen, nil); eq(p.px_screen.w, 758, "original untouched")
 end)
+local function bars(theirs_w, scale)
+    return { px_scale = scale, px_screen = theirs_w and { w = theirs_w, h = 1648 }, progress_bars = {
+        { v_anchor = "bottom", height = 20, margin_v = 10, margin_left = 618, margin_right = 40 },
+        { v_anchor = "left", height = 20, margin_v = 10, margin_left = 100, margin_right = 100 } } }
+end
+local mine = { w = 1236, h = 1648 }
+test("a DPI on one side only: a bar still ends where it did, its height follows the text", function()
+    local b = PS.adapt(bars(1236, 2.06), 1.655, mine).progress_bars
+    eq(b[1].margin_left, 618); eq(b[1].margin_right, 40); eq(b[1].height, 16); eq(b[1].margin_v, 8)
+    eq(b[2].margin_left, 80, "side bar's ends follow the text")
+end)
+test("same text scale, different width: the bar ends still move", function()
+    local b = PS.adapt(bars(824, 1.655), 1.655, mine).progress_bars
+    eq(b[1].margin_left, 927); eq(b[1].height, 20)
+end)
+test("no usable width recorded: bar ends scale with the rest", function()
+    for _i, w in ipairs({ false, 0, 1 }) do
+        eq(PS.adapt(bars(w or nil, 2.06), 1.03, mine).progress_bars[1].margin_left, 309)
+    end
+end)
 print(pass .. " passed, " .. fail .. " failed"); os.exit(fail == 0 and 0 or 1)
