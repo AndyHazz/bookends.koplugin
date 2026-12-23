@@ -25,7 +25,12 @@ package.loaded["device"] = {
     hasNaturalLight = function() return false end,
     home_dir = "/",
 }
-package.loaded["datetime"] = { secondsToClockDuration = function() return "" end }
+-- secondsToHour echoes its epoch (and the clock setting) so the ETA tests
+-- can see which moment reached KOReader's default clock formatter.
+package.loaded["datetime"] = {
+    secondsToClockDuration = function() return "" end,
+    secondsToHour = function(epoch, twelve) return (twelve and "12h@" or "24h@") .. epoch end,
+}
 package.loaded["bookends_overlay_widget"] = { BAR_PLACEHOLDER = "\x00BAR\x00" }
 package.loaded["bookends_i18n"] = { gettext = function(str) return str end }
 _G.G_reader_settings = setmetatable({}, {
@@ -246,6 +251,66 @@ test("depth time-left counts screen pages, not stable ones (#134)", function()
     eq(expand("%chap_time_left", 50, true), "t49")
     eq(expand("%chap_time_left_2", 50, true), "t49")
     eq(expand("%chap_time_left_1", 50, true), "t49")
+end)
+
+-- ============================================================================
+-- %chap_time_left_N_eta without a {spec}
+-- ============================================================================
+-- The depth pattern required a brace, so the bare form fell through to the
+-- %chap_time_left_N pass and rendered the duration followed by "_eta".
+
+-- Freeze the clock so two expands cannot straddle a second.
+local function frozen(fn)
+    local real_time = os.time
+    local NOW = real_time()
+    os.time = function(t) if t then return real_time(t) end return NOW end -- luacheck: ignore
+    local ok, err = pcall(fn, NOW)
+    os.time = real_time -- luacheck: ignore
+    assert(ok, err)
+end
+
+test("bare %chap_time_left_N_eta uses the default clock format", function()
+    frozen(function(NOW)
+        -- Screen 50 in Ch 1: 49 screen pages left x 30 s.
+        eq(expand("%chap_time_left_2_eta", 50, true), "24h@" .. (NOW + 49 * 30))
+        -- Depth 1 at screen 150 is Part 2 (screens 100-500): 350 pages left.
+        eq(expand("%chap_time_left_1_eta", 150, true), "24h@" .. (NOW + 350 * 30))
+    end)
+end)
+
+test("bare depth eta matches the bare flat eta at the deepest level", function()
+    frozen(function()
+        local flat = expand("%chap_time_left_eta", 50, true)
+        assert(flat:match("^24h@%d+$"), "flat eta: " .. flat)
+        eq(expand("%chap_time_left_2_eta", 50, true), flat)
+    end)
+end)
+
+test("bare depth eta leaves surrounding text alone", function()
+    frozen(function(NOW)
+        local e = "24h@" .. (NOW + 49 * 30)
+        eq(expand("done by %chap_time_left_2_eta.", 50, true), "done by " .. e .. ".")
+        eq(expand("%chap_time_left_2_eta (%chap_time_left_2)", 50, true), e .. " (t49)")
+    end)
+end)
+
+test("braced depth eta still takes its strftime spec", function()
+    frozen(function(NOW)
+        eq(expand("%chap_time_left_2_eta{%Y}", 50, true), os.date("%Y", NOW + 49 * 30))
+    end)
+end)
+
+test("bare depth eta is empty, and hides the line, without statistics", function()
+    local ui = readerAt(50, true)
+    ui.statistics = nil
+    local r, is_empty = Tokens.expand("%chap_time_left_2_eta", ui, 50, 5, false, 2, nil)
+    eq(r, "")
+    eq(is_empty, true)
+end)
+
+test("bare depth eta previews as the eta placeholder", function()
+    local flat = Tokens.expandPreview("%chap_time_left_eta", { view = {} }, nil, nil, 2, nil)
+    eq(Tokens.expandPreview("%chap_time_left_1_eta", { view = {} }, nil, nil, 2, nil), flat)
 end)
 
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))
