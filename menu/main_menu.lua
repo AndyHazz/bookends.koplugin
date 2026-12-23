@@ -291,7 +291,7 @@ function Bookends:buildBookendsSettingsMenu()
                 local label = _("Auto-hide overlay after inactivity")
                 return label .. " (" .. formatAutoHideDelay(seconds) .. ")"
             end,
-            help_text = _("Hides the Bookends overlay after this many seconds without screen input. A tap brings it back (unless Tap shows it again is off), as does the visibility toggle gesture; swipes and page-turn buttons leave it hidden."),
+            help_text = _("Hides the Bookends overlay after this many seconds without screen input. Choose what shows it again: a page turn, a tap, or only the visibility toggle gesture."),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 -- Stop the timer while the dialog is open. Restarting it from
@@ -321,7 +321,7 @@ function Bookends:buildBookendsSettingsMenu()
                     -- choice, maintainer), 10 s outside it.
                     1, 10, touchmenu_instance,
                     -- 0 never hides: Default is called Never, and 0 reads
-                    -- Never ("Off" would clash with the switch's On | Off).
+                    -- Never.
                     nil, _("Never"), nil, nil,
                     {
                         label = _("Hide after"),
@@ -330,33 +330,14 @@ function Bookends:buildBookendsSettingsMenu()
                             return v .. " s"
                         end,
                         no_default_tick = true,
-                        -- How it comes back, on the same panel: a tap
-                        -- anywhere (taken, so it doesn't turn the page), or
-                        -- only the visibility toggle. Saved as it is picked;
-                        -- Cancel, the X and Back put it back.
+                        -- What shows it again, on the same panel: a page
+                        -- turn, a tap (taken, so it doesn't turn the page),
+                        -- or only the visibility toggle. Saved as it is
+                        -- picked; Cancel, the X and Back put it back.
                         blocks = function(refresh)
-                            return {
-                                { type = "segmented", label = _("Tap shows it again"),
-                                  items = { { key = "on", label = _("On") }, { key = "off", label = _("Off") } },
-                                  active = (self.auto_hide_tap_reveal ~= false) and "on" or "off",
-                                  on_pick = function(key)
-                                      local on = key == "on"
-                                      self.auto_hide_tap_reveal = on
-                                      self.settings:saveSetting("auto_hide_tap_reveal", on)
-                                      refresh()
-                                  end },
-                                { type = "hint", text = self.auto_hide_tap_reveal ~= false
-                                    and _("The first tap brings Bookends back; it doesn't turn the page. The visibility toggle gesture works too.")
-                                    or _("Taps turn the page as usual. Only the visibility toggle gesture brings Bookends back.") },
-                            }
+                            return self:autoHideRevealBlocks(refresh)
                         end,
-                        on_revert = (function()
-                            local was = self.auto_hide_tap_reveal ~= false
-                            return function()
-                                self.auto_hide_tap_reveal = was
-                                self.settings:saveSetting("auto_hide_tap_reveal", was)
-                            end
-                        end)(),
+                        on_revert = self:autoHideRevealRevert(),
                     }
                 )
             end,
