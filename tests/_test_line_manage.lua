@@ -10,6 +10,7 @@ package.loaded["ui/widget/confirmbox"] = { new = function(_self, o) return o end
 package.loaded["ui/widget/inputdialog"] = {}
 package.loaded["ui/uimanager"] = { show = function(_self, w) shown = w end }
 package.loaded["ui/font"] = {}
+package.loaded["ui/geometry"] = {}
 package.loaded["device"] = { screen = {} }
 package.loaded["util"] = {}
 package.loaded["ffi/util"] = { template = function(s) return s end }

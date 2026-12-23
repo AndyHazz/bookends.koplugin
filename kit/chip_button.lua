@@ -100,12 +100,11 @@ end
 
 -- A sign alone in its button: its length as a share of the button's height
 -- inside the border.
-ChipButton.SIGN_SHARE = 0.45
--- A chevron's, as a share of a sign's: at the same length its two strokes
--- look larger than a plus.
-ChipButton.CHEVRON_SHARE = 0.85
--- And its stroke, of theirs: slanted at the same thickness it looks heavier.
-ChipButton.CHEVRON_STROKE = 0.82
+ChipButton.SIGN_SHARE = 0.4
+-- A chevron's, as a share of a sign's, the stroke the same: a plus as much
+-- larger as it was at first (0.45 to 0.38) looked too big beside one on the
+-- PW5 (maintainer).
+ChipButton.CHEVRON_SHARE = 0.93
 
 -- The symbols font's chevrons (mdi-chevron-*), which are drawn when alone in
 -- a button: { direction, how many }.
@@ -258,7 +257,7 @@ function ChipButton.build(opts)
             if icon_widget.free then icon_widget:free() end
             icon_widget = chevronClass():new{ dir = chev[1], count = chev[2],
                 len = math.floor(len * ChipButton.CHEVRON_SHARE + 0.5),
-                stroke = stroke * ChipButton.CHEVRON_STROKE,
+                stroke = stroke,
                 w = box.w, h = box.h, color = opts.enabled == false and fg or nil }
         end
     elseif opts.icon then

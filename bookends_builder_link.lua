@@ -35,7 +35,6 @@ BuilderLink.MAX_STRING = 4000
 BuilderLink.MAX_NAME = 60
 
 -- Seams for tests and the desktop check.
-BuilderLink._builder_url = "http://192.168.50.76:8767/bookends-docs/presets/builder/"  -- a different builder address (e.g. a laptop copy)
 BuilderLink._ip = nil           -- fn() -> address
 BuilderLink._now = nil
 BuilderLink._execute = nil
