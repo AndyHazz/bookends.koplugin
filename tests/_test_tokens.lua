@@ -2140,6 +2140,66 @@ end)
 -- ============================================================================
 -- Preview mode: _N variants reuse their base token's placeholder label (#85).
 -- ============================================================================
+-- ---------------------------------------------------------------------------
+-- %chap_num_N / %chap_count_N: position and total among the TOC entries of one
+-- level, counted through the whole book.
+-- ---------------------------------------------------------------------------
+local function numbersUi(pageno)
+    return stubUi(pageno, 100, {
+        toc = {
+            { page = 1,  depth = 1, title = "Part I"  },
+            { page = 2,  depth = 2, title = "Ch 1"    },
+            { page = 20, depth = 2, title = "Ch 2"    },
+            { page = 40, depth = 1, title = "Part II" },
+            { page = 45, depth = 2, title = "Ch 3"    },
+            { page = 45, depth = 3, title = "Scene"   },
+            { page = 70, depth = 2, title = "Ch 4"    },
+        },
+        title = "x", start = 1, next = 100,
+    })
+end
+
+test("expand: %chap_num_N / %chap_count_N count one level through the book", function()
+    eq(Tokens.expand("%chap_num_1/%chap_count_1", numbersUi(50), 0, 0), "2/2", "parts")
+    eq(Tokens.expand("%chap_num_2/%chap_count_2", numbersUi(50), 0, 0), "3/4", "chapters")
+    eq(Tokens.expand("%chap_num_3/%chap_count_3", numbersUi(50), 0, 0), "1/1", "scenes")
+    eq(Tokens.expand("%chap_num/%chap_count", numbersUi(50), 0, 0), "6/7", "flat tokens unchanged")
+end)
+
+test("expand: each level token works alone on a line", function()
+    eq(Tokens.expand("%chap_num_2", numbersUi(50), 0, 0), "3")
+    eq(Tokens.expand("%chap_count_2", numbersUi(50), 0, 0), "4")
+end)
+
+test("expand: %chap_num_2 is blank between a part heading and its first chapter", function()
+    eq(Tokens.expand("[%chap_num_2]", numbersUi(42), 0, 0), "[]", "not the last chapter of Part I")
+    eq(Tokens.expand("[%chap_num_3]", numbersUi(80), 0, 0), "[]", "scene closed by Ch 4")
+end)
+
+test("expand: a level the book does not have is blank and hides its line", function()
+    local text, is_empty = Tokens.expand("%chap_num_5%chap_count_5", numbersUi(50), 0, 0)
+    eq(text, "")
+    eq(is_empty, true)
+end)
+
+test("expand: %chap_num_1{N} carries its width limit", function()
+    eq(Tokens.expand("%chap_num_1{200}", numbersUi(50), 0, 0), "\x01200\x022\x03")
+end)
+
+test("state: chap_num_N / chap_count_N for levels 1 to 3", function()
+    local s = Tokens.buildConditionState(numbersUi(42), 0, 0)
+    eq(s.chap_num_1, 2); eq(s.chap_count_1, 2)
+    eq(s.chap_num_2, 0, "no chapter open yet"); eq(s.chap_count_2, 4)
+    eq(s.chap_num_3, 0); eq(s.chap_count_3, 1)
+    eq(Tokens.expand("[if:chap_num_2]%chap_num_2 of %chap_count_2[/if]", numbersUi(42), 0, 0), "")
+    eq(Tokens.expand("[if:chap_num_2]%chap_num_2 of %chap_count_2[/if]", numbersUi(50), 0, 0), "3 of 4")
+    eq(Tokens.expand("[if:chap_num_1=@chap_count_1]last part[/if]", numbersUi(50), 0, 0), "last part")
+end)
+
+test("preview: %chap_num_1 / %chap_count_1 show the base labels", function()
+    eq(Tokens.expandPreview("%chap_num_1/%chap_count_1", { view = {} }, nil, nil, 2, nil), "[ch.num]/[ch.count]")
+end)
+
 test("preview: %chap_read_1 shows the base [ch.read] label", function()
     local r = Tokens.expandPreview("%chap_read_1", { view = {} }, nil, nil, 2, nil)
     eq(r, "[ch.read]")

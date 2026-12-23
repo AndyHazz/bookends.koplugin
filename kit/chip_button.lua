@@ -68,9 +68,16 @@ local function signClass()
     if Sign then return Sign end
     Sign = require("ui/widget/container/widgetcontainer"):extend{
         sign = 1, len = 10, stroke = 2, color = nil }
-    function Sign:getSize() return Geom:new{ w = self.len, h = self.len } end
+    -- box: the room it takes up, where it is drawn larger than that, centred.
+    function Sign:getSize()
+        local side = self.box or self.len
+        return Geom:new{ w = side, h = side }
+    end
     function Sign:paintTo(bb, x, y)
-        self.dimen = Geom:new{ x = x, y = y, w = self.len, h = self.len }
+        local side = self.box or self.len
+        self.dimen = Geom:new{ x = x, y = y, w = side, h = side }
+        local over = math.floor((side - self.len) / 2)
+        x, y = x + over, y + over
         local Color = require("kit/color")
         local c = self.color or Blitbuffer.COLOR_BLACK
         local L, t = self.len, self.stroke
@@ -91,6 +98,87 @@ function ChipButton.sign(sign, px, color)
     return signClass():new{ sign = sign, len = L, stroke = t, color = color }
 end
 
+-- A sign alone in its button: its length as a share of the button's height
+-- inside the border.
+ChipButton.SIGN_SHARE = 0.45
+-- A chevron's, as a share of a sign's: at the same length its two strokes
+-- look larger than a plus.
+ChipButton.CHEVRON_SHARE = 0.85
+-- And its stroke, of theirs: slanted at the same thickness it looks heavier.
+ChipButton.CHEVRON_STROKE = 0.82
+
+-- The symbols font's chevrons (mdi-chevron-*), which are drawn when alone in
+-- a button: { direction, how many }.
+ChipButton.CHEVRONS = {
+    ["\xEE\xA1\x80"] = { "left", 1 },  ["\xEE\xA1\x81"] = { "right", 1 },
+    ["\xEE\xA1\x82"] = { "up", 1 },    ["\xEE\xA0\xBF"] = { "down", 1 },
+    ["\xEE\xA0\xBC"] = { "left", 2 },  ["\xEE\xA0\xBD"] = { "right", 2 },
+}
+
+-- chevronPixels(dir, count, len, stroke) -> { { x, y, ink 0..1 }, ... }, from
+-- the chevron's centre: two strokes at a right angle, len from tip to tip,
+-- their edges softened (45 degrees shows its steps otherwise). count 2: a
+-- double one. Worked out once for each shape.
+local _chevrons = {}
+function ChipButton.chevronPixels(dir, count, len, stroke)
+    local key = dir .. count .. ":" .. len .. ":" .. stroke
+    if _chevrons[key] then return _chevrons[key] end
+    local R2 = math.sqrt(2)
+    local reach = (len - stroke / R2) / 2          -- tip of the centre line to its corner
+    local apart = (count - 1) * stroke * R2 * 2.2   -- a little over a stroke between
+    -- Drawn pointing right, its box centred, then turned.
+    local mid = (reach + stroke / (2 * R2) + apart) / 2
+    local out, half = {}, math.ceil(len / 2 + apart) + 2
+    for py = -half, half - 1 do
+        for px = -half, half - 1 do
+            local ink, ay = 0, math.abs(py + 0.5)
+            for i = 0, count - 1 do
+                local x = px + 0.5 + mid - i * apart
+                local across = stroke / 2 + 0.5 - math.abs(x + ay - reach) / R2
+                local along = reach * R2 + 0.5 - (reach - x + ay) / R2
+                ink = math.max(ink, math.min(1, across, along))
+            end
+            if ink > 0.02 then
+                local x, y = px, py
+                if dir == "left" then x = -1 - px
+                elseif dir == "down" then x, y = py, px
+                elseif dir == "up" then x, y = py, -1 - px end
+                out[#out + 1] = { x, y, ink }
+            end
+        end
+    end
+    _chevrons[key] = out
+    return out
+end
+
+local Chevron
+local function chevronClass()
+    if Chevron then return Chevron end
+    Chevron = require("ui/widget/container/widgetcontainer"):extend{
+        dir = "right", count = 1, len = 10, stroke = 2, w = 10, h = 10, color = nil }
+    function Chevron:getSize() return Geom:new{ w = self.w, h = self.h } end
+    function Chevron:paintTo(bb, x, y)
+        self.dimen = Geom:new{ x = x, y = y, w = self.w, h = self.h }
+        local Color = require("kit/color")
+        local ink = self.color and self.color:getColor8().a or 0
+        local cx, cy = x + math.floor(self.w / 2), y + math.floor(self.h / 2)
+        for _i, p in ipairs(ChipButton.chevronPixels(self.dir, self.count, self.len, self.stroke)) do
+            Color.paintRect(bb, cx + p[1], cy + p[2], 1, 1,
+                Blitbuffer.Color8(math.floor(255 - (255 - ink) * p[3] + 0.5)))
+        end
+    end
+    return Chevron
+end
+
+-- loneMark(height, border) -> the length and stroke of a sign alone in a
+-- button this high, which its chevrons go by.
+local function loneMark(height, border)
+    local len = math.floor((height - 2 * border) * ChipButton.SIGN_SHARE)
+    local stroke = math.max(2, math.floor(len / 6.5 + 0.5))
+    if (len - stroke) % 2 == 1 then len = len - 1 end   -- the plus's bars centred
+    return len, stroke
+end
+
 -- build(opts) -> a tappable widget, opts.height tall, bordered/rounded/white
 -- (pixel-inverted to black/white when opts.inverted), containing an optional
 -- leading icon and/or a centered text label.
@@ -102,11 +190,13 @@ end
 --   opts.icon       stock icon name, e.g. "close" (resources/icons/mdlight)
 --   opts.icon_size  icon square size in px (required when opts.icon is set)
 --   opts.icon_glyph a Nerd Font PUA glyph instead of a stock SVG icon (takes
---                   priority over opts.icon when both are set)
+--                   priority over opts.icon when both are set); a chevron
+--                   with no text is drawn to match the signs
 --   opts.icon_face  font face for opts.icon_glyph (required when it's set),
 --                   e.g. BFont:getFace("symbols", size)
 --   opts.sign       -1 or 1: a drawn minus or plus as the icon (ChipButton.sign),
---                   sized to opts.sign_px or the label's face (opts.face)
+--                   sized to opts.sign_px or the label's face (opts.face);
+--                   with no text, larger, the button no bigger
 --   opts.height     outer row height, required -- match the sibling row
 --   opts.border     border thickness (default Size.border.default)
 --   opts.radius     corner radius (default Size.radius.default)
@@ -142,10 +232,35 @@ function ChipButton.build(opts)
         icon_widget = ChipButton.sign(opts.sign,
             opts.sign_px or (opts.face and opts.face.size) or nil,
             opts.enabled == false and fg or nil)
+        -- Alone in its button (a stepper's - and +) the sign is drawn larger:
+        -- a digit's size read small there (maintainer). It keeps the small
+        -- one's box, so the button and its hit area stay the size they were,
+        -- and stops short of the border.
+        if not (opts.text or opts.label) then
+            local len, stroke = loneMark(height, border)
+            local room = icon_widget.len + 2 * (pad_h - Space.px(3))
+            if len > icon_widget.len and len <= room then
+                icon_widget.box = icon_widget.len
+                icon_widget.len, icon_widget.stroke = len, stroke
+            end
+        end
     elseif opts.icon_glyph then
         icon_widget = TextWidget:new{
             text = opts.icon_glyph, face = opts.icon_face, fgcolor = fg,
         }
+        -- A chevron alone in its button is drawn, to match the drawn signs
+        -- beside it: the font's was smaller and its stroke its own. In the
+        -- glyph's box, so the button stays the size it was.
+        local chev = not (opts.text or opts.label) and ChipButton.CHEVRONS[opts.icon_glyph]
+        if chev then
+            local len, stroke = loneMark(height, border)
+            local box = icon_widget:getSize()
+            if icon_widget.free then icon_widget:free() end
+            icon_widget = chevronClass():new{ dir = chev[1], count = chev[2],
+                len = math.floor(len * ChipButton.CHEVRON_SHARE + 0.5),
+                stroke = stroke * ChipButton.CHEVRON_STROKE,
+                w = box.w, h = box.h, color = opts.enabled == false and fg or nil }
+        end
     elseif opts.icon then
         icon_widget = IconWidget:new{
             icon = opts.icon, width = opts.icon_size, height = opts.icon_size,

@@ -192,7 +192,7 @@ function Slider.new(o)
     for _i, tv in ipairs(Slider.ticks(o)) do
         local text = (tv == o.default) and _("Default") or fmt(tv)
         local lw = TextWidget:new{ text = text, face = o.small,
-            fgcolor = Blitbuffer.COLOR_DARK_GRAY }
+            fgcolor = Kit.DIM }
         local w = lw:getSize().w
         local cx = r + Slider.xOf(tv, inner, o)
         local lx = math.max(0, math.min(track_w - w, cx - math.floor(w / 2)))

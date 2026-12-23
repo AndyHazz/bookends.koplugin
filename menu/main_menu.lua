@@ -437,7 +437,7 @@ function Bookends:buildBookendsSettingsMenu()
                 end
                 return label
             end,
-            help_text = _("Configure what happens when you tap the centre of the status bar area, and whether long-pressing a progress bar opens the skim dialog."),
+            help_text = _("Configure what happens when you tap the centre of the status bar area, and whether long-pressing the status bar opens the skim dialog."),
             sub_item_table_func = function()
                 local function setTapAction(val)
                     if val == nil then
@@ -499,7 +499,7 @@ function Bookends:buildBookendsSettingsMenu()
                         separator = true,
                     },
                     {
-                        text = _("Long-press progress bars to skim document"),
+                        text = _("Long-press the status bar to skim document"),
                         checked_func = function()
                             return self.skim_on_hold
                         end,
@@ -507,7 +507,7 @@ function Bookends:buildBookendsSettingsMenu()
                             self.skim_on_hold = not self.skim_on_hold
                             self.settings:saveSetting("skim_on_hold", self.skim_on_hold)
                         end,
-                        help_text = _("Opens the skim dialog when you long-press on a full-width progress bar. Replaces the stock status bar's long-press to skim feature."),
+                        help_text = _("Opens the skim dialog when you long-press below the text at the bottom of the page, or on a progress bar anywhere. Replaces the stock status bar's long-press to skim feature."),
                     },
                 }
             end,
@@ -707,6 +707,16 @@ function Bookends:buildPresetAdjustmentsMenu()
             closeMenuInstance(touchmenu_instance)
             local PresetManagerModal = require("menu/preset_manager_modal")
             PresetManagerModal.show(self)
+        end,
+    })
+
+    table.insert(items, {
+        text = _("Build on a phone or computer…"),
+        help_text = _("Shows an address and a QR code. Open it on a phone or computer on the same Wi-Fi to lay out a preset there with a live preview, then send it to this device."),
+        keep_menu_open = false,
+        callback = function(touchmenu_instance)
+            closeMenuInstance(touchmenu_instance)
+            require("bookends_builder_link").start(self)
         end,
         separator = true,
     })

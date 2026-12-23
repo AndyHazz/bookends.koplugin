@@ -2610,7 +2610,8 @@ end
 ---   not disabled AND its configured height_px > 0. top_y / bottom_y are
 ---   extended by 0.5 × line-height of the propping position's inner-edge line
 ---   (last line for top, first line for bottom) so the text doesn't sit
----   flush against the EPUB content area.
+---   flush against the EPUB content area. A position with no height is skipped
+---   whole: its v_offset, left over from lines since deleted, moves nothing.
 function OverlayWidget.computeEndFillExtents(positions_data, screen_h)
     local function inner_edge_top(p)
         return p.v_offset + p.v_margin + p.height_px
@@ -2631,7 +2632,7 @@ function OverlayWidget.computeEndFillExtents(positions_data, screen_h)
 
     for _, k in ipairs(top_keys) do
         local p = positions_data[k]
-        if p then
+        if p and p.height_px > 0 then
             local edge = inner_edge_top(p)
             local llh = p.last_line_h or 0
             if edge > top_y then
@@ -2640,12 +2641,12 @@ function OverlayWidget.computeEndFillExtents(positions_data, screen_h)
             elseif edge == top_y and llh > top_pad_basis then
                 top_pad_basis = llh
             end
-            if not p.disabled and p.height_px > 0 then top_any_enabled = true end
+            if not p.disabled then top_any_enabled = true end
         end
     end
     for _, k in ipairs(bottom_keys) do
         local p = positions_data[k]
-        if p then
+        if p and p.height_px > 0 then
             local edge = inner_edge_bottom(p)
             local flh = p.first_line_h or 0
             if edge < bottom_y then
@@ -2654,7 +2655,7 @@ function OverlayWidget.computeEndFillExtents(positions_data, screen_h)
             elseif edge == bottom_y and flh > bottom_pad_basis then
                 bottom_pad_basis = flh
             end
-            if not p.disabled and p.height_px > 0 then bottom_any_enabled = true end
+            if not p.disabled then bottom_any_enabled = true end
         end
     end
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends 5.7.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:19+0000\n"
+"POT-Creation-Date: 2026-12-20 22:14+0000\n"
 "PO-Revision-Date: 2026-08-21 05:07+0200\n"
 "Last-Translator: advokatb <igor.butsky@gmail.com>\n"
 "Language-Team: advokatb <igor.butsky@gmail.com>\n"
@@ -18,8 +18,8 @@ msgstr ""
 "X-Generator: Poedit 1.7.5\n"
 
 #: bookends_colour_palette.lua:400 bookends_dialog_helpers.lua:123
-#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2688
-#: main.lua:3387 menu/main_menu.lua:55 menu/main_menu.lua:95
+#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2709
+#: main.lua:3408 menu/main_menu.lua:55 menu/main_menu.lua:95
 #: menu/main_menu.lua:133 menu/main_menu.lua:590
 #: menu/preset_manager_modal.lua:1436 menu/preset_manager_modal.lua:1558
 #: menu/preset_manager_modal.lua:1599 menu/preset_manager_modal.lua:1700
@@ -31,15 +31,15 @@ msgid "Cancel"
 msgstr "Скасувати"
 
 #: bookends_colour_palette.lua:402 bookends_dialog_helpers.lua:131
-#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2698
-#: main.lua:2930 menu/colours_menu.lua:73 menu/colours_menu.lua:277
+#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2719
+#: main.lua:2951 menu/colours_menu.lua:73 menu/colours_menu.lua:277
 #: menu/progress_bar_menu.lua:308 menu/progress_bar_menu.lua:561
 #: menu/progress_bar_menu.lua:616
 msgid "Default"
 msgstr "За замовчуванням"
 
 #: bookends_colour_palette.lua:404 bookends_dialog_helpers.lua:138
-#: main.lua:2727 menu/preset_manager_modal.lua:683
+#: main.lua:2748 menu/preset_manager_modal.lua:683
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -55,7 +55,7 @@ msgstr "Вибрати колір"
 msgid "Invalid hex colour (use #RGB or #RRGGBB)"
 msgstr "Невірний HEX-колір (використовуйте #RGB або #RRGGBB)"
 
-#: bookends_line_editor.lua:115 main.lua:1183
+#: bookends_line_editor.lua:115 main.lua:1204
 msgid "Regular"
 msgstr "Звичайний"
 
@@ -292,7 +292,7 @@ msgid "Custom colours"
 msgstr "Користувацькі кольори"
 
 #: bookends_line_editor.lua:661 bookends_updater.lua:349
-#: bookends_updater.lua:581 main.lua:62 main.lua:3225
+#: bookends_updater.lua:581 main.lua:62 main.lua:3246
 #: menu/icons_library.lua:453 menu/preset_manager_modal.lua:657
 #: menu/tokens_library.lua:463
 msgid "Close"
@@ -322,7 +322,7 @@ msgstr "Іконки"
 msgid "Tokens"
 msgstr "Токени"
 
-#: bookends_line_editor.lua:826 main.lua:3389 menu/main_menu.lua:57
+#: bookends_line_editor.lua:826 main.lua:3410 menu/main_menu.lua:57
 #: menu/preset_manager_modal.lua:1440 menu/preset_manager_modal.lua:1600
 #: menu/preset_manager_modal.lua:1701
 msgid "Save"
@@ -570,59 +570,59 @@ msgstr "Моє налаштування"
 msgid "Imported from your earlier Bookends settings"
 msgstr "Імпортовано з ваших попередніх налаштувань Bookends"
 
-#: main.lua:653
+#: main.lua:674
 msgid "Preset error: %1"
 msgstr "Помилка пресета: %1"
 
-#: main.lua:662
+#: main.lua:683
 msgid "Preset: %1"
 msgstr "Пресет: %1"
 
-#: main.lua:1184
+#: main.lua:1205
 msgid "Bold"
 msgstr "Жирний"
 
-#: main.lua:1185
+#: main.lua:1206
 msgid "Italic"
 msgstr "Курсив"
 
-#: main.lua:1186
+#: main.lua:1207
 msgid "Bold italic"
 msgstr "Жирний курсив"
 
-#: main.lua:2946
+#: main.lua:2967
 msgid "Select font"
 msgstr "Вибрати шрифт"
 
-#: main.lua:2987
+#: main.lua:3008
 msgid "Font-family fonts"
 msgstr "Шрифти сімейств"
 
-#: main.lua:3052
+#: main.lua:3073
 msgid "Fonts"
 msgstr "Шрифти"
 
-#: main.lua:3146 menu/library_modal.lua:949
+#: main.lua:3167 menu/library_modal.lua:949
 msgid "Page %1 of %2"
 msgstr "Сторінка %1 з %2"
 
-#: main.lua:3235 main.lua:3409
+#: main.lua:3256 main.lua:3430
 msgid "Reset"
 msgstr "Скинути"
 
-#: main.lua:3244
+#: main.lua:3265
 msgid "Set font"
 msgstr "Встановити шрифт"
 
-#: main.lua:3383 menu/main_menu.lua:502 menu/main_menu.lua:504
+#: main.lua:3404 menu/main_menu.lua:502 menu/main_menu.lua:504
 msgid "Development branch"
 msgstr "Гілка розробки"
 
-#: main.lua:3385
+#: main.lua:3406
 msgid "Branch name (leave empty for stable)"
 msgstr "Назва гілки (залиште порожнім для стабільної)"
 
-#: main.lua:3408
+#: main.lua:3429
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -630,28 +630,28 @@ msgstr ""
 "Це очистить налаштування гілки розробки та встановить останній стабільний "
 "випуск Bookends, потім перезапустить KOReader. Продовжити?"
 
-#: main.lua:3427
+#: main.lua:3448
 msgid "Bookends update available: v"
 msgstr "Доступне оновлення Bookends: v"
 
-#: main.lua:3435 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
+#: main.lua:3456 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
 #: menu/progress_bar_menu.lua:590
 msgid "Adjust margins"
 msgstr "Налаштувати поля"
 
-#: main.lua:3437 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3458 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
 msgid "Top"
 msgstr "Верх"
 
-#: main.lua:3438 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3459 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
 msgid "Bottom"
 msgstr "Низ"
 
-#: main.lua:3439 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3460 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
 msgid "Left"
 msgstr "Ліворуч"
 
-#: main.lua:3440 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3461 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
 msgid "Right"
 msgstr "Праворуч"
 
@@ -1374,10 +1374,10 @@ msgstr "бібліотека пресетів"
 #: menu/main_menu.lua:352
 msgid ""
 "Configure what happens when you tap the centre of the status bar area, and "
-"whether long-pressing a progress bar opens the skim dialog."
+"whether long-pressing the status bar opens the skim dialog."
 msgstr ""
 "Налаштуйте, що відбувається при дотику в центрі панелі статусу, і чи "
-"відкриває утримання на смузі прогресу діалог швидкого перегляду."
+"відкриває утримання на панелі статусу діалог швидкого перегляду."
 
 #: menu/main_menu.lua:363
 msgid "Pass through"
@@ -1396,16 +1396,18 @@ msgid "Open preset library"
 msgstr "Відкрити бібліотеку пресетів"
 
 #: menu/main_menu.lua:414
-msgid "Long-press progress bars to skim document"
-msgstr "Утримання на смузі прогресу для швидкого перегляду документа"
+msgid "Long-press the status bar to skim document"
+msgstr "Утримання на панелі статусу для швидкого перегляду документа"
 
 #: menu/main_menu.lua:422
 msgid ""
-"Opens the skim dialog when you long-press on a full-width progress bar. "
-"Replaces the stock status bar's long-press to skim feature."
+"Opens the skim dialog when you long-press below the text at the bottom of "
+"the page, or on a progress bar anywhere. Replaces the stock status bar's "
+"long-press to skim feature."
 msgstr ""
-"Відкриває діалог швидкого перегляду при утриманні на смузі прогресу на всю "
-"ширину. Замінює функцію утримання для перегляду стандартної панелі статусу."
+"Відкриває діалог швидкого перегляду при утриманні під текстом унизу сторінки "
+"або на будь-якій смузі прогресу. Замінює функцію утримання для перегляду "
+"стандартної панелі статусу."
 
 #: menu/main_menu.lua:429
 msgid "Include current page in pages-left tokens"

@@ -3,15 +3,15 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:19+0000\n"
+"POT-Creation-Date: 2026-12-20 22:14+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: bookends_colour_palette.lua:400 bookends_dialog_helpers.lua:123
-#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2688
-#: main.lua:3387 menu/main_menu.lua:55 menu/main_menu.lua:95
+#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2709
+#: main.lua:3408 menu/main_menu.lua:55 menu/main_menu.lua:95
 #: menu/main_menu.lua:133 menu/main_menu.lua:590
 #: menu/preset_manager_modal.lua:1436 menu/preset_manager_modal.lua:1558
 #: menu/preset_manager_modal.lua:1599 menu/preset_manager_modal.lua:1700
@@ -23,15 +23,15 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: bookends_colour_palette.lua:402 bookends_dialog_helpers.lua:131
-#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2698
-#: main.lua:2930 menu/colours_menu.lua:73 menu/colours_menu.lua:277
+#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2719
+#: main.lua:2951 menu/colours_menu.lua:73 menu/colours_menu.lua:277
 #: menu/progress_bar_menu.lua:308 menu/progress_bar_menu.lua:561
 #: menu/progress_bar_menu.lua:616
 msgid "Default"
 msgstr "Predeterminado"
 
 #: bookends_colour_palette.lua:404 bookends_dialog_helpers.lua:138
-#: main.lua:2727 menu/preset_manager_modal.lua:683
+#: main.lua:2748 menu/preset_manager_modal.lua:683
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -47,7 +47,7 @@ msgstr "Elige un color"
 msgid "Invalid hex colour (use #RGB or #RRGGBB)"
 msgstr "Color hex inválido (usa #RGB o #RRGGBB)"
 
-#: bookends_line_editor.lua:115 main.lua:1183
+#: bookends_line_editor.lua:115 main.lua:1204
 msgid "Regular"
 msgstr "Normal"
 
@@ -284,7 +284,7 @@ msgid "Custom colours"
 msgstr "Colores personalizados"
 
 #: bookends_line_editor.lua:661 bookends_updater.lua:349
-#: bookends_updater.lua:581 main.lua:62 main.lua:3225
+#: bookends_updater.lua:581 main.lua:62 main.lua:3246
 #: menu/icons_library.lua:453 menu/preset_manager_modal.lua:657
 #: menu/tokens_library.lua:463
 msgid "Close"
@@ -314,7 +314,7 @@ msgstr "Iconos"
 msgid "Tokens"
 msgstr "Tokens"
 
-#: bookends_line_editor.lua:826 main.lua:3389 menu/main_menu.lua:57
+#: bookends_line_editor.lua:826 main.lua:3410 menu/main_menu.lua:57
 #: menu/preset_manager_modal.lua:1440 menu/preset_manager_modal.lua:1600
 #: menu/preset_manager_modal.lua:1701
 msgid "Save"
@@ -451,7 +451,8 @@ msgstr "¿Reiniciar KOReader ahora?"
 
 #: bookends_updater.lua:580
 msgid "Close KOReader now? Open it again to finish the update."
-msgstr "¿Cerrar KOReader ahora? Ábrelo de nuevo para terminar la actualización."
+msgstr ""
+"¿Cerrar KOReader ahora? Ábrelo de nuevo para terminar la actualización."
 
 #: bookends_updater.lua:581 main.lua:62
 msgid "Restart"
@@ -562,59 +563,59 @@ msgstr "Mi configuración"
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importado de tus ajustes anteriores de Bookends"
 
-#: main.lua:653
+#: main.lua:674
 msgid "Preset error: %1"
 msgstr "Error de preset: %1"
 
-#: main.lua:662
+#: main.lua:683
 msgid "Preset: %1"
 msgstr "Preset: %1"
 
-#: main.lua:1184
+#: main.lua:1205
 msgid "Bold"
 msgstr "Negrita"
 
-#: main.lua:1185
+#: main.lua:1206
 msgid "Italic"
 msgstr "Cursiva"
 
-#: main.lua:1186
+#: main.lua:1207
 msgid "Bold italic"
 msgstr "Negrita cursiva"
 
-#: main.lua:2946
+#: main.lua:2967
 msgid "Select font"
 msgstr "Seleccionar fuente"
 
-#: main.lua:2987
+#: main.lua:3008
 msgid "Font-family fonts"
 msgstr "Fuentes por familia"
 
-#: main.lua:3052
+#: main.lua:3073
 msgid "Fonts"
 msgstr "Fuentes"
 
-#: main.lua:3146 menu/library_modal.lua:949
+#: main.lua:3167 menu/library_modal.lua:949
 msgid "Page %1 of %2"
 msgstr "Página %1 de %2"
 
-#: main.lua:3235 main.lua:3409
+#: main.lua:3256 main.lua:3430
 msgid "Reset"
 msgstr "Restablecer"
 
-#: main.lua:3244
+#: main.lua:3265
 msgid "Set font"
 msgstr "Establecer fuente"
 
-#: main.lua:3383 menu/main_menu.lua:502 menu/main_menu.lua:504
+#: main.lua:3404 menu/main_menu.lua:502 menu/main_menu.lua:504
 msgid "Development branch"
 msgstr "Branch de desarrollo"
 
-#: main.lua:3385
+#: main.lua:3406
 msgid "Branch name (leave empty for stable)"
 msgstr "Nombre del branch (dejar vacío para estable)"
 
-#: main.lua:3408
+#: main.lua:3429
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -622,28 +623,28 @@ msgstr ""
 "Esto borrará el ajuste de branch de desarrollo e instalará la última versión "
 "estable de Bookends y, a continuación, reiniciará KOReader. ¿Continuar?"
 
-#: main.lua:3427
+#: main.lua:3448
 msgid "Bookends update available: v"
 msgstr "Actualización de Bookends disponible: v"
 
-#: main.lua:3435 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
+#: main.lua:3456 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
 #: menu/progress_bar_menu.lua:590
 msgid "Adjust margins"
 msgstr "Ajustar márgenes"
 
-#: main.lua:3437 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3458 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
 msgid "Top"
 msgstr "Arriba"
 
-#: main.lua:3438 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3459 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
 msgid "Bottom"
 msgstr "Abajo"
 
-#: main.lua:3439 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3460 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
 msgid "Left"
 msgstr "Izquierda"
 
-#: main.lua:3440 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3461 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
 msgid "Right"
 msgstr "Derecha"
 
@@ -1366,10 +1367,10 @@ msgstr "biblioteca de presets"
 #: menu/main_menu.lua:352
 msgid ""
 "Configure what happens when you tap the centre of the status bar area, and "
-"whether long-pressing a progress bar opens the skim dialog."
+"whether long-pressing the status bar opens the skim dialog."
 msgstr ""
 "Configura lo que ocurre al tocar el centro de la barra de estado y si al "
-"mantener pulsada una barra de progreso se abre el diálogo de vista rápida."
+"mantener pulsada la barra de estado se abre el diálogo de vista rápida."
 
 #: menu/main_menu.lua:363
 msgid "Pass through"
@@ -1388,17 +1389,18 @@ msgid "Open preset library"
 msgstr "Abrir biblioteca de presets"
 
 #: menu/main_menu.lua:414
-msgid "Long-press progress bars to skim document"
-msgstr "Mantén pulsada la barra de progreso para hojear el documento"
+msgid "Long-press the status bar to skim document"
+msgstr "Mantén pulsada la barra de estado para hojear el documento"
 
 #: menu/main_menu.lua:422
 msgid ""
-"Opens the skim dialog when you long-press on a full-width progress bar. "
-"Replaces the stock status bar's long-press to skim feature."
+"Opens the skim dialog when you long-press below the text at the bottom of "
+"the page, or on a progress bar anywhere. Replaces the stock status bar's "
+"long-press to skim feature."
 msgstr ""
-"Abre el diálogo de vista rápida al mantener pulsada una barra de progreso de "
-"ancho completo. Reemplaza la función de hojear con pulsación larga de la "
-"barra de estado original."
+"Abre el diálogo de vista rápida al mantener pulsado debajo del texto, en la "
+"parte inferior de la página, o sobre cualquier barra de progreso. Reemplaza "
+"la función de hojear con pulsación larga de la barra de estado original."
 
 #: menu/main_menu.lua:429
 msgid "Include current page in pages-left tokens"

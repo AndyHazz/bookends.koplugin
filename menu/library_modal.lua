@@ -759,8 +759,8 @@ function LibraryModal:_renderChipStrip(content_width)
 
     -- Optional status text beside the chips (config.chip_strip_status), for
     -- transient feedback like "Loading gallery…", so it reads as part of the
-    -- modal rather than a separate popup. Grey on the grey strip is
-    -- Kit.DIM_ON_GREY.
+    -- modal rather than a separate popup. Its grey is the kit's
+    -- one text grey, Kit.DIM.
     local status_text = self.config.chip_strip_status
         and self.config.chip_strip_status(self.active_tab) or nil
     if status_text and #status_text > 0 then
@@ -770,7 +770,7 @@ function LibraryModal:_renderChipStrip(content_width)
             strip = HorizontalGroup:new{ align = "center", strip,
                 HorizontalSpan:new{ width = status_gap },
                 TextWidget:new{ text = status_text, face = Font:getFace("cfont", 13),
-                    max_width = status_max, fgcolor = Kit.DIM_ON_GREY } }
+                    max_width = status_max, fgcolor = Kit.DIM } }
         end
     end
     return strip

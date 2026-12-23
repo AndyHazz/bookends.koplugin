@@ -972,7 +972,9 @@ function PresetManagerModal.showFormatRulePicker(bookends, ext, on_done)
     -- where applying/choosing a preset happens over the page, not the menu.
     local reader_menu = bookends.ui and bookends.ui.menu
     self._hidden_menu_container = reader_menu and reader_menu.menu_container or nil
+    local menuStillOurs
     if self._hidden_menu_container then
+        menuStillOurs = require("bookends_dialog_helpers").watchMenu(self._hidden_menu_container)
         UIManager:close(self._hidden_menu_container)
     end
 
@@ -1064,8 +1066,10 @@ function PresetManagerModal.showFormatRulePicker(bookends, ext, on_done)
     local lm_onCloseWidget = lm.onCloseWidget
     lm.onCloseWidget = function(widget, ...)
         if self._hidden_menu_container then
-            UIManager:show(self._hidden_menu_container)
-            UIManager:setDirty(self._hidden_menu_container, "ui")
+            if menuStillOurs() then
+                UIManager:show(self._hidden_menu_container)
+                UIManager:setDirty(self._hidden_menu_container, "ui")
+            end
             self._hidden_menu_container = nil
         end
         if lm_onCloseWidget then return lm_onCloseWidget(widget, ...) end
@@ -1240,7 +1244,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         forced_height = title_h,
         forced_baseline = title_bl,
         max_width = text_w,
-        fgcolor = opts.is_virtual and Blitbuffer.COLOR_DARK_GRAY or ink,
+        fgcolor = opts.is_virtual and Kit.DIM or ink,
     }
     local title_line = HorizontalGroup:new{ title_widget }
     if not opts.is_virtual and opts.author and opts.author ~= "" then

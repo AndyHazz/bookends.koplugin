@@ -30,6 +30,11 @@ _G.require = (function(orig)
         local stub = permissive(); package.loaded[name] = stub; return stub
     end
 end)(require)
+-- KOReader declares ColorRGB32 to the ffi; plain LuaJIT has never heard of it.
+package.loaded["ffi"] = {
+    typeof = function() return function() return {} end end,
+    istype = function() return false end,
+}
 package.loaded["device"] = { screen = permissive() }
 package.loaded["bookends_i18n"] = { gettext = function(s) return s end }
 

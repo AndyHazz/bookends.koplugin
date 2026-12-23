@@ -153,5 +153,45 @@ test("one minute left: singular, still no leading space", function()
     eq(render(1, 60), "1 min left in chapter")
 end)
 
+-- ============================================================================
+-- Stable page numbers (#134)
+-- ============================================================================
+
+-- With KOReader's stable page numbers on, getChapterPagesLeft(pageno) counts
+-- publisher pages, while getChapterPagesLeft(pageno, true) counts screen pages.
+-- avg_time is per screen page, so the time fields must use the screen count.
+-- Here: 45 screen pages left x 120 s = 90 min (1:30), but only 20 publisher
+-- pages left, which used to give 40 min and h = 0 while %chap_time_left
+-- displayed 1:30.
+local function stablePagesUI()
+    local ui = fakeUI(20, 120)
+    ui.toc.getChapterPagesLeft = function(_self, _pageno, screen_pages)
+        return screen_pages and 45 or 20
+    end
+    return ui
+end
+
+test("#134 chap_time_left_* count screen pages, not stable page labels", function()
+    local s = Tokens.buildConditionState(stablePagesUI(), 0, 0, nil, nil, FMT)
+    eq(s.chap_pages_left, 20, "pages-left still follows stable pages")
+    eq(s.chap_time_left, 90, "minutes")
+    eq(s.chap_time_left_h, 1, "hours")
+    eq(s.chap_time_left_m, 30, "minutes part")
+end)
+
+test("#134 [if:chap_time_left_h>0] is true with 1:30 left", function()
+    local s = Tokens.buildConditionState(stablePagesUI(), 0, 0, nil, nil, FMT)
+    eq(Tokens._processConditionals("[if:chap_time_left_h>0]H[else]M[/if]", s), "H")
+end)
+
+test("no next chapter falls back to whole-book screen pages", function()
+    local ui = fakeUI(0, 60)
+    ui.toc.getChapterPagesLeft = function() return nil end
+    local s = Tokens.buildConditionState(ui, 0, 0, nil, nil, FMT)
+    -- 400 pages x 60 s = 400 min
+    eq(s.chap_time_left, 400, "minutes")
+    eq(s.chap_time_left_h, 6, "hours")
+end)
+
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))
 os.exit(fail == 0 and 0 or 1)

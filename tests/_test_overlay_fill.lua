@@ -82,6 +82,15 @@ test("disabled position still contributes height (A+C rule)", function()
     eq(r.top_y, 72)  -- tc's disabled-but-configured height counts toward fill
 end)
 
+test("an empty place's leftover offset does not stretch the band", function()
+    local r = OverlayWidget.computeEndFillExtents({
+        tl = pos(0, 70, 10), tc = pos(36, 0, 10), tr = pos(0),
+        bl = pos(0, 70, 10), bc = pos(36, 0, 10), br = pos(0),
+    }, SCREEN_H)
+    eq(r.top_y, 46)
+    eq(r.bottom_y, SCREEN_H - 46)
+end)
+
 test("all-disabled end: any_enabled is false even if height_px > 0", function()
     local r = OverlayWidget.computeEndFillExtents({
         tl = pos(48, 0, 0, true), tc = pos(0), tr = pos(24, 0, 0, true),

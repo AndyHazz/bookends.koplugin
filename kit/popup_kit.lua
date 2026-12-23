@@ -639,9 +639,13 @@ function Kit.flashThen(cell, frame, action)
     UIManager:setDirty(nil, "fast", box)
     UIManager:forceRePaint()
     frame._pressed = false
+    local top = UIManager:getTopmostVisibleWidget()
     action()
     -- Let it up: drawn again unpressed and refreshed. Where the action
     -- rebuilt the page, the page's own repaint comes after and covers it.
+    -- Not when the action closed its window: the button would be drawn
+    -- back over whatever is under it (as pressThen checks).
+    if top and not UIManager:isWidgetShown(top) then return end
     UIManager:widgetRepaint(cell, d.x, d.y)
     UIManager:setDirty(nil, "ui", box)
 end
@@ -717,7 +721,7 @@ function Kit.heading(text, font_size, fgcolor, max_width)
     local BFont = require("kit/fonts")
     local face, bold = BFont:getFace("cfont", math.max(10, (font_size or 20) - 4), { bold = true })
     return TextWidget:new{ text = require("kit/text_segments").upper(text),
-        face = face, bold = bold, fgcolor = fgcolor or Blitbuffer.COLOR_DARK_GRAY,
+        face = face, bold = bold, fgcolor = fgcolor or Kit.DIM,
         max_width = max_width }
 end
 
@@ -727,7 +731,7 @@ end
 -- faint); a greyed card's grey as it is.
 function Kit.headInk(ink)
     -- `not ink`: a Color8 raises when compared with nil.
-    if not ink or ink == Blitbuffer.COLOR_BLACK then return Kit.DIM_ON_GREY end
+    if not ink or ink == Blitbuffer.COLOR_BLACK then return Kit.DIM end
     if ink == Blitbuffer.COLOR_WHITE then return Blitbuffer.COLOR_LIGHT_GRAY end
     return ink
 end
@@ -754,13 +758,13 @@ end
 -- width: the box it wraps in (else TextBoxWidget's default, 400 at 160 dpi,
 -- whatever the room); align: "center" to centre it in that box.
 -- o.face: a face of its own (else a step under font_size); o.bg: the grey
--- strip or card it sits on, which takes the darker DIM_ON_GREY.
+-- strip or card it sits on.
 function Kit.hintText(text, font_size, width, align, o)
     o = o or {}
     local TextBoxWidget = require("ui/widget/textboxwidget")
     return TextBoxWidget:new{ text = text, width = width, alignment = align,
         face = o.face or require("kit/fonts"):getFace("cfont", math.max(10, (font_size or 20) - 3)),
-        fgcolor = o.bg and Kit.DIM_ON_GREY or Blitbuffer.COLOR_DARK_GRAY,
+        fgcolor = Kit.DIM,
         bgcolor = o.bg }
 end
 
@@ -913,9 +917,10 @@ end
 
 -- The light grey strip a tab's controls sit in, edge to edge under the tabs.
 Kit.STRIP_BG = Blitbuffer.COLOR_GRAY_E
--- Secondary text (a summary, a description, a hint) on a grey card or
--- strip: dark grey (0x88) on 0xEE was too faint to read (maintainer).
-Kit.DIM_ON_GREY = Blitbuffer.COLOR_GRAY_5
+-- The one grey for text (headings, hints, details), on white and on the grey
+-- cards and strips: KOReader's dark grey (0x88) is 3.5:1 on white and 3.1:1
+-- on 0xEE, too faint to read (maintainer); this is 7.5:1 and 6.4:1.
+Kit.DIM = Blitbuffer.COLOR_GRAY_5
 
 -- The hairline shadow under a strip and the action cards: the light grey
 -- alone is faint on e-ink with no border.

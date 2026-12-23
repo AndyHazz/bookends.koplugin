@@ -5,6 +5,26 @@ local _ = require("bookends_i18n").gettext
 
 local DialogHelpers = {}
 
+--- watchMenu(container) -> stillOurs(), called before hiding a KOReader menu
+--- that is to be shown again. KOReader's ReaderMenu (and FileManagerMenu)
+--- closes only the menu in its menu_container. KOReader's own gestures work
+--- around bookends' popups, so the reader can swipe down for a menu while ours
+--- is hidden: that one takes over menu_container, and closing it clears it.
+--- Showing ours after that leaves a menu on screen that nothing can close.
+--- stillOurs() is false then: the reader has moved on, leave ours hidden.
+function DialogHelpers.watchMenu(container)
+    local owner
+    for _i, name in ipairs{ "apps/reader/readerui", "apps/filemanager/filemanager" } do
+        local module = package.loaded[name]
+        local instance = type(module) == "table" and module.instance
+        local menu = instance and instance.menu
+        if menu and menu.menu_container == container then owner = menu break end
+    end
+    return function()
+        return owner == nil or owner.menu_container == container
+    end
+end
+
 --- Hide the parent touch menu while a transient dialog is open so the
 --- user can see live visual changes, returning a function that re-shows it.
 ---
@@ -27,6 +47,7 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
     -- The UIManager stack holds show_parent (a CenterContainer), not the TouchMenu itself.
     local container = touchmenu_instance.show_parent or touchmenu_instance
     if type(container.paintTo) ~= "function" then return refresh end
+    local stillOurs = DialogHelpers.watchMenu(container)
     -- Step the menu aside without a flash. TouchMenu:onCloseWidget asks for
     -- a whole-screen flashui (against ghosting, as the menu closes for good),
     -- and with this close's own refresh that was a whole-screen flash every
@@ -58,6 +79,7 @@ function DialogHelpers.hideParentMenu(touchmenu_instance)
         UIManager:close(container, "ui")
     end
     return function()
+        if not stillOurs() then return end
         UIManager:show(container)
         refresh()
     end
@@ -202,6 +224,44 @@ function DialogHelpers.showNudgeGrid(opts)
         on_close = function() cancel(); finish() end,
     }
     return dialog
+end
+
+--- Draw a ButtonTable's lone chevrons the way the kit draws them in its own
+--- buttons (kit/chip_button.lua), in place of the symbols font's. The label
+--- keeps its size, so the font size alone decides the row's height.
+---
+--- It paints through the label the Button already has, reading its fgcolor:
+--- Button flashes a tap by inverting that colour and its background.
+function DialogHelpers.drawChevrons(button_table)
+    local ChipButton = require("kit/chip_button")
+    local Color = require("kit/color")
+    local Blitbuffer = require("ffi/blitbuffer")
+    for _i, row in ipairs(button_table.buttons_layout) do
+        for _j, button in ipairs(row) do
+            local chevron = button.text and ChipButton.CHEVRONS[button.text]
+            local label = button.label_widget
+            if chevron and label then
+                -- The kit's proportions: ChipButton's loneMark.
+                local sign = math.floor(button:getSize().h * ChipButton.SIGN_SHARE)
+                local stroke = math.max(2, math.floor(sign / 6.5 + 0.5)) * ChipButton.CHEVRON_STROKE
+                local len = math.floor(sign * ChipButton.CHEVRON_SHARE + 0.5)
+                local pixels = ChipButton.chevronPixels(chevron[1], chevron[2], len, stroke)
+                function label:paintTo(bb, x, y)
+                    local size = self:getSize()
+                    self.dimen = size:copy()
+                    self.dimen.x, self.dimen.y = x, y
+                    local ink = self.fgcolor and self.fgcolor:getColor8().a or 0
+                    local paper = 255 - ink
+                    local cx = x + math.floor(size.w / 2)
+                    local cy = y + math.floor(size.h / 2)
+                    for _k, p in ipairs(pixels) do
+                        Color.paintRect(bb, cx + p[1], cy + p[2], 1, 1,
+                            Blitbuffer.Color8(math.floor(paper + (ink - paper) * p[3] + 0.5)))
+                    end
+                end
+            end
+        end
+    end
 end
 
 return DialogHelpers

@@ -148,6 +148,29 @@ test("nil touchmenu_instance still yields a no-op restore", function()
     eq(#UIManagerStub._window_stack, 0, "nothing shown")
 end)
 
+-- KOReader closes only the menu in its menu_container. A menu opened over a
+-- bookends popup takes that over, so showing ours again would leave one on
+-- screen that nothing can close (PW5, 2026-12-22).
+for _i, case in ipairs{
+    { "untouched", 1, function() end },
+    { "another menu opened and closed", 0, function(menu) menu.menu_container = nil end },
+    { "another menu still open", 0, function(menu) menu.menu_container = {} end },
+} do
+    test("hidden menu comes back only if it is still KOReader's: " .. case[1], function()
+        UIManagerStub._window_stack = {}
+        local tm = makeTouchMenu()
+        local container = tm.show_parent or tm
+        UIManagerStub:show(container)
+        local reader_menu = { menu_container = container }
+        package.loaded["apps/reader/readerui"] = { instance = { menu = reader_menu } }
+        local restore = DialogHelpers.hideParentMenu(tm)
+        case[3](reader_menu)
+        restore()
+        eq(#UIManagerStub._window_stack, case[2], "menus shown")
+        package.loaded["apps/reader/readerui"] = nil
+    end)
+end
+
 print()
 print(("%d passed, %d failed"):format(pass, fail))
 os.exit(fail == 0 and 0 or 1)
