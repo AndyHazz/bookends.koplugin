@@ -1039,16 +1039,18 @@ function Bookends:buildPreset()
         preset[key] = self.settings:readSetting(key)
     end
     preset.schema_version = Config.SCHEMA_VERSION
-    -- The scale this screen draws text at, so the preset's pixel values can be
-    -- rescaled on a screen of another size (see bookends_preset_scale.lua).
-    preset.px_scale = PresetScale.currentScale(Device.screen)
-    return preset
+    -- The screen the pixel values were laid out for, so they can be rescaled on
+    -- another (see bookends_preset_scale.lua). As it was when they were loaded:
+    -- KOReader applies a new DPI at once, and an autosave after that still
+    -- holds the old pixel values. The next book open rescales them.
+    return PresetScale.stamp(preset, self._px_layout or PresetScale.layoutOf(Device.screen))
 end
 
 function Bookends:loadPreset(preset)
     -- Made on a screen of another size: lay its pixel values out at this one's
     -- scale. Returns a copy when it rescales, so the caller's table is untouched.
-    preset = PresetScale.adapt(preset, PresetScale.currentScale(Device.screen))
+    self._px_layout = PresetScale.layoutOf(Device.screen)
+    preset = PresetScale.adapt(preset, self._px_layout.px_scale)
     -- Ignore preset.enabled — it's a global on/off, not a style (kept in
     -- older files but no longer applied on load).
     if preset.defaults then

@@ -1924,7 +1924,7 @@ local function submitToGalleryImpl(self, entry)
         -- scale so the gallery can lay it out right on other screens.
         local PresetScale = require("bookends_preset_scale")
         if not PresetScale.valid(clean_data.px_scale) then
-            clean_data.px_scale = PresetScale.currentScale(Device.screen)
+            PresetScale.stamp(clean_data, PresetScale.layoutOf(Device.screen))
         end
         local slug = slugify(clean_data.name or entry.name)
         local preset_lua = serializePresetForSubmission({

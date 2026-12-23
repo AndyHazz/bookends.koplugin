@@ -24,6 +24,13 @@ local MIN_SCALE, MAX_SCALE = 0.3, 8
 -- Below this relative difference, rescaling would only add rounding noise.
 local TOLERANCE = 0.02
 
+local function deepCopy(t)
+    if type(t) ~= "table" then return t end
+    local c = {}
+    for k, v in pairs(t) do c[k] = deepCopy(v) end
+    return c
+end
+
 --- KOReader's own scale factor for this screen: (short side / 600, averaged with
 --- the DPI override when one is set). Read back through scaleBySize itself rather
 --- than re-deriving it, so a DPI override and any future change in KOReader are
@@ -31,6 +38,27 @@ local TOLERANCE = 0.02
 function M.currentScale(screen)
     local f = screen:scaleBySize(100000) / 100000
     return math.floor(f * 1000 + 0.5) / 1000
+end
+
+--- The screen a preset's pixel values are laid out for: its scale, and its size
+--- and any DPI the user has set. Only the scale is used on loading. The rest is
+--- kept because it can't be recovered later: the scale follows the text, so when
+--- a DPI is set it no longer says how much of the width a bar covered.
+--- Short side first, so a preset saved in landscape reads the same.
+function M.layoutOf(screen)
+    local w, h = screen:getWidth(), screen:getHeight()
+    return {
+        px_scale = M.currentScale(screen),
+        px_screen = { w = math.min(w, h), h = math.max(w, h),
+                      dpi = screen.dpi_override and screen.dpi or nil },
+    }
+end
+
+--- Stamp `preset` with a layoutOf() result.
+function M.stamp(preset, layout)
+    preset.px_scale = layout.px_scale
+    preset.px_screen = deepCopy(layout.px_screen)
+    return preset
 end
 
 local function valid(s)
@@ -73,13 +101,6 @@ function M.scaleLine(line, f)
         if not n then return nil end
         return "%" .. name .. "{" .. scalePx(tonumber(n), f) .. "}"
     end))
-end
-
-local function deepCopy(t)
-    if type(t) ~= "table" then return t end
-    local c = {}
-    for k, v in pairs(t) do c[k] = deepCopy(v) end
-    return c
 end
 
 local function scaleFields(t, keys, f)
@@ -158,6 +179,7 @@ function M.adapt(preset, mine)
     if math.abs(f - 1) < TOLERANCE then return preset end
     local p = M.rescale(preset, f)
     p.px_scale = mine
+    p.px_screen = nil   -- the other screen's; saving writes this one's
     return p
 end
 
