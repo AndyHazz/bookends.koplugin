@@ -2,6 +2,8 @@
 -- Kept as methods on Bookends so existing call sites (`self:readPresetFiles()`)
 -- keep working. Stateless helpers (serialize, load, validate) are module-local.
 
+local Migrations = require("bookends_migrations")
+
 local PresetManager = {}
 
 --- Serialize a plain Lua table to a string that evaluates back to an equivalent table.
@@ -155,6 +157,27 @@ local function validatePreset(data)
             end
         end
     end
+
+    -- A file written before bar colours became per-bar still carries them at
+    -- the top level (bar_colors, tick_height_pct, tick_width_multiplier). The
+    -- startup migration only ever converts the files on disk at the time it
+    -- runs, so a preset that arrives later - a gallery install, a file copied
+    -- over - kept those keys, which nothing reads any more, and its bars
+    -- painted in the default greys. Convert here instead: every route into
+    -- loadPreset (apply, preview, gallery, the library's cards) validates
+    -- first. In place and idempotent, like the migration itself.
+    -- A file can hold anything, so a bar's colors is checked before the
+    -- conversion writes into it, and the file is refused rather than raising
+    -- (readPresetFiles calls this unprotected).
+    if type(data.progress_bars) == "table" then
+        for i, bar in ipairs(data.progress_bars) do
+            if type(bar) == "table" and bar.colors ~= nil and type(bar.colors) ~= "table" then
+                return nil, "progress_bars[" .. i .. "].colors should be table, got " .. type(bar.colors)
+            end
+        end
+    end
+    local ok, err = pcall(Migrations.barColorsToPerBar, data)
+    if not ok then return nil, "bar colours could not be read: " .. tostring(err) end
 
     return data
 end
