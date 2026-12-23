@@ -1919,6 +1919,13 @@ local function submitToGalleryImpl(self, entry)
     local non_portable = findNonPortableFonts(data, self.bookends.POSITIONS)
     local function showConfirmAndSubmit()
         local clean_data = stripNonPortableFonts(data)
+        -- A preset saved before presets recorded their scale was, in all
+        -- likelihood, made on the device submitting it: stamp this screen's
+        -- scale so the gallery can lay it out right on other screens.
+        local PresetScale = require("bookends_preset_scale")
+        if not PresetScale.valid(clean_data.px_scale) then
+            clean_data.px_scale = PresetScale.currentScale(Device.screen)
+        end
         local slug = slugify(clean_data.name or entry.name)
         local preset_lua = serializePresetForSubmission({
             name = entry.name, filename = entry.filename, preset = clean_data,
