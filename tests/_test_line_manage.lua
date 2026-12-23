@@ -13,7 +13,10 @@ package.loaded["ui/font"] = {}
 package.loaded["ui/geometry"] = {}
 package.loaded["device"] = { screen = {} }
 package.loaded["util"] = {}
-package.loaded["ffi/util"] = { template = function(s) return s end }
+package.loaded["ffi/util"] = { template = function(s, ...)
+    local a = { ... }
+    return (s:gsub("%%(%d)", function(n) return tostring(a[tonumber(n)]) end))
+end }
 package.loaded["bookends_i18n"] = { gettext = function(s) return s end }
 package.loaded["bookends_colour"] = {}
 package.loaded["bookends_dialog_helpers"] = {}

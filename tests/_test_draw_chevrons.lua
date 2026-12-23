@@ -10,8 +10,12 @@ package.loaded["ui/uimanager"] = {}
 package.loaded["bookends_i18n"] = { gettext = function(s) return s end }
 package.loaded["ffi/blitbuffer"] = { Color8 = c8 }
 package.loaded["kit/color"] = { paintRect = function(_bb, x, y, _w, _h, c) painted[#painted + 1] = { x, y, c.a } end }
+-- The kit's own proportions, read from its source: a constant a re-sync drops
+-- must fail here, not when the line editor opens.
+local kit_src = assert(io.open("kit/chip_button.lua")):read("*a")
+local function share(name) return tonumber(kit_src:match("\nChipButton%." .. name .. " = ([%d.]+)")) end
 package.loaded["kit/chip_button"] = {
-    SIGN_SHARE = 0.45, CHEVRON_SHARE = 0.85, CHEVRON_STROKE = 0.82,
+    SIGN_SHARE = share("SIGN_SHARE"), CHEVRON_SHARE = share("CHEVRON_SHARE"),
     CHEVRONS = { ["<"] = { "left", 1 } },
     chevronPixels = function(dir, count, len) assert(dir == "left" and count == 1 and len > 0)
         return { { 0, 0, 1 }, { -1, 2, 0.5 } } end,

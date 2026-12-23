@@ -243,7 +243,7 @@ function DialogHelpers.drawChevrons(button_table)
             if chevron and label then
                 -- The kit's proportions: ChipButton's loneMark.
                 local sign = math.floor(button:getSize().h * ChipButton.SIGN_SHARE)
-                local stroke = math.max(2, math.floor(sign / 6.5 + 0.5)) * ChipButton.CHEVRON_STROKE
+                local stroke = math.max(2, math.floor(sign / 6.5 + 0.5))
                 local len = math.floor(sign * ChipButton.CHEVRON_SHARE + 0.5)
                 local pixels = ChipButton.chevronPixels(chevron[1], chevron[2], len, stroke)
                 function label:paintTo(bb, x, y)
