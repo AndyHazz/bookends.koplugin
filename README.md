@@ -88,7 +88,7 @@ Six positions: **Top-left**, **Top-center**, **Top-right**, **Bottom-left**, **B
 
 Show an image behind the text of the page: a paper texture, fine dots or a decorative border. Go to **Bookends settings** → **Page background** → **Image**.
 
-- Images live in `koreader/settings/bookends_backgrounds/`. Three are included to start you off; add your own PNG or JPEG files beside them. Small images repeat as tiles and larger ones stretch to the screen, or choose under **Scaling**.
+- Images live in `koreader/settings/bookends_backgrounds/`. Eight are included to start you off, each with a night version; add your own PNG or JPEG files beside them. Small images repeat as tiles and larger ones stretch to the screen, or choose under **Scaling**.
 - **Night mode**: `paper.dark.png` is used at night in place of `paper.png`. Without one the image is inverted, or left as it is if you prefer.
 - **Brightness** and **Contrast** apply to the whole image or only behind the text, with a soft or hard edge.
 - Borders need room: widen the book's margins so the text clears them.
@@ -123,6 +123,8 @@ Tokens are placeholders that expand to live values. Type `%` followed by a name,
 | `%chap_title_name` | The chapter title with its leading number stripped | *The Valley* |
 | `%chap_num` | Current chapter number | *3* |
 | `%chap_count` | Total chapter count | *24* |
+| `%chap_num_1`…`%chap_num_9` | Chapter number counting only the entries at TOC depth N, through the whole book. Blank where no entry at that depth is open, such as on a part's title page (menu shows 1–2) | `%chap_num_1` → *2*, `%chap_num_2` → *14* |
+| `%chap_count_1`…`%chap_count_9` | Number of TOC entries at depth N in the book | `%chap_count_2` → *32* |
 | `%filename` | File name (no path/extension) | *The_Great_Gatsby* |
 | `%file_num` | This file's position among the documents in its folder | *5* |
 | `%file_count` | Documents in this file's folder | *10* |
@@ -299,6 +301,8 @@ Comparison operators: `=` (equals), `!=` (not equals), `<` (less than), `>` (gre
 | `chap_pct_left` | 0–100 | Chapter percentage remaining (matches `%chap_pct_left`) |
 | `chap_num` | 1–N | Current chapter number (matches `%chap_num`) |
 | `chap_count` | count | Total chapter count, 0 for chapterless books (matches `%chap_count`) |
+| `chap_num_1`…`chap_num_3` | 1–N | Chapter number at that TOC depth, 0 when none is open (matches `%chap_num_1`) |
+| `chap_count_1`…`chap_count_3` | count | TOC entries at that depth in the book (matches `%chap_count_1`) |
 | `chap_read` | count | Pages read in current chapter (matches `%chap_read`) |
 | `chap_pages` | count | Total pages in current chapter (matches `%chap_pages`) |
 | `chap_pages_left` | count | Pages left in current chapter (matches `%chap_pages_left`) |
