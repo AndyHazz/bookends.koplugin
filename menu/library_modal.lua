@@ -95,9 +95,10 @@ LibraryModal.FOCUS_BORDER = FOCUS_BORDER
 --- themselves, so a border there showed nothing, or read as a second pick.
 --- FocusManager repaints after sending Focus and Unfocus, so only fields are
 --- set here. `ic.focusable = true` marks it for FocusManager.
---- `outlined`: the frame has the kit's heavy outline (the one in use), so the
---- ring goes inside that; otherwise it runs along the edge, clear of the text.
-function LibraryModal._attachFocus(ic, frame, outlined)
+--- `around`: a card. The ring goes round the outside, in the gap between
+--- cards: inside, it ran through names and pictures, and along the edge it
+--- read as the outline of the one in use.
+function LibraryModal._attachFocus(ic, frame, around)
     ic.focusable = true
     local paint = frame.paintTo
     function frame:paintTo(bb, x, y)
@@ -105,10 +106,8 @@ function LibraryModal._attachFocus(ic, frame, outlined)
         if self._focus_ring then
             local Kit = require("kit/popup_kit")
             local t, sz = Kit.focusWidth(), self:getSize()
-            -- A card's own edge stays in view outside it: on the edge, the
-            -- ring read as that card being the one in use.
-            local i = outlined and 2 * t or self._kit_card and math.ceil(t * 0.45) or math.ceil(t / 4)
-            local r = self._kit_card and Kit.RADIUS or self.radius or 0
+            local i = around and -(t + math.ceil(t / 2)) or math.ceil(t / 4)
+            local r = around and Kit.RADIUS or self.radius or 0
             Kit.invertRing(bb, x + i, y + i, (self.width or sz.w) - 2 * i,
                 (self.height or sz.h) - 2 * i, t, math.max(0, r - i))
         end
@@ -995,7 +994,7 @@ function LibraryModal:_renderGridArea(content_width, area_height)
                         return true
                     end
                 end
-                LibraryModal._attachFocus(ic, ic[1], ic[1]._heavy_outline)
+                LibraryModal._attachFocus(ic, ic[1], true)
                 cell_widget = ic
                 focus_row[#focus_row + 1] = ic
             end

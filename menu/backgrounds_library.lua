@@ -96,7 +96,7 @@ function BackgroundsLibrary._renderCell(item, dimen, is_current, previews)
                 width = math.floor(w * 0.9), alignment = "center" },
         }
     end
-    local card = require("kit/popup_kit").card{ outline = is_current,
+    return require("kit/popup_kit").card{ outline = is_current,
         CenterContainer:new{
             dimen = Geom:new{ w = dimen.w, h = dimen.h },
             VerticalGroup:new{
@@ -110,8 +110,6 @@ function BackgroundsLibrary._renderCell(item, dimen, is_current, previews)
             },
         },
     }
-    card._heavy_outline = is_current   -- where the keys' ring goes (_attachFocus)
-    return card
 end
 
 --- settings: the plugin's. on_change() is called after the choice is stored,
