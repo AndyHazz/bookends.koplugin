@@ -2935,6 +2935,8 @@ end
 --- The live mode, never anything but one of the three.
 function Bookends:_autoHideReveal()
     local mode = self.auto_hide_reveal
+    -- No tap to wait for without a touch screen: the next page turn, then.
+    if mode == "tap" and not Device:isTouchDevice() then return "page" end
     if AUTO_HIDE_REVEAL_MODES[mode] then return mode end
     return AUTO_HIDE_REVEAL_DEFAULT
 end
@@ -2951,13 +2953,12 @@ function Bookends:autoHideRevealBlocks(refresh)
     else
         hint = _("Bookends shows on each new page, then hides again. The visibility toggle gesture works too.")
     end
+    local items = { { key = "page", label = _("Page turn") } }
+    if Device:isTouchDevice() then items[2] = { key = "tap", label = _("Tap") } end
+    items[#items + 1] = { key = "gesture", label = _("Gesture only") }
     return {
         { type = "segmented", label = _("Show again on"),
-          items = {
-              { key = "page", label = _("Page turn") },
-              { key = "tap", label = _("Tap") },
-              { key = "gesture", label = _("Gesture only") },
-          },
+          items = items,
           active = mode,
           on_pick = function(key)
               if not AUTO_HIDE_REVEAL_MODES[key] then return end
@@ -3229,6 +3230,8 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
     local HorizontalGroup = require("ui/widget/horizontalgroup")
     local HorizontalSpan = require("ui/widget/horizontalspan")
     local InputContainer = require("ui/widget/container/inputcontainer")
+    local Kit = require("kit/popup_kit")
+    local key_state = {}   -- the keys' cursor, kept over a rebuild
     local LeftContainer = require("ui/widget/container/leftcontainer")
     local LineWidget = require("ui/widget/linewidget")
     local Size = require("ui/size")
@@ -3437,6 +3440,16 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
         }
 
         local list_group = VerticalGroup:new{ align = "left" }
+        -- What the keys can land on, row by row, and the row they start on:
+        -- the font in use, when it is on this page.
+        local layout, seed_y = {}, nil
+        local function row(widget, font_file, on_tap)
+            -- (its own cell: a tap outside the row's box is not for it)
+            local cell = Kit.tapCell(widget, width, row_height, on_tap, true, nil, true)
+            layout[#layout + 1] = { cell }
+            if font_file == selected then seed_y = #layout end
+            table.insert(list_group, cell)
+        end
 
         -- Section headings (bookshelf STYLE.md): grey, bold, upper case, a
         -- step smaller than the rows, no rule. Upper-cased per codepoint:
@@ -3500,21 +3513,13 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                     },
                     text_w,
                 }
-                local item_container = InputContainer:new{
-                    dimen = Geom:new{ w = width, h = row_height },
-                    row_group,
-                }
-                item_container.ges_events = {
-                    TapSelect = { GestureRange:new{ ges = "tap", range = item_container.dimen } },
-                }
                 local sentinel = f.file
-                item_container.onTapSelect = safe("fontPicker:selectFamily", function()
+                row(row_group, sentinel, safe("fontPicker:selectFamily", function()
                     selected = sentinel
                     on_select(sentinel)
                     picker:rebuild()
                     return true
-                end)
-                table.insert(list_group, item_container)
+                end))
             end
 
             -- "Fonts" section header (separates family block from specific fonts).
@@ -3586,22 +3591,13 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
                 text_w,
             }
 
-            local item_container = InputContainer:new{
-                dimen = Geom:new{ w = width, h = row_height },
-                row_group,
-            }
-            item_container.ges_events = {
-                TapSelect = { GestureRange:new{ ges = "tap", range = item_container.dimen } },
-            }
             local font_file = f.file
-            item_container.onTapSelect = safe("fontPicker:select", function()
+            row(row_group, font_file, safe("fontPicker:select", function()
                 selected = font_file
                 on_select(font_file)
                 picker:rebuild()
                 return true
-            end)
-
-            table.insert(list_group, item_container)
+            end))
         end
 
         -- Page navigation: compact chevrons + label, matching the preset
@@ -3717,6 +3713,16 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
             show_parent = picker,
         }
 
+        layout[#layout + 1] = { page_first, page_info_left, page_info_right, page_last }
+        for _i, btn_row in ipairs(action_buttons.buttons_layout) do layout[#layout + 1] = btn_row end
+        -- The table's own focus stands down: the picker's covers it.
+        -- (without a touch screen it had already lit its first button)
+        Kit.quietFocus(action_buttons)
+        for _i, btn_row in ipairs(action_buttons.buttons_layout) do
+            for _j, b in ipairs(btn_row) do b:onUnfocus() end
+        end
+        Kit.ringFocusTable(action_buttons, { Screen:scaleBySize(6), Screen:scaleBySize(4) })
+
         local list_height = per_page * row_height
         local content = VerticalGroup:new{
             align = "center",
@@ -3736,7 +3742,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
             action_buttons,
         }
 
-        return FrameContainer:new{
+        local frame = FrameContainer:new{
             radius = Size.radius.window,
             bordersize = Size.border.window,
             padding = 0,
@@ -3744,6 +3750,9 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
             background = Blitbuffer.COLOR_WHITE,
             content,
         }
+        local fm = require("ui/widget/focusmanager"):new{ layout = layout, show_parent = picker, frame }
+        Kit.keyFocus(fm, key_state, seed_y or 1, page)
+        return frame, fm
     end
 
     picker = InputContainer:new{
@@ -3764,7 +3773,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
     }
 
     function picker:rebuild()
-        local ok, frame = xpcall(buildPage, debug.traceback)
+        local ok, frame, fm = xpcall(buildPage, debug.traceback)
         if not ok then
             bookends_error("fontPicker:buildPage", frame)
             UIManager:close(self)
@@ -3772,7 +3781,7 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
         end
         self[1] = CenterContainer:new{
             dimen = Geom:new{ w = screen_w, h = screen_h },
-            frame,
+            fm,
         }
         self.frame = frame
         self:_dirty()

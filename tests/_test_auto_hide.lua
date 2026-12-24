@@ -11,7 +11,9 @@ local function permissive()
 end
 
 package.loaded["bookends_colour"] = { parseColorValue = function(v) return v end, toStorageShape = function(x) return x end }
+_G.TOUCH = true
 package.loaded["device"] = {
+    isTouchDevice = function() return _G.TOUCH end,
     screen = { isColorEnabled = function() return false end },
     hasKeys = function() return false end,
 }
@@ -491,6 +493,19 @@ test("the nudge takes extra blocks under the value, and Cancel reverts them", fu
     eq(blocks[2].label, "Show again on", "extra block under the value")
     captured.footer[1].callback() -- Cancel
     eq(reverted, true, "Cancel reverts the extra setting")
+end)
+
+test("without a touch screen, a saved Tap shows Bookends on the next page turn", function()
+    _G.TOUCH = false
+    local b = setmetatable({ auto_hide_reveal = "tap" }, { __index = Bookends })
+    local mode = b:_autoHideReveal()
+    b.auto_hide_reveal = "gesture"
+    local other = b:_autoHideReveal()
+    _G.TOUCH = true
+    b.auto_hide_reveal = "tap"
+    eq(mode, "page", "tap falls back to page")
+    eq(other, "gesture", "the other choices stand")
+    eq(b:_autoHideReveal(), "tap", "with a touch screen, tap is tap")
 end)
 
 print(pass .. " pass / " .. fail .. " fail")

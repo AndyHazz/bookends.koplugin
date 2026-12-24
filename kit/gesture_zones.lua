@@ -21,6 +21,9 @@
 --     triggers: brightness, night mode) goes on to the reader, with
 --     bookshelf's guards: never a lifecycle event, never one already
 --     broadcast to every window, never a teardown of the book by accident.
+--   * a key stays with the window, taken or not, as with KOReader's own
+--     dialogs: passed on, the page buttons turned the book's pages under the
+--     popup and Home left the book.
 local M = {}
 
 local function reader()
@@ -142,9 +145,24 @@ local function isTop(widget)
     return false
 end
 
+local KEYS = { onKeyPress = true, onKeyRepeat = true, onKeyRelease = true }
+
 function M.overlayEvent(widget, event, base, on_window)
     installBroadcastTag()
+    if KEYS[event.handler] then
+        -- What a key means (FocusMove, Hold...) comes back here as an event of
+        -- its own while the key is being handled: that stays here too. A press
+        -- that taps a button is a Gesture, and what the button does is not
+        -- held back.
+        local outer = widget._handling_key
+        widget._handling_key = true
+        local ok, used = xpcall(base.handleEvent, debug.traceback, widget, event)
+        widget._handling_key = outer
+        if not ok then error(used, 0) end
+        return used and true or false
+    end
     if event.handler == "onGesture" then
+        widget._handling_key = nil   -- a key's press arrives as a tap: a tap from here on
         local ev = event.args and event.args[1]
         -- Not the top window: a gesture the window above left. A swipe down
         -- from the top comes as a pan then a swipe; the pan opened KOReader's
@@ -162,7 +180,9 @@ function M.overlayEvent(widget, event, base, on_window)
         if base.handleEvent(widget, event) then return true end
         return M.tryReaderZones(ev) and true or false
     end
+    local from_key = widget._handling_key
     if base.handleEvent(widget, event) then return true end
+    if from_key then return false end
     return M.forwardToReader(event, widget)
 end
 

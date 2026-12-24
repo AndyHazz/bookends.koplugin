@@ -89,49 +89,32 @@ local FOCUS_BORDER = Device.screen:scaleBySize(2)
 -- build a matching reserved focus-border slot that _attachFocus toggles.
 LibraryModal.FOCUS_BORDER = FOCUS_BORDER
 
---- Attach a d-pad focus highlight to a focusable wrapper `ic`. FocusManager
---- dispatches Focus/Unfocus to whichever layout cell is current; we toggle a
---- border on `frame` (the FrameContainer the wrapper renders through) to BLACK
---- when focused and restore the original border on unfocus. FocusManager
---- issues the repaint after dispatching (focusmanager.lua), so we only mutate
---- fields here. `ic.focusable = true` marks it for FocusManager.
-function LibraryModal._attachFocus(ic, frame)
+--- Show the keys' focus on `ic`, a focusable wrapper, as the kit's ring drawn
+--- over `frame` (the FrameContainer it renders through). A ring, not a black
+--- border: the selected tab and the selected card are black at the edge
+--- themselves, so a border there showed nothing, or read as a second pick.
+--- FocusManager repaints after sending Focus and Unfocus, so only fields are
+--- set here. `ic.focusable = true` marks it for FocusManager.
+--- `outlined`: the frame has the kit's heavy outline (the one in use), so the
+--- ring goes inside that; otherwise it runs along the edge, clear of the text.
+function LibraryModal._attachFocus(ic, frame, outlined)
     ic.focusable = true
-    if frame._kit_card then
-        -- A kit card (grey, no border): the keys' focus is a ring drawn over
-        -- it at the card's corner, so it neither resizes the card nor reads
-        -- as the card being selected (bookshelf STYLE.md, Cards).
-        local Kit = require("kit/popup_kit")
-        local paint = frame.paintTo
-        function frame:paintTo(bb, x, y)
-            paint(self, bb, x, y)
-            if self._focus_ring then
-                -- Set in and inverted, as the kit's tap cells draw it: the
-                -- selected card has a black outline at its edge, and a ring
-                -- there looked the same (two cards picked).
-                local sz = self:getSize()
-                local i = 2 * Kit.focusWidth()
-                Kit.invertRing(bb, x + i, y + i, (self.width or sz.w) - 2 * i,
-                    (self.height or sz.h) - 2 * i, Kit.focusWidth(),
-                    math.max(0, Kit.RADIUS - i))
-            end
+    local paint = frame.paintTo
+    function frame:paintTo(bb, x, y)
+        paint(self, bb, x, y)
+        if self._focus_ring then
+            local Kit = require("kit/popup_kit")
+            local t, sz = Kit.focusWidth(), self:getSize()
+            -- A card's own edge stays in view outside it: on the edge, the
+            -- ring read as that card being the one in use.
+            local i = outlined and 2 * t or self._kit_card and math.ceil(t * 0.45) or math.ceil(t / 4)
+            local r = self._kit_card and Kit.RADIUS or self.radius or 0
+            Kit.invertRing(bb, x + i, y + i, (self.width or sz.w) - 2 * i,
+                (self.height or sz.h) - 2 * i, t, math.max(0, r - i))
         end
-        function ic:onFocus() frame._focus_ring = true; return true end
-        function ic:onUnfocus() frame._focus_ring = false; return true end
-        return
     end
-    local orig_border = frame.bordersize or 0
-    local orig_color = frame.color
-    function ic:onFocus()
-        frame.bordersize = FOCUS_BORDER
-        frame.color = Blitbuffer.COLOR_BLACK
-        return true
-    end
-    function ic:onUnfocus()
-        frame.bordersize = orig_border
-        frame.color = orig_color
-        return true
-    end
+    function ic:onFocus() frame._focus_ring = true; return true end
+    function ic:onUnfocus() frame._focus_ring = false; return true end
 end
 
 --- Append one focus-row (a flat array of focusable widgets, left→right) to the
@@ -201,6 +184,9 @@ function LibraryModal:init()
     -- self.key_events during _init; we only add Close here.
     if Device:hasKeys() then
         self.key_events.Close = { { Device.input.group.Back } }
+        -- The page buttons turn the list's pages, as a side swipe does.
+        self.key_events.NextPage = { { Device.input.group.PgFwd } }
+        self.key_events.PrevPage = { { Device.input.group.PgBack } }
     end
     -- Build the modal frame on init; populated lazily via :refresh()
     self:_buildFrame()
@@ -434,8 +420,11 @@ function LibraryModal:_renderTitleBar(content_width, modal_w)
     local IconButton = require("ui/widget/iconbutton")
     if help_a then
         table.insert(icons, HorizontalSpan:new{ width = bar_pad })
-        table.insert(icons, IconButton:new{ icon = "info", width = icon_sz, height = icon_sz,
-            callback = function() help_a.on_tap() end, show_parent = self })
+        local help_btn = IconButton:new{ icon = "info", width = icon_sz, height = icon_sz,
+            callback = function() help_a.on_tap() end, show_parent = self }
+        table.insert(icons, help_btn)
+        -- The keys reach it; the X beside it is their Back.
+        self:_pushFocusRow({ help_btn })
     end
     if close_a then
         table.insert(icons, HorizontalSpan:new{ width = bar_pad })
@@ -1006,7 +995,7 @@ function LibraryModal:_renderGridArea(content_width, area_height)
                         return true
                     end
                 end
-                LibraryModal._attachFocus(ic, ic[1])
+                LibraryModal._attachFocus(ic, ic[1], ic[1]._heavy_outline)
                 cell_widget = ic
                 focus_row[#focus_row + 1] = ic
             end
@@ -1147,6 +1136,9 @@ function LibraryModal:onSwipePrevPage()
     return true
 end
 
+function LibraryModal:onNextPage() return self:onSwipeNextPage() end
+function LibraryModal:onPrevPage() return self:onSwipePrevPage() end
+
 function LibraryModal:refresh()
     local Screen = Device.screen
     -- ORDERING CONTRACT: the section render calls below each push their
@@ -1201,11 +1193,13 @@ function LibraryModal:refresh()
     end
 
     local result_area
+    local above = #self._focus_rows
     if self.config.cell_renderer then
         result_area = self:_renderGridArea(cw, area_height)
     else
         result_area = self:_renderListArea(cw, area_height)
     end
+    self._results_row = #self._focus_rows > above and above + 1 or nil
     -- Rendered after the content area so their focus-rows are collected in
     -- top→bottom screen order (content sits above pagination/footer). The
     -- visible body assembly below still places them in the same spots.
@@ -1238,11 +1232,13 @@ function LibraryModal:refresh()
     -- rebuild, and re-anchor the cursor so it never points at a now-missing
     -- cell (page/tab/chip/search all rebuild the tree and shift the rows).
     self.layout = LibraryModal._buildLayout(self._focus_rows)
-    -- self.selected carries over across rebuilds and is clamped onto the new
-    -- grid — so it always points at a real cell, but on a tab/chip/search
-    -- change (which rebuilds with a different layout) the cursor lands at the
-    -- clamped previous position rather than resetting to {1,1}. Intended.
+    -- The cursor: hidden until the first key, then kept in its place and
+    -- showing through every rebuild (a page, tab, chip or pick rebuilds).
+    -- It starts on the first result, or at the top when there is none.
     self.selected = LibraryModal._clampSelected(self.layout, self.selected)
+    self._key_state = self._key_state or {}
+    self.onFocusMove = nil   -- keyFocus wraps the class's, afresh each time
+    require("kit/popup_kit").keyFocus(self, self._key_state, self._results_row or 1)
     -- Refresh the modal's own box only. setDirty(self, "ui") with no region
     -- still refreshed the whole screen (it bounds what is painted, not what is
     -- refreshed), and setDirty(nil, ...) before it repainted everything.

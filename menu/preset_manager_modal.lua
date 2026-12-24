@@ -1390,7 +1390,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         card.onHoldSelect = function() opts.on_hold(); return true end
     end
     local LibraryModal = require("menu.library_modal")
-    LibraryModal._attachFocus(card, card_frame)
+    LibraryModal._attachFocus(card, card_frame, opts.is_selected)
 
     -- Right-hand accent column. Local rows show a tappable ★/☆ that toggles
     -- cycle membership. Gallery rows show a ✓ if the preset is already

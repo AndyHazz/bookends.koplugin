@@ -703,7 +703,7 @@ local function showPanel(s)
     local FrameContainer   = require("ui/widget/container/framecontainer")
     local Geom             = require("ui/geometry")
     local GestureRange     = require("ui/gesturerange")
-    local InputContainer   = require("ui/widget/container/inputcontainer")
+    local FocusManager     = require("ui/widget/focusmanager")
     local MovableContainer = require("ui/widget/container/movablecontainer")
     local Size             = require("ui/size")
     local TextBoxWidget    = require("ui/widget/textboxwidget")
@@ -741,16 +741,18 @@ local function showPanel(s)
     s.status_widget = box(s.status, 16)
     column[#column + 1] = s.status_widget
     column[#column + 1] = VerticalSpan:new{ width = gap * 2 }
-    column[#column + 1] = Button:new{
+    local stop = Button:new{
         text = _("Stop"), width = math.floor(content_w / 2),
         callback = function() BuilderLink.stop() end,
     }
+    column[#column + 1] = stop
     local frame = FrameContainer:new{
         radius = Size.radius.window, padding = pad, margin = 0,
         background = Blitbuffer.COLOR_WHITE,
         column,
     }
-    local panel = InputContainer:new{
+    local panel = FocusManager:new{
+        layout = { { stop } },
         align = "center",
         dimen = Geom:new{ x = 0, y = 0, w = sw, h = sh },
         CenterContainer:new{
@@ -768,12 +770,14 @@ local function showPanel(s)
         end
     end
     if Device:hasKeys() then
-        panel.key_events = { Close = { { Device.input.group.Back } } }
+        panel.key_events.Close = { { Device.input.group.Back } }
         function panel:onClose()
             ui:close(self)
             return true
         end
     end
+    require("kit/popup_kit").ringFocus(stop)
+    require("kit/popup_kit").keyFocus(panel, {}, 1)
     -- Refreshed on show and on close, as InfoMessage is: a show with no
     -- refresh type queues none, and on e-ink nothing appears until one is.
     function panel:onShow()
