@@ -246,7 +246,10 @@ function Kit.keyFocus(fm, state, seed_y, page)
         local w = row and row[fm.selected.x]
         local d = w and w.dimen
         if d and d.x then
-            UIManager:setDirty(target, function() return "ui", d end)
+            -- And a little round it: a ring can stand off its control.
+            local m = 2 * Kit.focusWidth()
+            local r = Geom:new{ x = d.x - m, y = d.y - m, w = d.w + 2 * m, h = d.h + 2 * m }
+            UIManager:setDirty(target, function() return "ui", r end)
         else
             UIManager:setDirty(target, "ui")
         end
@@ -266,6 +269,24 @@ function Kit.keyFocus(fm, state, seed_y, page)
     end
     -- Rebuilt with the cursor already showing: show it again where it was.
     if state.shown then fm:moveFocusTo(x, y, FocusManager.FORCED_FOCUS) end
+end
+
+-- scrollIntoView(scroll, item): scroll a ScrollableContainer so item (a
+-- widget in it, the keys' cursor on it) shows whole, by as little as that
+-- takes, with a margin. Its rect is where it was last painted: inside the
+-- scroll that is its place less the offset, so off the view when above or
+-- below the scroll's own rect.
+function Kit.scrollIntoView(scroll, item)
+    if not (scroll and scroll._is_scrollable and scroll.dimen and scroll.dimen.y) then return end
+    local d = item and item.dimen
+    if not (d and d.y and d.h) then return end
+    local top, bottom = scroll.dimen.y, scroll.dimen.y + scroll.dimen.h
+    local margin = Space.px(12)
+    if d.y < top then
+        scroll:_scrollBy(0, d.y - top - margin)
+    elseif d.y + d.h > bottom then
+        scroll:_scrollBy(0, d.y + d.h - bottom + margin)
+    end
 end
 
 -- findCard(widget) -> the kit card in widget (itself, or a few levels in),
