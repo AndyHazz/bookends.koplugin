@@ -89,27 +89,39 @@ local FOCUS_BORDER = Device.screen:scaleBySize(2)
 -- build a matching reserved focus-border slot that _attachFocus toggles.
 LibraryModal.FOCUS_BORDER = FOCUS_BORDER
 
---- Show the keys' focus on `ic`, a focusable wrapper, as the kit's ring drawn
---- over `frame` (the FrameContainer it renders through). A ring, not a black
---- border: the selected tab and the selected card are black at the edge
---- themselves, so a border there showed nothing, or read as a second pick.
---- FocusManager repaints after sending Focus and Unfocus, so only fields are
---- set here. `ic.focusable = true` marks it for FocusManager.
---- `around`: a card. The ring goes round the outside, in the gap between
---- cards: inside, it ran through names and pictures, and along the edge it
---- read as the outline of the one in use.
-function LibraryModal._attachFocus(ic, frame, around)
+--- Show the keys' focus on `ic`, a focusable wrapper, over `frame` (the
+--- FrameContainer it renders through). FocusManager repaints after sending
+--- Focus and Unfocus, so only fields are set here. `ic.focusable = true`
+--- marks it for FocusManager.
+--- `card`: one of the kit's cards. One black border, no second line round or
+--- inside it (maintainer): a grey card's shadow turned black and carried all
+--- the way round, a white one's own border made heavier; the shape stays the
+--- size it was. Anything else (a tab, a star) gets the kit's ring, inverted,
+--- so it shows on a black tab too.
+function LibraryModal._attachFocus(ic, frame, card)
     ic.focusable = true
     local paint = frame.paintTo
     function frame:paintTo(bb, x, y)
+        local bg = self.background
+        -- A white card goes grey too: the preset in use has a heavy border.
+        if self._focus_ring and card == "white" and bg then
+            self.background = require("kit/popup_kit").STRIP_BG
+        end
         paint(self, bb, x, y)
-        if self._focus_ring then
-            local Kit = require("kit/popup_kit")
-            local t, sz = Kit.focusWidth(), self:getSize()
-            local i = around and -(t + math.ceil(t / 2)) or math.ceil(t / 4)
-            local r = around and Kit.RADIUS or self.radius or 0
-            Kit.invertRing(bb, x + i, y + i, (self.width or sz.w) - 2 * i,
-                (self.height or sz.h) - 2 * i, t, math.max(0, r - i))
+        self.background = bg
+        if not self._focus_ring then return end
+        local Kit = require("kit/popup_kit")
+        local sz = self:getSize()
+        local w, h = self.width or sz.w, self.height or sz.h
+        if card == "grey" then
+            local s = Kit.shadowSize()
+            bb:paintBorder(x, y, w + s, h + s, s, Blitbuffer.COLOR_BLACK, Kit.RADIUS)
+        elseif card then
+            bb:paintBorder(x, y, w, h, Kit.focusWidth(), Blitbuffer.COLOR_BLACK, Kit.RADIUS)
+        else
+            local t = Kit.focusWidth()
+            local i = math.ceil(t / 4)
+            Kit.invertRing(bb, x + i, y + i, w - 2 * i, h - 2 * i, t, math.max(0, (self.radius or 0) - i))
         end
     end
     function ic:onFocus() frame._focus_ring = true; return true end
@@ -994,7 +1006,7 @@ function LibraryModal:_renderGridArea(content_width, area_height)
                         return true
                     end
                 end
-                LibraryModal._attachFocus(ic, ic[1], true)
+                LibraryModal._attachFocus(ic, ic[1], "grey")
                 cell_widget = ic
                 focus_row[#focus_row + 1] = ic
             end

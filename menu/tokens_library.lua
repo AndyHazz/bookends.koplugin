@@ -248,7 +248,7 @@ function TokensLibrary._renderRow(item, slot_dimen, doc_ctx, is_fav, on_select, 
         TapSelect = { GestureRange:new{ ges = "tap", range = card.dimen } },
     }
     card.onTapSelect = function() if on_select then on_select() end; return true end
-    LibraryModal._attachFocus(card, card_frame, true)
+    LibraryModal._attachFocus(card, card_frame, "white")
 
     -- Right-hand tappable star, same glyphs/size as the preset chooser
     -- (preset_manager_modal.lua): ★ filled = favourited, ☆ outline = not.

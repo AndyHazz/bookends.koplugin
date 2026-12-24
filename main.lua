@@ -3445,7 +3445,8 @@ function Bookends:showFontPicker(current_face, on_select, default_face, opts)
         local layout, seed_y = {}, nil
         local function row(widget, font_file, on_tap)
             -- (its own cell: a tap outside the row's box is not for it)
-            local cell = Kit.tapCell(widget, width, row_height, on_tap, true, nil, true)
+            local aligned = LeftContainer:new{ dimen = Geom:new{ w = width, h = row_height }, widget }
+            local cell = Kit.tapCell(aligned, width, row_height, on_tap, true, nil, true)
             layout[#layout + 1] = { cell }
             if font_file == selected then seed_y = #layout end
             table.insert(list_group, cell)

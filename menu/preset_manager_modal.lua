@@ -99,6 +99,8 @@ function DashedBorder:getSize()
 end
 
 function DashedBorder:paintTo(bb, x, y)
+    -- The keys on it: the card draws its whole border itself (_attachFocus).
+    if self.over and self.over._focus_ring then return end
     local color = self.color or Blitbuffer.COLOR_DARK_GRAY
     local dash  = self.dash_len or Device.screen:scaleBySize(6)
     local gap   = self.gap_len  or Device.screen:scaleBySize(4)
@@ -1360,7 +1362,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
             allow_mirroring = false,
             card_frame,
             DashedBorder:new{ w_actual = card_w, h_actual = card_h,
-                              color = Blitbuffer.COLOR_DARK_GRAY },
+                              color = Blitbuffer.COLOR_DARK_GRAY, over = card_frame },
         }
     elseif opts.has_colour then
         local flag_inset = Screen:scaleBySize(6)
@@ -1390,7 +1392,7 @@ function PresetManagerModal._addRow(self, vg, width, row_height, font_size, base
         card.onHoldSelect = function() opts.on_hold(); return true end
     end
     local LibraryModal = require("menu.library_modal")
-    LibraryModal._attachFocus(card, card_frame, true)
+    LibraryModal._attachFocus(card, card_frame, "white")
 
     -- Right-hand accent column. Local rows show a tappable ★/☆ that toggles
     -- cycle membership. Gallery rows show a ✓ if the preset is already
