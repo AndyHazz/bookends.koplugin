@@ -113,10 +113,8 @@ function LibraryModal._attachFocus(ic, frame, card)
         local Kit = require("kit/popup_kit")
         local sz = self:getSize()
         local w, h = self.width or sz.w, self.height or sz.h
-        if card == "grey" then
-            local s = Kit.shadowSize()
-            bb:paintBorder(x, y, w + s, h + s, s, Blitbuffer.COLOR_BLACK, Kit.RADIUS)
-        elseif card then
+        if card == "grey" and Kit.focusCard(self, bb) then return end
+        if card then
             bb:paintBorder(x, y, w, h, Kit.focusWidth(), Blitbuffer.COLOR_BLACK, Kit.RADIUS)
         else
             local t = Kit.focusWidth()
