@@ -3,57 +3,178 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:14+0000\n"
+"POT-Creation-Date: 2026-12-24 10:52+0000\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: bookends_colour_palette.lua:400 bookends_dialog_helpers.lua:123
-#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2709
-#: main.lua:3408 menu/main_menu.lua:55 menu/main_menu.lua:95
-#: menu/main_menu.lua:133 menu/main_menu.lua:590
-#: menu/preset_manager_modal.lua:1436 menu/preset_manager_modal.lua:1558
-#: menu/preset_manager_modal.lua:1599 menu/preset_manager_modal.lua:1700
-#: menu/preset_manager_modal.lua:1744 menu/preset_manager_modal.lua:1861
-#: menu/preset_manager_modal.lua:1935 menu/preset_manager_modal.lua:2030
-#: menu/preset_manager_modal.lua:2054 menu/preset_manager_modal.lua:2078
-#: menu/progress_bar_menu.lua:100
+#: bookends_builder_link.lua:187
+msgid "That preset isn't valid: %1"
+msgstr "Táto predvoľba nie je platná: %1"
+
+#: bookends_builder_link.lua:189
+msgid "That preset has no text positions."
+msgstr "Táto predvoľba nemá žiadne textové pozície."
+
+#: bookends_builder_link.lua:191
+msgid "Phone preset"
+msgstr "Predvoľba z telefónu"
+
+#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
+msgid "Couldn't save the preset on this device."
+msgstr "Predvoľbu sa v tomto zariadení nepodarilo uložiť."
+
+#: bookends_builder_link.lua:219
+msgid "That preset couldn't be loaded, so it was not kept."
+msgstr "Túto predvoľbu sa nepodarilo načítať, preto sa neuložila."
+
+#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
+#: bookends_builder_link.lua:574
+msgid "This version of Bookends has no page backgrounds."
+msgstr "Táto verzia Bookends nemá pozadia strán."
+
+#: bookends_builder_link.lua:314
+msgid "That image isn't in this device's backgrounds folder."
+msgstr "Tento obrázok nie je v priečinku s pozadiami tohto zariadenia."
+
+#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+msgid "That file isn't an image this device can show."
+msgstr "Tento súbor nie je obrázok, ktorý toto zariadenie dokáže zobraziť."
+
+#: bookends_builder_link.lua:361
+msgid "Couldn't save the image on this device."
+msgstr "Obrázok sa v tomto zariadení nepodarilo uložiť."
+
+#: bookends_builder_link.lua:526
+msgid "Connect"
+msgstr "Pripojiť"
+
+#: bookends_builder_link.lua:527
+msgid "Type the code shown on your e-reader."
+msgstr "Zadajte kód zobrazený na vašej čítačke."
+
+#: bookends_builder_link.lua:528
+msgid "That code wasn't right. Type the code shown on your e-reader."
+msgstr "Tento kód nebol správny. Zadajte kód zobrazený na vašej čítačke."
+
+#: bookends_builder_link.lua:529
+msgid ""
+"Your e-reader has stopped listening. Open Build on a phone or computer there "
+"again, then type its new code here."
+msgstr ""
+"Vaša čítačka už nepočúva. Otvorte na nej znova Zostaviť na telefóne alebo "
+"počítači a potom sem zadajte jej nový kód."
+
+#: bookends_builder_link.lua:530
+msgid "Your e-reader gave an answer this page couldn't read."
+msgstr "Vaša čítačka poslala odpoveď, ktorú táto stránka nedokázala prečítať."
+
+#: bookends_builder_link.lua:531
+msgid ""
+"The builder is taking a while to load. It needs an internet connection on "
+"this phone or computer."
+msgstr ""
+"Zostavovač sa načítava dlho. Potrebuje internetové pripojenie na tomto "
+"telefóne alebo počítači."
+
+#: bookends_builder_link.lua:588
+msgid "That request couldn't be read."
+msgstr "Túto požiadavku sa nepodarilo prečítať."
+
+#: bookends_builder_link.lua:591
+msgid "Page background changed."
+msgstr "Pozadie strany sa zmenilo."
+
+#: bookends_builder_link.lua:598
+msgid "That preset couldn't be read."
+msgstr "Túto predvoľbu sa nepodarilo prečítať."
+
+#: bookends_builder_link.lua:602
+msgid "Received “%1”. It is now on the page."
+msgstr "Prijaté: „%1“. Je už na strane."
+
+#: bookends_builder_link.lua:726
+msgid "Build on a phone or computer"
+msgstr "Zostaviť na telefóne alebo počítači"
+
+#: bookends_builder_link.lua:728
+msgid "On the same Wi-Fi, scan this code or open:"
+msgstr "V rovnakej sieti Wi-Fi naskenujte tento kód alebo otvorte:"
+
+#: bookends_builder_link.lua:738
+msgid "Code: %1"
+msgstr "Kód: %1"
+
+#: bookends_builder_link.lua:745
+msgid "Stop"
+msgstr "Zastaviť"
+
+#: bookends_builder_link.lua:824
+msgid "Stopped after 10 minutes without use."
+msgstr "Zastavené po 10 minútach nečinnosti."
+
+#: bookends_builder_link.lua:835
+msgid "Couldn't find this device's network address."
+msgstr "Sieťovú adresu tohto zariadenia sa nepodarilo zistiť."
+
+#: bookends_builder_link.lua:837
+msgid "Couldn't make a pairing code on this device."
+msgstr "V tomto zariadení sa nepodarilo vytvoriť párovací kód."
+
+#: bookends_builder_link.lua:840
+msgid "Waiting for a phone or computer."
+msgstr "Čaká sa na telefón alebo počítač."
+
+#: bookends_builder_link.lua:861
+msgid "Connected. Send a preset from the builder when it's ready."
+msgstr "Pripojené. Keď bude predvoľba hotová, odošlite ju zo zostavovača."
+
+#: bookends_builder_link.lua:865
+msgid "Stopped after 5 wrong codes."
+msgstr "Zastavené po 5 nesprávnych kódoch."
+
+#: bookends_builder_link.lua:869
+msgid "Stopped: the web server failed."
+msgstr "Zastavené: webový server zlyhal."
+
+#: bookends_builder_link.lua:878
+msgid "Couldn't start: ports %1 to %2 are all in use."
+msgstr "Nepodarilo sa spustiť: porty %1 až %2 sú všetky obsadené."
+
+#: bookends_builder_link.lua:899
+msgid "Couldn't start the pairing screen."
+msgstr "Párovaciu obrazovku sa nepodarilo spustiť."
+
+#: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
+#: bookends_line_editor.lua:979 main.lua:3129 main.lua:3687 main.lua:3910
+#: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
+#: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
+#: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
+#: menu/preset_manager_modal.lua:1816 menu/preset_manager_modal.lua:1940
+#: menu/preset_manager_modal.lua:2014 menu/preset_manager_modal.lua:2130
+#: menu/preset_manager_modal.lua:2154 kit/color_palette.lua:720
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: bookends_colour_palette.lua:402 bookends_dialog_helpers.lua:131
-#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2719
-#: main.lua:2951 menu/colours_menu.lua:73 menu/colours_menu.lua:277
-#: menu/progress_bar_menu.lua:308 menu/progress_bar_menu.lua:561
-#: menu/progress_bar_menu.lua:616
+#: bookends_dialog_helpers.lua:216 main.lua:3134 main.lua:3140 main.lua:3393
+#: main.lua:3697 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: kit/slider.lua:193
 msgid "Default"
 msgstr "Predvolené"
 
-#: bookends_colour_palette.lua:404 bookends_dialog_helpers.lua:138
-#: main.lua:2748 menu/preset_manager_modal.lua:683
-msgid "Apply"
-msgstr "Použiť"
+#: bookends_dialog_helpers.lua:220 main.lua:3159 main.lua:3706
+#: menu/preset_manager_modal.lua:553
+msgid "Done"
+msgstr "Hotovo"
 
-#: bookends_colour_palette.lua:406 menu/colours_menu.lua:265
-msgid "White"
-msgstr "Biela"
-
-#: bookends_colour_palette.lua:441 bookends_colour_palette.lua:561
-msgid "Pick a color"
-msgstr "Vyberte farbu"
-
-#: bookends_colour_palette.lua:529
-msgid "Invalid hex colour (use #RGB or #RRGGBB)"
-msgstr "Neplatná hex farba (použite #RGB alebo #RRGGBB)"
-
-#: bookends_line_editor.lua:115 main.lua:1204
+#: bookends_line_editor.lua:115 main.lua:1365
 msgid "Regular"
 msgstr "Normálne"
 
-#: bookends_line_editor.lua:121 bookends_line_editor.lua:448
-#: menu/progress_bar_menu.lua:521
+#: bookends_line_editor.lua:121 bookends_line_editor.lua:414
+#: menu/progress_bar_menu.lua:515
 msgid "Size"
 msgstr "Veľkosť"
 
@@ -89,389 +210,411 @@ msgstr "+ Lišta priebehu"
 msgid "Bar style…"
 msgstr "Štýl lišty…"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Bordered"
 msgstr "S okrajom"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:246
-#: menu/progress_bar_menu.lua:179 menu/progress_bar_menu.lua:180
-#: menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:216 bookends_line_editor.lua:238
+#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
+#: menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "Plná"
 
-#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Rounded"
 msgstr "Zaoblená"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Metro"
 msgstr "Metro"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Wave"
 msgstr "Vlna"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Radial"
 msgstr "Kruhová"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Radial hollow"
 msgstr "Kruhová dutá"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Pacman"
 msgstr "Pacman"
 
-#: bookends_line_editor.lua:222 menu/progress_bar_menu.lua:160
-msgid "Chapter ticks: off"
-msgstr "Značky kapitol: vypnuté"
-
-#: bookends_line_editor.lua:223 menu/progress_bar_menu.lua:162
-msgid "Chapter ticks: top level"
-msgstr "Značky kapitol: prvá úroveň"
-
-#: bookends_line_editor.lua:224 menu/progress_bar_menu.lua:163
-msgid "Chapter ticks: top 2 levels"
-msgstr "Značky kapitol: prvé 2 úrovne"
-
-#: bookends_line_editor.lua:225 menu/progress_bar_menu.lua:161
-msgid "Chapter ticks: all levels"
-msgstr "Značky kapitol: všetky úrovne"
-
-#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:231 bookends_line_editor.lua:301
+#: bookends_line_editor.lua:322 bookends_line_editor.lua:488
+#: bookends_line_editor.lua:557 bookends_line_editor.lua:562
+#: menu/progress_bar_menu.lua:468
 msgid "Off"
 msgstr "Vypnuté"
 
-#: bookends_line_editor.lua:239 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:232 menu/progress_bar_menu.lua:468
 msgid "Start of session"
 msgstr "Začiatok relácie"
 
-#: bookends_line_editor.lua:240 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:233 menu/progress_bar_menu.lua:468
 msgid "Book opened"
 msgstr "Otvorenie knihy"
 
-#: bookends_line_editor.lua:241 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:234 menu/progress_bar_menu.lua:468
 msgid "Bookmarks"
 msgstr "Záložky"
 
-#: bookends_line_editor.lua:242 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:235 menu/progress_bar_menu.lua:468
 msgid "Today"
 msgstr "Dnes"
 
-#: bookends_line_editor.lua:246 menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:470
 msgid "Chevron"
 msgstr "Chevron"
 
-#: bookends_line_editor.lua:285
-msgid "Disable custom colours"
-msgstr "Vypnúť vlastné farby"
+#: bookends_line_editor.lua:300 bookends_line_editor.lua:556
+msgid "Custom colours"
+msgstr "Vlastné farby"
 
-#: bookends_line_editor.lua:285
-msgid "Enable custom colours"
-msgstr "Zapnúť vlastné farby"
+#: bookends_line_editor.lua:301 bookends_line_editor.lua:322
+#: bookends_line_editor.lua:557
+msgid "On"
+msgstr "Zapnuté"
 
-#: bookends_line_editor.lua:338 bookends_line_editor.lua:341
-#: menu/progress_bar_menu.lua:390 menu/progress_bar_menu.lua:395
+#: bookends_line_editor.lua:336 bookends_line_editor.lua:339
+#: menu/progress_bar_menu.lua:384 menu/progress_bar_menu.lua:389
 msgid "Tick height"
 msgstr "Výška značky"
 
-#: bookends_line_editor.lua:353 bookends_line_editor.lua:356
-#: menu/progress_bar_menu.lua:416 menu/progress_bar_menu.lua:418
-#: menu/progress_bar_menu.lua:424
+#: bookends_line_editor.lua:346 bookends_line_editor.lua:349
+#: menu/progress_bar_menu.lua:410 menu/progress_bar_menu.lua:412
+#: menu/progress_bar_menu.lua:418
 msgid "Tick width"
 msgstr "Šírka značky"
 
-#: bookends_line_editor.lua:371 bookends_line_editor.lua:398
-#: bookends_line_editor.lua:511
-msgid "Back"
-msgstr "Späť"
-
-#: bookends_line_editor.lua:378
+#: bookends_line_editor.lua:361
 msgid "Bar colours"
 msgstr "Farby lišty"
 
-#: bookends_line_editor.lua:392 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:569
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:557
 msgid "Top marker"
 msgstr "Horná značka"
 
-#: bookends_line_editor.lua:395 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:573
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:561
 msgid "Bottom marker"
 msgstr "Dolná značka"
 
-#: bookends_line_editor.lua:402 bookends_line_editor.lua:650
-#: menu/progress_bar_menu.lua:460
+#: bookends_line_editor.lua:375 bookends_line_editor.lua:561
+#: menu/progress_bar_menu.lua:454
 msgid "Markers"
 msgstr "Značky"
 
-#: bookends_line_editor.lua:418 bookends_line_editor.lua:543
-#: menu/progress_bar_menu.lua:147 menu/progress_bar_menu.lua:490
+#: bookends_line_editor.lua:388 bookends_line_editor.lua:480
+#: menu/progress_bar_menu.lua:141 menu/progress_bar_menu.lua:484
 msgid "Type"
 msgstr "Typ"
 
-#: bookends_line_editor.lua:435 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:180 menu/progress_bar_menu.lua:508
+#: bookends_line_editor.lua:406 bookends_line_editor.lua:493
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:502
 msgid "Style"
 msgstr "Štýl"
 
-#: bookends_line_editor.lua:452
-msgid "size"
-msgstr "veľkosť"
+#: bookends_line_editor.lua:416
+msgid "Top marker size"
+msgstr "Veľkosť hornej značky"
 
-#: bookends_line_editor.lua:461 menu/progress_bar_menu.lua:532
+#: bookends_line_editor.lua:416
+msgid "Bottom marker size"
+msgstr "Veľkosť dolnej značky"
+
+#: bookends_line_editor.lua:421 menu/progress_bar_menu.lua:526
 msgid "Offset"
 msgstr "Posun"
 
-#: bookends_line_editor.lua:465
-msgid "offset"
-msgstr "posun"
+#: bookends_line_editor.lua:423
+msgid "Top marker offset"
+msgstr "Posun hornej značky"
 
-#: bookends_line_editor.lua:475 menu/progress_bar_menu.lua:543
+#: bookends_line_editor.lua:423
+msgid "Bottom marker offset"
+msgstr "Posun dolnej značky"
+
+#: bookends_line_editor.lua:430 menu/progress_bar_menu.lua:537
 msgid "Colour"
 msgstr "Farba"
 
-#: bookends_line_editor.lua:479
-msgid "colour"
-msgstr "farba"
+#: bookends_line_editor.lua:431
+msgid "Custom"
+msgstr "Vlastné"
 
-#: bookends_line_editor.lua:505 menu/progress_bar_menu.lua:561
-msgid "tick colour"
-msgstr "farba značky"
+#: bookends_line_editor.lua:431 menu/colours_menu.lua:117
+#: menu/colours_menu.lua:121
+msgid "Tick color"
+msgstr "Farba značky"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
+#: bookends_line_editor.lua:434
+msgid "Top marker colour"
+msgstr "Farba hornej značky"
+
+#: bookends_line_editor.lua:434
+msgid "Bottom marker colour"
+msgstr "Farba dolnej značky"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
+msgid "Chapter"
+msgstr "Kapitola"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
 #: menu/tokens_catalogue.lua:21
 msgid "Book"
 msgstr "Kniha"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
-msgid "Chapter"
-msgstr "Kapitola"
+#: bookends_line_editor.lua:487
+msgid "Chapter ticks"
+msgstr "Značky kapitol"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:226
-msgid "Fill: right to left"
-msgstr "Plnenie: sprava doľava"
+#: bookends_line_editor.lua:488
+msgid "Top level"
+msgstr "Najvyššia úroveň"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:225
-msgid "Fill: left to right"
-msgstr "Plnenie: zľava doprava"
+#: bookends_line_editor.lua:489
+msgid "Top 2"
+msgstr "Prvé 2"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:597
-#: bookends_line_editor.lua:599 menu/progress_bar_menu.lua:264
+#: bookends_line_editor.lua:489 menu/icons_catalogue.lua:24
+#: menu/tokens_catalogue.lua:20
+msgid "All"
+msgstr "Všetko"
+
+#: bookends_line_editor.lua:502
+msgid "Fill"
+msgstr "Plnenie"
+
+#: bookends_line_editor.lua:503
+msgid "Left to right"
+msgstr "Zľava doprava"
+
+#: bookends_line_editor.lua:503
+msgid "Right to left"
+msgstr "Sprava doľava"
+
+#: bookends_line_editor.lua:510
+msgid "Auto"
+msgstr "Auto"
+
+#: bookends_line_editor.lua:516 menu/progress_bar_menu.lua:258
 msgid "Thickness"
 msgstr "Hrúbka"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:632
-msgid "auto"
-msgstr "auto"
-
-#: bookends_line_editor.lua:607 menu/progress_bar_menu.lua:276
+#: bookends_line_editor.lua:524 menu/progress_bar_menu.lua:270
 msgid "Bar thickness"
 msgstr "Hrúbka lišty"
 
-#: bookends_line_editor.lua:609 menu/progress_bar_menu.lua:281
+#: bookends_line_editor.lua:526 menu/progress_bar_menu.lua:275
 msgid "Read"
 msgstr "Prečítané"
 
-#: bookends_line_editor.lua:610 bookends_tokens.lua:443
-#: menu/progress_bar_menu.lua:282
+#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Neprečítané"
 
-#: bookends_line_editor.lua:640
-msgid "Custom colours"
-msgstr "Vlastné farby"
+#: bookends_line_editor.lua:552
+msgid "Default (auto)"
+msgstr "Predvolené (auto)"
 
-#: bookends_line_editor.lua:661 bookends_updater.lua:349
-#: bookends_updater.lua:581 main.lua:62 main.lua:3246
-#: menu/icons_library.lua:453 menu/preset_manager_modal.lua:657
-#: menu/tokens_library.lua:463
-msgid "Close"
-msgstr "Zavrieť"
+#: bookends_line_editor.lua:562
+msgid "1 marker"
+msgstr "1 značka"
 
-#: bookends_line_editor.lua:666
+#: bookends_line_editor.lua:562
+msgid "2 markers"
+msgstr "2 značky"
+
+#: bookends_line_editor.lua:566
 msgid "Bar style"
 msgstr "Štýl lišty"
 
-#: bookends_line_editor.lua:687
-msgid "Font size"
-msgstr "Veľkosť písma"
+#: bookends_line_editor.lua:584
+msgid "Font size, line %1"
+msgstr "Veľkosť písma, riadok %1"
 
-#: bookends_line_editor.lua:687
-msgid "line"
-msgstr "riadok"
-
-#: bookends_line_editor.lua:750
+#: bookends_line_editor.lua:644
 msgid "Position"
 msgstr "Pozícia"
 
-#: bookends_line_editor.lua:807
+#: bookends_line_editor.lua:682
 msgid "Icons"
 msgstr "Ikony"
 
-#: bookends_line_editor.lua:816
+#: bookends_line_editor.lua:691
 msgid "Tokens"
 msgstr "Tokeny"
 
-#: bookends_line_editor.lua:826 main.lua:3410 menu/main_menu.lua:57
-#: menu/preset_manager_modal.lua:1440 menu/preset_manager_modal.lua:1600
-#: menu/preset_manager_modal.lua:1701
+#: bookends_line_editor.lua:723 main.lua:3912 menu/main_menu.lua:68
+#: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
+#: menu/preset_manager_modal.lua:1773
 msgid "Save"
 msgstr "Uložiť"
 
-#: bookends_line_editor.lua:867 menu/position_menu.lua:44
-msgid "Line"
-msgstr "Riadok"
+#: bookends_line_editor.lua:764 menu/preset_manager_modal.lua:1721
+msgid "%1, line %2"
+msgstr "%1, riadok %2"
 
-#: bookends_line_editor.lua:978 menu/progress_bar_menu.lua:82
+#: bookends_line_editor.lua:916 menu/progress_bar_menu.lua:82
 msgid "Move up"
 msgstr "Posunúť hore"
 
-#: bookends_line_editor.lua:988 menu/progress_bar_menu.lua:91
+#: bookends_line_editor.lua:926 menu/progress_bar_menu.lua:91
 msgid "Move down"
 msgstr "Posunúť dole"
 
-#: bookends_line_editor.lua:1042
-msgid "Move to"
-msgstr "Presunúť na"
+#: bookends_line_editor.lua:963
+msgid "Move to %1"
+msgstr "Presunúť na %1"
 
-#: bookends_line_editor.lua:1052
+#: bookends_line_editor.lua:973
 msgid "Line %1: %2"
 msgstr "Riadok %1: %2"
 
-#: bookends_line_editor.lua:1054 menu/preset_manager_modal.lua:1543
-#: menu/preset_manager_modal.lua:1954
+#: bookends_line_editor.lua:975 menu/preset_manager_modal.lua:1615
+#: menu/preset_manager_modal.lua:2033
 msgid "Delete"
 msgstr "Zmazať"
 
-#: bookends_tokens.lua:444 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Číta sa"
 
-#: bookends_tokens.lua:445
+#: bookends_tokens.lua:446
 msgid "On hold"
 msgstr "Pozastavené"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:447
 msgid "Finished"
 msgstr "Dokončené"
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid " and "
 msgstr " a "
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid ", et al."
 msgstr " a kol."
 
-#: bookends_updater.lua:105
+#: bookends_updater.lua:111
 msgid "Open the releases page in a browser?"
 msgstr "Otvoriť stránku s vydaniami v prehliadači?"
 
-#: bookends_updater.lua:106
+#: bookends_updater.lua:112
 msgid "Open"
 msgstr "Otvoriť"
 
-#: bookends_updater.lua:271
+#: bookends_updater.lua:277
 msgid "Checking for updates..."
 msgstr "Kontrolujú sa aktualizácie..."
 
-#: bookends_updater.lua:283
+#: bookends_updater.lua:289
 msgid "Could not check for updates."
 msgstr "Nepodarilo sa skontrolovať aktualizácie."
 
-#: bookends_updater.lua:320
+#: bookends_updater.lua:326
 msgid "Bookends is up to date."
 msgstr "Bookends je aktuálny."
 
-#: bookends_updater.lua:321
-msgid "Version: "
-msgstr "Verzia: "
+#: bookends_updater.lua:327
+msgid "Version: v%1"
+msgstr "Verzia: v%1"
 
-#: bookends_updater.lua:355
+#: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
+#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
+msgid "Close"
+msgstr "Zavrieť"
+
+#: bookends_updater.lua:361
 msgid "Update and restart"
 msgstr "Aktualizovať a reštartovať"
 
-#: bookends_updater.lua:360
+#: bookends_updater.lua:366
 msgid "No download available for this release."
 msgstr "Pre toto vydanie nie je k dispozícii súbor na stiahnutie."
 
-#: bookends_updater.lua:371
+#: bookends_updater.lua:377
 msgid "Update available!"
 msgstr "Je dostupná aktualizácia!"
 
-#: bookends_updater.lua:372
-msgid "Installed: "
-msgstr "Nainštalované: "
+#: bookends_updater.lua:378
+msgid "Installed: v%1"
+msgstr "Nainštalovaná: v%1"
 
-#: bookends_updater.lua:373
-msgid "Latest: "
-msgstr "Najnovšie: "
+#: bookends_updater.lua:379
+msgid "Latest: v%1"
+msgstr "Najnovšia: v%1"
 
-#: bookends_updater.lua:396
+#: bookends_updater.lua:402
 msgid "Downloading update..."
 msgstr "Sťahuje sa aktualizácia..."
 
-#: bookends_updater.lua:476
+#: bookends_updater.lua:482
 msgid "the connection failed"
 msgstr "spojenie zlyhalo"
 
-#: bookends_updater.lua:479
+#: bookends_updater.lua:485
 msgid "the connection timed out"
 msgstr "spojenie vypršalo"
 
-#: bookends_updater.lua:481
+#: bookends_updater.lua:487
 msgid "the secure connection failed"
 msgstr "zabezpečené spojenie zlyhalo"
 
-#: bookends_updater.lua:484
+#: bookends_updater.lua:490
 msgid "there was no response"
 msgstr "neprišla žiadna odpoveď"
 
-#: bookends_updater.lua:500 bookends_updater.lua:505
+#: bookends_updater.lua:506 bookends_updater.lua:511
 msgid "the file could not be saved"
 msgstr "súbor sa nepodarilo uložiť"
 
-#: bookends_updater.lua:543
+#: bookends_updater.lua:549
 msgid "Download failed."
 msgstr "Sťahovanie zlyhalo."
 
-#: bookends_updater.lua:555
-msgid "Installation failed: "
-msgstr "Inštalácia zlyhala: "
+#: bookends_updater.lua:561
+msgid "Installation failed: %1"
+msgstr "Inštalácia zlyhala: %1"
 
-#: bookends_updater.lua:578
-msgid "Bookends updated to v"
-msgstr "Bookends aktualizovaný na v"
+#: bookends_updater.lua:584
+msgid "Bookends updated to v%1."
+msgstr "Bookends aktualizovaný na v%1."
 
-#: bookends_updater.lua:579
+#: bookends_updater.lua:585
 msgid "Restart KOReader now?"
 msgstr "Reštartovať KOReader teraz?"
 
-#: bookends_updater.lua:580
+#: bookends_updater.lua:586
 msgid "Close KOReader now? Open it again to finish the update."
 msgstr ""
 "Zavrieť KOReader teraz? Znova ho otvorte, aby sa dokončila aktualizácia."
 
-#: bookends_updater.lua:581 main.lua:62
+#: bookends_updater.lua:587 main.lua:63
 msgid "Restart"
 msgstr "Reštartovať"
 
-#: bookends_updater.lua:601
+#: bookends_updater.lua:607
 msgid "Could not install branch:"
 msgstr "Nepodarilo sa nainštalovať vetvu:"
 
-#: bookends_updater.lua:618
+#: bookends_updater.lua:624
 msgid "Downloading latest release..."
 msgstr "Sťahuje sa najnovšie vydanie..."
 
-#: bookends_updater.lua:629
+#: bookends_updater.lua:635
 msgid "Could not fetch latest release."
 msgstr "Nepodarilo sa načítať najnovšie vydanie."
 
-#: bookends_updater.lua:642
+#: bookends_updater.lua:648
 msgid "Latest release has no downloadable zip."
 msgstr "Najnovšie vydanie neobsahuje zip na stiahnutie."
 
@@ -499,124 +642,165 @@ msgstr "Cursive"
 msgid "Fantasy"
 msgstr "Fantasy"
 
-#: main.lua:63
+#: main.lua:64
 msgid "Dismiss"
 msgstr "Odmietnuť"
 
-#: main.lua:159
+#: main.lua:160
 msgid "Top-left"
 msgstr "Vľavo hore"
 
-#: main.lua:160
+#: main.lua:161
 msgid "Top-center"
 msgstr "V strede hore"
 
-#: main.lua:161
+#: main.lua:162
 msgid "Top-right"
 msgstr "Vpravo hore"
 
-#: main.lua:162
+#: main.lua:163
 msgid "Bottom-left"
 msgstr "Vľavo dole"
 
-#: main.lua:163
+#: main.lua:164
 msgid "Bottom-center"
 msgstr "V strede dole"
 
-#: main.lua:164
+#: main.lua:165
 msgid "Bottom-right"
 msgstr "Vpravo dole"
 
-#: main.lua:313
+#: main.lua:340
 msgid "Bookends presets folder"
 msgstr "Priečinok predvolieb Bookends"
 
-#: main.lua:334
+#: main.lua:351
+msgid "Bookends page backgrounds folder"
+msgstr "Priečinok s pozadiami strán Bookends"
+
+#: main.lua:370
 msgid "Bookends: toggle visibility"
 msgstr "Bookends: prepnúť zobrazenie"
 
-#: main.lua:340
+#: main.lua:376
 msgid "Bookends: cycle preset"
 msgstr "Bookends: prepínať predvoľby"
 
-#: main.lua:346
+#: main.lua:382
 msgid "Bookends: set visibility"
 msgstr "Bookends: nastaviť zobrazenie"
 
-#: main.lua:349
+#: main.lua:385
 msgid "on"
 msgstr "zap."
 
-#: main.lua:349 menu/colours_menu.lua:335 menu/colours_menu.lua:342
-#: menu/colours_menu.lua:382 menu/colours_menu.lua:397
+#: main.lua:385 menu/colours_menu.lua:293 menu/colours_menu.lua:300
+#: menu/main_menu.lua:47
 msgid "off"
 msgstr "vyp."
 
-#: main.lua:354
+#: main.lua:390
 msgid "Bookends: open preset library"
 msgstr "Bookends: otvoriť knižnicu predvolieb"
 
-#: main.lua:443 main.lua:481 menu/preset_manager_modal.lua:1822
+#: main.lua:479 main.lua:517 menu/preset_manager_modal.lua:1894
 msgid "My setup"
 msgstr "Moje nastavenie"
 
-#: main.lua:444 main.lua:482 menu/preset_manager_modal.lua:1826
+#: main.lua:480 main.lua:518 menu/preset_manager_modal.lua:1898
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importované z vášho predchádzajúceho nastavenia Bookends"
 
-#: main.lua:674
+#: main.lua:768
 msgid "Preset error: %1"
 msgstr "Chyba predvoľby: %1"
 
-#: main.lua:683
+#: main.lua:777
 msgid "Preset: %1"
 msgstr "Predvoľba: %1"
 
-#: main.lua:1205
+#: main.lua:1366
 msgid "Bold"
 msgstr "Tučné"
 
-#: main.lua:1206
+#: main.lua:1367
 msgid "Italic"
 msgstr "Kurzíva"
 
-#: main.lua:1207
+#: main.lua:1368
 msgid "Bold italic"
 msgstr "Tučná kurzíva"
 
-#: main.lua:2967
+#: main.lua:2950
+msgid ""
+"The first tap brings Bookends back; it doesn't turn the page. The visibility "
+"toggle gesture works too."
+msgstr ""
+"Prvé ťuknutie vráti Bookends späť a stranu neprelistuje. Funguje aj gesto "
+"prepnutia zobrazenia."
+
+#: main.lua:2952
+msgid ""
+"Taps turn the page as usual. Only the visibility toggle gesture brings "
+"Bookends back."
+msgstr ""
+"Ťuknutia listujú ako zvyčajne. Bookends vráti späť iba gesto prepnutia "
+"zobrazenia."
+
+#: main.lua:2954
+msgid ""
+"Bookends shows on each new page, then hides again. The visibility toggle "
+"gesture works too."
+msgstr ""
+"Bookends sa zobrazí na každej novej strane a potom sa opäť skryje. Funguje "
+"aj gesto prepnutia zobrazenia."
+
+#: main.lua:2956
+msgid "Page turn"
+msgstr "Otočenie strany"
+
+#: main.lua:2957
+msgid "Tap"
+msgstr "Ťuknutie"
+
+#: main.lua:2958
+msgid "Gesture only"
+msgstr "Iba gesto"
+
+#: main.lua:2960
+msgid "Show again on"
+msgstr "Znova zobraziť pri"
+
+#: main.lua:3167 menu/page_background_menu.lua:44
+#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#: main.lua:3409
 msgid "Select font"
 msgstr "Vyberte písmo"
 
-#: main.lua:3008
+#: main.lua:3477
 msgid "Font-family fonts"
 msgstr "Rodiny písiem"
 
-#: main.lua:3073
+#: main.lua:3528
 msgid "Fonts"
 msgstr "Písma"
 
-#: main.lua:3167 menu/library_modal.lua:949
+#: main.lua:3608 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Strana %1 z %2"
 
-#: main.lua:3256 main.lua:3430
-msgid "Reset"
-msgstr "Obnoviť"
-
-#: main.lua:3265
-msgid "Set font"
-msgstr "Nastaviť písmo"
-
-#: main.lua:3404 menu/main_menu.lua:502 menu/main_menu.lua:504
+#: main.lua:3906 menu/main_menu.lua:571 menu/main_menu.lua:573
 msgid "Development branch"
 msgstr "Vývojová vetva"
 
-#: main.lua:3406
+#: main.lua:3908
 msgid "Branch name (leave empty for stable)"
 msgstr "Názov vetvy (prázdne = stabilná verzia)"
 
-#: main.lua:3429
+#: main.lua:3931
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -624,28 +808,32 @@ msgstr ""
 "Týmto sa zruší nastavenie vývojovej vetvy, nainštaluje sa najnovšie stabilné "
 "vydanie Bookends a KOReader sa reštartuje. Pokračovať?"
 
-#: main.lua:3448
-msgid "Bookends update available: v"
-msgstr "Dostupná aktualizácia Bookends: v"
+#: main.lua:3932
+msgid "Reset"
+msgstr "Obnoviť"
 
-#: main.lua:3456 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
-#: menu/progress_bar_menu.lua:590
+#: main.lua:3950
+msgid "Bookends update available: v%1"
+msgstr "Dostupná aktualizácia Bookends: v%1"
+
+#: main.lua:3958 menu/main_menu.lua:745 menu/progress_bar_menu.lua:329
+#: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Upraviť okraje"
 
-#: main.lua:3458 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3960 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Hore"
 
-#: main.lua:3459 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3961 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Dole"
 
-#: main.lua:3460 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3962 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Vľavo"
 
-#: main.lua:3461 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3963 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Vpravo"
 
@@ -661,96 +849,135 @@ msgstr ""
 "Konfigurovateľné textové prekrytia v rohoch a na okrajoch obrazovky s "
 "rozvíjaním tokenov a podporou ikon."
 
-#: menu/colours_menu.lua:73
-msgid "per style"
-msgstr "podľa štýlu"
+#: menu/backgrounds_library.lua:76
+msgid "%1 (+ dark)"
+msgstr "%1 (+ tmavé)"
 
-#: menu/colours_menu.lua:75
-msgid "Transparent"
-msgstr "Priehľadná"
+#: menu/backgrounds_library.lua:95
+msgid "Cannot read this image"
+msgstr "Tento obrázok sa nedá prečítať"
 
-#: menu/colours_menu.lua:90 menu/colours_menu.lua:104 menu/colours_menu.lua:284
-#: menu/colours_menu.lua:291 menu/colours_menu.lua:297
-#: menu/colours_menu.lua:304 menu/progress_bar_menu.lua:418
-msgid "default"
-msgstr "predvolené"
+#: menu/backgrounds_library.lua:121
+msgid ""
+"This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
+"With Scaling on Automatic, an image no more than half this size each way "
+"repeats as tiles, and anything larger is stretched to the screen.\n"
+"\n"
+"Images in this folder are listed here:\n"
+"%3\n"
+"\n"
+"Browse picks an image from any other folder.\n"
+"\n"
+"To use a different image in night mode, put one beside it with .dark before "
+"the extension, for example paper.png and paper.dark.png. Without one, the "
+"image is inverted at night or left as it is (Page background > At night "
+"without a dark version)."
+msgstr ""
+"Táto obrazovka má %1 × %2 pixelov (na výšku). Obrázok tejto veľkosti sedí "
+"presne. Pri Zmene veľkosti nastavenej na Automatická sa obrázok, ktorý je v "
+"oboch smeroch najviac poloviečný, opakuje ako dlaždice a väčší sa roztiahne "
+"na obrazovku.\n"
+"\n"
+"Obrázky z tohto priečinka sú uvedené tu:\n"
+"%3\n"
+"\n"
+"Prehľadať vyberie obrázok z ľubovoľného iného priečinka.\n"
+"\n"
+"Ak chcete v nočnom režime použiť iný obrázok, dajte vedľa neho ďalší s .dark "
+"pred príponou, napríklad paper.png a paper.dark.png. Bez neho sa obrázok v "
+"noci invertuje alebo ponechá bez zmeny (Pozadie strany > V noci bez tmavej "
+"verzie)."
 
-#: menu/colours_menu.lua:91
-msgid "transparent"
-msgstr "priehľadná"
+#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
+#: menu/page_background_menu.lua:28
+msgid "Page background"
+msgstr "Pozadie strany"
 
-#: menu/colours_menu.lua:110
-msgid "Progress bar colour"
-msgstr "Farba lišty priebehu"
+#: menu/backgrounds_library.lua:196
+msgid ""
+"No images yet. Add PNG or JPEG files to:\n"
+"%1\n"
+"\n"
+"or use Browse to pick one from any folder."
+msgstr ""
+"Zatiaľ žiadne obrázky. Pridajte súbory PNG alebo JPEG do:\n"
+"%1\n"
+"\n"
+"alebo cez Prehľadať vyberte obrázok z ľubovoľného priečinka."
 
-#: menu/colours_menu.lua:114
-msgid "Progress bar colour (% black)"
-msgstr "Farba lišty priebehu (% čiernej)"
+#: menu/backgrounds_library.lua:207
+msgid "Browse…"
+msgstr "Prehľadať…"
 
-#: menu/colours_menu.lua:123
-msgid "Progress bar track colour"
-msgstr "Farba dráhy lišty"
-
-#: menu/colours_menu.lua:127
-msgid "Progress bar track colour (% black)"
-msgstr "Farba dráhy lišty (% čiernej)"
-
-#: menu/colours_menu.lua:136
-msgid "Tick color"
-msgstr "Farba značky"
-
-#: menu/colours_menu.lua:140
-msgid "Tick color (% black)"
-msgstr "Farba značky (% čiernej)"
-
-#: menu/colours_menu.lua:148
-msgid "Invert tick color on read portion"
-msgstr "Invertovať farbu značky na prečítanej časti"
-
-#: menu/colours_menu.lua:161
-msgid "Border color"
-msgstr "Farba okraja"
-
-#: menu/colours_menu.lua:165
-msgid "Border color (% black)"
-msgstr "Farba okraja (% čiernej)"
-
-#: menu/colours_menu.lua:175 menu/colours_menu.lua:177
-#: menu/colours_menu.lua:183
-msgid "Border thickness"
-msgstr "Hrúbka okraja"
-
-#: menu/colours_menu.lua:197
-msgid "Tick inversion color"
-msgstr "Farba invertovanej značky"
-
-#: menu/colours_menu.lua:201
-msgid "Tick inversion color (% black)"
-msgstr "Farba invertovanej značky (% čiernej)"
-
-#: menu/colours_menu.lua:233
+#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "Bez pozadia"
 
-#: menu/colours_menu.lua:284 menu/colours_menu.lua:291
-#: menu/colours_menu.lua:352 menu/progress_bar_menu.lua:70
+#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+msgid "Help"
+msgstr "Pomocník"
+
+#: menu/colours_menu.lua:40
+msgid "Transparent"
+msgstr "Priehľadná"
+
+#: menu/colours_menu.lua:71 menu/colours_menu.lua:85 menu/colours_menu.lua:242
+#: menu/colours_menu.lua:249 menu/colours_menu.lua:255
+#: menu/colours_menu.lua:262 menu/progress_bar_menu.lua:412
+msgid "default"
+msgstr "predvolené"
+
+#: menu/colours_menu.lua:72
+msgid "transparent"
+msgstr "priehľadná"
+
+#: menu/colours_menu.lua:91 menu/colours_menu.lua:95
+msgid "Progress bar colour"
+msgstr "Farba lišty priebehu"
+
+#: menu/colours_menu.lua:104 menu/colours_menu.lua:108
+msgid "Progress bar track colour"
+msgstr "Farba dráhy lišty"
+
+#: menu/colours_menu.lua:129
+msgid "Invert tick color on read portion"
+msgstr "Invertovať farbu značky na prečítanej časti"
+
+#: menu/colours_menu.lua:142 menu/colours_menu.lua:146
+msgid "Border color"
+msgstr "Farba okraja"
+
+#: menu/colours_menu.lua:156 menu/colours_menu.lua:158
+#: menu/colours_menu.lua:164
+msgid "Border thickness"
+msgstr "Hrúbka okraja"
+
+#: menu/colours_menu.lua:179 menu/colours_menu.lua:183
+msgid "Tick inversion color"
+msgstr "Farba invertovanej značky"
+
+#: menu/colours_menu.lua:242 menu/colours_menu.lua:249
+#: menu/progress_bar_menu.lua:70
 msgid "book"
 msgstr "kniha"
 
-#: menu/colours_menu.lua:297 menu/colours_menu.lua:304
-#: menu/colours_menu.lua:367
+#: menu/colours_menu.lua:255 menu/colours_menu.lua:262
 msgid "text"
 msgstr "text"
 
-#: menu/colours_menu.lua:348 menu/colours_menu.lua:352
+#: menu/colours_menu.lua:306 menu/colours_menu.lua:310
 msgid "Text color"
 msgstr "Farba textu"
 
-#: menu/colours_menu.lua:362 menu/colours_menu.lua:367
+#: menu/colours_menu.lua:310
+msgid "Default (book)"
+msgstr "Predvolené (kniha)"
+
+#: menu/colours_menu.lua:320 menu/colours_menu.lua:325
 msgid "Icon color"
 msgstr "Farba ikon"
 
-#: menu/colours_menu.lua:364
+#: menu/colours_menu.lua:322
 msgid ""
 "Applies to Nerd Font and FontAwesome icon glyphs (the Private Use Area "
 "range, e.g. %W, %B, %k). Unicode symbols in the regular text ranges (like "
@@ -766,11 +993,15 @@ msgstr ""
 "Značka [c=#RRGGBB]…[/c] vnútri riadku prepíše farbu ikon pre všetky glyfy, "
 "ktoré obsahuje."
 
-#: menu/colours_menu.lua:377 menu/colours_menu.lua:382
+#: menu/colours_menu.lua:325
+msgid "Default (text)"
+msgstr "Predvolené (text)"
+
+#: menu/colours_menu.lua:335 menu/colours_menu.lua:340
 msgid "Top background"
 msgstr "Horné pozadie"
 
-#: menu/colours_menu.lua:379 menu/colours_menu.lua:394
+#: menu/colours_menu.lua:337 menu/colours_menu.lua:352
 msgid ""
 "Solid fill drawn behind this overlay region, edge to edge across the screen. "
 "Choose a colour to enable, hold this row or tap Default in the picker to "
@@ -780,13 +1011,13 @@ msgstr ""
 "Zapnete ju výberom farby; vypnete podržaním tohto riadku alebo voľbou "
 "Predvolené vo výbere farieb."
 
-#: menu/colours_menu.lua:392 menu/colours_menu.lua:397
+#: menu/colours_menu.lua:340 menu/colours_menu.lua:355
+msgid "Default (off)"
+msgstr "Predvolené (vypnuté)"
+
+#: menu/colours_menu.lua:350 menu/colours_menu.lua:355
 msgid "Bottom background"
 msgstr "Dolné pozadie"
-
-#: menu/icons_catalogue.lua:24 menu/tokens_catalogue.lua:20
-msgid "All"
-msgstr "Všetko"
 
 #: menu/icons_catalogue.lua:25
 msgid "Dynamic"
@@ -1244,96 +1475,126 @@ msgstr "Vlnovka"
 msgid "Triangular bullet"
 msgstr "Trojuholníková odrážka"
 
-#: menu/icons_library.lua:366
+#: menu/icons_library.lua:371
 msgid "Icons library"
 msgstr "Knižnica ikon"
 
-#: menu/icons_library.lua:398
+#: menu/icons_library.lua:403
 msgid "Search %1 icons by name…"
 msgstr "Hľadať medzi %1 ikonami podľa názvu…"
 
-#: menu/icons_library.lua:435
+#: menu/icons_library.lua:440
 msgid "Drop .svg or .png files in koreader/icons/"
 msgstr "Súbory .svg alebo .png vložte do koreader/icons/"
 
-#: menu/library_modal.lua:454
+#: menu/library_modal.lua:569
 msgid "Search…"
 msgstr "Hľadať…"
 
-#: menu/library_modal.lua:490
+#: menu/library_modal.lua:605 menu/library_modal.lua:686
 msgid "Search"
 msgstr "Hľadať"
 
-#: menu/main_menu.lua:51 menu/preset_manager_modal.lua:1432
+#: menu/library_modal.lua:753
+msgid "More…"
+msgstr "Viac…"
+
+#: menu/main_menu.lua:49
+msgid "min"
+msgstr "min"
+
+#: menu/main_menu.lua:62 menu/preset_manager_modal.lua:1504
 msgid "Save preset"
 msgstr "Uložiť predvoľbu"
 
-#: menu/main_menu.lua:53 menu/preset_manager_modal.lua:1434
+#: menu/main_menu.lua:64 menu/preset_manager_modal.lua:1506
 msgid "Preset name"
 msgstr "Názov predvoľby"
 
-#: menu/main_menu.lua:68
+#: menu/main_menu.lua:79
 msgid "Saved preset:"
 msgstr "Uložená predvoľba:"
 
-#: menu/main_menu.lua:92 menu/preset_manager_modal.lua:1555
+#: menu/main_menu.lua:103 menu/preset_manager_modal.lua:1627
 msgid "Rename preset"
 msgstr "Premenovať predvoľbu"
 
-#: menu/main_menu.lua:97 menu/main_menu.lua:635
-#: menu/preset_manager_modal.lua:1559 menu/preset_manager_modal.lua:1746
+#: menu/main_menu.lua:108 menu/main_menu.lua:713
+#: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Premenovať"
 
-#: menu/main_menu.lua:129
+#: menu/main_menu.lua:140
 msgid "File extension"
 msgstr "Prípona súboru"
 
-#: menu/main_menu.lua:131
+#: menu/main_menu.lua:142
 msgid "e.g. CBZ"
 msgstr "napr. CBZ"
 
-#: menu/main_menu.lua:135
+#: menu/main_menu.lua:146
 msgid "Next"
 msgstr "Ďalej"
 
-#: menu/main_menu.lua:158
+#: menu/main_menu.lua:169
 msgid "Hidden"
 msgstr "Skryté"
 
-#: menu/main_menu.lua:172 menu/main_menu.lua:174
+#: menu/main_menu.lua:183 menu/main_menu.lua:185
 msgid "Bookends settings"
 msgstr "Nastavenia Bookends"
 
-#: menu/main_menu.lua:172
+#: menu/main_menu.lua:183
 msgid "plugin update available"
 msgstr "dostupná aktualizácia doplnku"
 
-#: menu/main_menu.lua:189 menu/main_menu.lua:191
+#: menu/main_menu.lua:200 menu/main_menu.lua:202
 msgid "Preset"
 msgstr "Predvoľba"
 
-#: menu/main_menu.lua:241
+#: menu/main_menu.lua:252
 msgid "Full width progress bars"
 msgstr "Lišty priebehu cez celú šírku"
 
-#: menu/main_menu.lua:253
+#: menu/main_menu.lua:264
 msgid "Save current as new preset…"
 msgstr "Uložiť aktuálne ako novú predvoľbu…"
 
-#: menu/main_menu.lua:269
+#: menu/main_menu.lua:280
 msgid "Enable bookends"
 msgstr "Zapnúť bookends"
 
-#: menu/main_menu.lua:280 menu/main_menu.lua:282
+#: menu/main_menu.lua:291 menu/main_menu.lua:306
+msgid "Auto-hide overlay after inactivity"
+msgstr "Automaticky skryť prekrytie"
+
+#: menu/main_menu.lua:294
+msgid ""
+"Hides the Bookends overlay after this many seconds without screen input. "
+"Choose what shows it again: a page turn, a tap, or only the visibility "
+"toggle gesture."
+msgstr ""
+"Skryje prekrytie Bookends po zadanom počte sekúnd bez vstupu na obrazovke. "
+"Vyberte, čo ho zobrazí znova: otočenie strany, ťuknutie alebo iba gesto "
+"prepnutia zobrazenia."
+
+#: menu/main_menu.lua:325 menu/main_menu.lua:329
+msgid "Never"
+msgstr "Nikdy"
+
+#: menu/main_menu.lua:327
+msgid "Hide after"
+msgstr "Skryť po"
+
+#: menu/main_menu.lua:348 menu/main_menu.lua:350
 msgid "Disable stock status bar"
 msgstr "Vypnúť pôvodný stavový riadok"
 
-#: menu/main_menu.lua:280
+#: menu/main_menu.lua:348
 msgid "recommended"
 msgstr "odporúčané"
 
-#: menu/main_menu.lua:285
+#: menu/main_menu.lua:353
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1343,28 +1604,28 @@ msgstr ""
 "niektorých zariadeniach zníži blikanie e-ink displeja. Všetky funkcie "
 "stavového riadku sú dostupné ako tokeny Bookends."
 
-#: menu/main_menu.lua:306 menu/main_menu.lua:316
-#: menu/preset_manager_modal.lua:1638
+#: menu/main_menu.lua:374 menu/main_menu.lua:384
+#: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Predvolené písmo"
 
-#: menu/main_menu.lua:342
+#: menu/main_menu.lua:411
 msgid "Bottom center tap gesture"
 msgstr "Ťuknutie v strede dole"
 
-#: menu/main_menu.lua:344
+#: menu/main_menu.lua:413
 msgid "toggle bookends"
 msgstr "prepnúť bookends"
 
-#: menu/main_menu.lua:346
+#: menu/main_menu.lua:415
 msgid "cycle presets"
 msgstr "prepínať predvoľby"
 
-#: menu/main_menu.lua:348
+#: menu/main_menu.lua:417
 msgid "preset library"
 msgstr "knižnica predvolieb"
 
-#: menu/main_menu.lua:352
+#: menu/main_menu.lua:421
 msgid ""
 "Configure what happens when you tap the centre of the status bar area, and "
 "whether long-pressing the status bar opens the skim dialog."
@@ -1372,27 +1633,27 @@ msgstr ""
 "Nastavte, čo sa stane pri ťuknutí do stredu oblasti stavového riadku a či sa "
 "podržaním stavového riadku otvorí dialóg preskakovania (skim)."
 
-#: menu/main_menu.lua:363
+#: menu/main_menu.lua:432
 msgid "Pass through"
 msgstr "Odovzdať ďalej"
 
-#: menu/main_menu.lua:371
+#: menu/main_menu.lua:440
 msgid "Toggle bookends"
 msgstr "Prepnúť bookends"
 
-#: menu/main_menu.lua:385
+#: menu/main_menu.lua:454
 msgid "Cycle starred presets"
 msgstr "Prepínať označené predvoľby"
 
-#: menu/main_menu.lua:399
+#: menu/main_menu.lua:468
 msgid "Open preset library"
 msgstr "Otvoriť knižnicu predvolieb"
 
-#: menu/main_menu.lua:414
+#: menu/main_menu.lua:483
 msgid "Long-press the status bar to skim document"
 msgstr "Podržaním stavového riadku preskakovať dokumentom"
 
-#: menu/main_menu.lua:422
+#: menu/main_menu.lua:491
 msgid ""
 "Opens the skim dialog when you long-press below the text at the bottom of "
 "the page, or on a progress bar anywhere. Replaces the stock status bar's "
@@ -1402,11 +1663,11 @@ msgstr ""
 "časti strany alebo na ľubovoľnej lište priebehu. Nahrádza rovnakú funkciu "
 "pôvodného stavového riadku."
 
-#: menu/main_menu.lua:429
+#: menu/main_menu.lua:498
 msgid "Include current page in pages-left tokens"
 msgstr "Započítať aktuálnu stranu do tokenov zostávajúcich strán"
 
-#: menu/main_menu.lua:430
+#: menu/main_menu.lua:499
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1414,11 +1675,11 @@ msgstr ""
 "Ovplyvňuje %L (strany do konca knihy) a %l (strany do konca kapitoly). "
 "Vypnuté (predvolené): 'n−1 → 0'. Zapnuté: 'n → 1'."
 
-#: menu/main_menu.lua:443
+#: menu/main_menu.lua:512
 msgid "Disable automatic clock/battery refresh"
 msgstr "Vypnúť automatickú obnovu hodín a batérie"
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:525
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1429,23 +1690,23 @@ msgstr ""
 "kde tento časovač narúša uspávanie a prebúdzanie (napr. niektoré modely "
 "PocketBook)."
 
-#: menu/main_menu.lua:459
+#: menu/main_menu.lua:528
 msgid "Notify on wake when update available"
 msgstr "Po prebudení upozorniť na dostupnú aktualizáciu"
 
-#: menu/main_menu.lua:479
+#: menu/main_menu.lua:548
 msgid "Update available"
 msgstr "Dostupná aktualizácia"
 
-#: menu/main_menu.lua:481
+#: menu/main_menu.lua:550
 msgid "Installed version"
 msgstr "Nainštalovaná verzia"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:558
 msgid "Auto preset by file type"
 msgstr "Automatická predvoľba podľa typu súboru"
 
-#: menu/main_menu.lua:490
+#: menu/main_menu.lua:559
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1455,61 +1716,216 @@ msgstr ""
 "prípony dokumentu (napr. skryť pri komiksových archívoch, jednoduchšia "
 "predvoľba pre PDF)."
 
-#: menu/main_menu.lua:496
+#: menu/main_menu.lua:565
 msgid "Advanced"
 msgstr "Rozšírené"
 
-#: menu/main_menu.lua:515
+#: menu/main_menu.lua:584
 msgid "Check for updates"
 msgstr "Skontrolovať aktualizácie"
 
-#: menu/main_menu.lua:517
+#: menu/main_menu.lua:586
 msgid "Install branch"
 msgstr "Nainštalovať vetvu"
 
-#: menu/main_menu.lua:525
+#: menu/main_menu.lua:594
 msgid "Reset to latest stable release"
 msgstr "Vrátiť sa na najnovšie stabilné vydanie"
 
-#: menu/main_menu.lua:536 menu/main_menu.lua:539
+#: menu/main_menu.lua:605 menu/main_menu.lua:608
 msgid "Installed: v"
 msgstr "Nainštalované: v"
 
-#: menu/main_menu.lua:570
+#: menu/main_menu.lua:639
 msgid "Change"
 msgstr "Zmeniť"
 
-#: menu/main_menu.lua:580
+#: menu/main_menu.lua:649
 msgid "Remove rule"
 msgstr "Odstrániť pravidlo"
 
-#: menu/main_menu.lua:599
+#: menu/main_menu.lua:667
 msgid "Add rule…"
 msgstr "Pridať pravidlo…"
 
-#: menu/main_menu.lua:617
+#: menu/main_menu.lua:685
 msgid "Preset library…"
 msgstr "Knižnica predvolieb…"
 
-#: menu/main_menu.lua:649 menu/main_menu.lua:653
+#: menu/main_menu.lua:695
+msgid "Build on a phone or computer…"
+msgstr "Zostaviť na telefóne alebo počítači…"
+
+#: menu/main_menu.lua:696
+msgid ""
+"Shows an address and a QR code. Open it on a phone or computer on the same "
+"Wi-Fi to lay out a preset there with a live preview, then send it to this "
+"device."
+msgstr ""
+"Zobrazí adresu a QR kód. Otvorte ju na telefóne alebo počítači v rovnakej "
+"sieti Wi-Fi, vytvorte tam predvoľbu so živým náhľadom a potom ju odošlite do "
+"tohto zariadenia."
+
+#: menu/main_menu.lua:727 menu/main_menu.lua:731
 msgid "Font scale"
 msgstr "Mierka písma"
 
-#: menu/main_menu.lua:677
+#: menu/main_menu.lua:759
+msgid "Scale spacing…"
+msgstr "Mierka rozostupov…"
+
+#: menu/main_menu.lua:765
+msgid "Scale spacing"
+msgstr "Mierka rozostupov"
+
+#: menu/main_menu.lua:782
 msgid "Truncation gap between regions"
 msgstr "Medzera pri skracovaní medzi oblasťami"
 
-#: menu/main_menu.lua:681
+#: menu/main_menu.lua:786
 msgid "Truncation gap"
 msgstr "Medzera pri skracovaní"
 
-#: menu/main_menu.lua:692
+#: menu/main_menu.lua:797
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Uprednostniť ľavú/pravú stranu a skrátiť dlhý text v strede"
+
+#: menu/page_background_menu.lua:12
+msgid "Automatic"
+msgstr "Automatická"
+
+#: menu/page_background_menu.lua:12
+msgid "Stretch"
+msgstr "Roztiahnuť"
+
+#: menu/page_background_menu.lua:12
+msgid "Fill and crop"
+msgstr "Vyplniť a orezať"
+
+#: menu/page_background_menu.lua:12
+msgid "Tile"
+msgstr "Dlaždice"
+
+#: menu/page_background_menu.lua:13
+msgid "Invert"
+msgstr "Invertovať"
+
+#: menu/page_background_menu.lua:13
+msgid "Leave as it is"
+msgstr "Nechať bez zmeny"
+
+#: menu/page_background_menu.lua:14
+msgid "Whole image"
+msgstr "Celý obrázok"
+
+#: menu/page_background_menu.lua:14
+msgid "Behind the text"
+msgstr "Za textom"
+
+#: menu/page_background_menu.lua:15
+msgid "Soft"
+msgstr "Jemná"
+
+#: menu/page_background_menu.lua:15
+msgid "Hard"
+msgstr "Ostrá"
+
+#: menu/page_background_menu.lua:29
+msgid "Page background: %1"
+msgstr "Pozadie strany: %1"
+
+#: menu/page_background_menu.lua:31
+msgid ""
+"Shows an image behind the text of the page: a paper texture, fine dots or a "
+"decorative border.\n"
+"\n"
+"For EPUB and other reflowable books. Not available for PDF, DjVu or comics."
+msgstr ""
+"Zobrazí obrázok za textom strany: textúru papiera, jemné bodky alebo ozdobný "
+"rámik.\n"
+"\n"
+"Pre EPUB a iné preformátovateľné knihy. Nie je k dispozícii pre PDF, DjVu "
+"ani komiksy."
+
+#: menu/page_background_menu.lua:74
+msgid "%1 (night)"
+msgstr "%1 (noc)"
+
+#: menu/page_background_menu.lua:96
+msgid "Image"
+msgstr "Obrázok"
+
+#: menu/page_background_menu.lua:96
+msgid "None"
+msgstr "Žiadny"
+
+#: menu/page_background_menu.lua:98
+msgid ""
+"Images are read from:\n"
+"%1\n"
+"\n"
+"Browse in the picker takes one from any folder. To use a different image at "
+"night, add one with the same name ending in .dark, for example paper.png and "
+"paper.dark.png."
+msgstr ""
+"Obrázky sa čítajú z:\n"
+"%1\n"
+"\n"
+"Prehľadať vo výbere vezme obrázok z ľubovoľného priečinka. Ak chcete v noci "
+"použiť iný obrázok, pridajte obrázok s rovnakým názvom zakončeným .dark, "
+"napríklad paper.png a paper.dark.png."
+
+#: menu/page_background_menu.lua:110
+msgid "Scaling"
+msgstr "Zmena veľkosti"
+
+#: menu/page_background_menu.lua:110
+msgid ""
+"Automatic repeats small images as tiles and stretches larger ones to the "
+"screen."
+msgstr ""
+"Automatická opakuje malé obrázky ako dlaždice a väčšie roztiahne na "
+"obrazovku."
+
+#: menu/page_background_menu.lua:111
+msgid "At night without a dark version"
+msgstr "V noci bez tmavej verzie"
+
+#: menu/page_background_menu.lua:111
+msgid ""
+"What happens in night mode when the image has no .dark version. Night text "
+"is white, so a pale image left as it is will hide it."
+msgstr ""
+"Čo sa stane v nočnom režime, keď obrázok nemá verziu .dark. Nočný text je "
+"biely, takže svetlý obrázok ponechaný bez zmeny ho skryje."
+
+#: menu/page_background_menu.lua:112
+msgid "Brightness"
+msgstr "Jas"
+
+#: menu/page_background_menu.lua:113
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: menu/page_background_menu.lua:114
+msgid "Apply brightness and contrast to"
+msgstr "Použiť jas a kontrast na"
+
+#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+msgid "Edge"
+msgstr "Okraj"
+
+#: menu/page_background_menu.lua:115
+msgid "How the adjusted area behind the text meets the rest of the image."
+msgstr "Ako sa upravená oblasť za textom spája so zvyškom obrázka."
 
 #: menu/position_menu.lua:16
 msgid "Enabled"
 msgstr "Zapnuté"
+
+#: menu/position_menu.lua:44
+msgid "Line"
+msgstr "Riadok"
 
 #: menu/position_menu.lua:58
 msgid "Add line"
@@ -1535,15 +1951,15 @@ msgstr "Dodatočný ľavý okraj"
 msgid "Extra right margin"
 msgstr "Dodatočný pravý okraj"
 
-#: menu/preset_manager_modal.lua:294
+#: menu/preset_manager_modal.lua:296
 msgid "+ New blank preset"
 msgstr "+ Nová prázdna predvoľba"
 
-#: menu/preset_manager_modal.lua:310
+#: menu/preset_manager_modal.lua:312
 msgid "Discover more presets"
 msgstr "Objavte ďalšie predvoľby"
 
-#: menu/preset_manager_modal.lua:316
+#: menu/preset_manager_modal.lua:318
 msgid ""
 "Browse presets others have shared, preview them on your own status bar, and "
 "install the ones you like. Once installed, you can edit each preset freely "
@@ -1553,7 +1969,7 @@ msgstr ""
 "stavovom riadku a nainštalujte tie, ktoré sa vám páčia. Po inštalácii môžete "
 "každú predvoľbu ľubovoľne upraviť na karte Moje predvoľby."
 
-#: menu/preset_manager_modal.lua:323
+#: menu/preset_manager_modal.lua:325
 msgid ""
 "Made something worth sharing? Submit it with the Manage button while viewing "
 "one of your own presets."
@@ -1561,140 +1977,136 @@ msgstr ""
 "Vytvorili ste niečo, čo stojí za zdieľanie? Odošlite to tlačidlom Spravovať "
 "pri zobrazení niektorej z vašich predvolieb."
 
-#: menu/preset_manager_modal.lua:330
+#: menu/preset_manager_modal.lua:332
 msgid "Tap Latest or Popular above to load the gallery."
 msgstr "Galériu načítate ťuknutím na Najnovšie alebo Obľúbené vyššie."
 
-#: menu/preset_manager_modal.lua:480
+#: menu/preset_manager_modal.lua:483
 msgid "Hidden (no overlay)"
 msgstr "Skryté (bez prekrytia)"
 
-#: menu/preset_manager_modal.lua:532
+#: menu/preset_manager_modal.lua:535
 msgid "Preset for this file type"
 msgstr "Predvoľba pre tento typ súboru"
 
-#: menu/preset_manager_modal.lua:533 menu/preset_manager_modal.lua:618
+#: menu/preset_manager_modal.lua:536 menu/preset_manager_modal.lua:621
 msgid "Search my presets by name or author…"
 msgstr "Hľadať v mojich predvoľbách podľa názvu alebo autora…"
 
-#: menu/preset_manager_modal.lua:550
-msgid "Done"
-msgstr "Hotovo"
-
-#: menu/preset_manager_modal.lua:562
+#: menu/preset_manager_modal.lua:565
 msgid "Preset library"
 msgstr "Knižnica predvolieb"
 
-#: menu/preset_manager_modal.lua:564
+#: menu/preset_manager_modal.lua:567
 msgid "My presets"
 msgstr "Moje predvoľby"
 
-#: menu/preset_manager_modal.lua:565
+#: menu/preset_manager_modal.lua:568
 msgid "Gallery"
 msgstr "Galéria"
 
-#: menu/preset_manager_modal.lua:575 menu/preset_manager_modal.lua:587
+#: menu/preset_manager_modal.lua:578 menu/preset_manager_modal.lua:590
 msgid "Latest"
 msgstr "Najnovšie"
 
-#: menu/preset_manager_modal.lua:576
+#: menu/preset_manager_modal.lua:579
 msgid "Starred"
 msgstr "Označené"
 
-#: menu/preset_manager_modal.lua:589
+#: menu/preset_manager_modal.lua:592
 msgid "Popular"
 msgstr "Obľúbené"
 
-#: menu/preset_manager_modal.lua:591
+#: menu/preset_manager_modal.lua:594
 msgid "This week"
 msgstr "Tento týždeň"
 
-#: menu/preset_manager_modal.lua:593
+#: menu/preset_manager_modal.lua:596
 msgid "This month"
 msgstr "Tento mesiac"
 
-#: menu/preset_manager_modal.lua:605
+#: menu/preset_manager_modal.lua:608
 msgid "Loading gallery…"
 msgstr "Načítava sa galéria…"
 
-#: menu/preset_manager_modal.lua:620
+#: menu/preset_manager_modal.lua:623
 msgid "Search gallery presets by name or author…"
 msgstr "Hľadať v galérii podľa názvu alebo autora…"
 
-#: menu/preset_manager_modal.lua:662
+#: menu/preset_manager_modal.lua:670
 msgid "Manage…"
 msgstr "Spravovať…"
 
-#: menu/preset_manager_modal.lua:680 menu/preset_manager_modal.lua:683
-#: menu/preset_manager_modal.lua:2056
+#: menu/preset_manager_modal.lua:692 menu/preset_manager_modal.lua:695
+#: menu/preset_manager_modal.lua:2132
 msgid "Install"
 msgstr "Nainštalovať"
 
-#: menu/preset_manager_modal.lua:1098 menu/preset_manager_modal.lua:2014
+#: menu/preset_manager_modal.lua:695 kit/color_palette.lua:724
+msgid "Apply"
+msgstr "Použiť"
+
+#: menu/preset_manager_modal.lua:1118 menu/preset_manager_modal.lua:2093
 msgid "Could not preview preset"
 msgstr "Predvoľbu sa nepodarilo zobraziť"
 
-#: menu/preset_manager_modal.lua:1213
-msgid "by"
-msgstr "od"
+#: menu/preset_manager_modal.lua:1255
+msgid "by %1"
+msgstr "od %1"
 
-#: menu/preset_manager_modal.lua:1493 menu/preset_manager_modal.lua:1823
+#: menu/preset_manager_modal.lua:1565 menu/preset_manager_modal.lua:1895
 msgid "Untitled"
 msgstr "Bez názvu"
 
-#: menu/preset_manager_modal.lua:1523
+#: menu/preset_manager_modal.lua:1595
 msgid "Rename…"
 msgstr "Premenovať…"
 
-#: menu/preset_manager_modal.lua:1527
+#: menu/preset_manager_modal.lua:1599
 msgid "Edit description…"
 msgstr "Upraviť popis…"
 
-#: menu/preset_manager_modal.lua:1531
+#: menu/preset_manager_modal.lua:1603
 msgid "Edit author…"
 msgstr "Upraviť autora…"
 
-#: menu/preset_manager_modal.lua:1535
+#: menu/preset_manager_modal.lua:1607
 msgid "Duplicate"
 msgstr "Duplikovať"
 
-#: menu/preset_manager_modal.lua:1539
+#: menu/preset_manager_modal.lua:1611
 msgid "Submit to gallery…"
 msgstr "Odoslať do galérie…"
 
-#: menu/preset_manager_modal.lua:1649
-msgid "%1, line %2"
-msgstr "%1, riadok %2"
-
-#: menu/preset_manager_modal.lua:1686
+#: menu/preset_manager_modal.lua:1758
 msgid "Edit description"
 msgstr "Upraviť popis"
 
-#: menu/preset_manager_modal.lua:1690
+#: menu/preset_manager_modal.lua:1762
 msgid "Edit author"
 msgstr "Upraviť autora"
 
-#: menu/preset_manager_modal.lua:1694
-msgid "copy"
-msgstr "kópia"
+#: menu/preset_manager_modal.lua:1766
+msgid "%1 (copy)"
+msgstr "%1 (kópia)"
 
-#: menu/preset_manager_modal.lua:1697
+#: menu/preset_manager_modal.lua:1769
 msgid "Duplicate preset"
 msgstr "Duplikovať predvoľbu"
 
-#: menu/preset_manager_modal.lua:1740
+#: menu/preset_manager_modal.lua:1812
 msgid "Rename before sharing"
 msgstr "Premenujte pred zdieľaním"
 
-#: menu/preset_manager_modal.lua:1800
+#: menu/preset_manager_modal.lua:1872
 msgid "Who should we credit as the author?"
 msgstr "Koho máme uviesť ako autora?"
 
-#: menu/preset_manager_modal.lua:1808
+#: menu/preset_manager_modal.lua:1880
 msgid "One-line description of this preset"
 msgstr "Jednoriadkový popis tejto predvoľby"
 
-#: menu/preset_manager_modal.lua:1830
+#: menu/preset_manager_modal.lua:1902
 msgid ""
 "'%1' is one of Bookends' default placeholder names. Give your preset "
 "something distinctive — that's how it'll appear in the gallery."
@@ -1702,23 +2114,23 @@ msgstr ""
 "'%1' je jeden z predvolených zástupných názvov Bookends. Dajte svojej "
 "predvoľbe niečo výstižné — pod tým názvom sa objaví v galérii."
 
-#: menu/preset_manager_modal.lua:1836
+#: menu/preset_manager_modal.lua:1908
 msgid ""
 "Write a short description that tells gallery users what your preset shows"
 msgstr ""
 "Napíšte krátky popis, ktorý používateľom galérie povie, čo vaša predvoľba "
 "zobrazuje"
 
-#: menu/preset_manager_modal.lua:1858
+#: menu/preset_manager_modal.lua:1937
 msgid ""
 "Submit '%1' by %2 to the gallery? A pull request will be opened for review."
 msgstr "Odoslať '%1' od %2 do galérie? Otvorí sa pull request na posúdenie."
 
-#: menu/preset_manager_modal.lua:1860
+#: menu/preset_manager_modal.lua:1939
 msgid "Submit"
 msgstr "Odoslať"
 
-#: menu/preset_manager_modal.lua:1870
+#: menu/preset_manager_modal.lua:1949
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting, so it doesn't collide with the existing entry."
@@ -1727,11 +2139,11 @@ msgstr ""
 "predvoľbu premenujte (Spravovať… → Premenovať…), aby nekolidovala s "
 "existujúcou položkou."
 
-#: menu/preset_manager_modal.lua:1883
+#: menu/preset_manager_modal.lua:1962
 msgid "Submitting to gallery…"
 msgstr "Odosiela sa do galérie…"
 
-#: menu/preset_manager_modal.lua:1895
+#: menu/preset_manager_modal.lua:1974
 msgid ""
 "Thanks! Your submission is PR #%1.\n"
 "\n"
@@ -1741,7 +2153,7 @@ msgstr ""
 "\n"
 "Správca ho posúdi, než sa objaví v galérii."
 
-#: menu/preset_manager_modal.lua:1904
+#: menu/preset_manager_modal.lua:1983
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting."
@@ -1749,7 +2161,7 @@ msgstr ""
 "Predvoľba s názvom '%1' už v galérii existuje. Pred odoslaním svoju "
 "predvoľbu premenujte (Spravovať… → Premenovať…)."
 
-#: menu/preset_manager_modal.lua:1907
+#: menu/preset_manager_modal.lua:1986
 msgid ""
 "A submission for '%1' is already awaiting review. Wait for that one to be "
 "reviewed, or rename your preset to submit under a different name."
@@ -1757,11 +2169,11 @@ msgstr ""
 "Odoslanie predvoľby '%1' už čaká na posúdenie. Počkajte na jeho vybavenie "
 "alebo predvoľbu premenujte a odošlite ju pod iným názvom."
 
-#: menu/preset_manager_modal.lua:1910
+#: menu/preset_manager_modal.lua:1989
 msgid "Submission failed: %1"
 msgstr "Odoslanie zlyhalo: %1"
 
-#: menu/preset_manager_modal.lua:1923
+#: menu/preset_manager_modal.lua:2002
 msgid ""
 "This preset uses specific fonts that won't exist on other devices. These "
 "overrides will be stripped from your submission so other users see their own "
@@ -1771,11 +2183,11 @@ msgstr ""
 "existovať. Tieto nastavenia sa z odoslania odstránia, aby ostatní "
 "používatelia videli svoje predvolené písmo."
 
-#: menu/preset_manager_modal.lua:1925
+#: menu/preset_manager_modal.lua:2004
 msgid "Custom fonts in this preset:"
 msgstr "Vlastné písma v tejto predvoľbe:"
 
-#: menu/preset_manager_modal.lua:1931
+#: menu/preset_manager_modal.lua:2010
 msgid ""
 "Tip: for portable presets, pick a Font-family font (Serif, Sans-serif, etc.) "
 "instead of a specific one — those adapt to each user's font settings."
@@ -1784,32 +2196,32 @@ msgstr ""
 "atď.) než konkrétne písmo — tie sa prispôsobia nastaveniam každého "
 "používateľa."
 
-#: menu/preset_manager_modal.lua:1934
+#: menu/preset_manager_modal.lua:2013
 msgid "Submit anyway"
 msgstr "Odoslať aj tak"
 
-#: menu/preset_manager_modal.lua:1947
+#: menu/preset_manager_modal.lua:2026
 msgid "Submission failed — details in the KOReader log."
 msgstr "Odoslanie zlyhalo — podrobnosti nájdete v logu KOReaderu."
 
-#: menu/preset_manager_modal.lua:1953
+#: menu/preset_manager_modal.lua:2032
 msgid "Delete preset '%1'?"
 msgstr "Zmazať predvoľbu '%1'?"
 
-#: menu/preset_manager_modal.lua:1996
+#: menu/preset_manager_modal.lua:2075
 msgid "Offline — connect to preview this preset."
 msgstr ""
 "Offline — na zobrazenie ukážky tejto predvoľby sa pripojte na internet."
 
-#: menu/preset_manager_modal.lua:1998
+#: menu/preset_manager_modal.lua:2077
 msgid "Couldn't download '%1'."
 msgstr "Nepodarilo sa stiahnuť '%1'."
 
-#: menu/preset_manager_modal.lua:2004
+#: menu/preset_manager_modal.lua:2083
 msgid "This preset appears invalid; skipping."
 msgstr "Táto predvoľba je zrejme neplatná; preskakuje sa."
 
-#: menu/preset_manager_modal.lua:2027
+#: menu/preset_manager_modal.lua:2106
 msgid ""
 "'%1' already exists in your library.\n"
 "\n"
@@ -1825,15 +2237,15 @@ msgstr ""
 "\n"
 "Ak chcete zachovať obe, nainštalujte ju pod novým názvom."
 
-#: menu/preset_manager_modal.lua:2033
+#: menu/preset_manager_modal.lua:2109
 msgid "Replace"
 msgstr "Nahradiť"
 
-#: menu/preset_manager_modal.lua:2047
+#: menu/preset_manager_modal.lua:2123
 msgid "Install as new name…"
 msgstr "Nainštalovať pod novým názvom…"
 
-#: menu/preset_manager_modal.lua:2051
+#: menu/preset_manager_modal.lua:2127
 msgid "Install as"
 msgstr "Nainštalovať ako"
 
@@ -1861,47 +2273,75 @@ msgstr "vľavo"
 msgid "right"
 msgstr "vpravo"
 
-#: menu/progress_bar_menu.lua:107
+#: menu/progress_bar_menu.lua:101
 msgid "Bar %1"
 msgstr "Lišta %1"
 
-#: menu/progress_bar_menu.lua:118
+#: menu/progress_bar_menu.lua:112
 msgid "Long press to change render order"
 msgstr "Podržaním zmeníte poradie vykresľovania"
 
-#: menu/progress_bar_menu.lua:122
+#: menu/progress_bar_menu.lua:116
 msgid "Inline progress bars can be added via the line editor"
 msgstr "Vložené lišty priebehu pridáte cez editor riadkov"
 
-#: menu/progress_bar_menu.lua:138
+#: menu/progress_bar_menu.lua:132
 msgid "Enable"
 msgstr "Zapnúť"
 
-#: menu/progress_bar_menu.lua:195
+#: menu/progress_bar_menu.lua:154
+msgid "Chapter ticks: off"
+msgstr "Značky kapitol: vypnuté"
+
+#: menu/progress_bar_menu.lua:155
+msgid "Chapter ticks: all levels"
+msgstr "Značky kapitol: všetky úrovne"
+
+#: menu/progress_bar_menu.lua:156
+msgid "Chapter ticks: top level"
+msgstr "Značky kapitol: prvá úroveň"
+
+#: menu/progress_bar_menu.lua:157
+msgid "Chapter ticks: top 2 levels"
+msgstr "Značky kapitol: prvé 2 úrovne"
+
+#: menu/progress_bar_menu.lua:189
 msgid "Anchor"
 msgstr "Ukotvenie"
 
-#: menu/progress_bar_menu.lua:222
+#: menu/progress_bar_menu.lua:216
 msgid "Fill: clockwise"
 msgstr "Plnenie: v smere hodinových ručičiek"
 
-#: menu/progress_bar_menu.lua:227
+#: menu/progress_bar_menu.lua:219
+msgid "Fill: left to right"
+msgstr "Plnenie: zľava doprava"
+
+#: menu/progress_bar_menu.lua:220
+msgid "Fill: right to left"
+msgstr "Plnenie: sprava doľava"
+
+#: menu/progress_bar_menu.lua:221
 msgid "Fill: top to bottom"
 msgstr "Plnenie: zhora nadol"
 
-#: menu/progress_bar_menu.lua:228
+#: menu/progress_bar_menu.lua:222
 msgid "Fill: bottom to top"
 msgstr "Plnenie: zdola nahor"
 
-#: menu/progress_bar_menu.lua:264 menu/progress_bar_menu.lua:276
+#: menu/progress_bar_menu.lua:258 menu/progress_bar_menu.lua:270
 msgid "Diameter"
 msgstr "Priemer"
 
-#: menu/progress_bar_menu.lua:314
+#: menu/progress_bar_menu.lua:302
+msgid "Default %1"
+msgstr "Predvolené %1"
+
+#: menu/progress_bar_menu.lua:308
 msgid "Position relative to line text"
 msgstr "Poloha vzhľadom na text riadkov"
 
-#: menu/progress_bar_menu.lua:315
+#: menu/progress_bar_menu.lua:309
 msgid ""
 "Keep the bar a set distance from the lines of text at the top or bottom, so "
 "it stays in place when the text is bigger or smaller, for example on a "
@@ -1913,35 +2353,31 @@ msgstr ""
 "obrazovke. Túto vzdialenosť potom nastavíte v „Upraviť okraje“; záporné "
 "hodnoty posunú lištu bližšie k textu."
 
-#: menu/progress_bar_menu.lua:349 menu/progress_bar_menu.lua:351
+#: menu/progress_bar_menu.lua:343 menu/progress_bar_menu.lua:345
 msgid "Custom colors and tick marks"
 msgstr "Vlastné farby a značky"
 
-#: menu/progress_bar_menu.lua:359
+#: menu/progress_bar_menu.lua:353
 msgid "Use custom colors"
 msgstr "Použiť vlastné farby"
 
-#: menu/progress_bar_menu.lua:444
+#: menu/progress_bar_menu.lua:438
 msgid "Reset custom to defaults"
 msgstr "Obnoviť vlastné na predvolené"
 
-#: menu/progress_bar_menu.lua:526
+#: menu/progress_bar_menu.lua:520
 msgid "Marker size"
 msgstr "Veľkosť značky"
 
-#: menu/progress_bar_menu.lua:537
+#: menu/progress_bar_menu.lua:531
 msgid "Marker offset"
 msgstr "Posun značky"
 
-#: menu/progress_bar_menu.lua:548 menu/progress_bar_menu.lua:557
+#: menu/progress_bar_menu.lua:545
 msgid "Marker colour"
 msgstr "Farba značky"
 
-#: menu/progress_bar_menu.lua:592
-msgid "Edge"
-msgstr "Okraj"
-
-#: menu/progress_bar_menu.lua:592
+#: menu/progress_bar_menu.lua:580
 msgid "Vertical"
 msgstr "Zvislá"
 
@@ -2013,7 +2449,7 @@ msgstr "Názov kapitoly bez úvodného čísla (ak sa rozpozná)"
 msgid "Number from chapter title (when detected)"
 msgstr "Číslo z názvu kapitoly (ak sa rozpozná)"
 
-#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:164
+#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:169
 msgid "Current chapter number"
 msgstr "Číslo aktuálnej kapitoly"
 
@@ -2022,648 +2458,668 @@ msgid "Chapter count"
 msgstr "Počet kapitol"
 
 #: menu/tokens_catalogue.lua:46
+msgid "Chapter number at depth 1"
+msgstr "Číslo kapitoly na úrovni 1"
+
+#: menu/tokens_catalogue.lua:47
+msgid "Chapter count at depth 1"
+msgstr "Počet kapitol na úrovni 1"
+
+#: menu/tokens_catalogue.lua:48
+msgid "Chapter number at depth 2"
+msgstr "Číslo kapitoly na úrovni 2"
+
+#: menu/tokens_catalogue.lua:49
+msgid "Chapter count at depth 2"
+msgstr "Počet kapitol na úrovni 2"
+
+#: menu/tokens_catalogue.lua:50
 msgid "File name"
 msgstr "Názov súboru"
 
-#: menu/tokens_catalogue.lua:47
+#: menu/tokens_catalogue.lua:51
 msgid "File position in folder"
 msgstr "Poradie súboru v priečinku"
 
-#: menu/tokens_catalogue.lua:48
+#: menu/tokens_catalogue.lua:52
 msgid "Document files in folder"
 msgstr "Počet dokumentov v priečinku"
 
-#: menu/tokens_catalogue.lua:49
+#: menu/tokens_catalogue.lua:53
 msgid "Number of authors"
 msgstr "Počet autorov"
 
-#: menu/tokens_catalogue.lua:50
+#: menu/tokens_catalogue.lua:54
 msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Skrátený zoznam autorov ('A, B a kol.' pri 3 a viac)"
 
-#: menu/tokens_catalogue.lua:51
+#: menu/tokens_catalogue.lua:55
 msgid "Reading status value (unread/reading/on_hold/finished)"
 msgstr "Hodnota stavu čítania (unread/reading/on_hold/finished)"
 
-#: menu/tokens_catalogue.lua:52
+#: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"
 msgstr "Stav čítania slovom"
 
-#: menu/tokens_catalogue.lua:53
+#: menu/tokens_catalogue.lua:57
 msgid "Your rating as stars"
 msgstr "Vaše hodnotenie ako hviezdičky"
 
-#: menu/tokens_catalogue.lua:54
+#: menu/tokens_catalogue.lua:58
 msgid "Your rating as a number"
 msgstr "Vaše hodnotenie ako číslo"
 
-#: menu/tokens_catalogue.lua:55
+#: menu/tokens_catalogue.lua:59
 msgid "Book description / blurb"
 msgstr "Popis knihy / anotácia"
 
-#: menu/tokens_catalogue.lua:56
+#: menu/tokens_catalogue.lua:60
 msgid "File size"
 msgstr "Veľkosť súboru"
 
-#: menu/tokens_catalogue.lua:57
+#: menu/tokens_catalogue.lua:61
 msgid "Date added (file date)"
 msgstr "Dátum pridania (dátum súboru)"
 
-#: menu/tokens_catalogue.lua:58
+#: menu/tokens_catalogue.lua:62
 msgid "Date last opened"
 msgstr "Dátum posledného otvorenia"
 
-#: menu/tokens_catalogue.lua:59
+#: menu/tokens_catalogue.lua:63
+msgid "Publication year, from calibre, Bookshelf or the book file"
+msgstr "Rok vydania z calibre, Bookshelf alebo súboru knihy"
+
+#: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"
 msgstr "Hviezdička, keď je kniha obľúbená"
 
-#: menu/tokens_catalogue.lua:60
+#: menu/tokens_catalogue.lua:65
 msgid "A highlight from this book"
 msgstr "Zvýraznenie z tejto knihy"
 
-#: menu/tokens_catalogue.lua:61
+#: menu/tokens_catalogue.lua:66
 msgid "Title and author for the quote"
 msgstr "Názov a autor k citátu"
 
-#: menu/tokens_catalogue.lua:62
+#: menu/tokens_catalogue.lua:67
 msgid "Book language"
 msgstr "Jazyk knihy"
 
-#: menu/tokens_catalogue.lua:63
+#: menu/tokens_catalogue.lua:68
 msgid "First genre, from the book's keywords"
 msgstr "Prvý žáner z kľúčových slov knihy"
 
-#: menu/tokens_catalogue.lua:64
+#: menu/tokens_catalogue.lua:69
 msgid "All genres, comma-separated"
 msgstr "Všetky žánre oddelené čiarkou"
 
-#: menu/tokens_catalogue.lua:65
+#: menu/tokens_catalogue.lua:70
 msgid "Document format (EPUB, PDF, etc.)"
 msgstr "Formát dokumentu (EPUB, PDF atď.)"
 
-#: menu/tokens_catalogue.lua:66
+#: menu/tokens_catalogue.lua:71
 #, lua-format
 msgid "Calibre column by name, e.g. %calibre{mood}"
 msgstr "Stĺpec Calibre podľa názvu, napr. %calibre{mood}"
 
-#: menu/tokens_catalogue.lua:67
+#: menu/tokens_catalogue.lua:72
 msgid "Highlights count"
 msgstr "Počet zvýraznení"
 
-#: menu/tokens_catalogue.lua:68
+#: menu/tokens_catalogue.lua:73
 msgid "Notes count"
 msgstr "Počet poznámok"
 
-#: menu/tokens_catalogue.lua:69
+#: menu/tokens_catalogue.lua:74
 msgid "Bookmarks count"
 msgstr "Počet záložiek"
 
-#: menu/tokens_catalogue.lua:70
+#: menu/tokens_catalogue.lua:75
 msgid "Annotations count (bookmarks + highlights + notes)"
 msgstr "Počet anotácií (záložky + zvýraznenia + poznámky)"
 
-#: menu/tokens_catalogue.lua:71
+#: menu/tokens_catalogue.lua:76
 msgid "Current page number"
 msgstr "Číslo aktuálnej strany"
 
-#: menu/tokens_catalogue.lua:72
+#: menu/tokens_catalogue.lua:77
 msgid "Total pages"
 msgstr "Celkový počet strán"
 
-#: menu/tokens_catalogue.lua:73
+#: menu/tokens_catalogue.lua:78
 msgid "Book percentage read"
 msgstr "Prečítané percento knihy"
 
-#: menu/tokens_catalogue.lua:74
+#: menu/tokens_catalogue.lua:79
 msgid "Book % with 1 decimal (e.g. 45.3%)"
 msgstr "% knihy s 1 desatinným miestom (napr. 45,3 %)"
 
-#: menu/tokens_catalogue.lua:75
+#: menu/tokens_catalogue.lua:80
 msgid "Book % with 2 decimal places"
 msgstr "% knihy s 2 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:76
+#: menu/tokens_catalogue.lua:81
 msgid "Book % with 3 decimal places"
 msgstr "% knihy s 3 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:77
+#: menu/tokens_catalogue.lua:82
 msgid "Book % with 4 decimal places"
 msgstr "% knihy so 4 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:78
+#: menu/tokens_catalogue.lua:83
 msgid "Book percentage left"
 msgstr "Zostávajúce percento knihy"
 
-#: menu/tokens_catalogue.lua:79
+#: menu/tokens_catalogue.lua:84
 msgid "Book % left with 1 decimal"
 msgstr "Zostávajúce % knihy s 1 desatinným miestom"
 
-#: menu/tokens_catalogue.lua:80
+#: menu/tokens_catalogue.lua:85
 msgid "Book % left with 2 decimals"
 msgstr "Zostávajúce % knihy s 2 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:81
+#: menu/tokens_catalogue.lua:86
 msgid "Book % left with 3 decimals"
 msgstr "Zostávajúce % knihy s 3 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:82
+#: menu/tokens_catalogue.lua:87
 msgid "Book % left with 4 decimals"
 msgstr "Zostávajúce % knihy so 4 desatinnými miestami"
 
-#: menu/tokens_catalogue.lua:83
+#: menu/tokens_catalogue.lua:88
 msgid "Chapter percentage read"
 msgstr "Prečítané percento kapitoly"
 
-#: menu/tokens_catalogue.lua:84
+#: menu/tokens_catalogue.lua:89
 msgid "Chapter percentage left"
 msgstr "Zostávajúce percento kapitoly"
 
-#: menu/tokens_catalogue.lua:85
+#: menu/tokens_catalogue.lua:90
 msgid "Pages read in chapter"
 msgstr "Prečítané strany v kapitole"
 
-#: menu/tokens_catalogue.lua:86
+#: menu/tokens_catalogue.lua:91
 msgid "Total pages in chapter"
 msgstr "Počet strán v kapitole"
 
-#: menu/tokens_catalogue.lua:87
+#: menu/tokens_catalogue.lua:92
 msgid "Pages left in chapter"
 msgstr "Strany do konca kapitoly"
 
-#: menu/tokens_catalogue.lua:88
+#: menu/tokens_catalogue.lua:93
 msgid "Pages left in book"
 msgstr "Strany do konca knihy"
 
-#: menu/tokens_catalogue.lua:89
+#: menu/tokens_catalogue.lua:94
 msgid "Elastic gap: pushes the rest of the line to the far edge"
 msgstr "Pružná medzera: odtlačí zvyšok riadku k okraju"
 
-#: menu/tokens_catalogue.lua:90
+#: menu/tokens_catalogue.lua:95
 msgid "Progress bar (configure type in line editor)"
 msgstr "Lišta priebehu (typ nastavíte v editore riadkov)"
 
-#: menu/tokens_catalogue.lua:91
+#: menu/tokens_catalogue.lua:96
 msgid "Fixed-width progress bar (100px)"
 msgstr "Lišta priebehu s pevnou šírkou (100 px)"
 
-#: menu/tokens_catalogue.lua:92
+#: menu/tokens_catalogue.lua:97
 msgid "Progress bar, 10px tall"
 msgstr "Lišta priebehu, výška 10 px"
 
-#: menu/tokens_catalogue.lua:93
+#: menu/tokens_catalogue.lua:98
 msgid "Progress bar, 200px wide and 4px tall"
 msgstr "Lišta priebehu, šírka 200 px a výška 4 px"
 
-#: menu/tokens_catalogue.lua:94
+#: menu/tokens_catalogue.lua:99
 msgid "Current time (24h, same as %time_24h)"
 msgstr "Aktuálny čas (24 h, rovnako ako %time_24h)"
 
-#: menu/tokens_catalogue.lua:95
+#: menu/tokens_catalogue.lua:100
 msgid "12-hour clock"
 msgstr "12-hodinový formát"
 
-#: menu/tokens_catalogue.lua:96
+#: menu/tokens_catalogue.lua:101
 msgid "24-hour clock"
 msgstr "24-hodinový formát"
 
-#: menu/tokens_catalogue.lua:97
+#: menu/tokens_catalogue.lua:102
 msgid "Date short (28 Mar)"
 msgstr "Dátum krátky (28. mar)"
 
-#: menu/tokens_catalogue.lua:98
+#: menu/tokens_catalogue.lua:103
 msgid "Date long (28 March 2026)"
 msgstr "Dátum dlhý (28. marca 2026)"
 
-#: menu/tokens_catalogue.lua:99
+#: menu/tokens_catalogue.lua:104
 msgid "Date numeric (28/03/2026)"
 msgstr "Dátum číselný (28.03.2026)"
 
-#: menu/tokens_catalogue.lua:100
+#: menu/tokens_catalogue.lua:105
 msgid "Weekday (Friday)"
 msgstr "Deň v týždni (piatok)"
 
-#: menu/tokens_catalogue.lua:101
+#: menu/tokens_catalogue.lua:106
 msgid "Weekday short (Fri)"
 msgstr "Deň v týždni skrátene (pi)"
 
-#: menu/tokens_catalogue.lua:102
+#: menu/tokens_catalogue.lua:107
 msgid "Custom date/time format (strftime spec)"
 msgstr "Vlastný formát dátumu/času (podľa strftime)"
 
-#: menu/tokens_catalogue.lua:103
+#: menu/tokens_catalogue.lua:108
 msgid "Time left in chapter"
 msgstr "Čas do konca kapitoly"
 
-#: menu/tokens_catalogue.lua:104
+#: menu/tokens_catalogue.lua:109
 msgid "Time left in book"
 msgstr "Čas do konca knihy"
 
-#: menu/tokens_catalogue.lua:105
+#: menu/tokens_catalogue.lua:110
 msgid "Time left in chapter (hours only)"
 msgstr "Čas do konca kapitoly (iba hodiny)"
 
-#: menu/tokens_catalogue.lua:106
+#: menu/tokens_catalogue.lua:111
 msgid "Time left in chapter (minutes only)"
 msgstr "Čas do konca kapitoly (iba minúty)"
 
-#: menu/tokens_catalogue.lua:107
+#: menu/tokens_catalogue.lua:112
 msgid "Time left in book (hours only)"
 msgstr "Čas do konca knihy (iba hodiny)"
 
-#: menu/tokens_catalogue.lua:108
+#: menu/tokens_catalogue.lua:113
 msgid "Time left in book (minutes only)"
 msgstr "Čas do konca knihy (iba minúty)"
 
-#: menu/tokens_catalogue.lua:109
+#: menu/tokens_catalogue.lua:114
 msgid "Chapter finish time (clock)"
 msgstr "Čas dočítania kapitoly (hodiny)"
 
-#: menu/tokens_catalogue.lua:110
+#: menu/tokens_catalogue.lua:115
 msgid "Book finish time (clock)"
 msgstr "Čas dočítania knihy (hodiny)"
 
-#: menu/tokens_catalogue.lua:111
+#: menu/tokens_catalogue.lua:116
 msgid "Chapter finish time (custom format)"
 msgstr "Čas dočítania kapitoly (vlastný formát)"
 
-#: menu/tokens_catalogue.lua:112
+#: menu/tokens_catalogue.lua:117
 msgid "Book finish date (projected)"
 msgstr "Predpokladaný dátum dočítania knihy"
 
-#: menu/tokens_catalogue.lua:113
+#: menu/tokens_catalogue.lua:118
 msgid "Book finish date (custom format)"
 msgstr "Dátum dočítania knihy (vlastný formát)"
 
-#: menu/tokens_catalogue.lua:114
+#: menu/tokens_catalogue.lua:119
 msgid "Session reading time"
 msgstr "Čas čítania v tejto relácii"
 
-#: menu/tokens_catalogue.lua:115
+#: menu/tokens_catalogue.lua:120
 msgid "Session pages read"
 msgstr "Prečítané strany v tejto relácii"
 
-#: menu/tokens_catalogue.lua:116
+#: menu/tokens_catalogue.lua:121
 msgid "Pages advanced this session (stable pages when available)"
 msgstr ""
 "Posun v stranách v tejto relácii (stabilné čísla strán, ak sú k dispozícii)"
 
-#: menu/tokens_catalogue.lua:117
+#: menu/tokens_catalogue.lua:122
 msgid "Pages read today (all books)"
 msgstr "Dnes prečítané strany (všetky knihy)"
 
-#: menu/tokens_catalogue.lua:118
+#: menu/tokens_catalogue.lua:123
 msgid "Reading time today (all books)"
 msgstr "Dnešný čas čítania (všetky knihy)"
 
-#: menu/tokens_catalogue.lua:119
+#: menu/tokens_catalogue.lua:124
 msgid "Pages read today (current book)"
 msgstr "Dnes prečítané strany (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:120
+#: menu/tokens_catalogue.lua:125
 msgid "Reading time today (current book)"
 msgstr "Dnešný čas čítania (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:121
+#: menu/tokens_catalogue.lua:126
 msgid "Pages read in last 7 days (current book)"
 msgstr "Strany prečítané za posledných 7 dní (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:122
+#: menu/tokens_catalogue.lua:127
 msgid "Reading time in last 7 days (current book)"
 msgstr "Čas čítania za posledných 7 dní (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:123 menu/tokens_catalogue.lua:174
+#: menu/tokens_catalogue.lua:128 menu/tokens_catalogue.lua:179
 msgid "Day streak (any book)"
 msgstr "Séria dní (ľubovoľná kniha)"
 
-#: menu/tokens_catalogue.lua:124 menu/tokens_catalogue.lua:175
+#: menu/tokens_catalogue.lua:129 menu/tokens_catalogue.lua:180
 msgid "Day streak (current book)"
 msgstr "Séria dní (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:125
+#: menu/tokens_catalogue.lua:130
 msgid "Lifetime reading time (all books)"
 msgstr "Celkový čas čítania (všetky knihy)"
 
-#: menu/tokens_catalogue.lua:126
+#: menu/tokens_catalogue.lua:131
 msgid "Books finished (lifetime)"
 msgstr "Dočítané knihy (celkovo)"
 
-#: menu/tokens_catalogue.lua:127
+#: menu/tokens_catalogue.lua:132
 msgid "Reading speed (pages/hour)"
 msgstr "Rýchlosť čítania (strán/hod.)"
 
-#: menu/tokens_catalogue.lua:128
+#: menu/tokens_catalogue.lua:133
 msgid "Average time per page"
 msgstr "Priemerný čas na stranu"
 
-#: menu/tokens_catalogue.lua:129
+#: menu/tokens_catalogue.lua:134
 msgid "Total reading time for book"
 msgstr "Celkový čas čítania knihy"
 
-#: menu/tokens_catalogue.lua:130
+#: menu/tokens_catalogue.lua:135
 msgid "Pages read of this book (lifetime)"
 msgstr "Prečítané strany tejto knihy (celkovo)"
 
-#: menu/tokens_catalogue.lua:131
+#: menu/tokens_catalogue.lua:136
 msgid "Book read percentage (skip-aware)"
 msgstr "Prečítané percento knihy (so zohľadnením preskočení)"
 
-#: menu/tokens_catalogue.lua:132
+#: menu/tokens_catalogue.lua:137
 msgid "Days reading this book"
 msgstr "Počet dní čítania tejto knihy"
 
-#: menu/tokens_catalogue.lua:133
+#: menu/tokens_catalogue.lua:138
 msgid "Pages per day for this book"
 msgstr "Strán za deň pri tejto knihe"
 
-#: menu/tokens_catalogue.lua:134
+#: menu/tokens_catalogue.lua:139
 msgid "Battery level"
 msgstr "Úroveň batérie"
 
-#: menu/tokens_catalogue.lua:135
+#: menu/tokens_catalogue.lua:140
 msgid "Wi-Fi icon (also answers to %wifi_icon)"
 msgstr "Ikona Wi-Fi (funguje aj ako %wifi_icon)"
 
-#: menu/tokens_catalogue.lua:136
+#: menu/tokens_catalogue.lua:141
 msgid "Wi-Fi icon, Bookshelf's name for it"
 msgstr "Ikona Wi-Fi, názov podľa Bookshelf"
 
-#: menu/tokens_catalogue.lua:137
+#: menu/tokens_catalogue.lua:142
 msgid "Plugin content"
 msgstr "Obsah doplnku"
 
-#: menu/tokens_catalogue.lua:138
+#: menu/tokens_catalogue.lua:143
 msgid "Frontlight brightness"
 msgstr "Jas podsvietenia"
 
-#: menu/tokens_catalogue.lua:139 menu/tokens_catalogue.lua:181
+#: menu/tokens_catalogue.lua:144 menu/tokens_catalogue.lua:186
 msgid "Frontlight brightness %"
 msgstr "Jas podsvietenia v %"
 
-#: menu/tokens_catalogue.lua:140
+#: menu/tokens_catalogue.lua:145
 msgid "Frontlight warmth"
 msgstr "Teplota podsvietenia"
 
-#: menu/tokens_catalogue.lua:141 menu/tokens_catalogue.lua:182
+#: menu/tokens_catalogue.lua:146 menu/tokens_catalogue.lua:187
 msgid "Frontlight warmth %"
 msgstr "Teplota podsvietenia v %"
 
-#: menu/tokens_catalogue.lua:142
+#: menu/tokens_catalogue.lua:147
 msgid "RAM used %"
 msgstr "Využitie RAM v %"
 
-#: menu/tokens_catalogue.lua:143
+#: menu/tokens_catalogue.lua:148
 msgid "System memory used (MiB)"
 msgstr "Využitá systémová pamäť (MiB)"
 
-#: menu/tokens_catalogue.lua:144
+#: menu/tokens_catalogue.lua:149
 msgid "RAM used (MiB)"
 msgstr "Využitá RAM (MiB)"
 
-#: menu/tokens_catalogue.lua:145
+#: menu/tokens_catalogue.lua:150
 msgid "Free disk space"
 msgstr "Voľné miesto na disku"
 
-#: menu/tokens_catalogue.lua:146
+#: menu/tokens_catalogue.lua:151
 msgid "Page X of Y, em-dash framed"
 msgstr "Strana X z Y, oddelené dlhými pomlčkami"
 
-#: menu/tokens_catalogue.lua:147
+#: menu/tokens_catalogue.lua:152
 msgid "Title ⋮ author (italic)"
 msgstr "Názov ⋮ autor (kurzíva)"
 
-#: menu/tokens_catalogue.lua:148
+#: menu/tokens_catalogue.lua:153
 msgid "Title in a chosen font"
 msgstr "Názov vo zvolenom písme"
 
-#: menu/tokens_catalogue.lua:149
+#: menu/tokens_catalogue.lua:154
 msgid "Bookmark(s) count + label"
 msgstr "Počet záložiek + popis"
 
-#: menu/tokens_catalogue.lua:150
+#: menu/tokens_catalogue.lua:155
 msgid "Highlight(s) count + label"
 msgstr "Počet zvýraznení + popis"
 
-#: menu/tokens_catalogue.lua:151
+#: menu/tokens_catalogue.lua:156
 msgid "Hourglass session timer + pages"
 msgstr "Presýpacie hodiny: čas relácie + strany"
 
-#: menu/tokens_catalogue.lua:152
+#: menu/tokens_catalogue.lua:157
 msgid "Sparkles 1"
 msgstr "Iskričky 1"
 
-#: menu/tokens_catalogue.lua:153
+#: menu/tokens_catalogue.lua:158
 msgid "Sparkles 2"
 msgstr "Iskričky 2"
 
-#: menu/tokens_catalogue.lua:157
+#: menu/tokens_catalogue.lua:162
 msgid "If Wi-Fi is on"
 msgstr "Ak je Wi-Fi zapnuté"
 
-#: menu/tokens_catalogue.lua:158
+#: menu/tokens_catalogue.lua:163
 msgid "If connected"
 msgstr "Ak je pripojené"
 
-#: menu/tokens_catalogue.lua:159
+#: menu/tokens_catalogue.lua:164
 msgid "Battery 0–100"
 msgstr "Batéria 0 – 100"
 
-#: menu/tokens_catalogue.lua:160
+#: menu/tokens_catalogue.lua:165
 msgid "If charging"
 msgstr "Ak sa nabíja"
 
-#: menu/tokens_catalogue.lua:161
+#: menu/tokens_catalogue.lua:166
 msgid "If page-turn flipped"
 msgstr "Ak je otáčanie strán prehodené"
 
-#: menu/tokens_catalogue.lua:162
+#: menu/tokens_catalogue.lua:167
 msgid "Book progress 0–100"
 msgstr "Postup v knihe 0 – 100"
 
-#: menu/tokens_catalogue.lua:163
+#: menu/tokens_catalogue.lua:168
 msgid "Chapter progress 0–100"
 msgstr "Postup v kapitole 0 – 100"
 
-#: menu/tokens_catalogue.lua:165
+#: menu/tokens_catalogue.lua:170
 msgid "Total chapters"
 msgstr "Celkový počet kapitol"
 
-#: menu/tokens_catalogue.lua:166
+#: menu/tokens_catalogue.lua:171
 msgid "Minutes left in chapter"
 msgstr "Minúty do konca kapitoly"
 
-#: menu/tokens_catalogue.lua:167
+#: menu/tokens_catalogue.lua:172
 msgid "Whole hours left in chapter"
 msgstr "Celé hodiny do konca kapitoly"
 
-#: menu/tokens_catalogue.lua:168
+#: menu/tokens_catalogue.lua:173
 msgid "Whole hours left in book"
 msgstr "Celé hodiny do konca knihy"
 
-#: menu/tokens_catalogue.lua:169
+#: menu/tokens_catalogue.lua:174
 msgid "Pages per hour"
 msgstr "Strán za hodinu"
 
-#: menu/tokens_catalogue.lua:170
+#: menu/tokens_catalogue.lua:175
 msgid "Minutes this session"
 msgstr "Minúty v tejto relácii"
 
-#: menu/tokens_catalogue.lua:171
+#: menu/tokens_catalogue.lua:176
 msgid "Pages this session"
 msgstr "Strany v tejto relácii"
 
-#: menu/tokens_catalogue.lua:172
+#: menu/tokens_catalogue.lua:177
 msgid "Pages read today"
 msgstr "Dnes prečítané strany"
 
-#: menu/tokens_catalogue.lua:173
+#: menu/tokens_catalogue.lua:178
 msgid "Pages today (current book)"
 msgstr "Dnešné strany (aktuálna kniha)"
 
-#: menu/tokens_catalogue.lua:176
+#: menu/tokens_catalogue.lua:181
 msgid "Books finished"
 msgstr "Dočítané knihy"
 
-#: menu/tokens_catalogue.lua:177
+#: menu/tokens_catalogue.lua:182
 msgid "Book read % (skip-aware)"
 msgstr "Prečítané % knihy (so zohľadnením preskočení)"
 
-#: menu/tokens_catalogue.lua:178
+#: menu/tokens_catalogue.lua:183
 msgid "odd / even"
 msgstr "nepárne / párne"
 
-#: menu/tokens_catalogue.lua:179
+#: menu/tokens_catalogue.lua:184
 msgid "odd / even in chapter"
 msgstr "nepárne / párne v kapitole"
 
-#: menu/tokens_catalogue.lua:180
+#: menu/tokens_catalogue.lua:185
 msgid "If frontlight on"
 msgstr "Ak je podsvietenie zapnuté"
 
-#: menu/tokens_catalogue.lua:183
+#: menu/tokens_catalogue.lua:188
 msgid "If night mode on"
 msgstr "Ak je nočný režim zapnutý"
 
-#: menu/tokens_catalogue.lua:184
+#: menu/tokens_catalogue.lua:189
 msgid "EPUB / PDF / CBZ / …"
 msgstr "EPUB / PDF / CBZ / …"
 
-#: menu/tokens_catalogue.lua:185
+#: menu/tokens_catalogue.lua:190
 msgid "Current HH:MM (24h)"
 msgstr "Aktuálne HH:MM (24 h)"
 
-#: menu/tokens_catalogue.lua:186
+#: menu/tokens_catalogue.lua:191
 msgid "Mon–Sun"
 msgstr "Po – Ne"
 
-#: menu/tokens_catalogue.lua:187
+#: menu/tokens_catalogue.lua:192
 msgid "If book has title"
 msgstr "Ak má kniha názov"
 
-#: menu/tokens_catalogue.lua:188
+#: menu/tokens_catalogue.lua:193
 msgid "If book has author"
 msgstr "Ak má kniha autora"
 
-#: menu/tokens_catalogue.lua:189
+#: menu/tokens_catalogue.lua:194
 msgid "If book in series"
 msgstr "Ak je kniha v sérii"
 
-#: menu/tokens_catalogue.lua:190
+#: menu/tokens_catalogue.lua:195
 msgid "If chapter has title"
 msgstr "Ak má kapitola názov"
 
-#: menu/tokens_catalogue.lua:191
+#: menu/tokens_catalogue.lua:196
 msgid "Chapter title at depth 1/2/3"
 msgstr "Názov kapitoly na úrovni 1/2/3"
 
-#: menu/tokens_catalogue.lua:192
+#: menu/tokens_catalogue.lua:197
 msgid "If book has 2+ authors"
 msgstr "Ak má kniha 2 a viac autorov"
 
-#: menu/tokens_catalogue.lua:193
+#: menu/tokens_catalogue.lua:198
 msgid "Author with et al. for multi-author"
 msgstr "Autor s „a kol.“ pri viacerých autoroch"
 
-#: menu/tokens_catalogue.lua:194
+#: menu/tokens_catalogue.lua:199
 msgid "Wi-Fi icon only when Wi-Fi enabled"
 msgstr "Ikona Wi-Fi iba pri zapnutom Wi-Fi"
 
-#: menu/tokens_catalogue.lua:195
+#: menu/tokens_catalogue.lua:200
 msgid "Low-battery warning"
 msgstr "Upozornenie na slabú batériu"
 
-#: menu/tokens_catalogue.lua:196
+#: menu/tokens_catalogue.lua:201
 msgid "Bolt when charging"
 msgstr "Blesk pri nabíjaní"
 
-#: menu/tokens_catalogue.lua:197
+#: menu/tokens_catalogue.lua:202
 msgid "Arrow when page-turn flipped"
 msgstr "Šípka pri prehodenom otáčaní strán"
 
-#: menu/tokens_catalogue.lua:198
+#: menu/tokens_catalogue.lua:203
 msgid "Odd/even variations"
 msgstr "Varianty pre nepárne/párne strany"
 
-#: menu/tokens_catalogue.lua:199
+#: menu/tokens_catalogue.lua:204
 msgid "Near end of book"
 msgstr "Blízko konca knihy"
 
-#: menu/tokens_catalogue.lua:200
+#: menu/tokens_catalogue.lua:205
 msgid "Frontlight on/off label"
 msgstr "Popis zapnutia/vypnutia podsvietenia"
 
-#: menu/tokens_catalogue.lua:201
+#: menu/tokens_catalogue.lua:206
 msgid "If format"
 msgstr "Ak je formát"
 
-#: menu/tokens_catalogue.lua:202
+#: menu/tokens_catalogue.lua:207
 msgid "Weekends"
 msgstr "Víkendy"
 
-#: menu/tokens_catalogue.lua:203
+#: menu/tokens_catalogue.lua:208
 msgid "Time window"
 msgstr "Časové okno"
 
-#: menu/tokens_catalogue.lua:204
+#: menu/tokens_catalogue.lua:209
 msgid "Non-series books"
 msgstr "Knihy mimo série"
 
-#: menu/tokens_catalogue.lua:205
+#: menu/tokens_catalogue.lua:210
 msgid "Fall back to shallower chapter"
 msgstr "Náhrada plytšou úrovňou kapitoly"
 
-#: menu/tokens_catalogue.lua:206
+#: menu/tokens_catalogue.lua:211
 msgid "Chapter number then title"
 msgstr "Číslo kapitoly a potom názov"
 
-#: menu/tokens_catalogue.lua:207
+#: menu/tokens_catalogue.lua:212
 msgid "Long books (20+ chapters)"
 msgstr "Dlhé knihy (20+ kapitol)"
 
-#: menu/tokens_catalogue.lua:211
+#: menu/tokens_catalogue.lua:216
 msgid "Time left in chapter, Kindle style"
 msgstr "Čas do konca kapitoly v štýle Kindle"
 
-#: menu/tokens_catalogue.lua:212
+#: menu/tokens_catalogue.lua:217
 msgid "Time left in book, Kindle style"
 msgstr "Čas do konca knihy v štýle Kindle"
 
-#: menu/tokens_catalogue.lua:213
+#: menu/tokens_catalogue.lua:218
 msgid "Chapter title only when different from book title"
 msgstr "Názov kapitoly iba vtedy, keď sa líši od názvu knihy"
 
-#: menu/tokens_catalogue.lua:214
+#: menu/tokens_catalogue.lua:219
 msgid "Battery bars"
 msgstr "Stĺpce batérie"
 
-#: menu/tokens_library.lua:335
+#: menu/tokens_library.lua:329
 msgid "Tokens library"
 msgstr "Knižnica tokenov"
 
-#: menu/tokens_library.lua:336
+#: menu/tokens_library.lua:330
 msgid "Tokens & conditionals"
 msgstr "Tokeny a podmienky"
 
-#: menu/tokens_library.lua:337
+#: menu/tokens_library.lua:331
 msgid ""
 "TOKENS\n"
 "\n"
@@ -2784,21 +3240,109 @@ msgstr ""
 "  [if:time>=18:00 and time<18:30]6–6:30[/if]\n"
 "  [if:not series]Standalone[/if]\n"
 
-#: menu/tokens_library.lua:388
+#: menu/tokens_library.lua:382
 msgid "★ Favourites"
 msgstr "★ Obľúbené"
 
-#: menu/tokens_library.lua:414
+#: menu/tokens_library.lua:408
 msgid "Search tokens by name, value, or expression…"
 msgstr "Hľadať tokeny podľa názvu, hodnoty alebo výrazu…"
 
-#: menu/tokens_library.lua:419
+#: menu/tokens_library.lua:413
 msgid "No favourites yet. Tap the ☆ on any token to add it."
 msgstr "Zatiaľ žiadne obľúbené. Ťuknutím na ☆ pri tokene ho pridáte."
 
-#: menu/tokens_library.lua:466
-msgid "Help"
-msgstr "Pomocník"
+#: kit/color_palette.lua:384
+msgid "Background"
+msgstr "Pozadie"
+
+#: kit/color_palette.lua:384
+msgid "Text"
+msgstr "Text"
+
+#: kit/color_palette.lua:698
+msgid "or"
+msgstr "alebo"
+
+#: kit/color_palette.lua:726
+msgid "White"
+msgstr "Biela"
+
+#: kit/color_palette.lua:752 kit/color_palette.lua:955
+#: kit/color_palette.lua:1035
+msgid "Pick a color"
+msgstr "Vyberte farbu"
+
+#: kit/color_palette.lua:909
+msgid "Invalid hex color (use #RGB or #RRGGBB)"
+msgstr "Neplatná hex farba (použite #RGB alebo #RRGGBB)"
+
+#: kit/editor_page.lua:849
+msgid "%1 of %2"
+msgstr "%1 z %2"
+
+#: kit/editor_page.lua:997
+msgid "Edit"
+msgstr "Upraviť"
+
+#: kit/popup_kit.lua:1138
+msgid "Back"
+msgstr "Späť"
+
+#, fuzzy
+#~ msgid "Tick colour"
+#~ msgstr "Farba značky"
+
+#~ msgid "Disable custom colours"
+#~ msgstr "Vypnúť vlastné farby"
+
+#~ msgid "Enable custom colours"
+#~ msgstr "Zapnúť vlastné farby"
+
+#~ msgid "size"
+#~ msgstr "veľkosť"
+
+#~ msgid "offset"
+#~ msgstr "posun"
+
+#~ msgid "colour"
+#~ msgstr "farba"
+
+#~ msgid "tick colour"
+#~ msgstr "farba značky"
+
+#~ msgid "auto"
+#~ msgstr "auto"
+
+#~ msgid "line"
+#~ msgstr "riadok"
+
+#~ msgid "Installed: "
+#~ msgstr "Nainštalované: "
+
+#~ msgid "Set font"
+#~ msgstr "Nastaviť písmo"
+
+#~ msgid "per style"
+#~ msgstr "podľa štýlu"
+
+#~ msgid "Progress bar colour (% black)"
+#~ msgstr "Farba lišty priebehu (% čiernej)"
+
+#~ msgid "Progress bar track colour (% black)"
+#~ msgstr "Farba dráhy lišty (% čiernej)"
+
+#~ msgid "Tick color (% black)"
+#~ msgstr "Farba značky (% čiernej)"
+
+#~ msgid "Border color (% black)"
+#~ msgstr "Farba okraja (% čiernej)"
+
+#~ msgid "Tick inversion color (% black)"
+#~ msgstr "Farba invertovanej značky (% čiernej)"
+
+#~ msgid "by"
+#~ msgstr "od"
 
 #~ msgid "Background colour"
 #~ msgstr "Farba pozadia"

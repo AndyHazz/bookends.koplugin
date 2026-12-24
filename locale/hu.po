@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:14+0000\n"
+"POT-Creation-Date: 2026-12-24 10:52+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -12,50 +12,172 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: bookends_colour_palette.lua:400 bookends_dialog_helpers.lua:123
-#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2709
-#: main.lua:3408 menu/main_menu.lua:55 menu/main_menu.lua:95
-#: menu/main_menu.lua:133 menu/main_menu.lua:590
-#: menu/preset_manager_modal.lua:1436 menu/preset_manager_modal.lua:1558
-#: menu/preset_manager_modal.lua:1599 menu/preset_manager_modal.lua:1700
-#: menu/preset_manager_modal.lua:1744 menu/preset_manager_modal.lua:1861
-#: menu/preset_manager_modal.lua:1935 menu/preset_manager_modal.lua:2030
-#: menu/preset_manager_modal.lua:2054 menu/preset_manager_modal.lua:2078
-#: menu/progress_bar_menu.lua:100
+#: bookends_builder_link.lua:187
+msgid "That preset isn't valid: %1"
+msgstr "Az előbeállítás érvénytelen: %1"
+
+#: bookends_builder_link.lua:189
+msgid "That preset has no text positions."
+msgstr "Az előbeállításban nincsenek szöveges pozíciók."
+
+#: bookends_builder_link.lua:191
+msgid "Phone preset"
+msgstr "Telefonos előbeállítás"
+
+#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
+msgid "Couldn't save the preset on this device."
+msgstr "Nem sikerült elmenteni az előbeállítást ezen az eszközön."
+
+#: bookends_builder_link.lua:219
+msgid "That preset couldn't be loaded, so it was not kept."
+msgstr "Az előbeállítást nem sikerült betölteni, ezért nem lett megtartva."
+
+#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
+#: bookends_builder_link.lua:574
+msgid "This version of Bookends has no page backgrounds."
+msgstr "A Bookends ezen verziójában nincsenek oldalhátterek."
+
+#: bookends_builder_link.lua:314
+msgid "That image isn't in this device's backgrounds folder."
+msgstr "Ez a kép nincs az eszköz háttérmappájában."
+
+#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+msgid "That file isn't an image this device can show."
+msgstr "Ezt a fájlt az eszköz nem tudja képként megjeleníteni."
+
+#: bookends_builder_link.lua:361
+msgid "Couldn't save the image on this device."
+msgstr "Nem sikerült elmenteni a képet ezen az eszközön."
+
+#: bookends_builder_link.lua:526
+msgid "Connect"
+msgstr "Kapcsolódás"
+
+#: bookends_builder_link.lua:527
+msgid "Type the code shown on your e-reader."
+msgstr "Írd be az e-olvasón látható kódot."
+
+#: bookends_builder_link.lua:528
+msgid "That code wasn't right. Type the code shown on your e-reader."
+msgstr "Ez a kód nem volt jó. Írd be az e-olvasón látható kódot."
+
+#: bookends_builder_link.lua:529
+msgid ""
+"Your e-reader has stopped listening. Open Build on a phone or computer there "
+"again, then type its new code here."
+msgstr ""
+"Az e-olvasód már nem figyel. Nyisd meg rajta újra az Építés telefonon vagy "
+"számítógépen funkciót, majd írd be itt az új kódját."
+
+#: bookends_builder_link.lua:530
+msgid "Your e-reader gave an answer this page couldn't read."
+msgstr ""
+"Az e-olvasó olyan választ adott, amelyet ez az oldal nem tudott beolvasni."
+
+#: bookends_builder_link.lua:531
+msgid ""
+"The builder is taking a while to load. It needs an internet connection on "
+"this phone or computer."
+msgstr ""
+"A szerkesztő betöltése sokáig tart. Ehhez internetkapcsolat kell ezen a "
+"telefonon vagy számítógépen."
+
+#: bookends_builder_link.lua:588
+msgid "That request couldn't be read."
+msgstr "A kérést nem sikerült beolvasni."
+
+#: bookends_builder_link.lua:591
+msgid "Page background changed."
+msgstr "Az oldalháttér megváltozott."
+
+#: bookends_builder_link.lua:598
+msgid "That preset couldn't be read."
+msgstr "Az előbeállítást nem sikerült beolvasni."
+
+#: bookends_builder_link.lua:602
+msgid "Received “%1”. It is now on the page."
+msgstr "Megérkezett: „%1”. Most már az oldalon van."
+
+#: bookends_builder_link.lua:726
+msgid "Build on a phone or computer"
+msgstr "Építés telefonon vagy számítógépen"
+
+#: bookends_builder_link.lua:728
+msgid "On the same Wi-Fi, scan this code or open:"
+msgstr "Ugyanazon a Wi-Fi-hálózaton olvasd be ezt a kódot, vagy nyisd meg:"
+
+#: bookends_builder_link.lua:738
+msgid "Code: %1"
+msgstr "Kód: %1"
+
+#: bookends_builder_link.lua:745
+msgid "Stop"
+msgstr "Leállítás"
+
+#: bookends_builder_link.lua:824
+msgid "Stopped after 10 minutes without use."
+msgstr "Leállt, mert 10 percig nem használták."
+
+#: bookends_builder_link.lua:835
+msgid "Couldn't find this device's network address."
+msgstr "Nem található az eszköz hálózati címe."
+
+#: bookends_builder_link.lua:837
+msgid "Couldn't make a pairing code on this device."
+msgstr "Nem sikerült párosítási kódot készíteni ezen az eszközön."
+
+#: bookends_builder_link.lua:840
+msgid "Waiting for a phone or computer."
+msgstr "Várakozás telefonra vagy számítógépre."
+
+#: bookends_builder_link.lua:861
+msgid "Connected. Send a preset from the builder when it's ready."
+msgstr "Csatlakoztatva. Küldj előbeállítást a szerkesztőből, ha elkészült."
+
+#: bookends_builder_link.lua:865
+msgid "Stopped after 5 wrong codes."
+msgstr "Leállt 5 hibás kód után."
+
+#: bookends_builder_link.lua:869
+msgid "Stopped: the web server failed."
+msgstr "Leállt: a webszerver hibára futott."
+
+#: bookends_builder_link.lua:878
+msgid "Couldn't start: ports %1 to %2 are all in use."
+msgstr "Nem sikerült elindítani: a portok (%1 - %2) mind foglaltak."
+
+#: bookends_builder_link.lua:899
+msgid "Couldn't start the pairing screen."
+msgstr "Nem sikerült elindítani a párosítási képernyőt."
+
+#: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
+#: bookends_line_editor.lua:979 main.lua:3129 main.lua:3687 main.lua:3910
+#: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
+#: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
+#: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
+#: menu/preset_manager_modal.lua:1816 menu/preset_manager_modal.lua:1940
+#: menu/preset_manager_modal.lua:2014 menu/preset_manager_modal.lua:2130
+#: menu/preset_manager_modal.lua:2154 kit/color_palette.lua:720
 msgid "Cancel"
 msgstr "Mégse"
 
-#: bookends_colour_palette.lua:402 bookends_dialog_helpers.lua:131
-#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2719
-#: main.lua:2951 menu/colours_menu.lua:73 menu/colours_menu.lua:277
-#: menu/progress_bar_menu.lua:308 menu/progress_bar_menu.lua:561
-#: menu/progress_bar_menu.lua:616
+#: bookends_dialog_helpers.lua:216 main.lua:3134 main.lua:3140 main.lua:3393
+#: main.lua:3697 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: kit/slider.lua:193
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: bookends_colour_palette.lua:404 bookends_dialog_helpers.lua:138
-#: main.lua:2748 menu/preset_manager_modal.lua:683
-msgid "Apply"
-msgstr "Alkalmaz"
+#: bookends_dialog_helpers.lua:220 main.lua:3159 main.lua:3706
+#: menu/preset_manager_modal.lua:553
+msgid "Done"
+msgstr "Kész"
 
-#: bookends_colour_palette.lua:406 menu/colours_menu.lua:265
-msgid "White"
-msgstr "Fehér"
-
-#: bookends_colour_palette.lua:441 bookends_colour_palette.lua:561
-msgid "Pick a color"
-msgstr "Válassz színt"
-
-#: bookends_colour_palette.lua:529
-msgid "Invalid hex colour (use #RGB or #RRGGBB)"
-msgstr "Érvénytelen hexa szín (használj #RGB vagy #RRGGBB formátumot)"
-
-#: bookends_line_editor.lua:115 main.lua:1204
+#: bookends_line_editor.lua:115 main.lua:1365
 msgid "Regular"
 msgstr "Normál"
 
-#: bookends_line_editor.lua:121 bookends_line_editor.lua:448
-#: menu/progress_bar_menu.lua:521
+#: bookends_line_editor.lua:121 bookends_line_editor.lua:414
+#: menu/progress_bar_menu.lua:515
 msgid "Size"
 msgstr "Méret"
 
@@ -91,388 +213,410 @@ msgstr "+ Folyamatjelző"
 msgid "Bar style…"
 msgstr "Sávstílus…"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Bordered"
 msgstr "Szegélyezett"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:246
-#: menu/progress_bar_menu.lua:179 menu/progress_bar_menu.lua:180
-#: menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:216 bookends_line_editor.lua:238
+#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
+#: menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "Teli"
 
-#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Rounded"
 msgstr "Lekerekített"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Metro"
 msgstr "Metro"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Wave"
 msgstr "Hullám"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Radial"
 msgstr "Radiális"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Radial hollow"
 msgstr "Radiális, üres"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Pacman"
 msgstr "Pacman"
 
-#: bookends_line_editor.lua:222 menu/progress_bar_menu.lua:160
-msgid "Chapter ticks: off"
-msgstr "Fejezetjelölők: ki"
-
-#: bookends_line_editor.lua:223 menu/progress_bar_menu.lua:162
-msgid "Chapter ticks: top level"
-msgstr "Fejezetjelölők: legfelső szint"
-
-#: bookends_line_editor.lua:224 menu/progress_bar_menu.lua:163
-msgid "Chapter ticks: top 2 levels"
-msgstr "Fejezetjelölők: felső 2 szint"
-
-#: bookends_line_editor.lua:225 menu/progress_bar_menu.lua:161
-msgid "Chapter ticks: all levels"
-msgstr "Fejezetjelölők: minden szint"
-
-#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:231 bookends_line_editor.lua:301
+#: bookends_line_editor.lua:322 bookends_line_editor.lua:488
+#: bookends_line_editor.lua:557 bookends_line_editor.lua:562
+#: menu/progress_bar_menu.lua:468
 msgid "Off"
 msgstr "ki"
 
-#: bookends_line_editor.lua:239 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:232 menu/progress_bar_menu.lua:468
 msgid "Start of session"
 msgstr "Munkamenet kezdete"
 
-#: bookends_line_editor.lua:240 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:233 menu/progress_bar_menu.lua:468
 msgid "Book opened"
 msgstr "Könyv megnyitása"
 
-#: bookends_line_editor.lua:241 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:234 menu/progress_bar_menu.lua:468
 msgid "Bookmarks"
 msgstr "Könyvjelzők"
 
-#: bookends_line_editor.lua:242 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:235 menu/progress_bar_menu.lua:468
 msgid "Today"
 msgstr "Ma"
 
-#: bookends_line_editor.lua:246 menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:470
 msgid "Chevron"
 msgstr "Nyíl"
 
-#: bookends_line_editor.lua:285
-msgid "Disable custom colours"
-msgstr "Egyéni színek letiltása"
+#: bookends_line_editor.lua:300 bookends_line_editor.lua:556
+msgid "Custom colours"
+msgstr "Egyéni színek"
 
-#: bookends_line_editor.lua:285
-msgid "Enable custom colours"
-msgstr "Egyéni színek engedélyezése"
+#: bookends_line_editor.lua:301 bookends_line_editor.lua:322
+#: bookends_line_editor.lua:557
+msgid "On"
+msgstr "Be"
 
-#: bookends_line_editor.lua:338 bookends_line_editor.lua:341
-#: menu/progress_bar_menu.lua:390 menu/progress_bar_menu.lua:395
+#: bookends_line_editor.lua:336 bookends_line_editor.lua:339
+#: menu/progress_bar_menu.lua:384 menu/progress_bar_menu.lua:389
 msgid "Tick height"
 msgstr "Jelölővonal magassága"
 
-#: bookends_line_editor.lua:353 bookends_line_editor.lua:356
-#: menu/progress_bar_menu.lua:416 menu/progress_bar_menu.lua:418
-#: menu/progress_bar_menu.lua:424
+#: bookends_line_editor.lua:346 bookends_line_editor.lua:349
+#: menu/progress_bar_menu.lua:410 menu/progress_bar_menu.lua:412
+#: menu/progress_bar_menu.lua:418
 msgid "Tick width"
 msgstr "Jelölővonal szélessége"
 
-#: bookends_line_editor.lua:371 bookends_line_editor.lua:398
-#: bookends_line_editor.lua:511
-msgid "Back"
-msgstr "Vissza"
-
-#: bookends_line_editor.lua:378
+#: bookends_line_editor.lua:361
 msgid "Bar colours"
 msgstr "Sáv színei"
 
-#: bookends_line_editor.lua:392 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:569
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:557
 msgid "Top marker"
 msgstr "Felső jelölő"
 
-#: bookends_line_editor.lua:395 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:573
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:561
 msgid "Bottom marker"
 msgstr "Alsó jelölő"
 
-#: bookends_line_editor.lua:402 bookends_line_editor.lua:650
-#: menu/progress_bar_menu.lua:460
+#: bookends_line_editor.lua:375 bookends_line_editor.lua:561
+#: menu/progress_bar_menu.lua:454
 msgid "Markers"
 msgstr "Jelölők"
 
-#: bookends_line_editor.lua:418 bookends_line_editor.lua:543
-#: menu/progress_bar_menu.lua:147 menu/progress_bar_menu.lua:490
+#: bookends_line_editor.lua:388 bookends_line_editor.lua:480
+#: menu/progress_bar_menu.lua:141 menu/progress_bar_menu.lua:484
 msgid "Type"
 msgstr "Típus"
 
-#: bookends_line_editor.lua:435 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:180 menu/progress_bar_menu.lua:508
+#: bookends_line_editor.lua:406 bookends_line_editor.lua:493
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:502
 msgid "Style"
 msgstr "Stílus"
 
-#: bookends_line_editor.lua:452
-msgid "size"
-msgstr "méret"
+#: bookends_line_editor.lua:416
+msgid "Top marker size"
+msgstr "Felső jelölő mérete"
 
-#: bookends_line_editor.lua:461 menu/progress_bar_menu.lua:532
+#: bookends_line_editor.lua:416
+msgid "Bottom marker size"
+msgstr "Alsó jelölő mérete"
+
+#: bookends_line_editor.lua:421 menu/progress_bar_menu.lua:526
 msgid "Offset"
 msgstr "Eltolás"
 
-#: bookends_line_editor.lua:465
-msgid "offset"
-msgstr "eltolás"
+#: bookends_line_editor.lua:423
+msgid "Top marker offset"
+msgstr "Felső jelölő eltolása"
 
-#: bookends_line_editor.lua:475 menu/progress_bar_menu.lua:543
+#: bookends_line_editor.lua:423
+msgid "Bottom marker offset"
+msgstr "Alsó jelölő eltolása"
+
+#: bookends_line_editor.lua:430 menu/progress_bar_menu.lua:537
 msgid "Colour"
 msgstr "Szín"
 
-#: bookends_line_editor.lua:479
-msgid "colour"
-msgstr "szín"
+#: bookends_line_editor.lua:431
+msgid "Custom"
+msgstr "Egyéni"
 
-#: bookends_line_editor.lua:505 menu/progress_bar_menu.lua:561
-msgid "tick colour"
-msgstr "jelölés színe"
+#: bookends_line_editor.lua:431 menu/colours_menu.lua:117
+#: menu/colours_menu.lua:121
+msgid "Tick color"
+msgstr "Jelölés színe"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
+#: bookends_line_editor.lua:434
+msgid "Top marker colour"
+msgstr "Felső jelölő színe"
+
+#: bookends_line_editor.lua:434
+msgid "Bottom marker colour"
+msgstr "Alsó jelölő színe"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
+msgid "Chapter"
+msgstr "Fejezet"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
 #: menu/tokens_catalogue.lua:21
 msgid "Book"
 msgstr "Könyv"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
-msgid "Chapter"
-msgstr "Fejezet"
+#: bookends_line_editor.lua:487
+msgid "Chapter ticks"
+msgstr "Fejezetjelölők"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:226
-msgid "Fill: right to left"
-msgstr "Feltöltés: jobbról balra"
+#: bookends_line_editor.lua:488
+msgid "Top level"
+msgstr "Legfelső szint"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:225
-msgid "Fill: left to right"
-msgstr "Feltöltés: balról jobbra"
+#: bookends_line_editor.lua:489
+msgid "Top 2"
+msgstr "Felső 2"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:597
-#: bookends_line_editor.lua:599 menu/progress_bar_menu.lua:264
+#: bookends_line_editor.lua:489 menu/icons_catalogue.lua:24
+#: menu/tokens_catalogue.lua:20
+msgid "All"
+msgstr "Mind"
+
+#: bookends_line_editor.lua:502
+msgid "Fill"
+msgstr "Kitöltés"
+
+#: bookends_line_editor.lua:503
+msgid "Left to right"
+msgstr "Balról jobbra"
+
+#: bookends_line_editor.lua:503
+msgid "Right to left"
+msgstr "Jobbról balra"
+
+#: bookends_line_editor.lua:510
+msgid "Auto"
+msgstr "Auto"
+
+#: bookends_line_editor.lua:516 menu/progress_bar_menu.lua:258
 msgid "Thickness"
 msgstr "Vastagság"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:632
-msgid "auto"
-msgstr "auto"
-
-#: bookends_line_editor.lua:607 menu/progress_bar_menu.lua:276
+#: bookends_line_editor.lua:524 menu/progress_bar_menu.lua:270
 msgid "Bar thickness"
 msgstr "Sáv vastagsága"
 
-#: bookends_line_editor.lua:609 menu/progress_bar_menu.lua:281
+#: bookends_line_editor.lua:526 menu/progress_bar_menu.lua:275
 msgid "Read"
 msgstr "Olvasott"
 
-#: bookends_line_editor.lua:610 bookends_tokens.lua:443
-#: menu/progress_bar_menu.lua:282
+#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Olvasatlan"
 
-#: bookends_line_editor.lua:640
-msgid "Custom colours"
-msgstr "Egyéni színek"
+#: bookends_line_editor.lua:552
+msgid "Default (auto)"
+msgstr "Alapértelmezett (auto)"
 
-#: bookends_line_editor.lua:661 bookends_updater.lua:349
-#: bookends_updater.lua:581 main.lua:62 main.lua:3246
-#: menu/icons_library.lua:453 menu/preset_manager_modal.lua:657
-#: menu/tokens_library.lua:463
-msgid "Close"
-msgstr "Bezárás"
+#: bookends_line_editor.lua:562
+msgid "1 marker"
+msgstr "1 jelölő"
 
-#: bookends_line_editor.lua:666
+#: bookends_line_editor.lua:562
+msgid "2 markers"
+msgstr "2 jelölő"
+
+#: bookends_line_editor.lua:566
 msgid "Bar style"
 msgstr "Sávstílus"
 
-#: bookends_line_editor.lua:687
-msgid "Font size"
-msgstr "Betűméret"
+#: bookends_line_editor.lua:584
+msgid "Font size, line %1"
+msgstr "Betűméret, %1. sor"
 
-#: bookends_line_editor.lua:687
-msgid "line"
-msgstr "sor"
-
-#: bookends_line_editor.lua:750
+#: bookends_line_editor.lua:644
 msgid "Position"
 msgstr "Pozíció"
 
-#: bookends_line_editor.lua:807
+#: bookends_line_editor.lua:682
 msgid "Icons"
 msgstr "Ikonok"
 
-#: bookends_line_editor.lua:816
+#: bookends_line_editor.lua:691
 msgid "Tokens"
 msgstr "Tokenek"
 
-#: bookends_line_editor.lua:826 main.lua:3410 menu/main_menu.lua:57
-#: menu/preset_manager_modal.lua:1440 menu/preset_manager_modal.lua:1600
-#: menu/preset_manager_modal.lua:1701
+#: bookends_line_editor.lua:723 main.lua:3912 menu/main_menu.lua:68
+#: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
+#: menu/preset_manager_modal.lua:1773
 msgid "Save"
 msgstr "Mentés"
 
-#: bookends_line_editor.lua:867 menu/position_menu.lua:44
-msgid "Line"
-msgstr "Sor"
+#: bookends_line_editor.lua:764 menu/preset_manager_modal.lua:1721
+msgid "%1, line %2"
+msgstr "%1, %2. sor"
 
-#: bookends_line_editor.lua:978 menu/progress_bar_menu.lua:82
+#: bookends_line_editor.lua:916 menu/progress_bar_menu.lua:82
 msgid "Move up"
 msgstr "Felfelé"
 
-#: bookends_line_editor.lua:988 menu/progress_bar_menu.lua:91
+#: bookends_line_editor.lua:926 menu/progress_bar_menu.lua:91
 msgid "Move down"
 msgstr "Lefelé"
 
-#: bookends_line_editor.lua:1042
-msgid "Move to"
-msgstr "Áthelyezés ide"
+#: bookends_line_editor.lua:963
+msgid "Move to %1"
+msgstr "Áthelyezés ide: %1"
 
-#: bookends_line_editor.lua:1052
+#: bookends_line_editor.lua:973
 msgid "Line %1: %2"
 msgstr "%1. sor: %2"
 
-#: bookends_line_editor.lua:1054 menu/preset_manager_modal.lua:1543
-#: menu/preset_manager_modal.lua:1954
+#: bookends_line_editor.lua:975 menu/preset_manager_modal.lua:1615
+#: menu/preset_manager_modal.lua:2033
 msgid "Delete"
 msgstr "Törlés"
 
-#: bookends_tokens.lua:444 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Olvasás"
 
-#: bookends_tokens.lua:445
+#: bookends_tokens.lua:446
 msgid "On hold"
 msgstr "Félretéve"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:447
 msgid "Finished"
 msgstr "Befejezett"
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid " and "
 msgstr " és "
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid ", et al."
 msgstr ", et al."
 
-#: bookends_updater.lua:105
+#: bookends_updater.lua:111
 msgid "Open the releases page in a browser?"
 msgstr "Megnyitod a kiadások oldalát a böngészőben?"
 
-#: bookends_updater.lua:106
+#: bookends_updater.lua:112
 msgid "Open"
 msgstr "Megnyitás"
 
-#: bookends_updater.lua:271
+#: bookends_updater.lua:277
 msgid "Checking for updates..."
 msgstr "Frissítések keresése..."
 
-#: bookends_updater.lua:283
+#: bookends_updater.lua:289
 msgid "Could not check for updates."
 msgstr "A frissítések ellenőrzése nem sikerült."
 
-#: bookends_updater.lua:320
+#: bookends_updater.lua:326
 msgid "Bookends is up to date."
 msgstr "A Bookends naprakész."
 
-#: bookends_updater.lua:321
-msgid "Version: "
-msgstr "Verzió: "
+#: bookends_updater.lua:327
+msgid "Version: v%1"
+msgstr "Verzió: v%1"
 
-#: bookends_updater.lua:355
+#: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
+#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
+msgid "Close"
+msgstr "Bezárás"
+
+#: bookends_updater.lua:361
 msgid "Update and restart"
 msgstr "Frissítés és újraindítás"
 
-#: bookends_updater.lua:360
+#: bookends_updater.lua:366
 msgid "No download available for this release."
 msgstr "Ehhez a kiadáshoz nincs elérhető letöltés."
 
-#: bookends_updater.lua:371
+#: bookends_updater.lua:377
 msgid "Update available!"
 msgstr "Frissítés elérhető!"
 
-#: bookends_updater.lua:372
-msgid "Installed: "
-msgstr "Telepítve: "
+#: bookends_updater.lua:378
+msgid "Installed: v%1"
+msgstr "Telepítve: v%1"
 
-#: bookends_updater.lua:373
-msgid "Latest: "
-msgstr "Legújabb: "
+#: bookends_updater.lua:379
+msgid "Latest: v%1"
+msgstr "Legújabb: v%1"
 
-#: bookends_updater.lua:396
+#: bookends_updater.lua:402
 msgid "Downloading update..."
 msgstr "Frissítés letöltése..."
 
-#: bookends_updater.lua:476
+#: bookends_updater.lua:482
 msgid "the connection failed"
 msgstr "a kapcsolat nem jött létre"
 
-#: bookends_updater.lua:479
+#: bookends_updater.lua:485
 msgid "the connection timed out"
 msgstr "a kapcsolat túllépte az időkorlátot"
 
-#: bookends_updater.lua:481
+#: bookends_updater.lua:487
 msgid "the secure connection failed"
 msgstr "a biztonságos kapcsolat nem jött létre"
 
-#: bookends_updater.lua:484
+#: bookends_updater.lua:490
 msgid "there was no response"
 msgstr "nem érkezett válasz"
 
-#: bookends_updater.lua:500 bookends_updater.lua:505
+#: bookends_updater.lua:506 bookends_updater.lua:511
 msgid "the file could not be saved"
 msgstr "a fájlt nem sikerült elmenteni"
 
-#: bookends_updater.lua:543
+#: bookends_updater.lua:549
 msgid "Download failed."
 msgstr "A letöltés sikertelen."
 
-#: bookends_updater.lua:555
-msgid "Installation failed: "
-msgstr "A telepítés sikertelen: "
+#: bookends_updater.lua:561
+msgid "Installation failed: %1"
+msgstr "A telepítés sikertelen: %1"
 
-#: bookends_updater.lua:578
-msgid "Bookends updated to v"
-msgstr "A Bookends frissítve erre: v"
+#: bookends_updater.lua:584
+msgid "Bookends updated to v%1."
+msgstr "A Bookends frissítve erre: v%1."
 
-#: bookends_updater.lua:579
+#: bookends_updater.lua:585
 msgid "Restart KOReader now?"
 msgstr "Újraindítod a KOReadert most?"
 
-#: bookends_updater.lua:580
+#: bookends_updater.lua:586
 msgid "Close KOReader now? Open it again to finish the update."
 msgstr "Bezárod a KOReadert most? Nyisd meg újra a frissítés befejezéséhez."
 
-#: bookends_updater.lua:581 main.lua:62
+#: bookends_updater.lua:587 main.lua:63
 msgid "Restart"
 msgstr "Újraindítás"
 
-#: bookends_updater.lua:601
+#: bookends_updater.lua:607
 msgid "Could not install branch:"
 msgstr "A branch telepítése sikertelen:"
 
-#: bookends_updater.lua:618
+#: bookends_updater.lua:624
 msgid "Downloading latest release..."
 msgstr "A legújabb kiadás letöltése..."
 
-#: bookends_updater.lua:629
+#: bookends_updater.lua:635
 msgid "Could not fetch latest release."
 msgstr "A legújabb kiadás lekérése sikertelen."
 
-#: bookends_updater.lua:642
+#: bookends_updater.lua:648
 msgid "Latest release has no downloadable zip."
 msgstr "A legújabb kiadáshoz nincs letölthető zip."
 
@@ -500,124 +644,165 @@ msgstr "Kézírás (Cursive)"
 msgid "Fantasy"
 msgstr "Díszes (Fantasy)"
 
-#: main.lua:63
+#: main.lua:64
 msgid "Dismiss"
 msgstr "Elvetés"
 
-#: main.lua:159
+#: main.lua:160
 msgid "Top-left"
 msgstr "Bal felső"
 
-#: main.lua:160
+#: main.lua:161
 msgid "Top-center"
 msgstr "Felül középen"
 
-#: main.lua:161
+#: main.lua:162
 msgid "Top-right"
 msgstr "Jobb felső"
 
-#: main.lua:162
+#: main.lua:163
 msgid "Bottom-left"
 msgstr "Bal alsó"
 
-#: main.lua:163
+#: main.lua:164
 msgid "Bottom-center"
 msgstr "Alul középen"
 
-#: main.lua:164
+#: main.lua:165
 msgid "Bottom-right"
 msgstr "Jobb alsó"
 
-#: main.lua:313
+#: main.lua:340
 msgid "Bookends presets folder"
 msgstr "Bookends előbeállítás-mappa"
 
-#: main.lua:334
+#: main.lua:351
+msgid "Bookends page backgrounds folder"
+msgstr "Bookends oldalháttér-mappa"
+
+#: main.lua:370
 msgid "Bookends: toggle visibility"
 msgstr "Bookends: láthatóság váltása"
 
-#: main.lua:340
+#: main.lua:376
 msgid "Bookends: cycle preset"
 msgstr "Bookends: előbeállítás váltása"
 
-#: main.lua:346
+#: main.lua:382
 msgid "Bookends: set visibility"
 msgstr "Bookends: láthatóság beállítása"
 
-#: main.lua:349
+#: main.lua:385
 msgid "on"
 msgstr "be"
 
-#: main.lua:349 menu/colours_menu.lua:335 menu/colours_menu.lua:342
-#: menu/colours_menu.lua:382 menu/colours_menu.lua:397
+#: main.lua:385 menu/colours_menu.lua:293 menu/colours_menu.lua:300
+#: menu/main_menu.lua:47
 msgid "off"
 msgstr "ki"
 
-#: main.lua:354
+#: main.lua:390
 msgid "Bookends: open preset library"
 msgstr "Bookends: előbeállítás-könyvtár megnyitása"
 
-#: main.lua:443 main.lua:481 menu/preset_manager_modal.lua:1822
+#: main.lua:479 main.lua:517 menu/preset_manager_modal.lua:1894
 msgid "My setup"
 msgstr "Saját beállításom"
 
-#: main.lua:444 main.lua:482 menu/preset_manager_modal.lua:1826
+#: main.lua:480 main.lua:518 menu/preset_manager_modal.lua:1898
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importálva a korábbi Bookends-beállításaidból"
 
-#: main.lua:674
+#: main.lua:768
 msgid "Preset error: %1"
 msgstr "Előbeállítás hiba: %1"
 
-#: main.lua:683
+#: main.lua:777
 msgid "Preset: %1"
 msgstr "Előbeállítás: %1"
 
-#: main.lua:1205
+#: main.lua:1366
 msgid "Bold"
 msgstr "Félkövér"
 
-#: main.lua:1206
+#: main.lua:1367
 msgid "Italic"
 msgstr "Dőlt"
 
-#: main.lua:1207
+#: main.lua:1368
 msgid "Bold italic"
 msgstr "Félkövér dőlt"
 
-#: main.lua:2967
+#: main.lua:2950
+msgid ""
+"The first tap brings Bookends back; it doesn't turn the page. The visibility "
+"toggle gesture works too."
+msgstr ""
+"Az első koppintás visszahozza a Bookendst, de nem lapoz. A láthatóságváltó "
+"gesztus is működik."
+
+#: main.lua:2952
+msgid ""
+"Taps turn the page as usual. Only the visibility toggle gesture brings "
+"Bookends back."
+msgstr ""
+"A koppintás a megszokott módon lapoz. Csak a láthatóságváltó gesztus hozza "
+"vissza a Bookendst."
+
+#: main.lua:2954
+msgid ""
+"Bookends shows on each new page, then hides again. The visibility toggle "
+"gesture works too."
+msgstr ""
+"A Bookends minden új oldalon megjelenik, majd újra elrejtőzik. A "
+"láthatóságváltó gesztus is működik."
+
+#: main.lua:2956
+msgid "Page turn"
+msgstr "Lapozás"
+
+#: main.lua:2957
+msgid "Tap"
+msgstr "Koppintás"
+
+#: main.lua:2958
+msgid "Gesture only"
+msgstr "Csak gesztus"
+
+#: main.lua:2960
+msgid "Show again on"
+msgstr "Újbóli megjelenés"
+
+#: main.lua:3167 menu/page_background_menu.lua:44
+#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#: main.lua:3409
 msgid "Select font"
 msgstr "Betűtípus kiválasztása"
 
-#: main.lua:3008
+#: main.lua:3477
 msgid "Font-family fonts"
 msgstr "Betűtípus-családok"
 
-#: main.lua:3073
+#: main.lua:3528
 msgid "Fonts"
 msgstr "Betűtípusok"
 
-#: main.lua:3167 menu/library_modal.lua:949
+#: main.lua:3608 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "%1 / %2 oldal"
 
-#: main.lua:3256 main.lua:3430
-msgid "Reset"
-msgstr "Visszaállítás"
-
-#: main.lua:3265
-msgid "Set font"
-msgstr "Betűtípus beállítása"
-
-#: main.lua:3404 menu/main_menu.lua:502 menu/main_menu.lua:504
+#: main.lua:3906 menu/main_menu.lua:571 menu/main_menu.lua:573
 msgid "Development branch"
 msgstr "Fejlesztői branch"
 
-#: main.lua:3406
+#: main.lua:3908
 msgid "Branch name (leave empty for stable)"
 msgstr "Branch neve (üresen hagyva: stabil)"
 
-#: main.lua:3429
+#: main.lua:3931
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -625,28 +810,32 @@ msgstr ""
 "Ez törli a fejlesztői branch beállítást, és telepíti a Bookends legújabb "
 "stabil kiadását, majd újraindítja a KOReadert. Folytatod?"
 
-#: main.lua:3448
-msgid "Bookends update available: v"
-msgstr "Bookends frissítés elérhető: v"
+#: main.lua:3932
+msgid "Reset"
+msgstr "Visszaállítás"
 
-#: main.lua:3456 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
-#: menu/progress_bar_menu.lua:590
+#: main.lua:3950
+msgid "Bookends update available: v%1"
+msgstr "Bookends frissítés elérhető: v%1"
+
+#: main.lua:3958 menu/main_menu.lua:745 menu/progress_bar_menu.lua:329
+#: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Margók beállítása"
 
-#: main.lua:3458 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3960 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Fent"
 
-#: main.lua:3459 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3961 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Lent"
 
-#: main.lua:3460 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3962 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Bal"
 
-#: main.lua:3461 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3963 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Jobb"
 
@@ -662,96 +851,134 @@ msgstr ""
 "Beállítható szöveges overlay-ek a képernyő sarkaiban és szélein, token-"
 "helyettesítéssel és ikontámogatással."
 
-#: menu/colours_menu.lua:73
-msgid "per style"
-msgstr "stílus szerint"
+#: menu/backgrounds_library.lua:76
+msgid "%1 (+ dark)"
+msgstr "%1 (+ sötét)"
 
-#: menu/colours_menu.lua:75
-msgid "Transparent"
-msgstr "Átlátszó"
+#: menu/backgrounds_library.lua:95
+msgid "Cannot read this image"
+msgstr "A kép nem olvasható"
 
-#: menu/colours_menu.lua:90 menu/colours_menu.lua:104 menu/colours_menu.lua:284
-#: menu/colours_menu.lua:291 menu/colours_menu.lua:297
-#: menu/colours_menu.lua:304 menu/progress_bar_menu.lua:418
-msgid "default"
-msgstr "alapértelmezett"
+#: menu/backgrounds_library.lua:121
+msgid ""
+"This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
+"With Scaling on Automatic, an image no more than half this size each way "
+"repeats as tiles, and anything larger is stretched to the screen.\n"
+"\n"
+"Images in this folder are listed here:\n"
+"%3\n"
+"\n"
+"Browse picks an image from any other folder.\n"
+"\n"
+"To use a different image in night mode, put one beside it with .dark before "
+"the extension, for example paper.png and paper.dark.png. Without one, the "
+"image is inverted at night or left as it is (Page background > At night "
+"without a dark version)."
+msgstr ""
+"A képernyő mérete %1 × %2 pixel (álló tájolás). Ekkora kép pontosan "
+"illeszkedik. Ha a Méretezés Automatikus, a legfeljebb fél ekkora (mindkét "
+"irányban) kép csempeként ismétlődik, a nagyobb pedig a képernyőre nyúlik.\n"
+"\n"
+"A mappában lévő képek itt vannak felsorolva:\n"
+"%3\n"
+"\n"
+"A Tallózás bármelyik másik mappából választ képet.\n"
+"\n"
+"Éjszakai módban másik kép használatához tegyél mellé egyet, amelynek nevében "
+"a kiterjesztés előtt .dark szerepel, például paper.png és paper.dark.png. Ha "
+"nincs ilyen, a kép éjszaka invertálódik, vagy változatlan marad (Oldalháttér "
+"> Éjszaka sötét változat nélkül)."
 
-#: menu/colours_menu.lua:91
-msgid "transparent"
-msgstr "átlátszó"
+#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
+#: menu/page_background_menu.lua:28
+msgid "Page background"
+msgstr "Oldalháttér"
 
-#: menu/colours_menu.lua:110
-msgid "Progress bar colour"
-msgstr "Folyamatjelző színe"
+#: menu/backgrounds_library.lua:196
+msgid ""
+"No images yet. Add PNG or JPEG files to:\n"
+"%1\n"
+"\n"
+"or use Browse to pick one from any folder."
+msgstr ""
+"Még nincsenek képek. Tegyél PNG vagy JPEG fájlokat ide:\n"
+"%1\n"
+"\n"
+"vagy válassz a Tallózással bármelyik mappából."
 
-#: menu/colours_menu.lua:114
-msgid "Progress bar colour (% black)"
-msgstr "Folyamatjelző színe (% fekete)"
+#: menu/backgrounds_library.lua:207
+msgid "Browse…"
+msgstr "Tallózás…"
 
-#: menu/colours_menu.lua:123
-msgid "Progress bar track colour"
-msgstr "Folyamatjelző nyomvonal színe"
-
-#: menu/colours_menu.lua:127
-msgid "Progress bar track colour (% black)"
-msgstr "Folyamatjelző nyomvonal színe (% fekete)"
-
-#: menu/colours_menu.lua:136
-msgid "Tick color"
-msgstr "Jelölés színe"
-
-#: menu/colours_menu.lua:140
-msgid "Tick color (% black)"
-msgstr "Jelölés színe (% fekete)"
-
-#: menu/colours_menu.lua:148
-msgid "Invert tick color on read portion"
-msgstr "Jelölésszín invertálása az olvasott részen"
-
-#: menu/colours_menu.lua:161
-msgid "Border color"
-msgstr "Szegély színe"
-
-#: menu/colours_menu.lua:165
-msgid "Border color (% black)"
-msgstr "Szegély színe (% fekete)"
-
-#: menu/colours_menu.lua:175 menu/colours_menu.lua:177
-#: menu/colours_menu.lua:183
-msgid "Border thickness"
-msgstr "Szegély vastagsága"
-
-#: menu/colours_menu.lua:197
-msgid "Tick inversion color"
-msgstr "Jelölés-invertálási szín"
-
-#: menu/colours_menu.lua:201
-msgid "Tick inversion color (% black)"
-msgstr "Jelölés-invertálási szín (% fekete)"
-
-#: menu/colours_menu.lua:233
+#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "Nincs háttér"
 
-#: menu/colours_menu.lua:284 menu/colours_menu.lua:291
-#: menu/colours_menu.lua:352 menu/progress_bar_menu.lua:70
+#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+msgid "Help"
+msgstr "Segítség"
+
+#: menu/colours_menu.lua:40
+msgid "Transparent"
+msgstr "Átlátszó"
+
+#: menu/colours_menu.lua:71 menu/colours_menu.lua:85 menu/colours_menu.lua:242
+#: menu/colours_menu.lua:249 menu/colours_menu.lua:255
+#: menu/colours_menu.lua:262 menu/progress_bar_menu.lua:412
+msgid "default"
+msgstr "alapértelmezett"
+
+#: menu/colours_menu.lua:72
+msgid "transparent"
+msgstr "átlátszó"
+
+#: menu/colours_menu.lua:91 menu/colours_menu.lua:95
+msgid "Progress bar colour"
+msgstr "Folyamatjelző színe"
+
+#: menu/colours_menu.lua:104 menu/colours_menu.lua:108
+msgid "Progress bar track colour"
+msgstr "Folyamatjelző nyomvonal színe"
+
+#: menu/colours_menu.lua:129
+msgid "Invert tick color on read portion"
+msgstr "Jelölésszín invertálása az olvasott részen"
+
+#: menu/colours_menu.lua:142 menu/colours_menu.lua:146
+msgid "Border color"
+msgstr "Szegély színe"
+
+#: menu/colours_menu.lua:156 menu/colours_menu.lua:158
+#: menu/colours_menu.lua:164
+msgid "Border thickness"
+msgstr "Szegély vastagsága"
+
+#: menu/colours_menu.lua:179 menu/colours_menu.lua:183
+msgid "Tick inversion color"
+msgstr "Jelölés-invertálási szín"
+
+#: menu/colours_menu.lua:242 menu/colours_menu.lua:249
+#: menu/progress_bar_menu.lua:70
 msgid "book"
 msgstr "könyv"
 
-#: menu/colours_menu.lua:297 menu/colours_menu.lua:304
-#: menu/colours_menu.lua:367
+#: menu/colours_menu.lua:255 menu/colours_menu.lua:262
 msgid "text"
 msgstr "szöveg"
 
-#: menu/colours_menu.lua:348 menu/colours_menu.lua:352
+#: menu/colours_menu.lua:306 menu/colours_menu.lua:310
 msgid "Text color"
 msgstr "Szöveg színe"
 
-#: menu/colours_menu.lua:362 menu/colours_menu.lua:367
+#: menu/colours_menu.lua:310
+msgid "Default (book)"
+msgstr "Alapértelmezett (könyv)"
+
+#: menu/colours_menu.lua:320 menu/colours_menu.lua:325
 msgid "Icon color"
 msgstr "Ikon színe"
 
-#: menu/colours_menu.lua:364
+#: menu/colours_menu.lua:322
 msgid ""
 "Applies to Nerd Font and FontAwesome icon glyphs (the Private Use Area "
 "range, e.g. %W, %B, %k). Unicode symbols in the regular text ranges (like "
@@ -767,11 +994,15 @@ msgstr ""
 "Egy soron belüli [c=#RRGGBB]…[/c] tag felülírja az ikonszínt minden benne "
 "lévő glifre."
 
-#: menu/colours_menu.lua:377 menu/colours_menu.lua:382
+#: menu/colours_menu.lua:325
+msgid "Default (text)"
+msgstr "Alapértelmezett (szöveg)"
+
+#: menu/colours_menu.lua:335 menu/colours_menu.lua:340
 msgid "Top background"
 msgstr "Felső háttér"
 
-#: menu/colours_menu.lua:379 menu/colours_menu.lua:394
+#: menu/colours_menu.lua:337 menu/colours_menu.lua:352
 msgid ""
 "Solid fill drawn behind this overlay region, edge to edge across the screen. "
 "Choose a colour to enable, hold this row or tap Default in the picker to "
@@ -782,13 +1013,13 @@ msgstr ""
 "sort, illetve koppints az Alapértelmezett gombra a színválasztóban a "
 "kikapcsoláshoz."
 
-#: menu/colours_menu.lua:392 menu/colours_menu.lua:397
+#: menu/colours_menu.lua:340 menu/colours_menu.lua:355
+msgid "Default (off)"
+msgstr "Alapértelmezett (ki)"
+
+#: menu/colours_menu.lua:350 menu/colours_menu.lua:355
 msgid "Bottom background"
 msgstr "Alsó háttér"
-
-#: menu/icons_catalogue.lua:24 menu/tokens_catalogue.lua:20
-msgid "All"
-msgstr "Mind"
 
 #: menu/icons_catalogue.lua:25
 msgid "Dynamic"
@@ -1246,96 +1477,126 @@ msgstr "Hullámjel"
 msgid "Triangular bullet"
 msgstr "Háromszög pont"
 
-#: menu/icons_library.lua:366
+#: menu/icons_library.lua:371
 msgid "Icons library"
 msgstr "Ikonkönyvtár"
 
-#: menu/icons_library.lua:398
+#: menu/icons_library.lua:403
 msgid "Search %1 icons by name…"
 msgstr "%1 ikon keresése név szerint…"
 
-#: menu/icons_library.lua:435
+#: menu/icons_library.lua:440
 msgid "Drop .svg or .png files in koreader/icons/"
 msgstr "Helyezz .svg vagy .png fájlokat a koreader/icons/ mappába"
 
-#: menu/library_modal.lua:454
+#: menu/library_modal.lua:569
 msgid "Search…"
 msgstr "Keresés…"
 
-#: menu/library_modal.lua:490
+#: menu/library_modal.lua:605 menu/library_modal.lua:686
 msgid "Search"
 msgstr "Keresés"
 
-#: menu/main_menu.lua:51 menu/preset_manager_modal.lua:1432
+#: menu/library_modal.lua:753
+msgid "More…"
+msgstr "Továbbiak…"
+
+#: menu/main_menu.lua:49
+msgid "min"
+msgstr "perc"
+
+#: menu/main_menu.lua:62 menu/preset_manager_modal.lua:1504
 msgid "Save preset"
 msgstr "Előbeállítás mentése"
 
-#: menu/main_menu.lua:53 menu/preset_manager_modal.lua:1434
+#: menu/main_menu.lua:64 menu/preset_manager_modal.lua:1506
 msgid "Preset name"
 msgstr "Előbeállítás neve"
 
-#: menu/main_menu.lua:68
+#: menu/main_menu.lua:79
 msgid "Saved preset:"
 msgstr "Mentett előbeállítás:"
 
-#: menu/main_menu.lua:92 menu/preset_manager_modal.lua:1555
+#: menu/main_menu.lua:103 menu/preset_manager_modal.lua:1627
 msgid "Rename preset"
 msgstr "Előbeállítás átnevezése"
 
-#: menu/main_menu.lua:97 menu/main_menu.lua:635
-#: menu/preset_manager_modal.lua:1559 menu/preset_manager_modal.lua:1746
+#: menu/main_menu.lua:108 menu/main_menu.lua:713
+#: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Átnevezés"
 
-#: menu/main_menu.lua:129
+#: menu/main_menu.lua:140
 msgid "File extension"
 msgstr "Fájlkiterjesztés"
 
-#: menu/main_menu.lua:131
+#: menu/main_menu.lua:142
 msgid "e.g. CBZ"
 msgstr "pl. CBZ"
 
-#: menu/main_menu.lua:135
+#: menu/main_menu.lua:146
 msgid "Next"
 msgstr "Következő"
 
-#: menu/main_menu.lua:158
+#: menu/main_menu.lua:169
 msgid "Hidden"
 msgstr "Rejtett"
 
-#: menu/main_menu.lua:172 menu/main_menu.lua:174
+#: menu/main_menu.lua:183 menu/main_menu.lua:185
 msgid "Bookends settings"
 msgstr "Bookends beállítások"
 
-#: menu/main_menu.lua:172
+#: menu/main_menu.lua:183
 msgid "plugin update available"
 msgstr "plugin frissítés elérhető"
 
-#: menu/main_menu.lua:189 menu/main_menu.lua:191
+#: menu/main_menu.lua:200 menu/main_menu.lua:202
 msgid "Preset"
 msgstr "Előbeállítás"
 
-#: menu/main_menu.lua:241
+#: menu/main_menu.lua:252
 msgid "Full width progress bars"
 msgstr "Teljes szélességű folyamatjelzők"
 
-#: menu/main_menu.lua:253
+#: menu/main_menu.lua:264
 msgid "Save current as new preset…"
 msgstr "Jelenlegi mentése új előbeállításként…"
 
-#: menu/main_menu.lua:269
+#: menu/main_menu.lua:280
 msgid "Enable bookends"
 msgstr "Bookends engedélyezése"
 
-#: menu/main_menu.lua:280 menu/main_menu.lua:282
+#: menu/main_menu.lua:291 menu/main_menu.lua:306
+msgid "Auto-hide overlay after inactivity"
+msgstr "Overlay automatikus elrejtése"
+
+#: menu/main_menu.lua:294
+msgid ""
+"Hides the Bookends overlay after this many seconds without screen input. "
+"Choose what shows it again: a page turn, a tap, or only the visibility "
+"toggle gesture."
+msgstr ""
+"Elrejti a Bookends overlayt, ha ennyi másodpercig nem érkezik bevitel a "
+"képernyőről. Válaszd ki, mi hozza vissza: lapozás, koppintás, vagy csak a "
+"láthatóságváltó gesztus."
+
+#: menu/main_menu.lua:325 menu/main_menu.lua:329
+msgid "Never"
+msgstr "Soha"
+
+#: menu/main_menu.lua:327
+msgid "Hide after"
+msgstr "Elrejtés ennyi után"
+
+#: menu/main_menu.lua:348 menu/main_menu.lua:350
 msgid "Disable stock status bar"
 msgstr "Beépített állapotsor letiltása"
 
-#: menu/main_menu.lua:280
+#: menu/main_menu.lua:348
 msgid "recommended"
 msgstr "ajánlott"
 
-#: menu/main_menu.lua:285
+#: menu/main_menu.lua:353
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1345,28 +1606,28 @@ msgstr ""
 "folyamatot, és csökkentheti az e-ink villódzást egyes eszközökön. Az "
 "állapotsor minden funkciója elérhető Bookends tokenként."
 
-#: menu/main_menu.lua:306 menu/main_menu.lua:316
-#: menu/preset_manager_modal.lua:1638
+#: menu/main_menu.lua:374 menu/main_menu.lua:384
+#: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Alapértelmezett betűtípus"
 
-#: menu/main_menu.lua:342
+#: menu/main_menu.lua:411
 msgid "Bottom center tap gesture"
 msgstr "Alul középre koppintás gesztusa"
 
-#: menu/main_menu.lua:344
+#: menu/main_menu.lua:413
 msgid "toggle bookends"
 msgstr "bookends váltása"
 
-#: menu/main_menu.lua:346
+#: menu/main_menu.lua:415
 msgid "cycle presets"
 msgstr "előbeállítások váltása"
 
-#: menu/main_menu.lua:348
+#: menu/main_menu.lua:417
 msgid "preset library"
 msgstr "előbeállítás-könyvtár"
 
-#: menu/main_menu.lua:352
+#: menu/main_menu.lua:421
 msgid ""
 "Configure what happens when you tap the centre of the status bar area, and "
 "whether long-pressing the status bar opens the skim dialog."
@@ -1374,27 +1635,27 @@ msgstr ""
 "Itt állíthatod be, mi történjen, ha az állapotsor közepére koppintasz, és "
 "hogy az állapotsor hosszú érintése megnyitja-e az átfutás párbeszédablakot."
 
-#: menu/main_menu.lua:363
+#: menu/main_menu.lua:432
 msgid "Pass through"
 msgstr "Áteresztés"
 
-#: menu/main_menu.lua:371
+#: menu/main_menu.lua:440
 msgid "Toggle bookends"
 msgstr "Bookends váltása"
 
-#: menu/main_menu.lua:385
+#: menu/main_menu.lua:454
 msgid "Cycle starred presets"
 msgstr "Csillagozott előbeállítások váltása"
 
-#: menu/main_menu.lua:399
+#: menu/main_menu.lua:468
 msgid "Open preset library"
 msgstr "Előbeállítás-könyvtár megnyitása"
 
-#: menu/main_menu.lua:414
+#: menu/main_menu.lua:483
 msgid "Long-press the status bar to skim document"
 msgstr "Állapotsor hosszú érintése az átfutáshoz"
 
-#: menu/main_menu.lua:422
+#: menu/main_menu.lua:491
 msgid ""
 "Opens the skim dialog when you long-press below the text at the bottom of "
 "the page, or on a progress bar anywhere. Replaces the stock status bar's "
@@ -1404,11 +1665,11 @@ msgstr ""
 "szöveg alatti részt vagy bármelyik folyamatjelzőt. Az állapotsor eredeti "
 "hosszan-érintéses átfutás funkcióját helyettesíti."
 
-#: menu/main_menu.lua:429
+#: menu/main_menu.lua:498
 msgid "Include current page in pages-left tokens"
 msgstr "A jelenlegi oldal beleszámítása a hátralévő oldalakat jelző tokenekbe"
 
-#: menu/main_menu.lua:430
+#: menu/main_menu.lua:499
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1416,11 +1677,11 @@ msgstr ""
 "A %L (hátralévő oldalak a könyvben) és %l (hátralévő oldalak a fejezetben) "
 "tokeneket érinti. Ki (alapértelmezett): „n−1 → 0”. Be: „n → 1”."
 
-#: menu/main_menu.lua:443
+#: menu/main_menu.lua:512
 msgid "Disable automatic clock/battery refresh"
 msgstr "Automatikus óra-/akkumulátorfrissítés letiltása"
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:525
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1431,23 +1692,23 @@ msgstr ""
 "eszközökön hasznos, ahol ez az időzítő zavarja az alvó/ébresztő üzemmódot "
 "(pl. egyes Pocketbook modelleken)."
 
-#: menu/main_menu.lua:459
+#: menu/main_menu.lua:528
 msgid "Notify on wake when update available"
 msgstr "Értesítés ébredéskor, ha frissítés elérhető"
 
-#: menu/main_menu.lua:479
+#: menu/main_menu.lua:548
 msgid "Update available"
 msgstr "Frissítés elérhető"
 
-#: menu/main_menu.lua:481
+#: menu/main_menu.lua:550
 msgid "Installed version"
 msgstr "Telepített verzió"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:558
 msgid "Auto preset by file type"
 msgstr "Automatikus előbeállítás fájltípus szerint"
 
-#: menu/main_menu.lua:490
+#: menu/main_menu.lua:559
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1457,61 +1718,216 @@ msgstr ""
 "dokumentum fájlkiterjesztése alapján (pl. elrejtés képregényarchívumoknál, "
 "egyszerűbb előbeállítás PDF-eknél)."
 
-#: menu/main_menu.lua:496
+#: menu/main_menu.lua:565
 msgid "Advanced"
 msgstr "Speciális"
 
-#: menu/main_menu.lua:515
+#: menu/main_menu.lua:584
 msgid "Check for updates"
 msgstr "Frissítések keresése"
 
-#: menu/main_menu.lua:517
+#: menu/main_menu.lua:586
 msgid "Install branch"
 msgstr "Branch telepítése"
 
-#: menu/main_menu.lua:525
+#: menu/main_menu.lua:594
 msgid "Reset to latest stable release"
 msgstr "Visszaállítás a legújabb stabil kiadásra"
 
-#: menu/main_menu.lua:536 menu/main_menu.lua:539
+#: menu/main_menu.lua:605 menu/main_menu.lua:608
 msgid "Installed: v"
 msgstr "Telepítve: v"
 
-#: menu/main_menu.lua:570
+#: menu/main_menu.lua:639
 msgid "Change"
 msgstr "Módosítás"
 
-#: menu/main_menu.lua:580
+#: menu/main_menu.lua:649
 msgid "Remove rule"
 msgstr "Szabály törlése"
 
-#: menu/main_menu.lua:599
+#: menu/main_menu.lua:667
 msgid "Add rule…"
 msgstr "Szabály hozzáadása…"
 
-#: menu/main_menu.lua:617
+#: menu/main_menu.lua:685
 msgid "Preset library…"
 msgstr "Előbeállítás-könyvtár…"
 
-#: menu/main_menu.lua:649 menu/main_menu.lua:653
+#: menu/main_menu.lua:695
+msgid "Build on a phone or computer…"
+msgstr "Építés telefonon vagy számítógépen…"
+
+#: menu/main_menu.lua:696
+msgid ""
+"Shows an address and a QR code. Open it on a phone or computer on the same "
+"Wi-Fi to lay out a preset there with a live preview, then send it to this "
+"device."
+msgstr ""
+"Címet és QR-kódot mutat. Nyisd meg egy ugyanazon a Wi-Fi-hálózaton lévő "
+"telefonon vagy számítógépen, hogy ott élő előnézettel összeállíts egy "
+"előbeállítást, majd küldd át erre az eszközre."
+
+#: menu/main_menu.lua:727 menu/main_menu.lua:731
 msgid "Font scale"
 msgstr "Betűméret-arány"
 
-#: menu/main_menu.lua:677
+#: menu/main_menu.lua:759
+msgid "Scale spacing…"
+msgstr "Térközök méretezése…"
+
+#: menu/main_menu.lua:765
+msgid "Scale spacing"
+msgstr "Térközök méretezése"
+
+#: menu/main_menu.lua:782
 msgid "Truncation gap between regions"
 msgstr "Csonkolási hézag a régiók között"
 
-#: menu/main_menu.lua:681
+#: menu/main_menu.lua:786
 msgid "Truncation gap"
 msgstr "Csonkolási hézag"
 
-#: menu/main_menu.lua:692
+#: menu/main_menu.lua:797
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Bal/jobb oldal előnyben, a hosszú középső szöveg csonkolása"
+
+#: menu/page_background_menu.lua:12
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: menu/page_background_menu.lua:12
+msgid "Stretch"
+msgstr "Nyújtás"
+
+#: menu/page_background_menu.lua:12
+msgid "Fill and crop"
+msgstr "Kitöltés és vágás"
+
+#: menu/page_background_menu.lua:12
+msgid "Tile"
+msgstr "Csempe"
+
+#: menu/page_background_menu.lua:13
+msgid "Invert"
+msgstr "Invertálás"
+
+#: menu/page_background_menu.lua:13
+msgid "Leave as it is"
+msgstr "Változatlan"
+
+#: menu/page_background_menu.lua:14
+msgid "Whole image"
+msgstr "Teljes kép"
+
+#: menu/page_background_menu.lua:14
+msgid "Behind the text"
+msgstr "A szöveg mögött"
+
+#: menu/page_background_menu.lua:15
+msgid "Soft"
+msgstr "Lágy"
+
+#: menu/page_background_menu.lua:15
+msgid "Hard"
+msgstr "Éles"
+
+#: menu/page_background_menu.lua:29
+msgid "Page background: %1"
+msgstr "Oldalháttér: %1"
+
+#: menu/page_background_menu.lua:31
+msgid ""
+"Shows an image behind the text of the page: a paper texture, fine dots or a "
+"decorative border.\n"
+"\n"
+"For EPUB and other reflowable books. Not available for PDF, DjVu or comics."
+msgstr ""
+"Képet jelenít meg az oldal szövege mögött: papírtextúrát, finom pontokat "
+"vagy díszes szegélyt.\n"
+"\n"
+"EPUB és más újraszedhető könyvekhez. PDF, DjVu és képregények esetén nem "
+"érhető el."
+
+#: menu/page_background_menu.lua:74
+msgid "%1 (night)"
+msgstr "%1 (éjszakai)"
+
+#: menu/page_background_menu.lua:96
+msgid "Image"
+msgstr "Kép"
+
+#: menu/page_background_menu.lua:96
+msgid "None"
+msgstr "Nincs"
+
+#: menu/page_background_menu.lua:98
+msgid ""
+"Images are read from:\n"
+"%1\n"
+"\n"
+"Browse in the picker takes one from any folder. To use a different image at "
+"night, add one with the same name ending in .dark, for example paper.png and "
+"paper.dark.png."
+msgstr ""
+"A képek innen töltődnek be:\n"
+"%1\n"
+"\n"
+"A választóban a Tallózás bármelyik mappából választ képet. Éjszakai módban "
+"másik kép használatához adj hozzá egyet ugyanazzal a névvel, de .dark "
+"végződéssel, például paper.png és paper.dark.png."
+
+#: menu/page_background_menu.lua:110
+msgid "Scaling"
+msgstr "Méretezés"
+
+#: menu/page_background_menu.lua:110
+msgid ""
+"Automatic repeats small images as tiles and stretches larger ones to the "
+"screen."
+msgstr ""
+"Az Automatikus a kis képeket csempeként ismétli, a nagyobbakat a képernyőre "
+"nyújtja."
+
+#: menu/page_background_menu.lua:111
+msgid "At night without a dark version"
+msgstr "Éjszaka sötét változat nélkül"
+
+#: menu/page_background_menu.lua:111
+msgid ""
+"What happens in night mode when the image has no .dark version. Night text "
+"is white, so a pale image left as it is will hide it."
+msgstr ""
+"Mi történjen éjszakai módban, ha a képnek nincs .dark változata. Az éjszakai "
+"szöveg fehér, így egy változatlanul hagyott világos kép elrejti."
+
+#: menu/page_background_menu.lua:112
+msgid "Brightness"
+msgstr "Fényerő"
+
+#: menu/page_background_menu.lua:113
+msgid "Contrast"
+msgstr "Kontraszt"
+
+#: menu/page_background_menu.lua:114
+msgid "Apply brightness and contrast to"
+msgstr "Fényerő és kontraszt hatóköre"
+
+#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+msgid "Edge"
+msgstr "Szél"
+
+#: menu/page_background_menu.lua:115
+msgid "How the adjusted area behind the text meets the rest of the image."
+msgstr "Hogyan olvad a szöveg mögötti módosított terület a kép többi részébe."
 
 #: menu/position_menu.lua:16
 msgid "Enabled"
 msgstr "Engedélyezve"
+
+#: menu/position_menu.lua:44
+msgid "Line"
+msgstr "Sor"
 
 #: menu/position_menu.lua:58
 msgid "Add line"
@@ -1537,15 +1953,15 @@ msgstr "Extra bal margó"
 msgid "Extra right margin"
 msgstr "Extra jobb margó"
 
-#: menu/preset_manager_modal.lua:294
+#: menu/preset_manager_modal.lua:296
 msgid "+ New blank preset"
 msgstr "+ Új üres előbeállítás"
 
-#: menu/preset_manager_modal.lua:310
+#: menu/preset_manager_modal.lua:312
 msgid "Discover more presets"
 msgstr "További előbeállítások felfedezése"
 
-#: menu/preset_manager_modal.lua:316
+#: menu/preset_manager_modal.lua:318
 msgid ""
 "Browse presets others have shared, preview them on your own status bar, and "
 "install the ones you like. Once installed, you can edit each preset freely "
@@ -1555,7 +1971,7 @@ msgstr ""
 "állapotsávodon, és telepítsd a tetszőeket. Telepítés után a Saját "
 "előbeállítások lapon szabadon szerkesztheted bármelyiket."
 
-#: menu/preset_manager_modal.lua:323
+#: menu/preset_manager_modal.lua:325
 msgid ""
 "Made something worth sharing? Submit it with the Manage button while viewing "
 "one of your own presets."
@@ -1563,141 +1979,137 @@ msgstr ""
 "Csináltál valami megosztásra érdemeset? Küldd be a Kezelés gombbal, miközben "
 "az egyik saját előbeállításodat nézed."
 
-#: menu/preset_manager_modal.lua:330
+#: menu/preset_manager_modal.lua:332
 msgid "Tap Latest or Popular above to load the gallery."
 msgstr ""
 "Koppints a Legújabb vagy a Népszerű gombra fent a galéria betöltéséhez."
 
-#: menu/preset_manager_modal.lua:480
+#: menu/preset_manager_modal.lua:483
 msgid "Hidden (no overlay)"
 msgstr "Rejtett (nincs overlay)"
 
-#: menu/preset_manager_modal.lua:532
+#: menu/preset_manager_modal.lua:535
 msgid "Preset for this file type"
 msgstr "Előbeállítás ehhez a fájltípushoz"
 
-#: menu/preset_manager_modal.lua:533 menu/preset_manager_modal.lua:618
+#: menu/preset_manager_modal.lua:536 menu/preset_manager_modal.lua:621
 msgid "Search my presets by name or author…"
 msgstr "Saját előbeállítások keresése név vagy szerző szerint…"
 
-#: menu/preset_manager_modal.lua:550
-msgid "Done"
-msgstr "Kész"
-
-#: menu/preset_manager_modal.lua:562
+#: menu/preset_manager_modal.lua:565
 msgid "Preset library"
 msgstr "Előbeállítás-könyvtár"
 
-#: menu/preset_manager_modal.lua:564
+#: menu/preset_manager_modal.lua:567
 msgid "My presets"
 msgstr "Saját előbeállítások"
 
-#: menu/preset_manager_modal.lua:565
+#: menu/preset_manager_modal.lua:568
 msgid "Gallery"
 msgstr "Galéria"
 
-#: menu/preset_manager_modal.lua:575 menu/preset_manager_modal.lua:587
+#: menu/preset_manager_modal.lua:578 menu/preset_manager_modal.lua:590
 msgid "Latest"
 msgstr "Legújabb"
 
-#: menu/preset_manager_modal.lua:576
+#: menu/preset_manager_modal.lua:579
 msgid "Starred"
 msgstr "Csillagozott"
 
-#: menu/preset_manager_modal.lua:589
+#: menu/preset_manager_modal.lua:592
 msgid "Popular"
 msgstr "Népszerű"
 
-#: menu/preset_manager_modal.lua:591
+#: menu/preset_manager_modal.lua:594
 msgid "This week"
 msgstr "Ezen a héten"
 
-#: menu/preset_manager_modal.lua:593
+#: menu/preset_manager_modal.lua:596
 msgid "This month"
 msgstr "Ebben a hónapban"
 
-#: menu/preset_manager_modal.lua:605
+#: menu/preset_manager_modal.lua:608
 msgid "Loading gallery…"
 msgstr "Galéria betöltése…"
 
-#: menu/preset_manager_modal.lua:620
+#: menu/preset_manager_modal.lua:623
 msgid "Search gallery presets by name or author…"
 msgstr "Galéria előbeállítások keresése név vagy szerző szerint…"
 
-#: menu/preset_manager_modal.lua:662
+#: menu/preset_manager_modal.lua:670
 msgid "Manage…"
 msgstr "Kezelés…"
 
-#: menu/preset_manager_modal.lua:680 menu/preset_manager_modal.lua:683
-#: menu/preset_manager_modal.lua:2056
+#: menu/preset_manager_modal.lua:692 menu/preset_manager_modal.lua:695
+#: menu/preset_manager_modal.lua:2132
 msgid "Install"
 msgstr "Telepítés"
 
-#: menu/preset_manager_modal.lua:1098 menu/preset_manager_modal.lua:2014
+#: menu/preset_manager_modal.lua:695 kit/color_palette.lua:724
+msgid "Apply"
+msgstr "Alkalmaz"
+
+#: menu/preset_manager_modal.lua:1118 menu/preset_manager_modal.lua:2093
 msgid "Could not preview preset"
 msgstr "Az előbeállítás előnézete nem sikerült"
 
-#: menu/preset_manager_modal.lua:1213
-msgid "by"
-msgstr "tőle:"
+#: menu/preset_manager_modal.lua:1255
+msgid "by %1"
+msgstr "szerző: %1"
 
-#: menu/preset_manager_modal.lua:1493 menu/preset_manager_modal.lua:1823
+#: menu/preset_manager_modal.lua:1565 menu/preset_manager_modal.lua:1895
 msgid "Untitled"
 msgstr "Névtelen"
 
-#: menu/preset_manager_modal.lua:1523
+#: menu/preset_manager_modal.lua:1595
 msgid "Rename…"
 msgstr "Átnevezés…"
 
-#: menu/preset_manager_modal.lua:1527
+#: menu/preset_manager_modal.lua:1599
 msgid "Edit description…"
 msgstr "Leírás szerkesztése…"
 
-#: menu/preset_manager_modal.lua:1531
+#: menu/preset_manager_modal.lua:1603
 msgid "Edit author…"
 msgstr "Szerző szerkesztése…"
 
-#: menu/preset_manager_modal.lua:1535
+#: menu/preset_manager_modal.lua:1607
 msgid "Duplicate"
 msgstr "Másolat"
 
-#: menu/preset_manager_modal.lua:1539
+#: menu/preset_manager_modal.lua:1611
 msgid "Submit to gallery…"
 msgstr "Beküldés a galériába…"
 
-#: menu/preset_manager_modal.lua:1649
-msgid "%1, line %2"
-msgstr "%1, %2. sor"
-
-#: menu/preset_manager_modal.lua:1686
+#: menu/preset_manager_modal.lua:1758
 msgid "Edit description"
 msgstr "Leírás szerkesztése"
 
-#: menu/preset_manager_modal.lua:1690
+#: menu/preset_manager_modal.lua:1762
 msgid "Edit author"
 msgstr "Szerző szerkesztése"
 
-#: menu/preset_manager_modal.lua:1694
-msgid "copy"
-msgstr "másolat"
+#: menu/preset_manager_modal.lua:1766
+msgid "%1 (copy)"
+msgstr "%1 (másolat)"
 
-#: menu/preset_manager_modal.lua:1697
+#: menu/preset_manager_modal.lua:1769
 msgid "Duplicate preset"
 msgstr "Előbeállítás duplikálása"
 
-#: menu/preset_manager_modal.lua:1740
+#: menu/preset_manager_modal.lua:1812
 msgid "Rename before sharing"
 msgstr "Átnevezés megosztás előtt"
 
-#: menu/preset_manager_modal.lua:1800
+#: menu/preset_manager_modal.lua:1872
 msgid "Who should we credit as the author?"
 msgstr "Kit jelöljünk meg szerzőként?"
 
-#: menu/preset_manager_modal.lua:1808
+#: menu/preset_manager_modal.lua:1880
 msgid "One-line description of this preset"
 msgstr "Egysoros leírás erről az előbeállításról"
 
-#: menu/preset_manager_modal.lua:1830
+#: menu/preset_manager_modal.lua:1902
 msgid ""
 "'%1' is one of Bookends' default placeholder names. Give your preset "
 "something distinctive — that's how it'll appear in the gallery."
@@ -1705,25 +2117,25 @@ msgstr ""
 "„%1” a Bookends egyik alapértelmezett helykitöltő neve. Adj egyedi nevet az "
 "előbeállításodnak — így fog megjelenni a galériában."
 
-#: menu/preset_manager_modal.lua:1836
+#: menu/preset_manager_modal.lua:1908
 msgid ""
 "Write a short description that tells gallery users what your preset shows"
 msgstr ""
 "Írj egy rövid leírást, amely megmutatja a galéria felhasználóinak, mit "
 "jelenít meg az előbeállítás"
 
-#: menu/preset_manager_modal.lua:1858
+#: menu/preset_manager_modal.lua:1937
 msgid ""
 "Submit '%1' by %2 to the gallery? A pull request will be opened for review."
 msgstr ""
 "Beküldöd a galériába „%1”-t %2 nevében? Egy pull request fog megnyílni "
 "felülvizsgálatra."
 
-#: menu/preset_manager_modal.lua:1860
+#: menu/preset_manager_modal.lua:1939
 msgid "Submit"
 msgstr "Beküldés"
 
-#: menu/preset_manager_modal.lua:1870
+#: menu/preset_manager_modal.lua:1949
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting, so it doesn't collide with the existing entry."
@@ -1732,11 +2144,11 @@ msgstr ""
 "előbeállításodat (Kezelés… → Átnevezés…), mielőtt beküldöd, hogy ne ütközzön "
 "a meglévő bejegyzéssel."
 
-#: menu/preset_manager_modal.lua:1883
+#: menu/preset_manager_modal.lua:1962
 msgid "Submitting to gallery…"
 msgstr "Beküldés a galériába…"
 
-#: menu/preset_manager_modal.lua:1895
+#: menu/preset_manager_modal.lua:1974
 msgid ""
 "Thanks! Your submission is PR #%1.\n"
 "\n"
@@ -1746,7 +2158,7 @@ msgstr ""
 "\n"
 "A karbantartó felülvizsgálja, mielőtt megjelenne a Galériában."
 
-#: menu/preset_manager_modal.lua:1904
+#: menu/preset_manager_modal.lua:1983
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting."
@@ -1754,7 +2166,7 @@ msgstr ""
 "„%1” nevű előbeállítás már szerepel a galériában. Nevezd át az "
 "előbeállításodat (Kezelés… → Átnevezés…), mielőtt beküldöd."
 
-#: menu/preset_manager_modal.lua:1907
+#: menu/preset_manager_modal.lua:1986
 msgid ""
 "A submission for '%1' is already awaiting review. Wait for that one to be "
 "reviewed, or rename your preset to submit under a different name."
@@ -1763,11 +2175,11 @@ msgstr ""
 "felülvizsgálják, vagy nevezd át az előbeállításodat, hogy más néven küldhesd "
 "be."
 
-#: menu/preset_manager_modal.lua:1910
+#: menu/preset_manager_modal.lua:1989
 msgid "Submission failed: %1"
 msgstr "A beküldés sikertelen: %1"
 
-#: menu/preset_manager_modal.lua:1923
+#: menu/preset_manager_modal.lua:2002
 msgid ""
 "This preset uses specific fonts that won't exist on other devices. These "
 "overrides will be stripped from your submission so other users see their own "
@@ -1777,11 +2189,11 @@ msgstr ""
 "léteznek. Ezek a felülírások eltávolításra kerülnek a beküldésedből, így a "
 "többi felhasználó a saját alapértelmezett betűtípusát látja."
 
-#: menu/preset_manager_modal.lua:1925
+#: menu/preset_manager_modal.lua:2004
 msgid "Custom fonts in this preset:"
 msgstr "Egyéni betűtípusok ebben az előbeállításban:"
 
-#: menu/preset_manager_modal.lua:1931
+#: menu/preset_manager_modal.lua:2010
 msgid ""
 "Tip: for portable presets, pick a Font-family font (Serif, Sans-serif, etc.) "
 "instead of a specific one — those adapt to each user's font settings."
@@ -1790,31 +2202,31 @@ msgstr ""
 "serif, stb.) egy konkrét betűtípus helyett — ezek minden felhasználó "
 "betűtípus-beállításához igazodnak."
 
-#: menu/preset_manager_modal.lua:1934
+#: menu/preset_manager_modal.lua:2013
 msgid "Submit anyway"
 msgstr "Mégis beküldés"
 
-#: menu/preset_manager_modal.lua:1947
+#: menu/preset_manager_modal.lua:2026
 msgid "Submission failed — details in the KOReader log."
 msgstr "A beküldés sikertelen — részletek a KOReader naplóban."
 
-#: menu/preset_manager_modal.lua:1953
+#: menu/preset_manager_modal.lua:2032
 msgid "Delete preset '%1'?"
 msgstr "Törlöd az „%1” előbeállítást?"
 
-#: menu/preset_manager_modal.lua:1996
+#: menu/preset_manager_modal.lua:2075
 msgid "Offline — connect to preview this preset."
 msgstr "Offline — csatlakozz az előbeállítás előnézetéhez."
 
-#: menu/preset_manager_modal.lua:1998
+#: menu/preset_manager_modal.lua:2077
 msgid "Couldn't download '%1'."
 msgstr "„%1” letöltése nem sikerült."
 
-#: menu/preset_manager_modal.lua:2004
+#: menu/preset_manager_modal.lua:2083
 msgid "This preset appears invalid; skipping."
 msgstr "Ez az előbeállítás érvénytelennek tűnik; kihagyva."
 
-#: menu/preset_manager_modal.lua:2027
+#: menu/preset_manager_modal.lua:2106
 msgid ""
 "'%1' already exists in your library.\n"
 "\n"
@@ -1830,15 +2242,15 @@ msgstr ""
 "\n"
 "Telepítsd új néven, hogy mindkettő megmaradjon."
 
-#: menu/preset_manager_modal.lua:2033
+#: menu/preset_manager_modal.lua:2109
 msgid "Replace"
 msgstr "Csere"
 
-#: menu/preset_manager_modal.lua:2047
+#: menu/preset_manager_modal.lua:2123
 msgid "Install as new name…"
 msgstr "Telepítés új néven…"
 
-#: menu/preset_manager_modal.lua:2051
+#: menu/preset_manager_modal.lua:2127
 msgid "Install as"
 msgstr "Telepítés mint"
 
@@ -1866,47 +2278,75 @@ msgstr "bal"
 msgid "right"
 msgstr "jobb"
 
-#: menu/progress_bar_menu.lua:107
+#: menu/progress_bar_menu.lua:101
 msgid "Bar %1"
 msgstr "%1. sáv"
 
-#: menu/progress_bar_menu.lua:118
+#: menu/progress_bar_menu.lua:112
 msgid "Long press to change render order"
 msgstr "Hosszan nyomva változtathatod a megjelenítési sorrendet"
 
-#: menu/progress_bar_menu.lua:122
+#: menu/progress_bar_menu.lua:116
 msgid "Inline progress bars can be added via the line editor"
 msgstr "Beágyazott folyamatjelzők a sorszerkesztőben adhatók hozzá"
 
-#: menu/progress_bar_menu.lua:138
+#: menu/progress_bar_menu.lua:132
 msgid "Enable"
 msgstr "Engedélyezés"
 
-#: menu/progress_bar_menu.lua:195
+#: menu/progress_bar_menu.lua:154
+msgid "Chapter ticks: off"
+msgstr "Fejezetjelölők: ki"
+
+#: menu/progress_bar_menu.lua:155
+msgid "Chapter ticks: all levels"
+msgstr "Fejezetjelölők: minden szint"
+
+#: menu/progress_bar_menu.lua:156
+msgid "Chapter ticks: top level"
+msgstr "Fejezetjelölők: legfelső szint"
+
+#: menu/progress_bar_menu.lua:157
+msgid "Chapter ticks: top 2 levels"
+msgstr "Fejezetjelölők: felső 2 szint"
+
+#: menu/progress_bar_menu.lua:189
 msgid "Anchor"
 msgstr "Horgony"
 
-#: menu/progress_bar_menu.lua:222
+#: menu/progress_bar_menu.lua:216
 msgid "Fill: clockwise"
 msgstr "Feltöltés: óramutató járásával"
 
-#: menu/progress_bar_menu.lua:227
+#: menu/progress_bar_menu.lua:219
+msgid "Fill: left to right"
+msgstr "Feltöltés: balról jobbra"
+
+#: menu/progress_bar_menu.lua:220
+msgid "Fill: right to left"
+msgstr "Feltöltés: jobbról balra"
+
+#: menu/progress_bar_menu.lua:221
 msgid "Fill: top to bottom"
 msgstr "Feltöltés: fentről le"
 
-#: menu/progress_bar_menu.lua:228
+#: menu/progress_bar_menu.lua:222
 msgid "Fill: bottom to top"
 msgstr "Feltöltés: lentről fel"
 
-#: menu/progress_bar_menu.lua:264 menu/progress_bar_menu.lua:276
+#: menu/progress_bar_menu.lua:258 menu/progress_bar_menu.lua:270
 msgid "Diameter"
 msgstr "Átmérő"
 
-#: menu/progress_bar_menu.lua:314
+#: menu/progress_bar_menu.lua:302
+msgid "Default %1"
+msgstr "Alapértelmezett: %1"
+
+#: menu/progress_bar_menu.lua:308
 msgid "Position relative to line text"
 msgstr "Pozíció a sorok szövegéhez képest"
 
-#: menu/progress_bar_menu.lua:315
+#: menu/progress_bar_menu.lua:309
 msgid ""
 "Keep the bar a set distance from the lines of text at the top or bottom, so "
 "it stays in place when the text is bigger or smaller, for example on a "
@@ -1918,35 +2358,31 @@ msgstr ""
 "Ezt a távolságot ezután a „Margók beállítása” adja meg; a negatív értékek a "
 "szöveg felé mozgatják a sávot."
 
-#: menu/progress_bar_menu.lua:349 menu/progress_bar_menu.lua:351
+#: menu/progress_bar_menu.lua:343 menu/progress_bar_menu.lua:345
 msgid "Custom colors and tick marks"
 msgstr "Egyéni színek és jelölővonalak"
 
-#: menu/progress_bar_menu.lua:359
+#: menu/progress_bar_menu.lua:353
 msgid "Use custom colors"
 msgstr "Egyéni színek használata"
 
-#: menu/progress_bar_menu.lua:444
+#: menu/progress_bar_menu.lua:438
 msgid "Reset custom to defaults"
 msgstr "Egyéni beállítások visszaállítása alapértelmezettre"
 
-#: menu/progress_bar_menu.lua:526
+#: menu/progress_bar_menu.lua:520
 msgid "Marker size"
 msgstr "Jelölő mérete"
 
-#: menu/progress_bar_menu.lua:537
+#: menu/progress_bar_menu.lua:531
 msgid "Marker offset"
 msgstr "Jelölő eltolása"
 
-#: menu/progress_bar_menu.lua:548 menu/progress_bar_menu.lua:557
+#: menu/progress_bar_menu.lua:545
 msgid "Marker colour"
 msgstr "Jelölő színe"
 
-#: menu/progress_bar_menu.lua:592
-msgid "Edge"
-msgstr "Szél"
-
-#: menu/progress_bar_menu.lua:592
+#: menu/progress_bar_menu.lua:580
 msgid "Vertical"
 msgstr "Függőleges"
 
@@ -2018,7 +2454,7 @@ msgstr "Fejezet címe a sorszám nélkül (ha felismerhető)"
 msgid "Number from chapter title (when detected)"
 msgstr "A fejezetcím sorszáma (ha felismerhető)"
 
-#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:164
+#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:169
 msgid "Current chapter number"
 msgstr "Jelenlegi fejezetszám"
 
@@ -2027,647 +2463,667 @@ msgid "Chapter count"
 msgstr "Fejezetek száma"
 
 #: menu/tokens_catalogue.lua:46
+msgid "Chapter number at depth 1"
+msgstr "Fejezetszám, 1. szint"
+
+#: menu/tokens_catalogue.lua:47
+msgid "Chapter count at depth 1"
+msgstr "Fejezetek száma, 1. szint"
+
+#: menu/tokens_catalogue.lua:48
+msgid "Chapter number at depth 2"
+msgstr "Fejezetszám, 2. szint"
+
+#: menu/tokens_catalogue.lua:49
+msgid "Chapter count at depth 2"
+msgstr "Fejezetek száma, 2. szint"
+
+#: menu/tokens_catalogue.lua:50
 msgid "File name"
 msgstr "Fájlnév"
 
-#: menu/tokens_catalogue.lua:47
+#: menu/tokens_catalogue.lua:51
 msgid "File position in folder"
 msgstr "Fájl sorszáma a mappában"
 
-#: menu/tokens_catalogue.lua:48
+#: menu/tokens_catalogue.lua:52
 msgid "Document files in folder"
 msgstr "Dokumentumfájlok száma a mappában"
 
-#: menu/tokens_catalogue.lua:49
+#: menu/tokens_catalogue.lua:53
 msgid "Number of authors"
 msgstr "Szerzők száma"
 
-#: menu/tokens_catalogue.lua:50
+#: menu/tokens_catalogue.lua:54
 msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Rövid szerzőlista ('A, B, et al.' 3+ esetén)"
 
-#: menu/tokens_catalogue.lua:51
+#: menu/tokens_catalogue.lua:55
 msgid "Reading status value (unread/reading/on_hold/finished)"
 msgstr "Olvasási állapot értéke (unread/reading/on_hold/finished)"
 
-#: menu/tokens_catalogue.lua:52
+#: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"
 msgstr "Olvasási állapot szóként"
 
-#: menu/tokens_catalogue.lua:53
+#: menu/tokens_catalogue.lua:57
 msgid "Your rating as stars"
 msgstr "Értékelésed csillagokkal"
 
-#: menu/tokens_catalogue.lua:54
+#: menu/tokens_catalogue.lua:58
 msgid "Your rating as a number"
 msgstr "Értékelésed számként"
 
-#: menu/tokens_catalogue.lua:55
+#: menu/tokens_catalogue.lua:59
 msgid "Book description / blurb"
 msgstr "Könyvleírás / ismertető"
 
-#: menu/tokens_catalogue.lua:56
+#: menu/tokens_catalogue.lua:60
 msgid "File size"
 msgstr "Fájlméret"
 
-#: menu/tokens_catalogue.lua:57
+#: menu/tokens_catalogue.lua:61
 msgid "Date added (file date)"
 msgstr "Hozzáadás dátuma (fájl dátuma)"
 
-#: menu/tokens_catalogue.lua:58
+#: menu/tokens_catalogue.lua:62
 msgid "Date last opened"
 msgstr "Utolsó megnyitás dátuma"
 
-#: menu/tokens_catalogue.lua:59
+#: menu/tokens_catalogue.lua:63
+msgid "Publication year, from calibre, Bookshelf or the book file"
+msgstr "Megjelenési év a calibre-ből, a Bookshelfből vagy a könyvfájlból"
+
+#: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"
 msgstr "Csillag jelzés, ha a könyv kedvenc"
 
-#: menu/tokens_catalogue.lua:60
+#: menu/tokens_catalogue.lua:65
 msgid "A highlight from this book"
 msgstr "Egy kiemelés ebből a könyvből"
 
-#: menu/tokens_catalogue.lua:61
+#: menu/tokens_catalogue.lua:66
 msgid "Title and author for the quote"
 msgstr "Cím és szerző az idézethez"
 
-#: menu/tokens_catalogue.lua:62
+#: menu/tokens_catalogue.lua:67
 msgid "Book language"
 msgstr "Könyv nyelve"
 
-#: menu/tokens_catalogue.lua:63
+#: menu/tokens_catalogue.lua:68
 msgid "First genre, from the book's keywords"
 msgstr "Első műfaj, a könyv kulcsszavai alapján"
 
-#: menu/tokens_catalogue.lua:64
+#: menu/tokens_catalogue.lua:69
 msgid "All genres, comma-separated"
 msgstr "Minden műfaj, vesszővel elválasztva"
 
-#: menu/tokens_catalogue.lua:65
+#: menu/tokens_catalogue.lua:70
 msgid "Document format (EPUB, PDF, etc.)"
 msgstr "Dokumentumformátum (EPUB, PDF, stb.)"
 
-#: menu/tokens_catalogue.lua:66
+#: menu/tokens_catalogue.lua:71
 #, lua-format
 msgid "Calibre column by name, e.g. %calibre{mood}"
 msgstr "Calibre oszlop név szerint, pl. %calibre{mood}"
 
-#: menu/tokens_catalogue.lua:67
+#: menu/tokens_catalogue.lua:72
 msgid "Highlights count"
 msgstr "Kiemelések száma"
 
-#: menu/tokens_catalogue.lua:68
+#: menu/tokens_catalogue.lua:73
 msgid "Notes count"
 msgstr "Jegyzetek száma"
 
-#: menu/tokens_catalogue.lua:69
+#: menu/tokens_catalogue.lua:74
 msgid "Bookmarks count"
 msgstr "Könyvjelzők száma"
 
-#: menu/tokens_catalogue.lua:70
+#: menu/tokens_catalogue.lua:75
 msgid "Annotations count (bookmarks + highlights + notes)"
 msgstr "Annotációk száma (könyvjelzők + kiemelések + jegyzetek)"
 
-#: menu/tokens_catalogue.lua:71
+#: menu/tokens_catalogue.lua:76
 msgid "Current page number"
 msgstr "Jelenlegi oldalszám"
 
-#: menu/tokens_catalogue.lua:72
+#: menu/tokens_catalogue.lua:77
 msgid "Total pages"
 msgstr "Összes oldal"
 
-#: menu/tokens_catalogue.lua:73
+#: menu/tokens_catalogue.lua:78
 msgid "Book percentage read"
 msgstr "Könyv elolvasott aránya"
 
-#: menu/tokens_catalogue.lua:74
+#: menu/tokens_catalogue.lua:79
 msgid "Book % with 1 decimal (e.g. 45.3%)"
 msgstr "Könyv %-a, 1 tizedesjeggyel (pl. 45,3%)"
 
-#: menu/tokens_catalogue.lua:75
+#: menu/tokens_catalogue.lua:80
 msgid "Book % with 2 decimal places"
 msgstr "Könyv %-a, 2 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:76
+#: menu/tokens_catalogue.lua:81
 msgid "Book % with 3 decimal places"
 msgstr "Könyv %-a, 3 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:77
+#: menu/tokens_catalogue.lua:82
 msgid "Book % with 4 decimal places"
 msgstr "Könyv %-a, 4 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:78
+#: menu/tokens_catalogue.lua:83
 msgid "Book percentage left"
 msgstr "Könyvből hátralévő rész aránya"
 
-#: menu/tokens_catalogue.lua:79
+#: menu/tokens_catalogue.lua:84
 msgid "Book % left with 1 decimal"
 msgstr "Hátralévő % 1 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:80
+#: menu/tokens_catalogue.lua:85
 msgid "Book % left with 2 decimals"
 msgstr "Hátralévő % 2 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:81
+#: menu/tokens_catalogue.lua:86
 msgid "Book % left with 3 decimals"
 msgstr "Hátralévő % 3 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:82
+#: menu/tokens_catalogue.lua:87
 msgid "Book % left with 4 decimals"
 msgstr "Hátralévő % 4 tizedesjeggyel"
 
-#: menu/tokens_catalogue.lua:83
+#: menu/tokens_catalogue.lua:88
 msgid "Chapter percentage read"
 msgstr "Fejezet elolvasott aránya"
 
-#: menu/tokens_catalogue.lua:84
+#: menu/tokens_catalogue.lua:89
 msgid "Chapter percentage left"
 msgstr "Fejezetből hátralévő rész aránya"
 
-#: menu/tokens_catalogue.lua:85
+#: menu/tokens_catalogue.lua:90
 msgid "Pages read in chapter"
 msgstr "Fejezetben elolvasott oldalak"
 
-#: menu/tokens_catalogue.lua:86
+#: menu/tokens_catalogue.lua:91
 msgid "Total pages in chapter"
 msgstr "Fejezet összes oldala"
 
-#: menu/tokens_catalogue.lua:87
+#: menu/tokens_catalogue.lua:92
 msgid "Pages left in chapter"
 msgstr "Fejezetből hátralévő oldalak"
 
-#: menu/tokens_catalogue.lua:88
+#: menu/tokens_catalogue.lua:93
 msgid "Pages left in book"
 msgstr "Könyvből hátralévő oldalak"
 
-#: menu/tokens_catalogue.lua:89
+#: menu/tokens_catalogue.lua:94
 msgid "Elastic gap: pushes the rest of the line to the far edge"
 msgstr "Rugalmas térköz: a sor további részét a szélére tolja"
 
-#: menu/tokens_catalogue.lua:90
+#: menu/tokens_catalogue.lua:95
 msgid "Progress bar (configure type in line editor)"
 msgstr "Folyamatjelző (típus a sorszerkesztőben állítható)"
 
-#: menu/tokens_catalogue.lua:91
+#: menu/tokens_catalogue.lua:96
 msgid "Fixed-width progress bar (100px)"
 msgstr "Fix szélességű folyamatjelző (100px)"
 
-#: menu/tokens_catalogue.lua:92
+#: menu/tokens_catalogue.lua:97
 msgid "Progress bar, 10px tall"
 msgstr "10px magas folyamatjelző"
 
-#: menu/tokens_catalogue.lua:93
+#: menu/tokens_catalogue.lua:98
 msgid "Progress bar, 200px wide and 4px tall"
 msgstr "200px széles, 4px magas folyamatjelző"
 
-#: menu/tokens_catalogue.lua:94
+#: menu/tokens_catalogue.lua:99
 msgid "Current time (24h, same as %time_24h)"
 msgstr "Jelenlegi idő (24 órás, mint a %time_24h)"
 
-#: menu/tokens_catalogue.lua:95
+#: menu/tokens_catalogue.lua:100
 msgid "12-hour clock"
 msgstr "12 órás formátum"
 
-#: menu/tokens_catalogue.lua:96
+#: menu/tokens_catalogue.lua:101
 msgid "24-hour clock"
 msgstr "24 órás formátum"
 
-#: menu/tokens_catalogue.lua:97
+#: menu/tokens_catalogue.lua:102
 msgid "Date short (28 Mar)"
 msgstr "Dátum, rövid (márc. 28.)"
 
-#: menu/tokens_catalogue.lua:98
+#: menu/tokens_catalogue.lua:103
 msgid "Date long (28 March 2026)"
 msgstr "Dátum, hosszú (2026. március 28.)"
 
-#: menu/tokens_catalogue.lua:99
+#: menu/tokens_catalogue.lua:104
 msgid "Date numeric (28/03/2026)"
 msgstr "Dátum, számjegyekkel (2026.03.28.)"
 
-#: menu/tokens_catalogue.lua:100
+#: menu/tokens_catalogue.lua:105
 msgid "Weekday (Friday)"
 msgstr "Hét napja (péntek)"
 
-#: menu/tokens_catalogue.lua:101
+#: menu/tokens_catalogue.lua:106
 msgid "Weekday short (Fri)"
 msgstr "Hét napja, rövidítve (pén)"
 
-#: menu/tokens_catalogue.lua:102
+#: menu/tokens_catalogue.lua:107
 msgid "Custom date/time format (strftime spec)"
 msgstr "Egyéni dátum/idő formátum (strftime szintaxis)"
 
-#: menu/tokens_catalogue.lua:103
+#: menu/tokens_catalogue.lua:108
 msgid "Time left in chapter"
 msgstr "Fejezetből hátralévő idő"
 
-#: menu/tokens_catalogue.lua:104
+#: menu/tokens_catalogue.lua:109
 msgid "Time left in book"
 msgstr "Könyvből hátralévő idő"
 
-#: menu/tokens_catalogue.lua:105
+#: menu/tokens_catalogue.lua:110
 msgid "Time left in chapter (hours only)"
 msgstr "Fejezetből hátralévő idő (csak óra)"
 
-#: menu/tokens_catalogue.lua:106
+#: menu/tokens_catalogue.lua:111
 msgid "Time left in chapter (minutes only)"
 msgstr "Fejezetből hátralévő idő (csak perc)"
 
-#: menu/tokens_catalogue.lua:107
+#: menu/tokens_catalogue.lua:112
 msgid "Time left in book (hours only)"
 msgstr "Könyvből hátralévő idő (csak óra)"
 
-#: menu/tokens_catalogue.lua:108
+#: menu/tokens_catalogue.lua:113
 msgid "Time left in book (minutes only)"
 msgstr "Könyvből hátralévő idő (csak perc)"
 
-#: menu/tokens_catalogue.lua:109
+#: menu/tokens_catalogue.lua:114
 msgid "Chapter finish time (clock)"
 msgstr "Fejezet befejezésének időpontja"
 
-#: menu/tokens_catalogue.lua:110
+#: menu/tokens_catalogue.lua:115
 msgid "Book finish time (clock)"
 msgstr "Könyv befejezésének időpontja"
 
-#: menu/tokens_catalogue.lua:111
+#: menu/tokens_catalogue.lua:116
 msgid "Chapter finish time (custom format)"
 msgstr "Fejezet befejezési ideje (egyéni formátum)"
 
-#: menu/tokens_catalogue.lua:112
+#: menu/tokens_catalogue.lua:117
 msgid "Book finish date (projected)"
 msgstr "Könyv befejezésének dátuma (becsült)"
 
-#: menu/tokens_catalogue.lua:113
+#: menu/tokens_catalogue.lua:118
 msgid "Book finish date (custom format)"
 msgstr "Könyv befejezési dátuma (egyéni formátum)"
 
-#: menu/tokens_catalogue.lua:114
+#: menu/tokens_catalogue.lua:119
 msgid "Session reading time"
 msgstr "Munkamenet olvasási ideje"
 
-#: menu/tokens_catalogue.lua:115
+#: menu/tokens_catalogue.lua:120
 msgid "Session pages read"
 msgstr "Munkamenetben olvasott oldalak"
 
-#: menu/tokens_catalogue.lua:116
+#: menu/tokens_catalogue.lua:121
 msgid "Pages advanced this session (stable pages when available)"
 msgstr "Munkamenetben előrehaladt oldalak (fix oldalszámok, ha vannak)"
 
-#: menu/tokens_catalogue.lua:117
+#: menu/tokens_catalogue.lua:122
 msgid "Pages read today (all books)"
 msgstr "Mai oldalak (összes könyv)"
 
-#: menu/tokens_catalogue.lua:118
+#: menu/tokens_catalogue.lua:123
 msgid "Reading time today (all books)"
 msgstr "Mai olvasási idő (összes könyv)"
 
-#: menu/tokens_catalogue.lua:119
+#: menu/tokens_catalogue.lua:124
 msgid "Pages read today (current book)"
 msgstr "Mai oldalak (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:120
+#: menu/tokens_catalogue.lua:125
 msgid "Reading time today (current book)"
 msgstr "Mai olvasási idő (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:121
+#: menu/tokens_catalogue.lua:126
 msgid "Pages read in last 7 days (current book)"
 msgstr "Oldalak az utolsó 7 napban (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:122
+#: menu/tokens_catalogue.lua:127
 msgid "Reading time in last 7 days (current book)"
 msgstr "Olvasási idő az utolsó 7 napban (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:123 menu/tokens_catalogue.lua:174
+#: menu/tokens_catalogue.lua:128 menu/tokens_catalogue.lua:179
 msgid "Day streak (any book)"
 msgstr "Sorozatos napok (bármely könyv)"
 
-#: menu/tokens_catalogue.lua:124 menu/tokens_catalogue.lua:175
+#: menu/tokens_catalogue.lua:129 menu/tokens_catalogue.lua:180
 msgid "Day streak (current book)"
 msgstr "Sorozatos napok (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:125
+#: menu/tokens_catalogue.lua:130
 msgid "Lifetime reading time (all books)"
 msgstr "Élethosszi olvasási idő (összes könyv)"
 
-#: menu/tokens_catalogue.lua:126
+#: menu/tokens_catalogue.lua:131
 msgid "Books finished (lifetime)"
 msgstr "Befejezett könyvek (élethossz)"
 
-#: menu/tokens_catalogue.lua:127
+#: menu/tokens_catalogue.lua:132
 msgid "Reading speed (pages/hour)"
 msgstr "Olvasási sebesség (oldal/óra)"
 
-#: menu/tokens_catalogue.lua:128
+#: menu/tokens_catalogue.lua:133
 msgid "Average time per page"
 msgstr "Átlagos idő oldalanként"
 
-#: menu/tokens_catalogue.lua:129
+#: menu/tokens_catalogue.lua:134
 msgid "Total reading time for book"
 msgstr "Könyv teljes olvasási ideje"
 
-#: menu/tokens_catalogue.lua:130
+#: menu/tokens_catalogue.lua:135
 msgid "Pages read of this book (lifetime)"
 msgstr "Ebből a könyvből olvasott oldalak (élethossz)"
 
-#: menu/tokens_catalogue.lua:131
+#: menu/tokens_catalogue.lua:136
 msgid "Book read percentage (skip-aware)"
 msgstr "Könyv elolvasott aránya (átugrásérzékeny)"
 
-#: menu/tokens_catalogue.lua:132
+#: menu/tokens_catalogue.lua:137
 msgid "Days reading this book"
 msgstr "Hány napja olvasod ezt a könyvet"
 
-#: menu/tokens_catalogue.lua:133
+#: menu/tokens_catalogue.lua:138
 msgid "Pages per day for this book"
 msgstr "Napi oldalak ennél a könyvnél"
 
-#: menu/tokens_catalogue.lua:134
+#: menu/tokens_catalogue.lua:139
 msgid "Battery level"
 msgstr "Akkumulátor szintje"
 
-#: menu/tokens_catalogue.lua:135
+#: menu/tokens_catalogue.lua:140
 msgid "Wi-Fi icon (also answers to %wifi_icon)"
 msgstr "Wi-Fi ikon (%wifi_icon néven is elérhető)"
 
-#: menu/tokens_catalogue.lua:136
+#: menu/tokens_catalogue.lua:141
 msgid "Wi-Fi icon, Bookshelf's name for it"
 msgstr "Wi-Fi ikon, a Bookshelf ezen a néven használja"
 
-#: menu/tokens_catalogue.lua:137
+#: menu/tokens_catalogue.lua:142
 msgid "Plugin content"
 msgstr "Plugin tartalom"
 
-#: menu/tokens_catalogue.lua:138
+#: menu/tokens_catalogue.lua:143
 msgid "Frontlight brightness"
 msgstr "Háttérvilágítás fényerő"
 
-#: menu/tokens_catalogue.lua:139 menu/tokens_catalogue.lua:181
+#: menu/tokens_catalogue.lua:144 menu/tokens_catalogue.lua:186
 msgid "Frontlight brightness %"
 msgstr "Háttérvilágítás fényerő %"
 
-#: menu/tokens_catalogue.lua:140
+#: menu/tokens_catalogue.lua:145
 msgid "Frontlight warmth"
 msgstr "Háttérvilágítás melegség"
 
-#: menu/tokens_catalogue.lua:141 menu/tokens_catalogue.lua:182
+#: menu/tokens_catalogue.lua:146 menu/tokens_catalogue.lua:187
 msgid "Frontlight warmth %"
 msgstr "Háttérvilágítás melegség %"
 
-#: menu/tokens_catalogue.lua:142
+#: menu/tokens_catalogue.lua:147
 msgid "RAM used %"
 msgstr "RAM-használat %"
 
-#: menu/tokens_catalogue.lua:143
+#: menu/tokens_catalogue.lua:148
 msgid "System memory used (MiB)"
 msgstr "Rendszermemória használat (MiB)"
 
-#: menu/tokens_catalogue.lua:144
+#: menu/tokens_catalogue.lua:149
 msgid "RAM used (MiB)"
 msgstr "RAM-használat (MiB)"
 
-#: menu/tokens_catalogue.lua:145
+#: menu/tokens_catalogue.lua:150
 msgid "Free disk space"
 msgstr "Szabad tárhely"
 
-#: menu/tokens_catalogue.lua:146
+#: menu/tokens_catalogue.lua:151
 msgid "Page X of Y, em-dash framed"
 msgstr "X / Y oldal, gondolatjelek között"
 
-#: menu/tokens_catalogue.lua:147
+#: menu/tokens_catalogue.lua:152
 msgid "Title ⋮ author (italic)"
 msgstr "Cím ⋮ szerző (dőlt)"
 
-#: menu/tokens_catalogue.lua:148
+#: menu/tokens_catalogue.lua:153
 msgid "Title in a chosen font"
 msgstr "Cím kiválasztott betűtípussal"
 
-#: menu/tokens_catalogue.lua:149
+#: menu/tokens_catalogue.lua:154
 msgid "Bookmark(s) count + label"
 msgstr "Könyvjelző(k) száma + felirat"
 
-#: menu/tokens_catalogue.lua:150
+#: menu/tokens_catalogue.lua:155
 msgid "Highlight(s) count + label"
 msgstr "Kiemelés(ek) száma + felirat"
 
-#: menu/tokens_catalogue.lua:151
+#: menu/tokens_catalogue.lua:156
 msgid "Hourglass session timer + pages"
 msgstr "Homokóra munkamenet-időzítő + oldalak"
 
-#: menu/tokens_catalogue.lua:152
+#: menu/tokens_catalogue.lua:157
 msgid "Sparkles 1"
 msgstr "Csillogás 1"
 
-#: menu/tokens_catalogue.lua:153
+#: menu/tokens_catalogue.lua:158
 msgid "Sparkles 2"
 msgstr "Csillogás 2"
 
-#: menu/tokens_catalogue.lua:157
+#: menu/tokens_catalogue.lua:162
 msgid "If Wi-Fi is on"
 msgstr "Ha a Wi-Fi be van kapcsolva"
 
-#: menu/tokens_catalogue.lua:158
+#: menu/tokens_catalogue.lua:163
 msgid "If connected"
 msgstr "Ha kapcsolódva van"
 
-#: menu/tokens_catalogue.lua:159
+#: menu/tokens_catalogue.lua:164
 msgid "Battery 0–100"
 msgstr "Akkumulátor 0–100"
 
-#: menu/tokens_catalogue.lua:160
+#: menu/tokens_catalogue.lua:165
 msgid "If charging"
 msgstr "Ha töltődik"
 
-#: menu/tokens_catalogue.lua:161
+#: menu/tokens_catalogue.lua:166
 msgid "If page-turn flipped"
 msgstr "Ha az oldalváltás iránya megfordult"
 
-#: menu/tokens_catalogue.lua:162
+#: menu/tokens_catalogue.lua:167
 msgid "Book progress 0–100"
 msgstr "Könyv folyamata 0–100"
 
-#: menu/tokens_catalogue.lua:163
+#: menu/tokens_catalogue.lua:168
 msgid "Chapter progress 0–100"
 msgstr "Fejezet folyamata 0–100"
 
-#: menu/tokens_catalogue.lua:165
+#: menu/tokens_catalogue.lua:170
 msgid "Total chapters"
 msgstr "Összes fejezet"
 
-#: menu/tokens_catalogue.lua:166
+#: menu/tokens_catalogue.lua:171
 msgid "Minutes left in chapter"
 msgstr "Fejezetből hátralévő percek"
 
-#: menu/tokens_catalogue.lua:167
+#: menu/tokens_catalogue.lua:172
 msgid "Whole hours left in chapter"
 msgstr "Fejezetből hátralévő egész órák"
 
-#: menu/tokens_catalogue.lua:168
+#: menu/tokens_catalogue.lua:173
 msgid "Whole hours left in book"
 msgstr "Könyvből hátralévő egész órák"
 
-#: menu/tokens_catalogue.lua:169
+#: menu/tokens_catalogue.lua:174
 msgid "Pages per hour"
 msgstr "Oldal/óra"
 
-#: menu/tokens_catalogue.lua:170
+#: menu/tokens_catalogue.lua:175
 msgid "Minutes this session"
 msgstr "Ennyi perce tart a munkamenet"
 
-#: menu/tokens_catalogue.lua:171
+#: menu/tokens_catalogue.lua:176
 msgid "Pages this session"
 msgstr "Munkamenetben olvasott oldalak"
 
-#: menu/tokens_catalogue.lua:172
+#: menu/tokens_catalogue.lua:177
 msgid "Pages read today"
 msgstr "Mai oldalak"
 
-#: menu/tokens_catalogue.lua:173
+#: menu/tokens_catalogue.lua:178
 msgid "Pages today (current book)"
 msgstr "Mai oldalak (jelenlegi könyv)"
 
-#: menu/tokens_catalogue.lua:176
+#: menu/tokens_catalogue.lua:181
 msgid "Books finished"
 msgstr "Befejezett könyvek"
 
-#: menu/tokens_catalogue.lua:177
+#: menu/tokens_catalogue.lua:182
 msgid "Book read % (skip-aware)"
 msgstr "Könyv elolvasott % (átugrásérzékeny)"
 
-#: menu/tokens_catalogue.lua:178
+#: menu/tokens_catalogue.lua:183
 msgid "odd / even"
 msgstr "páratlan / páros"
 
-#: menu/tokens_catalogue.lua:179
+#: menu/tokens_catalogue.lua:184
 msgid "odd / even in chapter"
 msgstr "páratlan / páros a fejezetben"
 
-#: menu/tokens_catalogue.lua:180
+#: menu/tokens_catalogue.lua:185
 msgid "If frontlight on"
 msgstr "Ha a háttérvilágítás be van kapcsolva"
 
-#: menu/tokens_catalogue.lua:183
+#: menu/tokens_catalogue.lua:188
 msgid "If night mode on"
 msgstr "Ha az éjszakai mód be van kapcsolva"
 
-#: menu/tokens_catalogue.lua:184
+#: menu/tokens_catalogue.lua:189
 msgid "EPUB / PDF / CBZ / …"
 msgstr "EPUB / PDF / CBZ / …"
 
-#: menu/tokens_catalogue.lua:185
+#: menu/tokens_catalogue.lua:190
 msgid "Current HH:MM (24h)"
 msgstr "Jelenlegi idő ÓÓ:PP (24 órás)"
 
-#: menu/tokens_catalogue.lua:186
+#: menu/tokens_catalogue.lua:191
 msgid "Mon–Sun"
 msgstr "hét–vas"
 
-#: menu/tokens_catalogue.lua:187
+#: menu/tokens_catalogue.lua:192
 msgid "If book has title"
 msgstr "Ha a könyvnek van címe"
 
-#: menu/tokens_catalogue.lua:188
+#: menu/tokens_catalogue.lua:193
 msgid "If book has author"
 msgstr "Ha a könyvnek van szerzője"
 
-#: menu/tokens_catalogue.lua:189
+#: menu/tokens_catalogue.lua:194
 msgid "If book in series"
 msgstr "Ha a könyv egy sorozat része"
 
-#: menu/tokens_catalogue.lua:190
+#: menu/tokens_catalogue.lua:195
 msgid "If chapter has title"
 msgstr "Ha a fejezetnek van címe"
 
-#: menu/tokens_catalogue.lua:191
+#: menu/tokens_catalogue.lua:196
 msgid "Chapter title at depth 1/2/3"
 msgstr "Fejezetcím, 1/2/3. szint"
 
-#: menu/tokens_catalogue.lua:192
+#: menu/tokens_catalogue.lua:197
 msgid "If book has 2+ authors"
 msgstr "Ha a könyvnek 2 vagy több szerzője van"
 
-#: menu/tokens_catalogue.lua:193
+#: menu/tokens_catalogue.lua:198
 msgid "Author with et al. for multi-author"
 msgstr "Szerző „és mtsai” jelöléssel több szerző esetén"
 
-#: menu/tokens_catalogue.lua:194
+#: menu/tokens_catalogue.lua:199
 msgid "Wi-Fi icon only when Wi-Fi enabled"
 msgstr "Wi-Fi ikon csak ha a Wi-Fi engedélyezve van"
 
-#: menu/tokens_catalogue.lua:195
+#: menu/tokens_catalogue.lua:200
 msgid "Low-battery warning"
 msgstr "Alacsony akkumulátorszint figyelmeztetés"
 
-#: menu/tokens_catalogue.lua:196
+#: menu/tokens_catalogue.lua:201
 msgid "Bolt when charging"
 msgstr "Villám, ha töltődik"
 
-#: menu/tokens_catalogue.lua:197
+#: menu/tokens_catalogue.lua:202
 msgid "Arrow when page-turn flipped"
 msgstr "Nyíl, ha az oldalváltás iránya megfordult"
 
-#: menu/tokens_catalogue.lua:198
+#: menu/tokens_catalogue.lua:203
 msgid "Odd/even variations"
 msgstr "Páratlan/páros variációk"
 
-#: menu/tokens_catalogue.lua:199
+#: menu/tokens_catalogue.lua:204
 msgid "Near end of book"
 msgstr "A könyv vége közeledik"
 
-#: menu/tokens_catalogue.lua:200
+#: menu/tokens_catalogue.lua:205
 msgid "Frontlight on/off label"
 msgstr "Háttérvilágítás be/ki felirat"
 
-#: menu/tokens_catalogue.lua:201
+#: menu/tokens_catalogue.lua:206
 msgid "If format"
 msgstr "Ha a formátum"
 
-#: menu/tokens_catalogue.lua:202
+#: menu/tokens_catalogue.lua:207
 msgid "Weekends"
 msgstr "Hétvégék"
 
-#: menu/tokens_catalogue.lua:203
+#: menu/tokens_catalogue.lua:208
 msgid "Time window"
 msgstr "Időablak"
 
-#: menu/tokens_catalogue.lua:204
+#: menu/tokens_catalogue.lua:209
 msgid "Non-series books"
 msgstr "Sorozaton kívüli könyvek"
 
-#: menu/tokens_catalogue.lua:205
+#: menu/tokens_catalogue.lua:210
 msgid "Fall back to shallower chapter"
 msgstr "Visszaesés egy alacsonyabb fejezetszintre"
 
-#: menu/tokens_catalogue.lua:206
+#: menu/tokens_catalogue.lua:211
 msgid "Chapter number then title"
 msgstr "Fejezetszám, majd cím"
 
-#: menu/tokens_catalogue.lua:207
+#: menu/tokens_catalogue.lua:212
 msgid "Long books (20+ chapters)"
 msgstr "Hosszú könyvek (20+ fejezet)"
 
-#: menu/tokens_catalogue.lua:211
+#: menu/tokens_catalogue.lua:216
 msgid "Time left in chapter, Kindle style"
 msgstr "Fejezetből hátralévő idő, Kindle-stílusban"
 
-#: menu/tokens_catalogue.lua:212
+#: menu/tokens_catalogue.lua:217
 msgid "Time left in book, Kindle style"
 msgstr "Könyvből hátralévő idő, Kindle-stílusban"
 
-#: menu/tokens_catalogue.lua:213
+#: menu/tokens_catalogue.lua:218
 msgid "Chapter title only when different from book title"
 msgstr "Fejezetcím csak akkor, ha különbözik a könyv címétől"
 
-#: menu/tokens_catalogue.lua:214
+#: menu/tokens_catalogue.lua:219
 msgid "Battery bars"
 msgstr "Akkumulátor szintsávok"
 
-#: menu/tokens_library.lua:335
+#: menu/tokens_library.lua:329
 msgid "Tokens library"
 msgstr "Token-könyvtár"
 
-#: menu/tokens_library.lua:336
+#: menu/tokens_library.lua:330
 msgid "Tokens & conditionals"
 msgstr "Tokenek és feltételek"
 
-#: menu/tokens_library.lua:337
+#: menu/tokens_library.lua:331
 msgid ""
 "TOKENS\n"
 "\n"
@@ -2788,21 +3244,112 @@ msgstr ""
 "  [if:time>=18:00 and time<18:30]6–6:30[/if]\n"
 "  [if:not series]Önálló[/if]\n"
 
-#: menu/tokens_library.lua:388
+#: menu/tokens_library.lua:382
 msgid "★ Favourites"
 msgstr "★ Kedvencek"
 
-#: menu/tokens_library.lua:414
+#: menu/tokens_library.lua:408
 msgid "Search tokens by name, value, or expression…"
 msgstr "Tokenek keresése név, érték vagy kifejezés szerint…"
 
-#: menu/tokens_library.lua:419
+#: menu/tokens_library.lua:413
 msgid "No favourites yet. Tap the ☆ on any token to add it."
 msgstr "Még nincsenek kedvencek. Koppints egy token ☆ jelére, hogy hozzáadd."
 
-#: menu/tokens_library.lua:466
-msgid "Help"
-msgstr "Segítség"
+#: kit/color_palette.lua:384
+msgid "Background"
+msgstr "Háttér"
+
+#: kit/color_palette.lua:384
+msgid "Text"
+msgstr "Szöveg"
+
+#: kit/color_palette.lua:698
+msgid "or"
+msgstr "vagy"
+
+#: kit/color_palette.lua:726
+msgid "White"
+msgstr "Fehér"
+
+#: kit/color_palette.lua:752 kit/color_palette.lua:955
+#: kit/color_palette.lua:1035
+msgid "Pick a color"
+msgstr "Válassz színt"
+
+#: kit/color_palette.lua:909
+msgid "Invalid hex color (use #RGB or #RRGGBB)"
+msgstr "Érvénytelen hexa szín (használj #RGB vagy #RRGGBB formátumot)"
+
+#: kit/editor_page.lua:849
+msgid "%1 of %2"
+msgstr "%1 / %2"
+
+#: kit/editor_page.lua:997
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: kit/popup_kit.lua:1138
+msgid "Back"
+msgstr "Vissza"
+
+#, fuzzy
+#~ msgid "Tick colour"
+#~ msgstr "Jelölés színe"
+
+#~ msgid "Disable custom colours"
+#~ msgstr "Egyéni színek letiltása"
+
+#~ msgid "Enable custom colours"
+#~ msgstr "Egyéni színek engedélyezése"
+
+#~ msgid "size"
+#~ msgstr "méret"
+
+#~ msgid "offset"
+#~ msgstr "eltolás"
+
+#~ msgid "colour"
+#~ msgstr "szín"
+
+#~ msgid "tick colour"
+#~ msgstr "jelölés színe"
+
+#~ msgid "auto"
+#~ msgstr "auto"
+
+#~ msgid "Font size"
+#~ msgstr "Betűméret"
+
+#~ msgid "line"
+#~ msgstr "sor"
+
+#~ msgid "Installed: "
+#~ msgstr "Telepítve: "
+
+#~ msgid "Set font"
+#~ msgstr "Betűtípus beállítása"
+
+#~ msgid "per style"
+#~ msgstr "stílus szerint"
+
+#~ msgid "Progress bar colour (% black)"
+#~ msgstr "Folyamatjelző színe (% fekete)"
+
+#~ msgid "Progress bar track colour (% black)"
+#~ msgstr "Folyamatjelző nyomvonal színe (% fekete)"
+
+#~ msgid "Tick color (% black)"
+#~ msgstr "Jelölés színe (% fekete)"
+
+#~ msgid "Border color (% black)"
+#~ msgstr "Szegély színe (% fekete)"
+
+#~ msgid "Tick inversion color (% black)"
+#~ msgstr "Jelölés-invertálási szín (% fekete)"
+
+#~ msgid "by"
+#~ msgstr "tőle:"
 
 #~ msgid "Background colour"
 #~ msgstr "Háttérszín"
@@ -3018,9 +3565,6 @@ msgstr "Segítség"
 #~ msgid "Clock"
 #~ msgstr "Óra"
 
-#~ msgid "Stopwatch"
-#~ msgstr "Stopperóra"
-
 #~ msgid "Watch"
 #~ msgstr "Karóra"
 
@@ -3235,9 +3779,6 @@ msgstr "Segítség"
 
 #~ msgid "Even"
 #~ msgstr "Páros"
-
-#~ msgid "Font size for line"
-#~ msgstr "Sor betűmérete"
 
 #~ msgid "Frontlight status"
 #~ msgstr "Háttérvilágítás állapota"

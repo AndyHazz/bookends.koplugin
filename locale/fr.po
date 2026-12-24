@@ -3,56 +3,179 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:14+0000\n"
+"POT-Creation-Date: 2026-12-24 10:52+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: bookends_colour_palette.lua:400 bookends_dialog_helpers.lua:123
-#: bookends_line_editor.lua:792 bookends_line_editor.lua:1058 main.lua:2709
-#: main.lua:3408 menu/main_menu.lua:55 menu/main_menu.lua:95
-#: menu/main_menu.lua:133 menu/main_menu.lua:590
-#: menu/preset_manager_modal.lua:1436 menu/preset_manager_modal.lua:1558
-#: menu/preset_manager_modal.lua:1599 menu/preset_manager_modal.lua:1700
-#: menu/preset_manager_modal.lua:1744 menu/preset_manager_modal.lua:1861
-#: menu/preset_manager_modal.lua:1935 menu/preset_manager_modal.lua:2030
-#: menu/preset_manager_modal.lua:2054 menu/preset_manager_modal.lua:2078
-#: menu/progress_bar_menu.lua:100
+#: bookends_builder_link.lua:187
+msgid "That preset isn't valid: %1"
+msgstr "Ce preset n'est pas valide : %1"
+
+#: bookends_builder_link.lua:189
+msgid "That preset has no text positions."
+msgstr "Ce preset ne contient aucune position de texte."
+
+#: bookends_builder_link.lua:191
+msgid "Phone preset"
+msgstr "Preset du téléphone"
+
+#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
+msgid "Couldn't save the preset on this device."
+msgstr "Impossible d'enregistrer le preset sur cet appareil."
+
+#: bookends_builder_link.lua:219
+msgid "That preset couldn't be loaded, so it was not kept."
+msgstr "Ce preset n'a pas pu être chargé, il n'a donc pas été conservé."
+
+#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
+#: bookends_builder_link.lua:574
+msgid "This version of Bookends has no page backgrounds."
+msgstr "Cette version de Bookends ne gère pas les arrière-plans de page."
+
+#: bookends_builder_link.lua:314
+msgid "That image isn't in this device's backgrounds folder."
+msgstr ""
+"Cette image ne se trouve pas dans le dossier d'arrière-plans de cet appareil."
+
+#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+msgid "That file isn't an image this device can show."
+msgstr "Ce fichier n'est pas une image que cet appareil peut afficher."
+
+#: bookends_builder_link.lua:361
+msgid "Couldn't save the image on this device."
+msgstr "Impossible d'enregistrer l'image sur cet appareil."
+
+#: bookends_builder_link.lua:526
+msgid "Connect"
+msgstr "Connecter"
+
+#: bookends_builder_link.lua:527
+msgid "Type the code shown on your e-reader."
+msgstr "Saisissez le code affiché sur votre liseuse."
+
+#: bookends_builder_link.lua:528
+msgid "That code wasn't right. Type the code shown on your e-reader."
+msgstr ""
+"Ce code n'était pas correct. Saisissez le code affiché sur votre liseuse."
+
+#: bookends_builder_link.lua:529
+msgid ""
+"Your e-reader has stopped listening. Open Build on a phone or computer there "
+"again, then type its new code here."
+msgstr ""
+"Votre liseuse n'est plus à l'écoute. Rouvrez-y « Créer sur un téléphone ou "
+"un ordinateur », puis saisissez ici son nouveau code."
+
+#: bookends_builder_link.lua:530
+msgid "Your e-reader gave an answer this page couldn't read."
+msgstr "Votre liseuse a envoyé une réponse que cette page n'a pas pu lire."
+
+#: bookends_builder_link.lua:531
+msgid ""
+"The builder is taking a while to load. It needs an internet connection on "
+"this phone or computer."
+msgstr ""
+"Le créateur met du temps à se charger. Il nécessite une connexion Internet "
+"sur ce téléphone ou cet ordinateur."
+
+#: bookends_builder_link.lua:588
+msgid "That request couldn't be read."
+msgstr "Impossible de lire cette requête."
+
+#: bookends_builder_link.lua:591
+msgid "Page background changed."
+msgstr "Arrière-plan de page modifié."
+
+#: bookends_builder_link.lua:598
+msgid "That preset couldn't be read."
+msgstr "Ce preset n'a pas pu être lu."
+
+#: bookends_builder_link.lua:602
+msgid "Received “%1”. It is now on the page."
+msgstr "« %1 » reçu. Il est maintenant sur la page."
+
+#: bookends_builder_link.lua:726
+msgid "Build on a phone or computer"
+msgstr "Créer sur un téléphone ou un ordinateur"
+
+#: bookends_builder_link.lua:728
+msgid "On the same Wi-Fi, scan this code or open:"
+msgstr "Sur le même Wi-Fi, scannez ce code ou ouvrez :"
+
+#: bookends_builder_link.lua:738
+msgid "Code: %1"
+msgstr "Code : %1"
+
+#: bookends_builder_link.lua:745
+msgid "Stop"
+msgstr "Arrêter"
+
+#: bookends_builder_link.lua:824
+msgid "Stopped after 10 minutes without use."
+msgstr "Arrêté après 10 minutes d'inactivité."
+
+#: bookends_builder_link.lua:835
+msgid "Couldn't find this device's network address."
+msgstr "Impossible de trouver l'adresse réseau de cet appareil."
+
+#: bookends_builder_link.lua:837
+msgid "Couldn't make a pairing code on this device."
+msgstr "Impossible de créer un code d'appairage sur cet appareil."
+
+#: bookends_builder_link.lua:840
+msgid "Waiting for a phone or computer."
+msgstr "En attente d'un téléphone ou d'un ordinateur."
+
+#: bookends_builder_link.lua:861
+msgid "Connected. Send a preset from the builder when it's ready."
+msgstr "Connecté. Envoyez un preset depuis le créateur quand il est prêt."
+
+#: bookends_builder_link.lua:865
+msgid "Stopped after 5 wrong codes."
+msgstr "Arrêté après 5 codes erronés."
+
+#: bookends_builder_link.lua:869
+msgid "Stopped: the web server failed."
+msgstr "Arrêté : le serveur web a échoué."
+
+#: bookends_builder_link.lua:878
+msgid "Couldn't start: ports %1 to %2 are all in use."
+msgstr "Impossible de démarrer : les ports %1 à %2 sont tous utilisés."
+
+#: bookends_builder_link.lua:899
+msgid "Couldn't start the pairing screen."
+msgstr "Impossible de démarrer l'écran d'appairage."
+
+#: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
+#: bookends_line_editor.lua:979 main.lua:3129 main.lua:3687 main.lua:3910
+#: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
+#: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
+#: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
+#: menu/preset_manager_modal.lua:1816 menu/preset_manager_modal.lua:1940
+#: menu/preset_manager_modal.lua:2014 menu/preset_manager_modal.lua:2130
+#: menu/preset_manager_modal.lua:2154 kit/color_palette.lua:720
 msgid "Cancel"
 msgstr "Annuler"
 
-#: bookends_colour_palette.lua:402 bookends_dialog_helpers.lua:131
-#: bookends_line_editor.lua:505 bookends_line_editor.lua:632 main.lua:2719
-#: main.lua:2951 menu/colours_menu.lua:73 menu/colours_menu.lua:277
-#: menu/progress_bar_menu.lua:308 menu/progress_bar_menu.lua:561
-#: menu/progress_bar_menu.lua:616
+#: bookends_dialog_helpers.lua:216 main.lua:3134 main.lua:3140 main.lua:3393
+#: main.lua:3697 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: kit/slider.lua:193
 msgid "Default"
 msgstr "Défaut"
 
-#: bookends_colour_palette.lua:404 bookends_dialog_helpers.lua:138
-#: main.lua:2748 menu/preset_manager_modal.lua:683
-msgid "Apply"
-msgstr "Appliquer"
+#: bookends_dialog_helpers.lua:220 main.lua:3159 main.lua:3706
+#: menu/preset_manager_modal.lua:553
+msgid "Done"
+msgstr "Terminé"
 
-#: bookends_colour_palette.lua:406 menu/colours_menu.lua:265
-msgid "White"
-msgstr "Blanc"
-
-#: bookends_colour_palette.lua:441 bookends_colour_palette.lua:561
-msgid "Pick a color"
-msgstr "Choisir une couleur"
-
-#: bookends_colour_palette.lua:529
-msgid "Invalid hex colour (use #RGB or #RRGGBB)"
-msgstr "Couleur hexadécimale invalide (utilisez #RGB ou #RRGGBB)"
-
-#: bookends_line_editor.lua:115 main.lua:1204
+#: bookends_line_editor.lua:115 main.lua:1365
 msgid "Regular"
 msgstr "Normal"
 
-#: bookends_line_editor.lua:121 bookends_line_editor.lua:448
-#: menu/progress_bar_menu.lua:521
+#: bookends_line_editor.lua:121 bookends_line_editor.lua:414
+#: menu/progress_bar_menu.lua:515
 msgid "Size"
 msgstr "Taille"
 
@@ -88,388 +211,410 @@ msgstr "+ Barre de progression"
 msgid "Bar style…"
 msgstr "Style de barre…"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Bordered"
 msgstr "Bordé"
 
-#: bookends_line_editor.lua:216 bookends_line_editor.lua:246
-#: menu/progress_bar_menu.lua:179 menu/progress_bar_menu.lua:180
-#: menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:216 bookends_line_editor.lua:238
+#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
+#: menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "Plein"
 
-#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Rounded"
 msgstr "Arrondi"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Metro"
 msgstr "Metro"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Wave"
 msgstr "Vague"
 
-#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Radial"
 msgstr "Radial"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Radial hollow"
 msgstr "Radial creux"
 
-#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:179
+#: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Pacman"
 msgstr "Pacman"
 
-#: bookends_line_editor.lua:222 menu/progress_bar_menu.lua:160
-msgid "Chapter ticks: off"
-msgstr "Repères chapitre : désactivés"
-
-#: bookends_line_editor.lua:223 menu/progress_bar_menu.lua:162
-msgid "Chapter ticks: top level"
-msgstr "Repères chapitre : premier niveau"
-
-#: bookends_line_editor.lua:224 menu/progress_bar_menu.lua:163
-msgid "Chapter ticks: top 2 levels"
-msgstr "Repères chapitre : 2 premiers niveaux"
-
-#: bookends_line_editor.lua:225 menu/progress_bar_menu.lua:161
-msgid "Chapter ticks: all levels"
-msgstr "Repères de chapitre : Tous les niveaux"
-
-#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:231 bookends_line_editor.lua:301
+#: bookends_line_editor.lua:322 bookends_line_editor.lua:488
+#: bookends_line_editor.lua:557 bookends_line_editor.lua:562
+#: menu/progress_bar_menu.lua:468
 msgid "Off"
 msgstr "Désactivé"
 
-#: bookends_line_editor.lua:239 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:232 menu/progress_bar_menu.lua:468
 msgid "Start of session"
 msgstr "Début de session"
 
-#: bookends_line_editor.lua:240 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:233 menu/progress_bar_menu.lua:468
 msgid "Book opened"
 msgstr "Ouverture du livre"
 
-#: bookends_line_editor.lua:241 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:234 menu/progress_bar_menu.lua:468
 msgid "Bookmarks"
 msgstr "Signets"
 
-#: bookends_line_editor.lua:242 menu/progress_bar_menu.lua:474
+#: bookends_line_editor.lua:235 menu/progress_bar_menu.lua:468
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: bookends_line_editor.lua:246 menu/progress_bar_menu.lua:476
+#: bookends_line_editor.lua:238 menu/progress_bar_menu.lua:470
 msgid "Chevron"
 msgstr "Chevron"
 
-#: bookends_line_editor.lua:285
-msgid "Disable custom colours"
-msgstr "Désactiver les couleurs personnalisées"
+#: bookends_line_editor.lua:300 bookends_line_editor.lua:556
+msgid "Custom colours"
+msgstr "Couleurs personnalisées"
 
-#: bookends_line_editor.lua:285
-msgid "Enable custom colours"
-msgstr "Activer les couleurs personnalisées"
+#: bookends_line_editor.lua:301 bookends_line_editor.lua:322
+#: bookends_line_editor.lua:557
+msgid "On"
+msgstr "Activé"
 
-#: bookends_line_editor.lua:338 bookends_line_editor.lua:341
-#: menu/progress_bar_menu.lua:390 menu/progress_bar_menu.lua:395
+#: bookends_line_editor.lua:336 bookends_line_editor.lua:339
+#: menu/progress_bar_menu.lua:384 menu/progress_bar_menu.lua:389
 msgid "Tick height"
 msgstr "Hauteur des graduations"
 
-#: bookends_line_editor.lua:353 bookends_line_editor.lua:356
-#: menu/progress_bar_menu.lua:416 menu/progress_bar_menu.lua:418
-#: menu/progress_bar_menu.lua:424
+#: bookends_line_editor.lua:346 bookends_line_editor.lua:349
+#: menu/progress_bar_menu.lua:410 menu/progress_bar_menu.lua:412
+#: menu/progress_bar_menu.lua:418
 msgid "Tick width"
 msgstr "Largeur des graduations"
 
-#: bookends_line_editor.lua:371 bookends_line_editor.lua:398
-#: bookends_line_editor.lua:511
-msgid "Back"
-msgstr "Retour"
-
-#: bookends_line_editor.lua:378
+#: bookends_line_editor.lua:361
 msgid "Bar colours"
 msgstr "Couleurs de la barre"
 
-#: bookends_line_editor.lua:392 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:569
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:557
 msgid "Top marker"
 msgstr "Repère haut"
 
-#: bookends_line_editor.lua:395 bookends_line_editor.lua:410
-#: menu/progress_bar_menu.lua:573
+#: bookends_line_editor.lua:373 bookends_line_editor.lua:452
+#: menu/progress_bar_menu.lua:561
 msgid "Bottom marker"
 msgstr "Repère bas"
 
-#: bookends_line_editor.lua:402 bookends_line_editor.lua:650
-#: menu/progress_bar_menu.lua:460
+#: bookends_line_editor.lua:375 bookends_line_editor.lua:561
+#: menu/progress_bar_menu.lua:454
 msgid "Markers"
 msgstr "Repères"
 
-#: bookends_line_editor.lua:418 bookends_line_editor.lua:543
-#: menu/progress_bar_menu.lua:147 menu/progress_bar_menu.lua:490
+#: bookends_line_editor.lua:388 bookends_line_editor.lua:480
+#: menu/progress_bar_menu.lua:141 menu/progress_bar_menu.lua:484
 msgid "Type"
 msgstr "Type"
 
-#: bookends_line_editor.lua:435 bookends_line_editor.lua:567
-#: menu/progress_bar_menu.lua:180 menu/progress_bar_menu.lua:508
+#: bookends_line_editor.lua:406 bookends_line_editor.lua:493
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:502
 msgid "Style"
 msgstr "Style"
 
-#: bookends_line_editor.lua:452
-msgid "size"
-msgstr "taille"
+#: bookends_line_editor.lua:416
+msgid "Top marker size"
+msgstr "Taille du repère haut"
 
-#: bookends_line_editor.lua:461 menu/progress_bar_menu.lua:532
+#: bookends_line_editor.lua:416
+msgid "Bottom marker size"
+msgstr "Taille du repère bas"
+
+#: bookends_line_editor.lua:421 menu/progress_bar_menu.lua:526
 msgid "Offset"
 msgstr "Décalage"
 
-#: bookends_line_editor.lua:465
-msgid "offset"
-msgstr "décalage"
+#: bookends_line_editor.lua:423
+msgid "Top marker offset"
+msgstr "Décalage du repère haut"
 
-#: bookends_line_editor.lua:475 menu/progress_bar_menu.lua:543
+#: bookends_line_editor.lua:423
+msgid "Bottom marker offset"
+msgstr "Décalage du repère bas"
+
+#: bookends_line_editor.lua:430 menu/progress_bar_menu.lua:537
 msgid "Colour"
 msgstr "Couleur"
 
-#: bookends_line_editor.lua:479
-msgid "colour"
-msgstr "couleur"
+#: bookends_line_editor.lua:431
+msgid "Custom"
+msgstr "Personnalisé"
 
-#: bookends_line_editor.lua:505 menu/progress_bar_menu.lua:561
-msgid "tick colour"
-msgstr "couleur des repères"
+#: bookends_line_editor.lua:431 menu/colours_menu.lua:117
+#: menu/colours_menu.lua:121
+msgid "Tick color"
+msgstr "Couleur des repères"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
+#: bookends_line_editor.lua:434
+msgid "Top marker colour"
+msgstr "Couleur du repère haut"
+
+#: bookends_line_editor.lua:434
+msgid "Bottom marker colour"
+msgstr "Couleur du repère bas"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
+msgid "Chapter"
+msgstr "Chapitre"
+
+#: bookends_line_editor.lua:481 menu/progress_bar_menu.lua:141
 #: menu/tokens_catalogue.lua:21
 msgid "Book"
 msgstr "Livre"
 
-#: bookends_line_editor.lua:543 menu/progress_bar_menu.lua:147
-msgid "Chapter"
-msgstr "Chapitre"
+#: bookends_line_editor.lua:487
+msgid "Chapter ticks"
+msgstr "Repères de chapitre"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:226
-msgid "Fill: right to left"
-msgstr "Remplissage : droite vers gauche"
+#: bookends_line_editor.lua:488
+msgid "Top level"
+msgstr "Niveau supérieur"
 
-#: bookends_line_editor.lua:579 menu/progress_bar_menu.lua:225
-msgid "Fill: left to right"
-msgstr "Remplissage : gauche vers droite"
+#: bookends_line_editor.lua:489
+msgid "Top 2"
+msgstr "2 premiers"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:597
-#: bookends_line_editor.lua:599 menu/progress_bar_menu.lua:264
+#: bookends_line_editor.lua:489 menu/icons_catalogue.lua:24
+#: menu/tokens_catalogue.lua:20
+msgid "All"
+msgstr "Tout"
+
+#: bookends_line_editor.lua:502
+msgid "Fill"
+msgstr "Remplissage"
+
+#: bookends_line_editor.lua:503
+msgid "Left to right"
+msgstr "De gauche à droite"
+
+#: bookends_line_editor.lua:503
+msgid "Right to left"
+msgstr "De droite à gauche"
+
+#: bookends_line_editor.lua:510
+msgid "Auto"
+msgstr "Auto"
+
+#: bookends_line_editor.lua:516 menu/progress_bar_menu.lua:258
 msgid "Thickness"
 msgstr "Épaisseur"
 
-#: bookends_line_editor.lua:595 bookends_line_editor.lua:632
-msgid "auto"
-msgstr "auto"
-
-#: bookends_line_editor.lua:607 menu/progress_bar_menu.lua:276
+#: bookends_line_editor.lua:524 menu/progress_bar_menu.lua:270
 msgid "Bar thickness"
 msgstr "Épaisseur de la barre"
 
-#: bookends_line_editor.lua:609 menu/progress_bar_menu.lua:281
+#: bookends_line_editor.lua:526 menu/progress_bar_menu.lua:275
 msgid "Read"
 msgstr "Lu"
 
-#: bookends_line_editor.lua:610 bookends_tokens.lua:443
-#: menu/progress_bar_menu.lua:282
+#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Non lu"
 
-#: bookends_line_editor.lua:640
-msgid "Custom colours"
-msgstr "Couleurs personnalisées"
+#: bookends_line_editor.lua:552
+msgid "Default (auto)"
+msgstr "Par défaut (auto)"
 
-#: bookends_line_editor.lua:661 bookends_updater.lua:349
-#: bookends_updater.lua:581 main.lua:62 main.lua:3246
-#: menu/icons_library.lua:453 menu/preset_manager_modal.lua:657
-#: menu/tokens_library.lua:463
-msgid "Close"
-msgstr "Fermer"
+#: bookends_line_editor.lua:562
+msgid "1 marker"
+msgstr "1 repère"
 
-#: bookends_line_editor.lua:666
+#: bookends_line_editor.lua:562
+msgid "2 markers"
+msgstr "2 repères"
+
+#: bookends_line_editor.lua:566
 msgid "Bar style"
 msgstr "Style de barre"
 
-#: bookends_line_editor.lua:687
-msgid "Font size"
-msgstr "Taille de police"
+#: bookends_line_editor.lua:584
+msgid "Font size, line %1"
+msgstr "Taille de police, ligne %1"
 
-#: bookends_line_editor.lua:687
-msgid "line"
-msgstr "ligne"
-
-#: bookends_line_editor.lua:750
+#: bookends_line_editor.lua:644
 msgid "Position"
 msgstr "Position"
 
-#: bookends_line_editor.lua:807
+#: bookends_line_editor.lua:682
 msgid "Icons"
 msgstr "Icônes"
 
-#: bookends_line_editor.lua:816
+#: bookends_line_editor.lua:691
 msgid "Tokens"
 msgstr "Jetons"
 
-#: bookends_line_editor.lua:826 main.lua:3410 menu/main_menu.lua:57
-#: menu/preset_manager_modal.lua:1440 menu/preset_manager_modal.lua:1600
-#: menu/preset_manager_modal.lua:1701
+#: bookends_line_editor.lua:723 main.lua:3912 menu/main_menu.lua:68
+#: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
+#: menu/preset_manager_modal.lua:1773
 msgid "Save"
 msgstr "Enregistrer"
 
-#: bookends_line_editor.lua:867 menu/position_menu.lua:44
-msgid "Line"
-msgstr "Ligne"
+#: bookends_line_editor.lua:764 menu/preset_manager_modal.lua:1721
+msgid "%1, line %2"
+msgstr "%1, ligne %2"
 
-#: bookends_line_editor.lua:978 menu/progress_bar_menu.lua:82
+#: bookends_line_editor.lua:916 menu/progress_bar_menu.lua:82
 msgid "Move up"
 msgstr "Déplacer vers le haut"
 
-#: bookends_line_editor.lua:988 menu/progress_bar_menu.lua:91
+#: bookends_line_editor.lua:926 menu/progress_bar_menu.lua:91
 msgid "Move down"
 msgstr "Déplacer vers le bas"
 
-#: bookends_line_editor.lua:1042
-msgid "Move to"
-msgstr "Déplacer vers"
+#: bookends_line_editor.lua:963
+msgid "Move to %1"
+msgstr "Déplacer vers %1"
 
-#: bookends_line_editor.lua:1052
+#: bookends_line_editor.lua:973
 msgid "Line %1: %2"
 msgstr "Ligne %1 : %2"
 
-#: bookends_line_editor.lua:1054 menu/preset_manager_modal.lua:1543
-#: menu/preset_manager_modal.lua:1954
+#: bookends_line_editor.lua:975 menu/preset_manager_modal.lua:1615
+#: menu/preset_manager_modal.lua:2033
 msgid "Delete"
 msgstr "Supprimer"
 
-#: bookends_tokens.lua:444 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Lecture"
 
-#: bookends_tokens.lua:445
+#: bookends_tokens.lua:446
 msgid "On hold"
 msgstr "En attente"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:447
 msgid "Finished"
 msgstr "Terminé"
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid " and "
 msgstr " et "
 
-#: bookends_tokens.lua:3414
+#: bookends_tokens.lua:3566
 msgid ", et al."
 msgstr ", et al."
 
-#: bookends_updater.lua:105
+#: bookends_updater.lua:111
 msgid "Open the releases page in a browser?"
 msgstr "Ouvrir la page des versions dans un navigateur ?"
 
-#: bookends_updater.lua:106
+#: bookends_updater.lua:112
 msgid "Open"
 msgstr "Ouvrir"
 
-#: bookends_updater.lua:271
+#: bookends_updater.lua:277
 msgid "Checking for updates..."
 msgstr "Recherche de mises à jour…"
 
-#: bookends_updater.lua:283
+#: bookends_updater.lua:289
 msgid "Could not check for updates."
 msgstr "Impossible de vérifier les mises à jour."
 
-#: bookends_updater.lua:320
+#: bookends_updater.lua:326
 msgid "Bookends is up to date."
 msgstr "Bookends est à jour."
 
-#: bookends_updater.lua:321
-msgid "Version: "
-msgstr "Version : "
+#: bookends_updater.lua:327
+msgid "Version: v%1"
+msgstr "Version : v%1"
 
-#: bookends_updater.lua:355
+#: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
+#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
+msgid "Close"
+msgstr "Fermer"
+
+#: bookends_updater.lua:361
 msgid "Update and restart"
 msgstr "Mettre à jour et redémarrer"
 
-#: bookends_updater.lua:360
+#: bookends_updater.lua:366
 msgid "No download available for this release."
 msgstr "Aucun téléchargement disponible pour cette version."
 
-#: bookends_updater.lua:371
+#: bookends_updater.lua:377
 msgid "Update available!"
 msgstr "Mise à jour disponible !"
 
-#: bookends_updater.lua:372
-msgid "Installed: "
-msgstr "Installé : "
+#: bookends_updater.lua:378
+msgid "Installed: v%1"
+msgstr "Installée : v%1"
 
-#: bookends_updater.lua:373
-msgid "Latest: "
-msgstr "Dernière : "
+#: bookends_updater.lua:379
+msgid "Latest: v%1"
+msgstr "Dernière : v%1"
 
-#: bookends_updater.lua:396
+#: bookends_updater.lua:402
 msgid "Downloading update..."
 msgstr "Téléchargement de la mise à jour…"
 
-#: bookends_updater.lua:476
+#: bookends_updater.lua:482
 msgid "the connection failed"
 msgstr "la connexion a échoué"
 
-#: bookends_updater.lua:479
+#: bookends_updater.lua:485
 msgid "the connection timed out"
 msgstr "la connexion a expiré"
 
-#: bookends_updater.lua:481
+#: bookends_updater.lua:487
 msgid "the secure connection failed"
 msgstr "la connexion sécurisée a échoué"
 
-#: bookends_updater.lua:484
+#: bookends_updater.lua:490
 msgid "there was no response"
 msgstr "il n'y a pas eu de réponse"
 
-#: bookends_updater.lua:500 bookends_updater.lua:505
+#: bookends_updater.lua:506 bookends_updater.lua:511
 msgid "the file could not be saved"
 msgstr "le fichier n'a pas pu être enregistré"
 
-#: bookends_updater.lua:543
+#: bookends_updater.lua:549
 msgid "Download failed."
 msgstr "Téléchargement échoué."
 
-#: bookends_updater.lua:555
-msgid "Installation failed: "
-msgstr "Installation échouée : "
+#: bookends_updater.lua:561
+msgid "Installation failed: %1"
+msgstr "Installation échouée : %1"
 
-#: bookends_updater.lua:578
-msgid "Bookends updated to v"
-msgstr "Bookends mis à jour vers v"
+#: bookends_updater.lua:584
+msgid "Bookends updated to v%1."
+msgstr "Bookends mis à jour vers v%1."
 
-#: bookends_updater.lua:579
+#: bookends_updater.lua:585
 msgid "Restart KOReader now?"
 msgstr "Redémarrer KOReader maintenant ?"
 
-#: bookends_updater.lua:580
+#: bookends_updater.lua:586
 msgid "Close KOReader now? Open it again to finish the update."
 msgstr "Fermer KOReader maintenant ? Rouvrez-le pour terminer la mise à jour."
 
-#: bookends_updater.lua:581 main.lua:62
+#: bookends_updater.lua:587 main.lua:63
 msgid "Restart"
 msgstr "Redémarrer"
 
-#: bookends_updater.lua:601
+#: bookends_updater.lua:607
 msgid "Could not install branch:"
 msgstr "Impossible d'installer la branche :"
 
-#: bookends_updater.lua:618
+#: bookends_updater.lua:624
 msgid "Downloading latest release..."
 msgstr "Téléchargement de la dernière version…"
 
-#: bookends_updater.lua:629
+#: bookends_updater.lua:635
 msgid "Could not fetch latest release."
 msgstr "Impossible de récupérer la dernière version."
 
-#: bookends_updater.lua:642
+#: bookends_updater.lua:648
 msgid "Latest release has no downloadable zip."
 msgstr "La dernière version ne contient pas de fichier zip téléchargeable."
 
@@ -497,124 +642,165 @@ msgstr "Cursive"
 msgid "Fantasy"
 msgstr "Fantaisie"
 
-#: main.lua:63
+#: main.lua:64
 msgid "Dismiss"
 msgstr "Fermer"
 
-#: main.lua:159
+#: main.lua:160
 msgid "Top-left"
 msgstr "Haut-gauche"
 
-#: main.lua:160
+#: main.lua:161
 msgid "Top-center"
 msgstr "Haut-centre"
 
-#: main.lua:161
+#: main.lua:162
 msgid "Top-right"
 msgstr "Haut-droite"
 
-#: main.lua:162
+#: main.lua:163
 msgid "Bottom-left"
 msgstr "Bas-gauche"
 
-#: main.lua:163
+#: main.lua:164
 msgid "Bottom-center"
 msgstr "Bas-centre"
 
-#: main.lua:164
+#: main.lua:165
 msgid "Bottom-right"
 msgstr "Bas-droite"
 
-#: main.lua:313
+#: main.lua:340
 msgid "Bookends presets folder"
 msgstr "Dossier des presets Bookends"
 
-#: main.lua:334
+#: main.lua:351
+msgid "Bookends page backgrounds folder"
+msgstr "Dossier des arrière-plans de page Bookends"
+
+#: main.lua:370
 msgid "Bookends: toggle visibility"
 msgstr "Bookends : basculer la visibilité"
 
-#: main.lua:340
+#: main.lua:376
 msgid "Bookends: cycle preset"
 msgstr "Bookends : preset suivant"
 
-#: main.lua:346
+#: main.lua:382
 msgid "Bookends: set visibility"
 msgstr "Bookends : définir la visibilité"
 
-#: main.lua:349
+#: main.lua:385
 msgid "on"
 msgstr "activé"
 
-#: main.lua:349 menu/colours_menu.lua:335 menu/colours_menu.lua:342
-#: menu/colours_menu.lua:382 menu/colours_menu.lua:397
+#: main.lua:385 menu/colours_menu.lua:293 menu/colours_menu.lua:300
+#: menu/main_menu.lua:47
 msgid "off"
 msgstr "désactivé"
 
-#: main.lua:354
+#: main.lua:390
 msgid "Bookends: open preset library"
 msgstr "Bookends : ouvrir la bibliothèque de presets"
 
-#: main.lua:443 main.lua:481 menu/preset_manager_modal.lua:1822
+#: main.lua:479 main.lua:517 menu/preset_manager_modal.lua:1894
 msgid "My setup"
 msgstr "Ma config"
 
-#: main.lua:444 main.lua:482 menu/preset_manager_modal.lua:1826
+#: main.lua:480 main.lua:518 menu/preset_manager_modal.lua:1898
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importé depuis vos précédents paramètres Bookends"
 
-#: main.lua:674
+#: main.lua:768
 msgid "Preset error: %1"
 msgstr "Erreur de preset : %1"
 
-#: main.lua:683
+#: main.lua:777
 msgid "Preset: %1"
 msgstr "Preset : %1"
 
-#: main.lua:1205
+#: main.lua:1366
 msgid "Bold"
 msgstr "Gras"
 
-#: main.lua:1206
+#: main.lua:1367
 msgid "Italic"
 msgstr "Italique"
 
-#: main.lua:1207
+#: main.lua:1368
 msgid "Bold italic"
 msgstr "Gras italique"
 
-#: main.lua:2967
+#: main.lua:2950
+msgid ""
+"The first tap brings Bookends back; it doesn't turn the page. The visibility "
+"toggle gesture works too."
+msgstr ""
+"Le premier toucher fait revenir Bookends, sans tourner la page. Le geste "
+"d'affichage fonctionne aussi."
+
+#: main.lua:2952
+msgid ""
+"Taps turn the page as usual. Only the visibility toggle gesture brings "
+"Bookends back."
+msgstr ""
+"Les touchers tournent la page comme d'habitude. Seul le geste d'affichage "
+"fait revenir Bookends."
+
+#: main.lua:2954
+msgid ""
+"Bookends shows on each new page, then hides again. The visibility toggle "
+"gesture works too."
+msgstr ""
+"Bookends s'affiche à chaque nouvelle page, puis se masque de nouveau. Le "
+"geste d'affichage fonctionne aussi."
+
+#: main.lua:2956
+msgid "Page turn"
+msgstr "Changement de page"
+
+#: main.lua:2957
+msgid "Tap"
+msgstr "Toucher"
+
+#: main.lua:2958
+msgid "Gesture only"
+msgstr "Geste uniquement"
+
+#: main.lua:2960
+msgid "Show again on"
+msgstr "Réafficher après"
+
+#: main.lua:3167 menu/page_background_menu.lua:44
+#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+msgid "%1: %2"
+msgstr "%1 : %2"
+
+#: main.lua:3409
 msgid "Select font"
 msgstr "Choisir une police"
 
-#: main.lua:3008
+#: main.lua:3477
 msgid "Font-family fonts"
 msgstr "Polices de famille"
 
-#: main.lua:3073
+#: main.lua:3528
 msgid "Fonts"
 msgstr "Polices"
 
-#: main.lua:3167 menu/library_modal.lua:949
+#: main.lua:3608 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Page %1 sur %2"
 
-#: main.lua:3256 main.lua:3430
-msgid "Reset"
-msgstr "Réinitialiser"
-
-#: main.lua:3265
-msgid "Set font"
-msgstr "Définir la police"
-
-#: main.lua:3404 menu/main_menu.lua:502 menu/main_menu.lua:504
+#: main.lua:3906 menu/main_menu.lua:571 menu/main_menu.lua:573
 msgid "Development branch"
 msgstr "Branche de développement"
 
-#: main.lua:3406
+#: main.lua:3908
 msgid "Branch name (leave empty for stable)"
 msgstr "Nom de branche (laisser vide pour la version stable)"
 
-#: main.lua:3429
+#: main.lua:3931
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -622,28 +808,32 @@ msgstr ""
 "Ceci effacera le paramètre de branche de développement et installera la "
 "dernière version stable de Bookends, puis redémarrera KOReader. Continuer ?"
 
-#: main.lua:3448
-msgid "Bookends update available: v"
-msgstr "Mise à jour de Bookends disponible : v"
+#: main.lua:3932
+msgid "Reset"
+msgstr "Réinitialiser"
 
-#: main.lua:3456 menu/main_menu.lua:667 menu/progress_bar_menu.lua:335
-#: menu/progress_bar_menu.lua:590
+#: main.lua:3950
+msgid "Bookends update available: v%1"
+msgstr "Mise à jour de Bookends disponible : v%1"
+
+#: main.lua:3958 menu/main_menu.lua:745 menu/progress_bar_menu.lua:329
+#: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Régler les marges"
 
-#: main.lua:3458 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3960 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Haut"
 
-#: main.lua:3459 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3961 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Bas"
 
-#: main.lua:3460 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:595
+#: main.lua:3962 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Gauche"
 
-#: main.lua:3461 menu/progress_bar_menu.lua:194 menu/progress_bar_menu.lua:596
+#: main.lua:3963 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Droite"
 
@@ -659,96 +849,135 @@ msgstr ""
 "Surcouches de texte configurables aux coins et bords de l'écran avec "
 "expansion des jetons et prise en charge des icônes."
 
-#: menu/colours_menu.lua:73
-msgid "per style"
-msgstr "par style"
+#: menu/backgrounds_library.lua:76
+msgid "%1 (+ dark)"
+msgstr "%1 (+ sombre)"
 
-#: menu/colours_menu.lua:75
-msgid "Transparent"
-msgstr "Transparent"
+#: menu/backgrounds_library.lua:95
+msgid "Cannot read this image"
+msgstr "Impossible de lire cette image"
 
-#: menu/colours_menu.lua:90 menu/colours_menu.lua:104 menu/colours_menu.lua:284
-#: menu/colours_menu.lua:291 menu/colours_menu.lua:297
-#: menu/colours_menu.lua:304 menu/progress_bar_menu.lua:418
-msgid "default"
-msgstr "défaut"
+#: menu/backgrounds_library.lua:121
+msgid ""
+"This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
+"With Scaling on Automatic, an image no more than half this size each way "
+"repeats as tiles, and anything larger is stretched to the screen.\n"
+"\n"
+"Images in this folder are listed here:\n"
+"%3\n"
+"\n"
+"Browse picks an image from any other folder.\n"
+"\n"
+"To use a different image in night mode, put one beside it with .dark before "
+"the extension, for example paper.png and paper.dark.png. Without one, the "
+"image is inverted at night or left as it is (Page background > At night "
+"without a dark version)."
+msgstr ""
+"Cet écran fait %1 × %2 pixels (portrait). Une image de cette taille convient "
+"exactement. Avec la mise à l'échelle sur Automatique, une image dont chaque "
+"dimension est au plus la moitié de celle de l'écran est répétée en mosaïque, "
+"et toute image plus grande est étirée à l'écran.\n"
+"\n"
+"Les images de ce dossier sont listées ici :\n"
+"%3\n"
+"\n"
+"Parcourir permet de choisir une image dans un autre dossier.\n"
+"\n"
+"Pour utiliser une autre image en mode nuit, placez-en une à côté avec .dark "
+"avant l'extension, par exemple paper.png et paper.dark.png. Sans elle, "
+"l'image est inversée la nuit ou laissée telle quelle (Arrière-plan de page > "
+"De nuit sans version sombre)."
 
-#: menu/colours_menu.lua:91
-msgid "transparent"
-msgstr "transparent"
+#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
+#: menu/page_background_menu.lua:28
+msgid "Page background"
+msgstr "Arrière-plan de page"
 
-#: menu/colours_menu.lua:110
-msgid "Progress bar colour"
-msgstr "Couleur de la barre de progression"
+#: menu/backgrounds_library.lua:196
+msgid ""
+"No images yet. Add PNG or JPEG files to:\n"
+"%1\n"
+"\n"
+"or use Browse to pick one from any folder."
+msgstr ""
+"Aucune image pour l'instant. Ajoutez des fichiers PNG ou JPEG dans :\n"
+"%1\n"
+"\n"
+"ou utilisez Parcourir pour en choisir un dans n'importe quel dossier."
 
-#: menu/colours_menu.lua:114
-msgid "Progress bar colour (% black)"
-msgstr "Couleur de la barre de progression (% noir)"
+#: menu/backgrounds_library.lua:207
+msgid "Browse…"
+msgstr "Parcourir…"
 
-#: menu/colours_menu.lua:123
-msgid "Progress bar track colour"
-msgstr "Couleur de la voie de progression"
-
-#: menu/colours_menu.lua:127
-msgid "Progress bar track colour (% black)"
-msgstr "Couleur de la voie de progression (% noir)"
-
-#: menu/colours_menu.lua:136
-msgid "Tick color"
-msgstr "Couleur des repères"
-
-#: menu/colours_menu.lua:140
-msgid "Tick color (% black)"
-msgstr "Couleur des repères (% noir)"
-
-#: menu/colours_menu.lua:148
-msgid "Invert tick color on read portion"
-msgstr "Inverser la couleur des repères sur la partie lue"
-
-#: menu/colours_menu.lua:161
-msgid "Border color"
-msgstr "Couleur de la bordure"
-
-#: menu/colours_menu.lua:165
-msgid "Border color (% black)"
-msgstr "Couleur de la bordure (% noir)"
-
-#: menu/colours_menu.lua:175 menu/colours_menu.lua:177
-#: menu/colours_menu.lua:183
-msgid "Border thickness"
-msgstr "Épaisseur de la bordure"
-
-#: menu/colours_menu.lua:197
-msgid "Tick inversion color"
-msgstr "Couleur d'inversion des graduations"
-
-#: menu/colours_menu.lua:201
-msgid "Tick inversion color (% black)"
-msgstr "Couleur d'inversion des graduations (% noir)"
-
-#: menu/colours_menu.lua:233
+#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "Sans arrière-plan"
 
-#: menu/colours_menu.lua:284 menu/colours_menu.lua:291
-#: menu/colours_menu.lua:352 menu/progress_bar_menu.lua:70
+#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+msgid "Help"
+msgstr "Aide"
+
+#: menu/colours_menu.lua:40
+msgid "Transparent"
+msgstr "Transparent"
+
+#: menu/colours_menu.lua:71 menu/colours_menu.lua:85 menu/colours_menu.lua:242
+#: menu/colours_menu.lua:249 menu/colours_menu.lua:255
+#: menu/colours_menu.lua:262 menu/progress_bar_menu.lua:412
+msgid "default"
+msgstr "défaut"
+
+#: menu/colours_menu.lua:72
+msgid "transparent"
+msgstr "transparent"
+
+#: menu/colours_menu.lua:91 menu/colours_menu.lua:95
+msgid "Progress bar colour"
+msgstr "Couleur de la barre de progression"
+
+#: menu/colours_menu.lua:104 menu/colours_menu.lua:108
+msgid "Progress bar track colour"
+msgstr "Couleur de la voie de progression"
+
+#: menu/colours_menu.lua:129
+msgid "Invert tick color on read portion"
+msgstr "Inverser la couleur des repères sur la partie lue"
+
+#: menu/colours_menu.lua:142 menu/colours_menu.lua:146
+msgid "Border color"
+msgstr "Couleur de la bordure"
+
+#: menu/colours_menu.lua:156 menu/colours_menu.lua:158
+#: menu/colours_menu.lua:164
+msgid "Border thickness"
+msgstr "Épaisseur de la bordure"
+
+#: menu/colours_menu.lua:179 menu/colours_menu.lua:183
+msgid "Tick inversion color"
+msgstr "Couleur d'inversion des graduations"
+
+#: menu/colours_menu.lua:242 menu/colours_menu.lua:249
+#: menu/progress_bar_menu.lua:70
 msgid "book"
 msgstr "livre"
 
-#: menu/colours_menu.lua:297 menu/colours_menu.lua:304
-#: menu/colours_menu.lua:367
+#: menu/colours_menu.lua:255 menu/colours_menu.lua:262
 msgid "text"
 msgstr "texte"
 
-#: menu/colours_menu.lua:348 menu/colours_menu.lua:352
+#: menu/colours_menu.lua:306 menu/colours_menu.lua:310
 msgid "Text color"
 msgstr "Couleur du texte"
 
-#: menu/colours_menu.lua:362 menu/colours_menu.lua:367
+#: menu/colours_menu.lua:310
+msgid "Default (book)"
+msgstr "Par défaut (livre)"
+
+#: menu/colours_menu.lua:320 menu/colours_menu.lua:325
 msgid "Icon color"
 msgstr "Couleur des icônes"
 
-#: menu/colours_menu.lua:364
+#: menu/colours_menu.lua:322
 msgid ""
 "Applies to Nerd Font and FontAwesome icon glyphs (the Private Use Area "
 "range, e.g. %W, %B, %k). Unicode symbols in the regular text ranges (like "
@@ -765,11 +994,15 @@ msgstr ""
 "Une balise en ligne [c=#RRGGBB]…[/c] dans une ligne remplace la couleur des "
 "icônes pour tous les glyphes qu'elle contient."
 
-#: menu/colours_menu.lua:377 menu/colours_menu.lua:382
+#: menu/colours_menu.lua:325
+msgid "Default (text)"
+msgstr "Par défaut (texte)"
+
+#: menu/colours_menu.lua:335 menu/colours_menu.lua:340
 msgid "Top background"
 msgstr "Fond du haut"
 
-#: menu/colours_menu.lua:379 menu/colours_menu.lua:394
+#: menu/colours_menu.lua:337 menu/colours_menu.lua:352
 msgid ""
 "Solid fill drawn behind this overlay region, edge to edge across the screen. "
 "Choose a colour to enable, hold this row or tap Default in the picker to "
@@ -779,13 +1012,13 @@ msgstr ""
 "toute la largeur de l'écran. Choisissez une couleur pour activer, maintenez "
 "cette ligne ou appuyez sur Défaut dans le sélecteur pour désactiver."
 
-#: menu/colours_menu.lua:392 menu/colours_menu.lua:397
+#: menu/colours_menu.lua:340 menu/colours_menu.lua:355
+msgid "Default (off)"
+msgstr "Par défaut (aucune)"
+
+#: menu/colours_menu.lua:350 menu/colours_menu.lua:355
 msgid "Bottom background"
 msgstr "Fond du bas"
-
-#: menu/icons_catalogue.lua:24 menu/tokens_catalogue.lua:20
-msgid "All"
-msgstr "Tout"
 
 #: menu/icons_catalogue.lua:25
 msgid "Dynamic"
@@ -1243,96 +1476,126 @@ msgstr "Tilde"
 msgid "Triangular bullet"
 msgstr "Puce triangulaire"
 
-#: menu/icons_library.lua:366
+#: menu/icons_library.lua:371
 msgid "Icons library"
 msgstr "Bibliothèque d'icônes"
 
-#: menu/icons_library.lua:398
+#: menu/icons_library.lua:403
 msgid "Search %1 icons by name…"
 msgstr "Rechercher %1 icônes par nom…"
 
-#: menu/icons_library.lua:435
+#: menu/icons_library.lua:440
 msgid "Drop .svg or .png files in koreader/icons/"
 msgstr "Placez des fichiers .svg ou .png dans koreader/icons/"
 
-#: menu/library_modal.lua:454
+#: menu/library_modal.lua:569
 msgid "Search…"
 msgstr "Rechercher…"
 
-#: menu/library_modal.lua:490
+#: menu/library_modal.lua:605 menu/library_modal.lua:686
 msgid "Search"
 msgstr "Rechercher"
 
-#: menu/main_menu.lua:51 menu/preset_manager_modal.lua:1432
+#: menu/library_modal.lua:753
+msgid "More…"
+msgstr "Plus…"
+
+#: menu/main_menu.lua:49
+msgid "min"
+msgstr "min"
+
+#: menu/main_menu.lua:62 menu/preset_manager_modal.lua:1504
 msgid "Save preset"
 msgstr "Enregistrer le preset"
 
-#: menu/main_menu.lua:53 menu/preset_manager_modal.lua:1434
+#: menu/main_menu.lua:64 menu/preset_manager_modal.lua:1506
 msgid "Preset name"
 msgstr "Nom du preset"
 
-#: menu/main_menu.lua:68
+#: menu/main_menu.lua:79
 msgid "Saved preset:"
 msgstr "Preset enregistré :"
 
-#: menu/main_menu.lua:92 menu/preset_manager_modal.lua:1555
+#: menu/main_menu.lua:103 menu/preset_manager_modal.lua:1627
 msgid "Rename preset"
 msgstr "Renommer le preset"
 
-#: menu/main_menu.lua:97 menu/main_menu.lua:635
-#: menu/preset_manager_modal.lua:1559 menu/preset_manager_modal.lua:1746
+#: menu/main_menu.lua:108 menu/main_menu.lua:713
+#: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Renommer"
 
-#: menu/main_menu.lua:129
+#: menu/main_menu.lua:140
 msgid "File extension"
 msgstr "Extension de fichier"
 
-#: menu/main_menu.lua:131
+#: menu/main_menu.lua:142
 msgid "e.g. CBZ"
 msgstr "ex. CBZ"
 
-#: menu/main_menu.lua:135
+#: menu/main_menu.lua:146
 msgid "Next"
 msgstr "Suivant"
 
-#: menu/main_menu.lua:158
+#: menu/main_menu.lua:169
 msgid "Hidden"
 msgstr "Masqué"
 
-#: menu/main_menu.lua:172 menu/main_menu.lua:174
+#: menu/main_menu.lua:183 menu/main_menu.lua:185
 msgid "Bookends settings"
 msgstr "Paramètres de Bookends"
 
-#: menu/main_menu.lua:172
+#: menu/main_menu.lua:183
 msgid "plugin update available"
 msgstr "mise à jour du plugin disponible"
 
-#: menu/main_menu.lua:189 menu/main_menu.lua:191
+#: menu/main_menu.lua:200 menu/main_menu.lua:202
 msgid "Preset"
 msgstr "Preset"
 
-#: menu/main_menu.lua:241
+#: menu/main_menu.lua:252
 msgid "Full width progress bars"
 msgstr "Barres de progression pleine largeur"
 
-#: menu/main_menu.lua:253
+#: menu/main_menu.lua:264
 msgid "Save current as new preset…"
 msgstr "Enregistrer le courant comme nouveau preset…"
 
-#: menu/main_menu.lua:269
+#: menu/main_menu.lua:280
 msgid "Enable bookends"
 msgstr "Activer Bookends"
 
-#: menu/main_menu.lua:280 menu/main_menu.lua:282
+#: menu/main_menu.lua:291 menu/main_menu.lua:306
+msgid "Auto-hide overlay after inactivity"
+msgstr "Masquer la surcouche après inactivité"
+
+#: menu/main_menu.lua:294
+msgid ""
+"Hides the Bookends overlay after this many seconds without screen input. "
+"Choose what shows it again: a page turn, a tap, or only the visibility "
+"toggle gesture."
+msgstr ""
+"Masque la surcouche Bookends après ce nombre de secondes sans interaction "
+"avec l'écran. Choisissez ce qui la réaffiche : un changement de page, un "
+"toucher ou seulement le geste d'affichage."
+
+#: menu/main_menu.lua:325 menu/main_menu.lua:329
+msgid "Never"
+msgstr "Jamais"
+
+#: menu/main_menu.lua:327
+msgid "Hide after"
+msgstr "Masquer après"
+
+#: menu/main_menu.lua:348 menu/main_menu.lua:350
 msgid "Disable stock status bar"
 msgstr "Désactiver la barre d'état d'origine"
 
-#: menu/main_menu.lua:280
+#: menu/main_menu.lua:348
 msgid "recommended"
 msgstr "recommandé"
 
-#: menu/main_menu.lua:285
+#: menu/main_menu.lua:353
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1343,28 +1606,28 @@ msgstr ""
 "les fonctions de la barre d'état sont disponibles sous forme de jetons "
 "Bookends."
 
-#: menu/main_menu.lua:306 menu/main_menu.lua:316
-#: menu/preset_manager_modal.lua:1638
+#: menu/main_menu.lua:374 menu/main_menu.lua:384
+#: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Police par défaut"
 
-#: menu/main_menu.lua:342
+#: menu/main_menu.lua:411
 msgid "Bottom center tap gesture"
 msgstr "Geste de toucher bas-centre"
 
-#: menu/main_menu.lua:344
+#: menu/main_menu.lua:413
 msgid "toggle bookends"
 msgstr "basculer bookends"
 
-#: menu/main_menu.lua:346
+#: menu/main_menu.lua:415
 msgid "cycle presets"
 msgstr "parcourir les presets"
 
-#: menu/main_menu.lua:348
+#: menu/main_menu.lua:417
 msgid "preset library"
 msgstr "bibliothèque de presets"
 
-#: menu/main_menu.lua:352
+#: menu/main_menu.lua:421
 msgid ""
 "Configure what happens when you tap the centre of the status bar area, and "
 "whether long-pressing the status bar opens the skim dialog."
@@ -1373,27 +1636,27 @@ msgstr ""
 "barre d'état, et si un appui long sur la barre d'état ouvre le dialogue de "
 "survol."
 
-#: menu/main_menu.lua:363
+#: menu/main_menu.lua:432
 msgid "Pass through"
 msgstr "Laisser passer"
 
-#: menu/main_menu.lua:371
+#: menu/main_menu.lua:440
 msgid "Toggle bookends"
 msgstr "Basculer Bookends"
 
-#: menu/main_menu.lua:385
+#: menu/main_menu.lua:454
 msgid "Cycle starred presets"
 msgstr "Parcourir les presets favoris"
 
-#: menu/main_menu.lua:399
+#: menu/main_menu.lua:468
 msgid "Open preset library"
 msgstr "Ouvrir la bibliothèque de presets"
 
-#: menu/main_menu.lua:414
+#: menu/main_menu.lua:483
 msgid "Long-press the status bar to skim document"
 msgstr "Appui long sur la barre d'état pour survoler le document"
 
-#: menu/main_menu.lua:422
+#: menu/main_menu.lua:491
 msgid ""
 "Opens the skim dialog when you long-press below the text at the bottom of "
 "the page, or on a progress bar anywhere. Replaces the stock status bar's "
@@ -1403,11 +1666,11 @@ msgstr ""
 "page, ou sur n'importe quelle barre de progression. Remplace la fonction de "
 "survol par appui long de la barre d'état d'origine."
 
-#: menu/main_menu.lua:429
+#: menu/main_menu.lua:498
 msgid "Include current page in pages-left tokens"
 msgstr "Inclure la page actuelle dans les jetons de pages restantes"
 
-#: menu/main_menu.lua:430
+#: menu/main_menu.lua:499
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1415,11 +1678,11 @@ msgstr ""
 "Affecte %L (pages restantes dans le livre) et %l (pages restantes dans le "
 "chapitre). Désactivé (défaut) : « n−1 → 0 ». Activé : « n → 1 »."
 
-#: menu/main_menu.lua:443
+#: menu/main_menu.lua:512
 msgid "Disable automatic clock/battery refresh"
 msgstr "Désactiver l'actualisation automatique de l'horloge/batterie"
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:525
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1430,23 +1693,23 @@ msgstr ""
 "appareils où ce minuteur perturbe la mise en veille/le réveil (par exemple "
 "certains modèles Pocketbook)."
 
-#: menu/main_menu.lua:459
+#: menu/main_menu.lua:528
 msgid "Notify on wake when update available"
 msgstr "Notifier au réveil si une mise à jour est disponible"
 
-#: menu/main_menu.lua:479
+#: menu/main_menu.lua:548
 msgid "Update available"
 msgstr "Mise à jour disponible"
 
-#: menu/main_menu.lua:481
+#: menu/main_menu.lua:550
 msgid "Installed version"
 msgstr "Version installée"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:558
 msgid "Auto preset by file type"
 msgstr "Preset auto par type de fichier"
 
-#: menu/main_menu.lua:490
+#: menu/main_menu.lua:559
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1456,61 +1719,217 @@ msgstr ""
 "l'extension de fichier du document (par exemple : masqué pour les archives "
 "de bandes dessinées, preset plus sobre pour les PDF)."
 
-#: menu/main_menu.lua:496
+#: menu/main_menu.lua:565
 msgid "Advanced"
 msgstr "Avancé"
 
-#: menu/main_menu.lua:515
+#: menu/main_menu.lua:584
 msgid "Check for updates"
 msgstr "Rechercher des mises à jour"
 
-#: menu/main_menu.lua:517
+#: menu/main_menu.lua:586
 msgid "Install branch"
 msgstr "Installer la branche"
 
-#: menu/main_menu.lua:525
+#: menu/main_menu.lua:594
 msgid "Reset to latest stable release"
 msgstr "Réinitialiser à la dernière version stable"
 
-#: menu/main_menu.lua:536 menu/main_menu.lua:539
+#: menu/main_menu.lua:605 menu/main_menu.lua:608
 msgid "Installed: v"
 msgstr "Installé : v"
 
-#: menu/main_menu.lua:570
+#: menu/main_menu.lua:639
 msgid "Change"
 msgstr "Modifier"
 
-#: menu/main_menu.lua:580
+#: menu/main_menu.lua:649
 msgid "Remove rule"
 msgstr "Supprimer la règle"
 
-#: menu/main_menu.lua:599
+#: menu/main_menu.lua:667
 msgid "Add rule…"
 msgstr "Ajouter une règle…"
 
-#: menu/main_menu.lua:617
+#: menu/main_menu.lua:685
 msgid "Preset library…"
 msgstr "Bibliothèque de presets…"
 
-#: menu/main_menu.lua:649 menu/main_menu.lua:653
+#: menu/main_menu.lua:695
+msgid "Build on a phone or computer…"
+msgstr "Créer sur un téléphone ou un ordinateur…"
+
+#: menu/main_menu.lua:696
+msgid ""
+"Shows an address and a QR code. Open it on a phone or computer on the same "
+"Wi-Fi to lay out a preset there with a live preview, then send it to this "
+"device."
+msgstr ""
+"Affiche une adresse et un code QR. Ouvrez-la sur un téléphone ou un "
+"ordinateur connecté au même Wi-Fi pour y composer un preset avec un aperçu "
+"en direct, puis envoyez-le à cet appareil."
+
+#: menu/main_menu.lua:727 menu/main_menu.lua:731
 msgid "Font scale"
 msgstr "Échelle de police"
 
-#: menu/main_menu.lua:677
+#: menu/main_menu.lua:759
+msgid "Scale spacing…"
+msgstr "Échelle des espacements…"
+
+#: menu/main_menu.lua:765
+msgid "Scale spacing"
+msgstr "Échelle des espacements"
+
+#: menu/main_menu.lua:782
 msgid "Truncation gap between regions"
 msgstr "Espace de troncature entre régions"
 
-#: menu/main_menu.lua:681
+#: menu/main_menu.lua:786
 msgid "Truncation gap"
 msgstr "Espace de troncature"
 
-#: menu/main_menu.lua:692
+#: menu/main_menu.lua:797
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Priorité gauche/droite, tronquer le texte central long"
+
+#: menu/page_background_menu.lua:12
+msgid "Automatic"
+msgstr "Automatique"
+
+#: menu/page_background_menu.lua:12
+msgid "Stretch"
+msgstr "Étirer"
+
+#: menu/page_background_menu.lua:12
+msgid "Fill and crop"
+msgstr "Remplir et rogner"
+
+#: menu/page_background_menu.lua:12
+msgid "Tile"
+msgstr "Mosaïque"
+
+#: menu/page_background_menu.lua:13
+msgid "Invert"
+msgstr "Inverser"
+
+#: menu/page_background_menu.lua:13
+msgid "Leave as it is"
+msgstr "Laisser tel quel"
+
+#: menu/page_background_menu.lua:14
+msgid "Whole image"
+msgstr "Image entière"
+
+#: menu/page_background_menu.lua:14
+msgid "Behind the text"
+msgstr "Derrière le texte"
+
+#: menu/page_background_menu.lua:15
+msgid "Soft"
+msgstr "Doux"
+
+#: menu/page_background_menu.lua:15
+msgid "Hard"
+msgstr "Net"
+
+#: menu/page_background_menu.lua:29
+msgid "Page background: %1"
+msgstr "Arrière-plan de page : %1"
+
+#: menu/page_background_menu.lua:31
+msgid ""
+"Shows an image behind the text of the page: a paper texture, fine dots or a "
+"decorative border.\n"
+"\n"
+"For EPUB and other reflowable books. Not available for PDF, DjVu or comics."
+msgstr ""
+"Affiche une image derrière le texte de la page : une texture de papier, de "
+"fins points ou une bordure décorative.\n"
+"\n"
+"Pour les EPUB et autres livres à mise en page fluide. Indisponible pour les "
+"PDF, DjVu ou bandes dessinées."
+
+#: menu/page_background_menu.lua:74
+msgid "%1 (night)"
+msgstr "%1 (nuit)"
+
+#: menu/page_background_menu.lua:96
+msgid "Image"
+msgstr "Image"
+
+#: menu/page_background_menu.lua:96
+msgid "None"
+msgstr "Aucune"
+
+#: menu/page_background_menu.lua:98
+msgid ""
+"Images are read from:\n"
+"%1\n"
+"\n"
+"Browse in the picker takes one from any folder. To use a different image at "
+"night, add one with the same name ending in .dark, for example paper.png and "
+"paper.dark.png."
+msgstr ""
+"Les images sont lues depuis :\n"
+"%1\n"
+"\n"
+"Parcourir dans le sélecteur permet d'en prendre une dans n'importe quel "
+"dossier. Pour utiliser une autre image la nuit, ajoutez-en une portant le "
+"même nom et se terminant par .dark, par exemple paper.png et paper.dark.png."
+
+#: menu/page_background_menu.lua:110
+msgid "Scaling"
+msgstr "Mise à l'échelle"
+
+#: menu/page_background_menu.lua:110
+msgid ""
+"Automatic repeats small images as tiles and stretches larger ones to the "
+"screen."
+msgstr ""
+"Automatique répète les petites images en mosaïque et étire les plus grandes "
+"à l'écran."
+
+#: menu/page_background_menu.lua:111
+msgid "At night without a dark version"
+msgstr "De nuit sans version sombre"
+
+#: menu/page_background_menu.lua:111
+msgid ""
+"What happens in night mode when the image has no .dark version. Night text "
+"is white, so a pale image left as it is will hide it."
+msgstr ""
+"Ce qui se passe en mode nuit quand l'image n'a pas de version .dark. Le "
+"texte de nuit est blanc : une image claire laissée telle quelle le masquera."
+
+#: menu/page_background_menu.lua:112
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: menu/page_background_menu.lua:113
+msgid "Contrast"
+msgstr "Contraste"
+
+#: menu/page_background_menu.lua:114
+msgid "Apply brightness and contrast to"
+msgstr "Appliquer la luminosité et le contraste à"
+
+#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+msgid "Edge"
+msgstr "Bord"
+
+#: menu/page_background_menu.lua:115
+msgid "How the adjusted area behind the text meets the rest of the image."
+msgstr ""
+"Comment la zone ajustée derrière le texte se raccorde au reste de l'image."
 
 #: menu/position_menu.lua:16
 msgid "Enabled"
 msgstr "Activé"
+
+#: menu/position_menu.lua:44
+msgid "Line"
+msgstr "Ligne"
 
 #: menu/position_menu.lua:58
 msgid "Add line"
@@ -1536,15 +1955,15 @@ msgstr "Marge gauche supplémentaire"
 msgid "Extra right margin"
 msgstr "Marge droite supplémentaire"
 
-#: menu/preset_manager_modal.lua:294
+#: menu/preset_manager_modal.lua:296
 msgid "+ New blank preset"
 msgstr "+ Nouveau preset vierge"
 
-#: menu/preset_manager_modal.lua:310
+#: menu/preset_manager_modal.lua:312
 msgid "Discover more presets"
 msgstr "Découvrir d'autres presets"
 
-#: menu/preset_manager_modal.lua:316
+#: menu/preset_manager_modal.lua:318
 msgid ""
 "Browse presets others have shared, preview them on your own status bar, and "
 "install the ones you like. Once installed, you can edit each preset freely "
@@ -1554,7 +1973,7 @@ msgstr ""
 "barre d'état et installez ceux qui vous plaisent. Une fois installés, vous "
 "pouvez modifier librement chaque preset depuis l'onglet Mes presets."
 
-#: menu/preset_manager_modal.lua:323
+#: menu/preset_manager_modal.lua:325
 msgid ""
 "Made something worth sharing? Submit it with the Manage button while viewing "
 "one of your own presets."
@@ -1562,140 +1981,136 @@ msgstr ""
 "Vous avez créé quelque chose à partager ? Envoyez-le via le bouton Gérer en "
 "consultant l'un de vos propres presets."
 
-#: menu/preset_manager_modal.lua:330
+#: menu/preset_manager_modal.lua:332
 msgid "Tap Latest or Popular above to load the gallery."
 msgstr "Touchez Récents ou Populaires ci-dessus pour charger la galerie."
 
-#: menu/preset_manager_modal.lua:480
+#: menu/preset_manager_modal.lua:483
 msgid "Hidden (no overlay)"
 msgstr "Masqué (aucune surcouche)"
 
-#: menu/preset_manager_modal.lua:532
+#: menu/preset_manager_modal.lua:535
 msgid "Preset for this file type"
 msgstr "Preset pour ce type de fichier"
 
-#: menu/preset_manager_modal.lua:533 menu/preset_manager_modal.lua:618
+#: menu/preset_manager_modal.lua:536 menu/preset_manager_modal.lua:621
 msgid "Search my presets by name or author…"
 msgstr "Rechercher mes presets par nom ou auteur…"
 
-#: menu/preset_manager_modal.lua:550
-msgid "Done"
-msgstr "Terminé"
-
-#: menu/preset_manager_modal.lua:562
+#: menu/preset_manager_modal.lua:565
 msgid "Preset library"
 msgstr "Bibliothèque de presets"
 
-#: menu/preset_manager_modal.lua:564
+#: menu/preset_manager_modal.lua:567
 msgid "My presets"
 msgstr "Mes presets"
 
-#: menu/preset_manager_modal.lua:565
+#: menu/preset_manager_modal.lua:568
 msgid "Gallery"
 msgstr "Galerie"
 
-#: menu/preset_manager_modal.lua:575 menu/preset_manager_modal.lua:587
+#: menu/preset_manager_modal.lua:578 menu/preset_manager_modal.lua:590
 msgid "Latest"
 msgstr "Récents"
 
-#: menu/preset_manager_modal.lua:576
+#: menu/preset_manager_modal.lua:579
 msgid "Starred"
 msgstr "Favoris"
 
-#: menu/preset_manager_modal.lua:589
+#: menu/preset_manager_modal.lua:592
 msgid "Popular"
 msgstr "Populaires"
 
-#: menu/preset_manager_modal.lua:591
+#: menu/preset_manager_modal.lua:594
 msgid "This week"
 msgstr "Cette semaine"
 
-#: menu/preset_manager_modal.lua:593
+#: menu/preset_manager_modal.lua:596
 msgid "This month"
 msgstr "Ce mois-ci"
 
-#: menu/preset_manager_modal.lua:605
+#: menu/preset_manager_modal.lua:608
 msgid "Loading gallery…"
 msgstr "Chargement de la galerie…"
 
-#: menu/preset_manager_modal.lua:620
+#: menu/preset_manager_modal.lua:623
 msgid "Search gallery presets by name or author…"
 msgstr "Rechercher les presets de la galerie par nom ou auteur…"
 
-#: menu/preset_manager_modal.lua:662
+#: menu/preset_manager_modal.lua:670
 msgid "Manage…"
 msgstr "Gérer…"
 
-#: menu/preset_manager_modal.lua:680 menu/preset_manager_modal.lua:683
-#: menu/preset_manager_modal.lua:2056
+#: menu/preset_manager_modal.lua:692 menu/preset_manager_modal.lua:695
+#: menu/preset_manager_modal.lua:2132
 msgid "Install"
 msgstr "Installer"
 
-#: menu/preset_manager_modal.lua:1098 menu/preset_manager_modal.lua:2014
+#: menu/preset_manager_modal.lua:695 kit/color_palette.lua:724
+msgid "Apply"
+msgstr "Appliquer"
+
+#: menu/preset_manager_modal.lua:1118 menu/preset_manager_modal.lua:2093
 msgid "Could not preview preset"
 msgstr "Impossible de prévisualiser le preset"
 
-#: menu/preset_manager_modal.lua:1213
-msgid "by"
-msgstr "par"
+#: menu/preset_manager_modal.lua:1255
+msgid "by %1"
+msgstr "par %1"
 
-#: menu/preset_manager_modal.lua:1493 menu/preset_manager_modal.lua:1823
+#: menu/preset_manager_modal.lua:1565 menu/preset_manager_modal.lua:1895
 msgid "Untitled"
 msgstr "Sans titre"
 
-#: menu/preset_manager_modal.lua:1523
+#: menu/preset_manager_modal.lua:1595
 msgid "Rename…"
 msgstr "Renommer…"
 
-#: menu/preset_manager_modal.lua:1527
+#: menu/preset_manager_modal.lua:1599
 msgid "Edit description…"
 msgstr "Modifier la description…"
 
-#: menu/preset_manager_modal.lua:1531
+#: menu/preset_manager_modal.lua:1603
 msgid "Edit author…"
 msgstr "Modifier l'auteur…"
 
-#: menu/preset_manager_modal.lua:1535
+#: menu/preset_manager_modal.lua:1607
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-#: menu/preset_manager_modal.lua:1539
+#: menu/preset_manager_modal.lua:1611
 msgid "Submit to gallery…"
 msgstr "Envoyer à la galerie…"
 
-#: menu/preset_manager_modal.lua:1649
-msgid "%1, line %2"
-msgstr "%1, ligne %2"
-
-#: menu/preset_manager_modal.lua:1686
+#: menu/preset_manager_modal.lua:1758
 msgid "Edit description"
 msgstr "Modifier la description"
 
-#: menu/preset_manager_modal.lua:1690
+#: menu/preset_manager_modal.lua:1762
 msgid "Edit author"
 msgstr "Modifier l'auteur"
 
-#: menu/preset_manager_modal.lua:1694
-msgid "copy"
-msgstr "copie"
+#: menu/preset_manager_modal.lua:1766
+msgid "%1 (copy)"
+msgstr "%1 (copie)"
 
-#: menu/preset_manager_modal.lua:1697
+#: menu/preset_manager_modal.lua:1769
 msgid "Duplicate preset"
 msgstr "Dupliquer le preset"
 
-#: menu/preset_manager_modal.lua:1740
+#: menu/preset_manager_modal.lua:1812
 msgid "Rename before sharing"
 msgstr "Renommer avant de partager"
 
-#: menu/preset_manager_modal.lua:1800
+#: menu/preset_manager_modal.lua:1872
 msgid "Who should we credit as the author?"
 msgstr "Qui devons-nous créditer comme auteur ?"
 
-#: menu/preset_manager_modal.lua:1808
+#: menu/preset_manager_modal.lua:1880
 msgid "One-line description of this preset"
 msgstr "Description en une ligne de ce preset"
 
-#: menu/preset_manager_modal.lua:1830
+#: menu/preset_manager_modal.lua:1902
 msgid ""
 "'%1' is one of Bookends' default placeholder names. Give your preset "
 "something distinctive — that's how it'll appear in the gallery."
@@ -1703,25 +2118,25 @@ msgstr ""
 "« %1 » est l'un des noms par défaut de Bookends. Donnez à votre preset "
 "quelque chose de distinctif — c'est ainsi qu'il apparaîtra dans la galerie."
 
-#: menu/preset_manager_modal.lua:1836
+#: menu/preset_manager_modal.lua:1908
 msgid ""
 "Write a short description that tells gallery users what your preset shows"
 msgstr ""
 "Rédigez une courte description qui indique aux utilisateurs de la galerie ce "
 "que montre votre preset"
 
-#: menu/preset_manager_modal.lua:1858
+#: menu/preset_manager_modal.lua:1937
 msgid ""
 "Submit '%1' by %2 to the gallery? A pull request will be opened for review."
 msgstr ""
 "Envoyer « %1 » par %2 à la galerie ? Une pull request sera ouverte pour "
 "relecture."
 
-#: menu/preset_manager_modal.lua:1860
+#: menu/preset_manager_modal.lua:1939
 msgid "Submit"
 msgstr "Envoyer"
 
-#: menu/preset_manager_modal.lua:1870
+#: menu/preset_manager_modal.lua:1949
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting, so it doesn't collide with the existing entry."
@@ -1730,11 +2145,11 @@ msgstr ""
 "(Gérer… → Renommer…) avant de l'envoyer, afin qu'il n'entre pas en conflit "
 "avec l'entrée existante."
 
-#: menu/preset_manager_modal.lua:1883
+#: menu/preset_manager_modal.lua:1962
 msgid "Submitting to gallery…"
 msgstr "Envoi à la galerie…"
 
-#: menu/preset_manager_modal.lua:1895
+#: menu/preset_manager_modal.lua:1974
 msgid ""
 "Thanks! Your submission is PR #%1.\n"
 "\n"
@@ -1744,7 +2159,7 @@ msgstr ""
 "\n"
 "Le mainteneur l'examinera avant qu'il n'apparaisse dans la Galerie."
 
-#: menu/preset_manager_modal.lua:1904
+#: menu/preset_manager_modal.lua:1983
 msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting."
@@ -1752,7 +2167,7 @@ msgstr ""
 "Un preset nommé « %1 » est déjà dans la galerie. Renommez votre preset "
 "(Gérer… → Renommer…) avant de l'envoyer."
 
-#: menu/preset_manager_modal.lua:1907
+#: menu/preset_manager_modal.lua:1986
 msgid ""
 "A submission for '%1' is already awaiting review. Wait for that one to be "
 "reviewed, or rename your preset to submit under a different name."
@@ -1760,11 +2175,11 @@ msgstr ""
 "Un envoi pour « %1 » est déjà en attente de relecture. Attendez sa "
 "relecture, ou renommez votre preset pour l'envoyer sous un autre nom."
 
-#: menu/preset_manager_modal.lua:1910
+#: menu/preset_manager_modal.lua:1989
 msgid "Submission failed: %1"
 msgstr "Échec de l'envoi : %1"
 
-#: menu/preset_manager_modal.lua:1923
+#: menu/preset_manager_modal.lua:2002
 msgid ""
 "This preset uses specific fonts that won't exist on other devices. These "
 "overrides will be stripped from your submission so other users see their own "
@@ -1774,11 +2189,11 @@ msgstr ""
 "appareils. Ces surcharges seront retirées de votre envoi afin que les autres "
 "utilisateurs voient leur propre police par défaut."
 
-#: menu/preset_manager_modal.lua:1925
+#: menu/preset_manager_modal.lua:2004
 msgid "Custom fonts in this preset:"
 msgstr "Polices personnalisées dans ce preset :"
 
-#: menu/preset_manager_modal.lua:1931
+#: menu/preset_manager_modal.lua:2010
 msgid ""
 "Tip: for portable presets, pick a Font-family font (Serif, Sans-serif, etc.) "
 "instead of a specific one — those adapt to each user's font settings."
@@ -1787,31 +2202,31 @@ msgstr ""
 "(Serif, Sans-serif, etc.) plutôt qu'une police spécifique — celles-ci "
 "s'adaptent aux réglages de police de chaque utilisateur."
 
-#: menu/preset_manager_modal.lua:1934
+#: menu/preset_manager_modal.lua:2013
 msgid "Submit anyway"
 msgstr "Envoyer quand même"
 
-#: menu/preset_manager_modal.lua:1947
+#: menu/preset_manager_modal.lua:2026
 msgid "Submission failed — details in the KOReader log."
 msgstr "Échec de l'envoi — détails dans le journal de KOReader."
 
-#: menu/preset_manager_modal.lua:1953
+#: menu/preset_manager_modal.lua:2032
 msgid "Delete preset '%1'?"
 msgstr "Supprimer le preset « %1 » ?"
 
-#: menu/preset_manager_modal.lua:1996
+#: menu/preset_manager_modal.lua:2075
 msgid "Offline — connect to preview this preset."
 msgstr "Hors ligne — connectez-vous pour prévisualiser ce preset."
 
-#: menu/preset_manager_modal.lua:1998
+#: menu/preset_manager_modal.lua:2077
 msgid "Couldn't download '%1'."
 msgstr "Impossible de télécharger « %1 »."
 
-#: menu/preset_manager_modal.lua:2004
+#: menu/preset_manager_modal.lua:2083
 msgid "This preset appears invalid; skipping."
 msgstr "Ce preset semble invalide ; ignoré."
 
-#: menu/preset_manager_modal.lua:2027
+#: menu/preset_manager_modal.lua:2106
 msgid ""
 "'%1' already exists in your library.\n"
 "\n"
@@ -1827,15 +2242,15 @@ msgstr ""
 "\n"
 "Installez sous un nouveau nom pour conserver les deux."
 
-#: menu/preset_manager_modal.lua:2033
+#: menu/preset_manager_modal.lua:2109
 msgid "Replace"
 msgstr "Remplacer"
 
-#: menu/preset_manager_modal.lua:2047
+#: menu/preset_manager_modal.lua:2123
 msgid "Install as new name…"
 msgstr "Installer sous un nouveau nom…"
 
-#: menu/preset_manager_modal.lua:2051
+#: menu/preset_manager_modal.lua:2127
 msgid "Install as"
 msgstr "Installer sous"
 
@@ -1863,47 +2278,75 @@ msgstr "gauche"
 msgid "right"
 msgstr "droite"
 
-#: menu/progress_bar_menu.lua:107
+#: menu/progress_bar_menu.lua:101
 msgid "Bar %1"
 msgstr "Barre %1"
 
-#: menu/progress_bar_menu.lua:118
+#: menu/progress_bar_menu.lua:112
 msgid "Long press to change render order"
 msgstr "Appui long pour changer l'ordre de rendu"
 
-#: menu/progress_bar_menu.lua:122
+#: menu/progress_bar_menu.lua:116
 msgid "Inline progress bars can be added via the line editor"
 msgstr "Les barres de progression peuvent être ajoutées via l'éditeur de ligne"
 
-#: menu/progress_bar_menu.lua:138
+#: menu/progress_bar_menu.lua:132
 msgid "Enable"
 msgstr "Activer"
 
-#: menu/progress_bar_menu.lua:195
+#: menu/progress_bar_menu.lua:154
+msgid "Chapter ticks: off"
+msgstr "Repères chapitre : désactivés"
+
+#: menu/progress_bar_menu.lua:155
+msgid "Chapter ticks: all levels"
+msgstr "Repères de chapitre : Tous les niveaux"
+
+#: menu/progress_bar_menu.lua:156
+msgid "Chapter ticks: top level"
+msgstr "Repères chapitre : premier niveau"
+
+#: menu/progress_bar_menu.lua:157
+msgid "Chapter ticks: top 2 levels"
+msgstr "Repères chapitre : 2 premiers niveaux"
+
+#: menu/progress_bar_menu.lua:189
 msgid "Anchor"
 msgstr "Ancre"
 
-#: menu/progress_bar_menu.lua:222
+#: menu/progress_bar_menu.lua:216
 msgid "Fill: clockwise"
 msgstr "Remplissage : sens horaire"
 
-#: menu/progress_bar_menu.lua:227
+#: menu/progress_bar_menu.lua:219
+msgid "Fill: left to right"
+msgstr "Remplissage : gauche vers droite"
+
+#: menu/progress_bar_menu.lua:220
+msgid "Fill: right to left"
+msgstr "Remplissage : droite vers gauche"
+
+#: menu/progress_bar_menu.lua:221
 msgid "Fill: top to bottom"
 msgstr "Remplissage : haut vers bas"
 
-#: menu/progress_bar_menu.lua:228
+#: menu/progress_bar_menu.lua:222
 msgid "Fill: bottom to top"
 msgstr "Remplissage : bas vers haut"
 
-#: menu/progress_bar_menu.lua:264 menu/progress_bar_menu.lua:276
+#: menu/progress_bar_menu.lua:258 menu/progress_bar_menu.lua:270
 msgid "Diameter"
 msgstr "Diamètre"
 
-#: menu/progress_bar_menu.lua:314
+#: menu/progress_bar_menu.lua:302
+msgid "Default %1"
+msgstr "%1 par défaut"
+
+#: menu/progress_bar_menu.lua:308
 msgid "Position relative to line text"
 msgstr "Position relative au texte des lignes"
 
-#: menu/progress_bar_menu.lua:315
+#: menu/progress_bar_menu.lua:309
 msgid ""
 "Keep the bar a set distance from the lines of text at the top or bottom, so "
 "it stays in place when the text is bigger or smaller, for example on a "
@@ -1915,35 +2358,31 @@ msgstr ""
 "petit, par exemple sur un autre écran. « Régler les marges » règle ensuite "
 "cette distance ; les valeurs négatives rapprochent la barre du texte."
 
-#: menu/progress_bar_menu.lua:349 menu/progress_bar_menu.lua:351
+#: menu/progress_bar_menu.lua:343 menu/progress_bar_menu.lua:345
 msgid "Custom colors and tick marks"
 msgstr "Couleurs et graduations personnalisées"
 
-#: menu/progress_bar_menu.lua:359
+#: menu/progress_bar_menu.lua:353
 msgid "Use custom colors"
 msgstr "Utiliser des couleurs personnalisées"
 
-#: menu/progress_bar_menu.lua:444
+#: menu/progress_bar_menu.lua:438
 msgid "Reset custom to defaults"
 msgstr "Réinitialiser les personnalisations aux valeurs par défaut"
 
-#: menu/progress_bar_menu.lua:526
+#: menu/progress_bar_menu.lua:520
 msgid "Marker size"
 msgstr "Taille des repères"
 
-#: menu/progress_bar_menu.lua:537
+#: menu/progress_bar_menu.lua:531
 msgid "Marker offset"
 msgstr "Décalage des repères"
 
-#: menu/progress_bar_menu.lua:548 menu/progress_bar_menu.lua:557
+#: menu/progress_bar_menu.lua:545
 msgid "Marker colour"
 msgstr "Couleur des repères"
 
-#: menu/progress_bar_menu.lua:592
-msgid "Edge"
-msgstr "Bord"
-
-#: menu/progress_bar_menu.lua:592
+#: menu/progress_bar_menu.lua:580
 msgid "Vertical"
 msgstr "Vertical"
 
@@ -2015,7 +2454,7 @@ msgstr "Titre de chapitre sans numéro initial (si détecté)"
 msgid "Number from chapter title (when detected)"
 msgstr "Numéro extrait du titre de chapitre (si détecté)"
 
-#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:164
+#: menu/tokens_catalogue.lua:44 menu/tokens_catalogue.lua:169
 msgid "Current chapter number"
 msgstr "Numéro du chapitre actuel"
 
@@ -2024,647 +2463,668 @@ msgid "Chapter count"
 msgstr "Nombre de chapitres"
 
 #: menu/tokens_catalogue.lua:46
+msgid "Chapter number at depth 1"
+msgstr "Numéro de chapitre au niveau 1"
+
+#: menu/tokens_catalogue.lua:47
+msgid "Chapter count at depth 1"
+msgstr "Nombre de chapitres au niveau 1"
+
+#: menu/tokens_catalogue.lua:48
+msgid "Chapter number at depth 2"
+msgstr "Numéro de chapitre au niveau 2"
+
+#: menu/tokens_catalogue.lua:49
+msgid "Chapter count at depth 2"
+msgstr "Nombre de chapitres au niveau 2"
+
+#: menu/tokens_catalogue.lua:50
 msgid "File name"
 msgstr "Nom de fichier"
 
-#: menu/tokens_catalogue.lua:47
+#: menu/tokens_catalogue.lua:51
 msgid "File position in folder"
 msgstr "Position du fichier dans le dossier"
 
-#: menu/tokens_catalogue.lua:48
+#: menu/tokens_catalogue.lua:52
 msgid "Document files in folder"
 msgstr "Nombre de documents dans le dossier"
 
-#: menu/tokens_catalogue.lua:49
+#: menu/tokens_catalogue.lua:53
 msgid "Number of authors"
 msgstr "Nombre d'auteurs"
 
-#: menu/tokens_catalogue.lua:50
+#: menu/tokens_catalogue.lua:54
 msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Liste d'auteurs courte (« A, B, et al. » pour 3+)"
 
-#: menu/tokens_catalogue.lua:51
+#: menu/tokens_catalogue.lua:55
 msgid "Reading status value (unread/reading/on_hold/finished)"
 msgstr "Valeur du statut de lecture (unread/reading/on_hold/finished)"
 
-#: menu/tokens_catalogue.lua:52
+#: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"
 msgstr "Statut de lecture en clair"
 
-#: menu/tokens_catalogue.lua:53
+#: menu/tokens_catalogue.lua:57
 msgid "Your rating as stars"
 msgstr "Votre note en étoiles"
 
-#: menu/tokens_catalogue.lua:54
+#: menu/tokens_catalogue.lua:58
 msgid "Your rating as a number"
 msgstr "Votre note en chiffres"
 
-#: menu/tokens_catalogue.lua:55
+#: menu/tokens_catalogue.lua:59
 msgid "Book description / blurb"
 msgstr "Description du livre / résumé"
 
-#: menu/tokens_catalogue.lua:56
+#: menu/tokens_catalogue.lua:60
 msgid "File size"
 msgstr "Taille du fichier"
 
-#: menu/tokens_catalogue.lua:57
+#: menu/tokens_catalogue.lua:61
 msgid "Date added (file date)"
 msgstr "Date d'ajout (date du fichier)"
 
-#: menu/tokens_catalogue.lua:58
+#: menu/tokens_catalogue.lua:62
 msgid "Date last opened"
 msgstr "Date de dernière ouverture"
 
-#: menu/tokens_catalogue.lua:59
+#: menu/tokens_catalogue.lua:63
+msgid "Publication year, from calibre, Bookshelf or the book file"
+msgstr ""
+"Année de publication, d'après calibre, Bookshelf ou le fichier du livre"
+
+#: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"
 msgstr "Glyphe étoile si le livre est un favori"
 
-#: menu/tokens_catalogue.lua:60
+#: menu/tokens_catalogue.lua:65
 msgid "A highlight from this book"
 msgstr "Un surlignage de ce livre"
 
-#: menu/tokens_catalogue.lua:61
+#: menu/tokens_catalogue.lua:66
 msgid "Title and author for the quote"
 msgstr "Titre et auteur de la citation"
 
-#: menu/tokens_catalogue.lua:62
+#: menu/tokens_catalogue.lua:67
 msgid "Book language"
 msgstr "Langue du livre"
 
-#: menu/tokens_catalogue.lua:63
+#: menu/tokens_catalogue.lua:68
 msgid "First genre, from the book's keywords"
 msgstr "Premier genre, d'après les mots-clés du livre"
 
-#: menu/tokens_catalogue.lua:64
+#: menu/tokens_catalogue.lua:69
 msgid "All genres, comma-separated"
 msgstr "Tous les genres, séparés par des virgules"
 
-#: menu/tokens_catalogue.lua:65
+#: menu/tokens_catalogue.lua:70
 msgid "Document format (EPUB, PDF, etc.)"
 msgstr "Format du document (EPUB, PDF, etc.)"
 
-#: menu/tokens_catalogue.lua:66
+#: menu/tokens_catalogue.lua:71
 #, lua-format
 msgid "Calibre column by name, e.g. %calibre{mood}"
 msgstr "Colonne Calibre par nom, ex. %calibre{mood}"
 
-#: menu/tokens_catalogue.lua:67
+#: menu/tokens_catalogue.lua:72
 msgid "Highlights count"
 msgstr "Nombre de surlignages"
 
-#: menu/tokens_catalogue.lua:68
+#: menu/tokens_catalogue.lua:73
 msgid "Notes count"
 msgstr "Nombre de notes"
 
-#: menu/tokens_catalogue.lua:69
+#: menu/tokens_catalogue.lua:74
 msgid "Bookmarks count"
 msgstr "Nombre de signets"
 
-#: menu/tokens_catalogue.lua:70
+#: menu/tokens_catalogue.lua:75
 msgid "Annotations count (bookmarks + highlights + notes)"
 msgstr "Nombre d'annotations (signets + surlignages + notes)"
 
-#: menu/tokens_catalogue.lua:71
+#: menu/tokens_catalogue.lua:76
 msgid "Current page number"
 msgstr "Numéro de page actuel"
 
-#: menu/tokens_catalogue.lua:72
+#: menu/tokens_catalogue.lua:77
 msgid "Total pages"
 msgstr "Pages totales"
 
-#: menu/tokens_catalogue.lua:73
+#: menu/tokens_catalogue.lua:78
 msgid "Book percentage read"
 msgstr "% du livre lu"
 
-#: menu/tokens_catalogue.lua:74
+#: menu/tokens_catalogue.lua:79
 msgid "Book % with 1 decimal (e.g. 45.3%)"
 msgstr "% du livre lu (1 décimale, ex. 45,3 %)"
 
-#: menu/tokens_catalogue.lua:75
+#: menu/tokens_catalogue.lua:80
 msgid "Book % with 2 decimal places"
 msgstr "% du livre lu (2 décimales)"
 
-#: menu/tokens_catalogue.lua:76
+#: menu/tokens_catalogue.lua:81
 msgid "Book % with 3 decimal places"
 msgstr "% du livre lu (3 décimales)"
 
-#: menu/tokens_catalogue.lua:77
+#: menu/tokens_catalogue.lua:82
 msgid "Book % with 4 decimal places"
 msgstr "% du livre lu (4 décimales)"
 
-#: menu/tokens_catalogue.lua:78
+#: menu/tokens_catalogue.lua:83
 msgid "Book percentage left"
 msgstr "% du livre restant"
 
-#: menu/tokens_catalogue.lua:79
+#: menu/tokens_catalogue.lua:84
 msgid "Book % left with 1 decimal"
 msgstr "% du livre restant (1 décimale)"
 
-#: menu/tokens_catalogue.lua:80
+#: menu/tokens_catalogue.lua:85
 msgid "Book % left with 2 decimals"
 msgstr "% du livre restant (2 décimales)"
 
-#: menu/tokens_catalogue.lua:81
+#: menu/tokens_catalogue.lua:86
 msgid "Book % left with 3 decimals"
 msgstr "% du livre restant (3 décimales)"
 
-#: menu/tokens_catalogue.lua:82
+#: menu/tokens_catalogue.lua:87
 msgid "Book % left with 4 decimals"
 msgstr "% du livre restant (4 décimales)"
 
-#: menu/tokens_catalogue.lua:83
+#: menu/tokens_catalogue.lua:88
 msgid "Chapter percentage read"
 msgstr "% du chapitre lu"
 
-#: menu/tokens_catalogue.lua:84
+#: menu/tokens_catalogue.lua:89
 msgid "Chapter percentage left"
 msgstr "% du chapitre restant"
 
-#: menu/tokens_catalogue.lua:85
+#: menu/tokens_catalogue.lua:90
 msgid "Pages read in chapter"
 msgstr "Pages lues dans le chapitre"
 
-#: menu/tokens_catalogue.lua:86
+#: menu/tokens_catalogue.lua:91
 msgid "Total pages in chapter"
 msgstr "Pages totales du chapitre"
 
-#: menu/tokens_catalogue.lua:87
+#: menu/tokens_catalogue.lua:92
 msgid "Pages left in chapter"
 msgstr "Pages restantes dans le chapitre"
 
-#: menu/tokens_catalogue.lua:88
+#: menu/tokens_catalogue.lua:93
 msgid "Pages left in book"
 msgstr "Pages restantes dans le livre"
 
-#: menu/tokens_catalogue.lua:89
+#: menu/tokens_catalogue.lua:94
 msgid "Elastic gap: pushes the rest of the line to the far edge"
 msgstr "Espace élastique : pousse le reste de la ligne vers le bord opposé"
 
-#: menu/tokens_catalogue.lua:90
+#: menu/tokens_catalogue.lua:95
 msgid "Progress bar (configure type in line editor)"
 msgstr "Barre de progression (configurer le type dans l'éditeur de ligne)"
 
-#: menu/tokens_catalogue.lua:91
+#: menu/tokens_catalogue.lua:96
 msgid "Fixed-width progress bar (100px)"
 msgstr "Barre de progression à largeur fixe (100 px)"
 
-#: menu/tokens_catalogue.lua:92
+#: menu/tokens_catalogue.lua:97
 msgid "Progress bar, 10px tall"
 msgstr "Barre de progression, 10 px de haut"
 
-#: menu/tokens_catalogue.lua:93
+#: menu/tokens_catalogue.lua:98
 msgid "Progress bar, 200px wide and 4px tall"
 msgstr "Barre de progression, 200 px de large et 4 px de haut"
 
-#: menu/tokens_catalogue.lua:94
+#: menu/tokens_catalogue.lua:99
 msgid "Current time (24h, same as %time_24h)"
 msgstr "Heure actuelle (24h, identique à %time_24h)"
 
-#: menu/tokens_catalogue.lua:95
+#: menu/tokens_catalogue.lua:100
 msgid "12-hour clock"
 msgstr "Horloge 12 h"
 
-#: menu/tokens_catalogue.lua:96
+#: menu/tokens_catalogue.lua:101
 msgid "24-hour clock"
 msgstr "Horloge 24 h"
 
-#: menu/tokens_catalogue.lua:97
+#: menu/tokens_catalogue.lua:102
 msgid "Date short (28 Mar)"
 msgstr "Date courte (28 mars)"
 
-#: menu/tokens_catalogue.lua:98
+#: menu/tokens_catalogue.lua:103
 msgid "Date long (28 March 2026)"
 msgstr "Date longue (28 mars 2026)"
 
-#: menu/tokens_catalogue.lua:99
+#: menu/tokens_catalogue.lua:104
 msgid "Date numeric (28/03/2026)"
 msgstr "Date numérique (28/03/2026)"
 
-#: menu/tokens_catalogue.lua:100
+#: menu/tokens_catalogue.lua:105
 msgid "Weekday (Friday)"
 msgstr "Jour de la semaine (vendredi)"
 
-#: menu/tokens_catalogue.lua:101
+#: menu/tokens_catalogue.lua:106
 msgid "Weekday short (Fri)"
 msgstr "Jour court (ven.)"
 
-#: menu/tokens_catalogue.lua:102
+#: menu/tokens_catalogue.lua:107
 msgid "Custom date/time format (strftime spec)"
 msgstr "Format de date/heure personnalisé (spec strftime)"
 
-#: menu/tokens_catalogue.lua:103
+#: menu/tokens_catalogue.lua:108
 msgid "Time left in chapter"
 msgstr "Temps restant dans le chapitre"
 
-#: menu/tokens_catalogue.lua:104
+#: menu/tokens_catalogue.lua:109
 msgid "Time left in book"
 msgstr "Temps restant dans le livre"
 
-#: menu/tokens_catalogue.lua:105
+#: menu/tokens_catalogue.lua:110
 msgid "Time left in chapter (hours only)"
 msgstr "Temps restant dans le chapitre (heures uniquement)"
 
-#: menu/tokens_catalogue.lua:106
+#: menu/tokens_catalogue.lua:111
 msgid "Time left in chapter (minutes only)"
 msgstr "Temps restant dans le chapitre (minutes uniquement)"
 
-#: menu/tokens_catalogue.lua:107
+#: menu/tokens_catalogue.lua:112
 msgid "Time left in book (hours only)"
 msgstr "Temps restant dans le livre (heures uniquement)"
 
-#: menu/tokens_catalogue.lua:108
+#: menu/tokens_catalogue.lua:113
 msgid "Time left in book (minutes only)"
 msgstr "Temps restant dans le livre (minutes uniquement)"
 
-#: menu/tokens_catalogue.lua:109
+#: menu/tokens_catalogue.lua:114
 msgid "Chapter finish time (clock)"
 msgstr "Heure de fin du chapitre (horloge)"
 
-#: menu/tokens_catalogue.lua:110
+#: menu/tokens_catalogue.lua:115
 msgid "Book finish time (clock)"
 msgstr "Heure de fin du livre (horloge)"
 
-#: menu/tokens_catalogue.lua:111
+#: menu/tokens_catalogue.lua:116
 msgid "Chapter finish time (custom format)"
 msgstr "Heure de fin du chapitre (format personnalisé)"
 
-#: menu/tokens_catalogue.lua:112
+#: menu/tokens_catalogue.lua:117
 msgid "Book finish date (projected)"
 msgstr "Date de fin du livre (estimée)"
 
-#: menu/tokens_catalogue.lua:113
+#: menu/tokens_catalogue.lua:118
 msgid "Book finish date (custom format)"
 msgstr "Date de fin du livre (format personnalisé)"
 
-#: menu/tokens_catalogue.lua:114
+#: menu/tokens_catalogue.lua:119
 msgid "Session reading time"
 msgstr "Temps de lecture de la session"
 
-#: menu/tokens_catalogue.lua:115
+#: menu/tokens_catalogue.lua:120
 msgid "Session pages read"
 msgstr "Pages lues cette session"
 
-#: menu/tokens_catalogue.lua:116
+#: menu/tokens_catalogue.lua:121
 msgid "Pages advanced this session (stable pages when available)"
 msgstr "Progression en pages cette session (pages stables si disponibles)"
 
-#: menu/tokens_catalogue.lua:117
+#: menu/tokens_catalogue.lua:122
 msgid "Pages read today (all books)"
 msgstr "Pages lues aujourd'hui (tous livres)"
 
-#: menu/tokens_catalogue.lua:118
+#: menu/tokens_catalogue.lua:123
 msgid "Reading time today (all books)"
 msgstr "Temps de lecture aujourd'hui (tous livres)"
 
-#: menu/tokens_catalogue.lua:119
+#: menu/tokens_catalogue.lua:124
 msgid "Pages read today (current book)"
 msgstr "Pages lues aujourd'hui (livre actuel)"
 
-#: menu/tokens_catalogue.lua:120
+#: menu/tokens_catalogue.lua:125
 msgid "Reading time today (current book)"
 msgstr "Temps de lecture aujourd'hui (livre actuel)"
 
-#: menu/tokens_catalogue.lua:121
+#: menu/tokens_catalogue.lua:126
 msgid "Pages read in last 7 days (current book)"
 msgstr "Pages lues sur les 7 derniers jours (livre actuel)"
 
-#: menu/tokens_catalogue.lua:122
+#: menu/tokens_catalogue.lua:127
 msgid "Reading time in last 7 days (current book)"
 msgstr "Temps de lecture sur les 7 derniers jours (livre actuel)"
 
-#: menu/tokens_catalogue.lua:123 menu/tokens_catalogue.lua:174
+#: menu/tokens_catalogue.lua:128 menu/tokens_catalogue.lua:179
 msgid "Day streak (any book)"
 msgstr "Série de jours (tout livre)"
 
-#: menu/tokens_catalogue.lua:124 menu/tokens_catalogue.lua:175
+#: menu/tokens_catalogue.lua:129 menu/tokens_catalogue.lua:180
 msgid "Day streak (current book)"
 msgstr "Série de jours (livre actuel)"
 
-#: menu/tokens_catalogue.lua:125
+#: menu/tokens_catalogue.lua:130
 msgid "Lifetime reading time (all books)"
 msgstr "Temps de lecture cumulé (tous livres)"
 
-#: menu/tokens_catalogue.lua:126
+#: menu/tokens_catalogue.lua:131
 msgid "Books finished (lifetime)"
 msgstr "Livres terminés (cumul)"
 
-#: menu/tokens_catalogue.lua:127
+#: menu/tokens_catalogue.lua:132
 msgid "Reading speed (pages/hour)"
 msgstr "Vitesse de lecture (pages/heure)"
 
-#: menu/tokens_catalogue.lua:128
+#: menu/tokens_catalogue.lua:133
 msgid "Average time per page"
 msgstr "Temps moyen par page"
 
-#: menu/tokens_catalogue.lua:129
+#: menu/tokens_catalogue.lua:134
 msgid "Total reading time for book"
 msgstr "Temps de lecture total du livre"
 
-#: menu/tokens_catalogue.lua:130
+#: menu/tokens_catalogue.lua:135
 msgid "Pages read of this book (lifetime)"
 msgstr "Pages lues de ce livre (cumul)"
 
-#: menu/tokens_catalogue.lua:131
+#: menu/tokens_catalogue.lua:136
 msgid "Book read percentage (skip-aware)"
 msgstr "Pourcentage du livre lu (hors pages survolées)"
 
-#: menu/tokens_catalogue.lua:132
+#: menu/tokens_catalogue.lua:137
 msgid "Days reading this book"
 msgstr "Jours de lecture de ce livre"
 
-#: menu/tokens_catalogue.lua:133
+#: menu/tokens_catalogue.lua:138
 msgid "Pages per day for this book"
 msgstr "Pages par jour pour ce livre"
 
-#: menu/tokens_catalogue.lua:134
+#: menu/tokens_catalogue.lua:139
 msgid "Battery level"
 msgstr "Niveau de batterie"
 
-#: menu/tokens_catalogue.lua:135
+#: menu/tokens_catalogue.lua:140
 msgid "Wi-Fi icon (also answers to %wifi_icon)"
 msgstr "Icône Wi-Fi (répond aussi à %wifi_icon)"
 
-#: menu/tokens_catalogue.lua:136
+#: menu/tokens_catalogue.lua:141
 msgid "Wi-Fi icon, Bookshelf's name for it"
 msgstr "Icône Wi-Fi, nom utilisé par Bookshelf"
 
-#: menu/tokens_catalogue.lua:137
+#: menu/tokens_catalogue.lua:142
 msgid "Plugin content"
 msgstr "Contenu de plugin"
 
-#: menu/tokens_catalogue.lua:138
+#: menu/tokens_catalogue.lua:143
 msgid "Frontlight brightness"
 msgstr "Luminosité de l'éclairage"
 
-#: menu/tokens_catalogue.lua:139 menu/tokens_catalogue.lua:181
+#: menu/tokens_catalogue.lua:144 menu/tokens_catalogue.lua:186
 msgid "Frontlight brightness %"
 msgstr "Luminosité de l'éclairage %"
 
-#: menu/tokens_catalogue.lua:140
+#: menu/tokens_catalogue.lua:145
 msgid "Frontlight warmth"
 msgstr "Chaleur de l'éclairage"
 
-#: menu/tokens_catalogue.lua:141 menu/tokens_catalogue.lua:182
+#: menu/tokens_catalogue.lua:146 menu/tokens_catalogue.lua:187
 msgid "Frontlight warmth %"
 msgstr "Chaleur de l'éclairage %"
 
-#: menu/tokens_catalogue.lua:142
+#: menu/tokens_catalogue.lua:147
 msgid "RAM used %"
 msgstr "RAM utilisée %"
 
-#: menu/tokens_catalogue.lua:143
+#: menu/tokens_catalogue.lua:148
 msgid "System memory used (MiB)"
 msgstr "Mémoire système utilisée (Mio)"
 
-#: menu/tokens_catalogue.lua:144
+#: menu/tokens_catalogue.lua:149
 msgid "RAM used (MiB)"
 msgstr "RAM utilisée (Mio)"
 
-#: menu/tokens_catalogue.lua:145
+#: menu/tokens_catalogue.lua:150
 msgid "Free disk space"
 msgstr "Espace disque libre"
 
-#: menu/tokens_catalogue.lua:146
+#: menu/tokens_catalogue.lua:151
 msgid "Page X of Y, em-dash framed"
 msgstr "Page X sur Y, encadrée de tirets cadratins"
 
-#: menu/tokens_catalogue.lua:147
+#: menu/tokens_catalogue.lua:152
 msgid "Title ⋮ author (italic)"
 msgstr "Titre ⋮ auteur (italique)"
 
-#: menu/tokens_catalogue.lua:148
+#: menu/tokens_catalogue.lua:153
 msgid "Title in a chosen font"
 msgstr "Titre dans une police choisie"
 
-#: menu/tokens_catalogue.lua:149
+#: menu/tokens_catalogue.lua:154
 msgid "Bookmark(s) count + label"
 msgstr "Nombre de signet(s) + libellé"
 
-#: menu/tokens_catalogue.lua:150
+#: menu/tokens_catalogue.lua:155
 msgid "Highlight(s) count + label"
 msgstr "Nombre de surlignage(s) + libellé"
 
-#: menu/tokens_catalogue.lua:151
+#: menu/tokens_catalogue.lua:156
 msgid "Hourglass session timer + pages"
 msgstr "Sablier de session + pages"
 
-#: menu/tokens_catalogue.lua:152
+#: menu/tokens_catalogue.lua:157
 msgid "Sparkles 1"
 msgstr "Étincelles 1"
 
-#: menu/tokens_catalogue.lua:153
+#: menu/tokens_catalogue.lua:158
 msgid "Sparkles 2"
 msgstr "Étincelles 2"
 
-#: menu/tokens_catalogue.lua:157
+#: menu/tokens_catalogue.lua:162
 msgid "If Wi-Fi is on"
 msgstr "Si le Wi-Fi est activé"
 
-#: menu/tokens_catalogue.lua:158
+#: menu/tokens_catalogue.lua:163
 msgid "If connected"
 msgstr "Si connecté"
 
-#: menu/tokens_catalogue.lua:159
+#: menu/tokens_catalogue.lua:164
 msgid "Battery 0–100"
 msgstr "Batterie 0–100"
 
-#: menu/tokens_catalogue.lua:160
+#: menu/tokens_catalogue.lua:165
 msgid "If charging"
 msgstr "Si en charge"
 
-#: menu/tokens_catalogue.lua:161
+#: menu/tokens_catalogue.lua:166
 msgid "If page-turn flipped"
 msgstr "Si le sens de tourne est inversé"
 
-#: menu/tokens_catalogue.lua:162
+#: menu/tokens_catalogue.lua:167
 msgid "Book progress 0–100"
 msgstr "Progression du livre 0–100"
 
-#: menu/tokens_catalogue.lua:163
+#: menu/tokens_catalogue.lua:168
 msgid "Chapter progress 0–100"
 msgstr "Progression du chapitre 0–100"
 
-#: menu/tokens_catalogue.lua:165
+#: menu/tokens_catalogue.lua:170
 msgid "Total chapters"
 msgstr "Total des chapitres"
 
-#: menu/tokens_catalogue.lua:166
+#: menu/tokens_catalogue.lua:171
 msgid "Minutes left in chapter"
 msgstr "Minutes restantes dans le chapitre"
 
-#: menu/tokens_catalogue.lua:167
+#: menu/tokens_catalogue.lua:172
 msgid "Whole hours left in chapter"
 msgstr "Heures entières restantes dans le chapitre"
 
-#: menu/tokens_catalogue.lua:168
+#: menu/tokens_catalogue.lua:173
 msgid "Whole hours left in book"
 msgstr "Heures entières restantes dans le livre"
 
-#: menu/tokens_catalogue.lua:169
+#: menu/tokens_catalogue.lua:174
 msgid "Pages per hour"
 msgstr "Pages par heure"
 
-#: menu/tokens_catalogue.lua:170
+#: menu/tokens_catalogue.lua:175
 msgid "Minutes this session"
 msgstr "Minutes cette session"
 
-#: menu/tokens_catalogue.lua:171
+#: menu/tokens_catalogue.lua:176
 msgid "Pages this session"
 msgstr "Pages cette session"
 
-#: menu/tokens_catalogue.lua:172
+#: menu/tokens_catalogue.lua:177
 msgid "Pages read today"
 msgstr "Pages lues aujourd'hui"
 
-#: menu/tokens_catalogue.lua:173
+#: menu/tokens_catalogue.lua:178
 msgid "Pages today (current book)"
 msgstr "Pages aujourd'hui (livre actuel)"
 
-#: menu/tokens_catalogue.lua:176
+#: menu/tokens_catalogue.lua:181
 msgid "Books finished"
 msgstr "Livres terminés"
 
-#: menu/tokens_catalogue.lua:177
+#: menu/tokens_catalogue.lua:182
 msgid "Book read % (skip-aware)"
 msgstr "% du livre lu (hors pages survolées)"
 
-#: menu/tokens_catalogue.lua:178
+#: menu/tokens_catalogue.lua:183
 msgid "odd / even"
 msgstr "impair / pair"
 
-#: menu/tokens_catalogue.lua:179
+#: menu/tokens_catalogue.lua:184
 msgid "odd / even in chapter"
 msgstr "impair / pair dans le chapitre"
 
-#: menu/tokens_catalogue.lua:180
+#: menu/tokens_catalogue.lua:185
 msgid "If frontlight on"
 msgstr "Si l'éclairage est allumé"
 
-#: menu/tokens_catalogue.lua:183
+#: menu/tokens_catalogue.lua:188
 msgid "If night mode on"
 msgstr "Si mode nuit activé"
 
-#: menu/tokens_catalogue.lua:184
+#: menu/tokens_catalogue.lua:189
 msgid "EPUB / PDF / CBZ / …"
 msgstr "EPUB / PDF / CBZ / …"
 
-#: menu/tokens_catalogue.lua:185
+#: menu/tokens_catalogue.lua:190
 msgid "Current HH:MM (24h)"
 msgstr "HH:MM actuel (24 h)"
 
-#: menu/tokens_catalogue.lua:186
+#: menu/tokens_catalogue.lua:191
 msgid "Mon–Sun"
 msgstr "Lun–Dim"
 
-#: menu/tokens_catalogue.lua:187
+#: menu/tokens_catalogue.lua:192
 msgid "If book has title"
 msgstr "Si le livre a un titre"
 
-#: menu/tokens_catalogue.lua:188
+#: menu/tokens_catalogue.lua:193
 msgid "If book has author"
 msgstr "Si le livre a un auteur"
 
-#: menu/tokens_catalogue.lua:189
+#: menu/tokens_catalogue.lua:194
 msgid "If book in series"
 msgstr "Si le livre fait partie d'une série"
 
-#: menu/tokens_catalogue.lua:190
+#: menu/tokens_catalogue.lua:195
 msgid "If chapter has title"
 msgstr "Si le chapitre a un titre"
 
-#: menu/tokens_catalogue.lua:191
+#: menu/tokens_catalogue.lua:196
 msgid "Chapter title at depth 1/2/3"
 msgstr "Titre de chapitre au niveau 1/2/3"
 
-#: menu/tokens_catalogue.lua:192
+#: menu/tokens_catalogue.lua:197
 msgid "If book has 2+ authors"
 msgstr "Si le livre a 2+ auteurs"
 
-#: menu/tokens_catalogue.lua:193
+#: menu/tokens_catalogue.lua:198
 msgid "Author with et al. for multi-author"
 msgstr "Auteur avec et al. pour plusieurs auteurs"
 
-#: menu/tokens_catalogue.lua:194
+#: menu/tokens_catalogue.lua:199
 msgid "Wi-Fi icon only when Wi-Fi enabled"
 msgstr "Icône Wi-Fi seulement quand Wi-Fi activé"
 
-#: menu/tokens_catalogue.lua:195
+#: menu/tokens_catalogue.lua:200
 msgid "Low-battery warning"
 msgstr "Alerte batterie faible"
 
-#: menu/tokens_catalogue.lua:196
+#: menu/tokens_catalogue.lua:201
 msgid "Bolt when charging"
 msgstr "Éclair en charge"
 
-#: menu/tokens_catalogue.lua:197
+#: menu/tokens_catalogue.lua:202
 msgid "Arrow when page-turn flipped"
 msgstr "Flèche quand le sens de tourne est inversé"
 
-#: menu/tokens_catalogue.lua:198
+#: menu/tokens_catalogue.lua:203
 msgid "Odd/even variations"
 msgstr "Variations pair/impair"
 
-#: menu/tokens_catalogue.lua:199
+#: menu/tokens_catalogue.lua:204
 msgid "Near end of book"
 msgstr "Vers la fin du livre"
 
-#: menu/tokens_catalogue.lua:200
+#: menu/tokens_catalogue.lua:205
 msgid "Frontlight on/off label"
 msgstr "Étiquette éclairage on/off"
 
-#: menu/tokens_catalogue.lua:201
+#: menu/tokens_catalogue.lua:206
 msgid "If format"
 msgstr "Si format"
 
-#: menu/tokens_catalogue.lua:202
+#: menu/tokens_catalogue.lua:207
 msgid "Weekends"
 msgstr "Week-ends"
 
-#: menu/tokens_catalogue.lua:203
+#: menu/tokens_catalogue.lua:208
 msgid "Time window"
 msgstr "Plage horaire"
 
-#: menu/tokens_catalogue.lua:204
+#: menu/tokens_catalogue.lua:209
 msgid "Non-series books"
 msgstr "Livres hors série"
 
-#: menu/tokens_catalogue.lua:205
+#: menu/tokens_catalogue.lua:210
 msgid "Fall back to shallower chapter"
 msgstr "Replier sur un chapitre moins profond"
 
-#: menu/tokens_catalogue.lua:206
+#: menu/tokens_catalogue.lua:211
 msgid "Chapter number then title"
 msgstr "Numéro puis titre de chapitre"
 
-#: menu/tokens_catalogue.lua:207
+#: menu/tokens_catalogue.lua:212
 msgid "Long books (20+ chapters)"
 msgstr "Livres longs (20+ chapitres)"
 
-#: menu/tokens_catalogue.lua:211
+#: menu/tokens_catalogue.lua:216
 msgid "Time left in chapter, Kindle style"
 msgstr "Temps restant dans le chapitre, façon Kindle"
 
-#: menu/tokens_catalogue.lua:212
+#: menu/tokens_catalogue.lua:217
 msgid "Time left in book, Kindle style"
 msgstr "Temps restant dans le livre, façon Kindle"
 
-#: menu/tokens_catalogue.lua:213
+#: menu/tokens_catalogue.lua:218
 msgid "Chapter title only when different from book title"
 msgstr "Titre de chapitre uniquement s'il diffère du titre du livre"
 
-#: menu/tokens_catalogue.lua:214
+#: menu/tokens_catalogue.lua:219
 msgid "Battery bars"
 msgstr "Barres de batterie"
 
-#: menu/tokens_library.lua:335
+#: menu/tokens_library.lua:329
 msgid "Tokens library"
 msgstr "Bibliothèque de jetons"
 
-#: menu/tokens_library.lua:336
+#: menu/tokens_library.lua:330
 msgid "Tokens & conditionals"
 msgstr "Jetons et conditions"
 
-#: menu/tokens_library.lua:337
+#: menu/tokens_library.lua:331
 msgid ""
 "TOKENS\n"
 "\n"
@@ -2789,21 +3249,112 @@ msgstr ""
 "  [if:time>=18:00 and time<18:30]18 h–18 h 30[/if]\n"
 "  [if:not series]Indépendant[/if]\n"
 
-#: menu/tokens_library.lua:388
+#: menu/tokens_library.lua:382
 msgid "★ Favourites"
 msgstr "★ Favoris"
 
-#: menu/tokens_library.lua:414
+#: menu/tokens_library.lua:408
 msgid "Search tokens by name, value, or expression…"
 msgstr "Rechercher des jetons par nom, valeur ou expression…"
 
-#: menu/tokens_library.lua:419
+#: menu/tokens_library.lua:413
 msgid "No favourites yet. Tap the ☆ on any token to add it."
 msgstr "Pas encore de favoris. Appuyez sur ☆ sur un jeton pour l'ajouter."
 
-#: menu/tokens_library.lua:466
-msgid "Help"
-msgstr "Aide"
+#: kit/color_palette.lua:384
+msgid "Background"
+msgstr "Arrière-plan"
+
+#: kit/color_palette.lua:384
+msgid "Text"
+msgstr "Texte"
+
+#: kit/color_palette.lua:698
+msgid "or"
+msgstr "ou"
+
+#: kit/color_palette.lua:726
+msgid "White"
+msgstr "Blanc"
+
+#: kit/color_palette.lua:752 kit/color_palette.lua:955
+#: kit/color_palette.lua:1035
+msgid "Pick a color"
+msgstr "Choisir une couleur"
+
+#: kit/color_palette.lua:909
+msgid "Invalid hex color (use #RGB or #RRGGBB)"
+msgstr "Couleur hexadécimale invalide (utilisez #RGB ou #RRGGBB)"
+
+#: kit/editor_page.lua:849
+msgid "%1 of %2"
+msgstr "%1 sur %2"
+
+#: kit/editor_page.lua:997
+msgid "Edit"
+msgstr "Modifier"
+
+#: kit/popup_kit.lua:1138
+msgid "Back"
+msgstr "Retour"
+
+#, fuzzy
+#~ msgid "Tick colour"
+#~ msgstr "Couleur des repères"
+
+#~ msgid "Disable custom colours"
+#~ msgstr "Désactiver les couleurs personnalisées"
+
+#~ msgid "Enable custom colours"
+#~ msgstr "Activer les couleurs personnalisées"
+
+#~ msgid "size"
+#~ msgstr "taille"
+
+#~ msgid "offset"
+#~ msgstr "décalage"
+
+#~ msgid "colour"
+#~ msgstr "couleur"
+
+#~ msgid "tick colour"
+#~ msgstr "couleur des repères"
+
+#~ msgid "auto"
+#~ msgstr "auto"
+
+#~ msgid "Font size"
+#~ msgstr "Taille de police"
+
+#~ msgid "line"
+#~ msgstr "ligne"
+
+#~ msgid "Installed: "
+#~ msgstr "Installé : "
+
+#~ msgid "Set font"
+#~ msgstr "Définir la police"
+
+#~ msgid "per style"
+#~ msgstr "par style"
+
+#~ msgid "Progress bar colour (% black)"
+#~ msgstr "Couleur de la barre de progression (% noir)"
+
+#~ msgid "Progress bar track colour (% black)"
+#~ msgstr "Couleur de la voie de progression (% noir)"
+
+#~ msgid "Tick color (% black)"
+#~ msgstr "Couleur des repères (% noir)"
+
+#~ msgid "Border color (% black)"
+#~ msgstr "Couleur de la bordure (% noir)"
+
+#~ msgid "Tick inversion color (% black)"
+#~ msgstr "Couleur d'inversion des graduations (% noir)"
+
+#~ msgid "by"
+#~ msgstr "par"
 
 #~ msgid "Background colour"
 #~ msgstr "Couleur de fond"
@@ -3021,9 +3572,6 @@ msgstr "Aide"
 #~ msgid "Clock"
 #~ msgstr "Horloge"
 
-#~ msgid "Stopwatch"
-#~ msgstr "Chronomètre"
-
 #~ msgid "Watch"
 #~ msgstr "Montre"
 
@@ -3236,9 +3784,6 @@ msgstr "Aide"
 
 #~ msgid "Even"
 #~ msgstr "Pair"
-
-#~ msgid "Font size for line"
-#~ msgstr "Taille de police de la ligne"
 
 #~ msgid "Frontlight status"
 #~ msgstr "État de l'éclairage frontal"

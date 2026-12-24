@@ -428,7 +428,7 @@ function LineEditor.attach(Bookends)
                 -- nil = the bar's tick colour; the picker on every screen
                 -- (grey chips on a greyscale one).
                 blocks[#blocks + 1] = { type = "row", label = _("Colour"),
-                    value = s.color and (markerHex(s.color) or _("Custom")) or _("Tick colour"),
+                    value = s.color and (markerHex(s.color) or _("Custom")) or _("Tick color"),
                     callback = leave(function()
                         local original = marker() and marker().color
                         self:showColourPicker((slot == "top") and _("Top marker colour") or _("Bottom marker colour"),
