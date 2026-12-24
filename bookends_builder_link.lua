@@ -439,8 +439,12 @@ iframe{flex:1;width:100%;border:0}
     if (!code) { note(S.need, true); tell(false, 'code'); return Promise.resolve({ ok: false, error: S.need }); }
     var head = { 'X-Bookends-Code': code };
     if (name) head['X-Bookends-Name'] = encodeURIComponent(name);
-    return fetch(path, { method: method, headers: head, body: body, cache: 'no-store' })
+    // An e-reader that has stopped listening, or is asleep, may not answer at
+    // all (a Kindle's firewall drops the request), so waiting has an end.
+    var quit = new AbortController(), timer = setTimeout(function () { quit.abort(); }, raw || method === 'PUT' ? 60000 : 10000);
+    return fetch(path, { method: method, headers: head, body: body, cache: 'no-store', signal: quit.signal })
       .then(function (r) {
+        if (!raw) clearTimeout(timer);
         if (r.status === 403) {
           code = '';
           try { history.replaceState(null, '', location.pathname); } catch (e) {}
