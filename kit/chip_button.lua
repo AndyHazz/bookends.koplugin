@@ -346,6 +346,7 @@ function ChipButton.build(opts)
         InputContainer.paintTo(self, bb, x, y)
         if focused then
             local Kit = require("kit/popup_kit")
+            if Kit.focusCard(frame, bb) then return end
             local sz = frame:getSize()
             Kit.invertRing(bb, x, y, sz.w, sz.h, Kit.focusWidth(), frame.radius or 0,
                 frame.square_bottom)
