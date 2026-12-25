@@ -669,9 +669,32 @@ function Bookends:_belowText(pos)
     return pos.y >= Screen:getHeight() - bottom
 end
 
+-- cornerGestureAt(pos) -> whether KOReader's Gesture manager has a long-press
+-- set for the corner pos is in. It wins there, as it does over the stock
+-- status bar's Skim. Our zone covers the screen and is asked before the
+-- Gestures plugin's (registered earlier, and neither overrides the other), so
+-- stepping aside has to happen here.
+local HOLD_CORNERS = { "hold_top_left_corner", "hold_top_right_corner",
+    "hold_bottom_left_corner", "hold_bottom_right_corner" }
+function Bookends:_cornerGestureAt(pos)
+    local g = self.ui.gestures
+    if type(g) ~= "table" or type(g.gestures) ~= "table" or g.ignore_hold_corners then return false end
+    for _i, id in ipairs(HOLD_CORNERS) do
+        local actions = g.gestures[id]
+        local zone = self.ui._zones and self.ui._zones[id]
+        local r = zone and zone.gs_range and zone.gs_range.range
+        if r and type(actions) == "table" and next(actions) ~= nil
+                and pos.x >= r.x and pos.x <= r.x + r.w and pos.y >= r.y and pos.y <= r.y + r.h then
+            return true
+        end
+    end
+    return false
+end
+
 function Bookends:onHoldBookends(ges)
     if not self.enabled or not self.skim_on_hold or self._format_hidden or self._auto_hidden then return end
     local pos = ges.pos
+    if self:_cornerGestureAt(pos) then return end
     if self:_belowText(pos) then
         self.ui:handleEvent(require("ui/event"):new("ShowSkimtoDialog"))
         return true
