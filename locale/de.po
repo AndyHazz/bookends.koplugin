@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 10:52+0000\n"
+"POT-Creation-Date: 2026-12-25 23:29+0000\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -151,7 +151,7 @@ msgid "Couldn't start the pairing screen."
 msgstr "Der Kopplungsbildschirm konnte nicht gestartet werden."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3129 main.lua:3687 main.lua:3910
+#: bookends_line_editor.lua:979 main.lua:3179 main.lua:3737 main.lua:3960
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -161,18 +161,18 @@ msgstr "Der Kopplungsbildschirm konnte nicht gestartet werden."
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3134 main.lua:3140 main.lua:3393
-#: main.lua:3697 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3184 main.lua:3190 main.lua:3443
+#: main.lua:3747 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Standard"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3159 main.lua:3706
+#: bookends_dialog_helpers.lua:220 main.lua:3209 main.lua:3756
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Fertig"
 
-#: bookends_line_editor.lua:115 main.lua:1365
+#: bookends_line_editor.lua:115 main.lua:1415
 msgid "Regular"
 msgstr "Normal"
 
@@ -455,7 +455,7 @@ msgstr "Symbole"
 msgid "Tokens"
 msgstr "Token"
 
-#: bookends_line_editor.lua:723 main.lua:3912 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3962 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -714,27 +714,27 @@ msgstr "Meine Einstellungen"
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importiert aus deinen früheren Bookends-Einstellungen"
 
-#: main.lua:768
+#: main.lua:819
 msgid "Preset error: %1"
 msgstr "Preset-Fehler: %1"
 
-#: main.lua:777
+#: main.lua:828
 msgid "Preset: %1"
 msgstr "Preset: %1"
 
-#: main.lua:1366
+#: main.lua:1416
 msgid "Bold"
 msgstr "Fett"
 
-#: main.lua:1367
+#: main.lua:1417
 msgid "Italic"
 msgstr "Kursiv"
 
-#: main.lua:1368
+#: main.lua:1418
 msgid "Bold italic"
 msgstr "Fett Kursiv"
 
-#: main.lua:2950
+#: main.lua:3000
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -742,7 +742,7 @@ msgstr ""
 "Das erste Tippen blendet Bookends wieder ein und blättert nicht um. Die "
 "Geste zum Ein- und Ausblenden funktioniert ebenfalls."
 
-#: main.lua:2952
+#: main.lua:3002
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -750,7 +750,7 @@ msgstr ""
 "Tippen blättert wie gewohnt um. Nur die Geste zum Ein- und Ausblenden holt "
 "Bookends zurück."
 
-#: main.lua:2954
+#: main.lua:3004
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -758,52 +758,52 @@ msgstr ""
 "Bookends erscheint auf jeder neuen Seite und verschwindet danach wieder. Die "
 "Geste zum Ein- und Ausblenden funktioniert ebenfalls."
 
-#: main.lua:2956
+#: main.lua:3006
 msgid "Page turn"
 msgstr "Umblättern"
 
-#: main.lua:2957
+#: main.lua:3007
 msgid "Tap"
 msgstr "Tippen"
 
-#: main.lua:2958
+#: main.lua:3008
 msgid "Gesture only"
 msgstr "Nur Geste"
 
-#: main.lua:2960
+#: main.lua:3010
 msgid "Show again on"
 msgstr "Wieder anzeigen bei"
 
-#: main.lua:3167 menu/page_background_menu.lua:44
+#: main.lua:3217 menu/page_background_menu.lua:44
 #: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3409
+#: main.lua:3459
 msgid "Select font"
 msgstr "Schrift auswählen"
 
-#: main.lua:3477
+#: main.lua:3527
 msgid "Font-family fonts"
 msgstr "Schriftfamilien-Schriften"
 
-#: main.lua:3528
+#: main.lua:3578
 msgid "Fonts"
 msgstr "Schriftarten"
 
-#: main.lua:3608 menu/library_modal.lua:1078
+#: main.lua:3658 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Seite %1 von %2"
 
-#: main.lua:3906 menu/main_menu.lua:571 menu/main_menu.lua:573
+#: main.lua:3956 menu/main_menu.lua:535 menu/main_menu.lua:537
 msgid "Development branch"
 msgstr "Entwicklungs-Branch"
 
-#: main.lua:3908
+#: main.lua:3958
 msgid "Branch name (leave empty for stable)"
 msgstr "Branch-Name (leer lassen für stabile Version)"
 
-#: main.lua:3931
+#: main.lua:3981
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -812,32 +812,32 @@ msgstr ""
 "aktuellste stabile Release von Bookends installiert, dann wird KOReader neu "
 "gestartet. Fortfahren?"
 
-#: main.lua:3932
+#: main.lua:3982
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: main.lua:3950
+#: main.lua:4000
 msgid "Bookends update available: v%1"
 msgstr "Bookends-Update verfügbar: v%1"
 
-#: main.lua:3958 menu/main_menu.lua:745 menu/progress_bar_menu.lua:329
+#: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Ränder anpassen"
 
-#: main.lua:3960 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Oben"
 
-#: main.lua:3961 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4011 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Unten"
 
-#: main.lua:3962 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Links"
 
-#: main.lua:3963 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Rechts"
 
@@ -1523,7 +1523,7 @@ msgstr "Gespeichertes Preset:"
 msgid "Rename preset"
 msgstr "Preset umbenennen"
 
-#: menu/main_menu.lua:108 menu/main_menu.lua:713
+#: menu/main_menu.lua:108 menu/main_menu.lua:677
 #: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Umbenennen"
@@ -1564,15 +1564,51 @@ msgstr "Fortschrittsbalken volle Breite"
 msgid "Save current as new preset…"
 msgstr "Aktuelle Einstellung als neues Preset speichern…"
 
-#: menu/main_menu.lua:280
+#: menu/main_menu.lua:282
+msgid "Pass through"
+msgstr "Durchreichen"
+
+#: menu/main_menu.lua:283
+msgid "Toggle bookends"
+msgstr "Bookends umschalten"
+
+#: menu/main_menu.lua:283
+msgid "toggle bookends"
+msgstr "Bookends umschalten"
+
+#: menu/main_menu.lua:284
+msgid "Cycle starred presets"
+msgstr "Markierte Presets durchlaufen"
+
+#: menu/main_menu.lua:284
+msgid "cycle presets"
+msgstr "Preset wechseln"
+
+#: menu/main_menu.lua:285
+msgid "Open preset library"
+msgstr "Preset-Bibliothek öffnen"
+
+#: menu/main_menu.lua:285
+msgid "preset library"
+msgstr "Preset-Bibliothek"
+
+#: menu/main_menu.lua:288
+msgid "Skim document"
+msgstr "Dokument überfliegen"
+
+#: menu/main_menu.lua:288
+msgid "skim document"
+msgstr "Dokument überfliegen"
+
+#: menu/main_menu.lua:318
 msgid "Enable bookends"
 msgstr "Bookends aktivieren"
 
-#: menu/main_menu.lua:291 menu/main_menu.lua:306
+#: menu/main_menu.lua:329 menu/main_menu.lua:344
 msgid "Auto-hide overlay after inactivity"
 msgstr "Overlay automatisch ausblenden"
 
-#: menu/main_menu.lua:294
+#: menu/main_menu.lua:332
 msgid ""
 "Hides the Bookends overlay after this many seconds without screen input. "
 "Choose what shows it again: a page turn, a tap, or only the visibility "
@@ -1582,23 +1618,23 @@ msgstr ""
 "Bildschirm aus. Lege fest, was es wieder einblendet: ein Umblättern, ein "
 "Tippen oder nur die Geste zum Ein- und Ausblenden."
 
-#: menu/main_menu.lua:325 menu/main_menu.lua:329
+#: menu/main_menu.lua:363 menu/main_menu.lua:367
 msgid "Never"
 msgstr "Nie"
 
-#: menu/main_menu.lua:327
+#: menu/main_menu.lua:365
 msgid "Hide after"
 msgstr "Ausblenden nach"
 
-#: menu/main_menu.lua:348 menu/main_menu.lua:350
+#: menu/main_menu.lua:386 menu/main_menu.lua:388
 msgid "Disable stock status bar"
 msgstr "Standard-Statusleiste deaktivieren"
 
-#: menu/main_menu.lua:348
+#: menu/main_menu.lua:386
 msgid "recommended"
 msgstr "empfohlen"
 
-#: menu/main_menu.lua:353
+#: menu/main_menu.lua:391
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1608,70 +1644,42 @@ msgstr ""
 "Render-Pipeline und kann das E-Ink-Flackern auf manchen Geräten reduzieren. "
 "Alle Funktionen der Statusleiste sind als Bookends-Tokens verfügbar."
 
-#: menu/main_menu.lua:374 menu/main_menu.lua:384
+#: menu/main_menu.lua:412 menu/main_menu.lua:422
 #: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Standardschrift"
 
-#: menu/main_menu.lua:411
+#: menu/main_menu.lua:446
 msgid "Bottom center tap gesture"
 msgstr "Tippgeste unten mittig"
 
-#: menu/main_menu.lua:413
-msgid "toggle bookends"
-msgstr "Bookends umschalten"
+#: menu/main_menu.lua:447
+msgid "What a tap at the bottom center of the screen does."
+msgstr "Was ein Tippen unten in der Mitte des Bildschirms bewirkt."
 
-#: menu/main_menu.lua:415
-msgid "cycle presets"
-msgstr "Preset wechseln"
+#: menu/main_menu.lua:456
+msgid "Bottom center long-press gesture"
+msgstr "Langdruck-Geste unten mittig"
 
-#: menu/main_menu.lua:417
-msgid "preset library"
-msgstr "Preset-Bibliothek"
-
-#: menu/main_menu.lua:421
+#: menu/main_menu.lua:457
 msgid ""
-"Configure what happens when you tap the centre of the status bar area, and "
-"whether long-pressing the status bar opens the skim dialog."
+"What a long-press at the bottom center of the screen does, below the text or "
+"on a progress bar there. A corner with its own long-press gesture keeps it.\n"
+"\n"
+"This is separate from the long-press setting of KOReader's own status bar."
 msgstr ""
-"Lege fest, was beim Tippen auf die Mitte der Statusleiste passiert und ob "
-"langes Drücken auf die Statusleiste den Überflug-Dialog öffnet."
+"Was ein langer Druck unten in der Mitte des Bildschirms bewirkt, unterhalb "
+"des Textes oder auf einem Fortschrittsbalken dort. Eine Ecke mit eigener "
+"Langdruck-Geste behält diese.\n"
+"\n"
+"Das ist unabhängig von der Langdruck-Einstellung der KOReader-eigenen "
+"Statusleiste."
 
-#: menu/main_menu.lua:432
-msgid "Pass through"
-msgstr "Durchreichen"
-
-#: menu/main_menu.lua:440
-msgid "Toggle bookends"
-msgstr "Bookends umschalten"
-
-#: menu/main_menu.lua:454
-msgid "Cycle starred presets"
-msgstr "Markierte Presets durchlaufen"
-
-#: menu/main_menu.lua:468
-msgid "Open preset library"
-msgstr "Preset-Bibliothek öffnen"
-
-#: menu/main_menu.lua:483
-msgid "Long-press the status bar to skim document"
-msgstr "Statusleiste lange drücken zum Überfliegen"
-
-#: menu/main_menu.lua:491
-msgid ""
-"Opens the skim dialog when you long-press below the text at the bottom of "
-"the page, or on a progress bar anywhere. Replaces the stock status bar's "
-"long-press to skim feature."
-msgstr ""
-"Öffnet den Überflug-Dialog, wenn du unterhalb des Textes am unteren "
-"Seitenrand oder auf einen beliebigen Fortschrittsbalken lange drückst. "
-"Ersetzt die Überflug-Funktion der Standard-Statusleiste."
-
-#: menu/main_menu.lua:498
+#: menu/main_menu.lua:462
 msgid "Include current page in pages-left tokens"
 msgstr "Aktuelle Seite in Tokens für verbleibende Seiten einbeziehen"
 
-#: menu/main_menu.lua:499
+#: menu/main_menu.lua:463
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1679,11 +1687,11 @@ msgstr ""
 "Betrifft %L (verbleibende Seiten im Buch) und %l (verbleibende Seiten im "
 "Kapitel). Aus (Standard): 'n−1 → 0'. Ein: 'n → 1'."
 
-#: menu/main_menu.lua:512
+#: menu/main_menu.lua:476
 msgid "Disable automatic clock/battery refresh"
 msgstr "Automatische Aktualisierung von Uhr/Akku deaktivieren"
 
-#: menu/main_menu.lua:525
+#: menu/main_menu.lua:489
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1694,23 +1702,23 @@ msgstr ""
 "denen dieser Timer den Ruhezustand/das Aufwachen stört (z. B. einige "
 "Pocketbook-Modelle)."
 
-#: menu/main_menu.lua:528
+#: menu/main_menu.lua:492
 msgid "Notify on wake when update available"
 msgstr "Beim Aufwachen benachrichtigen, wenn Update verfügbar"
 
-#: menu/main_menu.lua:548
+#: menu/main_menu.lua:512
 msgid "Update available"
 msgstr "Update verfügbar"
 
-#: menu/main_menu.lua:550
+#: menu/main_menu.lua:514
 msgid "Installed version"
 msgstr "Installierte Version"
 
-#: menu/main_menu.lua:558
+#: menu/main_menu.lua:522
 msgid "Auto preset by file type"
 msgstr "Preset automatisch nach Dateityp"
 
-#: menu/main_menu.lua:559
+#: menu/main_menu.lua:523
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1720,47 +1728,47 @@ msgstr ""
 "je nach Dateiendung des Dokuments (z. B. für Comic-Archive ausblenden, für "
 "PDFs ein schlichteres Preset verwenden)."
 
-#: menu/main_menu.lua:565
+#: menu/main_menu.lua:529
 msgid "Advanced"
 msgstr "Erweitert"
 
-#: menu/main_menu.lua:584
+#: menu/main_menu.lua:548
 msgid "Check for updates"
 msgstr "Nach Updates suchen"
 
-#: menu/main_menu.lua:586
+#: menu/main_menu.lua:550
 msgid "Install branch"
 msgstr "Branch installieren"
 
-#: menu/main_menu.lua:594
+#: menu/main_menu.lua:558
 msgid "Reset to latest stable release"
 msgstr "Auf aktuellstes stabiles Release zurücksetzen"
 
-#: menu/main_menu.lua:605 menu/main_menu.lua:608
+#: menu/main_menu.lua:569 menu/main_menu.lua:572
 msgid "Installed: v"
 msgstr "Installiert: v"
 
-#: menu/main_menu.lua:639
+#: menu/main_menu.lua:603
 msgid "Change"
 msgstr "Ändern"
 
-#: menu/main_menu.lua:649
+#: menu/main_menu.lua:613
 msgid "Remove rule"
 msgstr "Regel entfernen"
 
-#: menu/main_menu.lua:667
+#: menu/main_menu.lua:631
 msgid "Add rule…"
 msgstr "Regel hinzufügen…"
 
-#: menu/main_menu.lua:685
+#: menu/main_menu.lua:649
 msgid "Preset library…"
 msgstr "Preset-Bibliothek…"
 
-#: menu/main_menu.lua:695
+#: menu/main_menu.lua:659
 msgid "Build on a phone or computer…"
 msgstr "Mit Handy oder Computer erstellen…"
 
-#: menu/main_menu.lua:696
+#: menu/main_menu.lua:660
 msgid ""
 "Shows an address and a QR code. Open it on a phone or computer on the same "
 "Wi-Fi to lay out a preset there with a live preview, then send it to this "
@@ -1770,27 +1778,27 @@ msgstr ""
 "Computer im selben WLAN, um dort ein Preset mit Live-Vorschau zu gestalten "
 "und es dann an dieses Gerät zu senden."
 
-#: menu/main_menu.lua:727 menu/main_menu.lua:731
+#: menu/main_menu.lua:691 menu/main_menu.lua:695
 msgid "Font scale"
 msgstr "Schriftskalierung"
 
-#: menu/main_menu.lua:759
+#: menu/main_menu.lua:723
 msgid "Scale spacing…"
 msgstr "Abstände skalieren…"
 
-#: menu/main_menu.lua:765
+#: menu/main_menu.lua:729
 msgid "Scale spacing"
 msgstr "Abstände skalieren"
 
-#: menu/main_menu.lua:782
+#: menu/main_menu.lua:746
 msgid "Truncation gap between regions"
 msgstr "Kürzungsabstand zwischen Bereichen"
 
-#: menu/main_menu.lua:786
+#: menu/main_menu.lua:750
 msgid "Truncation gap"
 msgstr "Abschneide-Abstand"
 
-#: menu/main_menu.lua:797
+#: menu/main_menu.lua:761
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Links/Rechts bevorzugen und langen Mitteltext kürzen"
 
@@ -3300,6 +3308,25 @@ msgstr "Bearbeiten"
 #: kit/popup_kit.lua:1138
 msgid "Back"
 msgstr "Zurück"
+
+#~ msgid ""
+#~ "Configure what happens when you tap the centre of the status bar area, "
+#~ "and whether long-pressing the status bar opens the skim dialog."
+#~ msgstr ""
+#~ "Lege fest, was beim Tippen auf die Mitte der Statusleiste passiert und ob "
+#~ "langes Drücken auf die Statusleiste den Überflug-Dialog öffnet."
+
+#~ msgid "Long-press the status bar to skim document"
+#~ msgstr "Statusleiste lange drücken zum Überfliegen"
+
+#~ msgid ""
+#~ "Opens the skim dialog when you long-press below the text at the bottom of "
+#~ "the page, or on a progress bar anywhere. Replaces the stock status bar's "
+#~ "long-press to skim feature."
+#~ msgstr ""
+#~ "Öffnet den Überflug-Dialog, wenn du unterhalb des Textes am unteren "
+#~ "Seitenrand oder auf einen beliebigen Fortschrittsbalken lange drückst. "
+#~ "Ersetzt die Überflug-Funktion der Standard-Statusleiste."
 
 #, fuzzy
 #~ msgid "Tick colour"

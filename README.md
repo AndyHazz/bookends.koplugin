@@ -482,7 +482,8 @@ The Bookends menu separates **global** settings (apply everywhere, never saved w
 | Auto-hide overlay after inactivity | Off | Hides the overlay after N seconds without screen input. "Show again on" picks what brings it back: a page turn (the default, so it shows briefly on each new page), a tap, or only the visibility toggle gesture |
 | Disable stock status bar | Off | Hides KOReader's built-in status bar (recommended — see below) |
 | Default font | Status bar font | Base font for all overlays; pick a font family slot for portable presets |
-| Bottom-center tap gesture | Toggle bookends | Action when you tap the centre of the status bar area |
+| Bottom center tap gesture | Off | Action when you tap the bottom centre of the screen: toggle Bookends, cycle starred presets or open the preset library |
+| Bottom center long-press gesture | Skim document | Action when you long-press below the text, or on a progress bar at the bottom. Choices as above, plus KOReader's skim dialog |
 | Include current page in pages-left tokens | Off | Affects `%pages_left` and `%chap_pages_left` |
 | Notify on wake when update available | Off | Show a notification when a new release is published on GitHub |
 | Check for updates | — | Manual one-tap install from GitHub |

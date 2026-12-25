@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 10:52+0000\n"
+"POT-Creation-Date: 2026-12-25 23:29+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -151,7 +151,7 @@ msgid "Couldn't start the pairing screen."
 msgstr "Nem sikerült elindítani a párosítási képernyőt."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3129 main.lua:3687 main.lua:3910
+#: bookends_line_editor.lua:979 main.lua:3179 main.lua:3737 main.lua:3960
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -161,18 +161,18 @@ msgstr "Nem sikerült elindítani a párosítási képernyőt."
 msgid "Cancel"
 msgstr "Mégse"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3134 main.lua:3140 main.lua:3393
-#: main.lua:3697 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3184 main.lua:3190 main.lua:3443
+#: main.lua:3747 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3159 main.lua:3706
+#: bookends_dialog_helpers.lua:220 main.lua:3209 main.lua:3756
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Kész"
 
-#: bookends_line_editor.lua:115 main.lua:1365
+#: bookends_line_editor.lua:115 main.lua:1415
 msgid "Regular"
 msgstr "Normál"
 
@@ -455,7 +455,7 @@ msgstr "Ikonok"
 msgid "Tokens"
 msgstr "Tokenek"
 
-#: bookends_line_editor.lua:723 main.lua:3912 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3962 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -713,27 +713,27 @@ msgstr "Saját beállításom"
 msgid "Imported from your earlier Bookends settings"
 msgstr "Importálva a korábbi Bookends-beállításaidból"
 
-#: main.lua:768
+#: main.lua:819
 msgid "Preset error: %1"
 msgstr "Előbeállítás hiba: %1"
 
-#: main.lua:777
+#: main.lua:828
 msgid "Preset: %1"
 msgstr "Előbeállítás: %1"
 
-#: main.lua:1366
+#: main.lua:1416
 msgid "Bold"
 msgstr "Félkövér"
 
-#: main.lua:1367
+#: main.lua:1417
 msgid "Italic"
 msgstr "Dőlt"
 
-#: main.lua:1368
+#: main.lua:1418
 msgid "Bold italic"
 msgstr "Félkövér dőlt"
 
-#: main.lua:2950
+#: main.lua:3000
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -741,7 +741,7 @@ msgstr ""
 "Az első koppintás visszahozza a Bookendst, de nem lapoz. A láthatóságváltó "
 "gesztus is működik."
 
-#: main.lua:2952
+#: main.lua:3002
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -749,7 +749,7 @@ msgstr ""
 "A koppintás a megszokott módon lapoz. Csak a láthatóságváltó gesztus hozza "
 "vissza a Bookendst."
 
-#: main.lua:2954
+#: main.lua:3004
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -757,52 +757,52 @@ msgstr ""
 "A Bookends minden új oldalon megjelenik, majd újra elrejtőzik. A "
 "láthatóságváltó gesztus is működik."
 
-#: main.lua:2956
+#: main.lua:3006
 msgid "Page turn"
 msgstr "Lapozás"
 
-#: main.lua:2957
+#: main.lua:3007
 msgid "Tap"
 msgstr "Koppintás"
 
-#: main.lua:2958
+#: main.lua:3008
 msgid "Gesture only"
 msgstr "Csak gesztus"
 
-#: main.lua:2960
+#: main.lua:3010
 msgid "Show again on"
 msgstr "Újbóli megjelenés"
 
-#: main.lua:3167 menu/page_background_menu.lua:44
+#: main.lua:3217 menu/page_background_menu.lua:44
 #: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3409
+#: main.lua:3459
 msgid "Select font"
 msgstr "Betűtípus kiválasztása"
 
-#: main.lua:3477
+#: main.lua:3527
 msgid "Font-family fonts"
 msgstr "Betűtípus-családok"
 
-#: main.lua:3528
+#: main.lua:3578
 msgid "Fonts"
 msgstr "Betűtípusok"
 
-#: main.lua:3608 menu/library_modal.lua:1078
+#: main.lua:3658 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "%1 / %2 oldal"
 
-#: main.lua:3906 menu/main_menu.lua:571 menu/main_menu.lua:573
+#: main.lua:3956 menu/main_menu.lua:535 menu/main_menu.lua:537
 msgid "Development branch"
 msgstr "Fejlesztői branch"
 
-#: main.lua:3908
+#: main.lua:3958
 msgid "Branch name (leave empty for stable)"
 msgstr "Branch neve (üresen hagyva: stabil)"
 
-#: main.lua:3931
+#: main.lua:3981
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -810,32 +810,32 @@ msgstr ""
 "Ez törli a fejlesztői branch beállítást, és telepíti a Bookends legújabb "
 "stabil kiadását, majd újraindítja a KOReadert. Folytatod?"
 
-#: main.lua:3932
+#: main.lua:3982
 msgid "Reset"
 msgstr "Visszaállítás"
 
-#: main.lua:3950
+#: main.lua:4000
 msgid "Bookends update available: v%1"
 msgstr "Bookends frissítés elérhető: v%1"
 
-#: main.lua:3958 menu/main_menu.lua:745 menu/progress_bar_menu.lua:329
+#: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Margók beállítása"
 
-#: main.lua:3960 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Fent"
 
-#: main.lua:3961 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4011 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Lent"
 
-#: main.lua:3962 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Bal"
 
-#: main.lua:3963 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Jobb"
 
@@ -1521,7 +1521,7 @@ msgstr "Mentett előbeállítás:"
 msgid "Rename preset"
 msgstr "Előbeállítás átnevezése"
 
-#: menu/main_menu.lua:108 menu/main_menu.lua:713
+#: menu/main_menu.lua:108 menu/main_menu.lua:677
 #: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Átnevezés"
@@ -1562,15 +1562,51 @@ msgstr "Teljes szélességű folyamatjelzők"
 msgid "Save current as new preset…"
 msgstr "Jelenlegi mentése új előbeállításként…"
 
-#: menu/main_menu.lua:280
+#: menu/main_menu.lua:282
+msgid "Pass through"
+msgstr "Áteresztés"
+
+#: menu/main_menu.lua:283
+msgid "Toggle bookends"
+msgstr "Bookends váltása"
+
+#: menu/main_menu.lua:283
+msgid "toggle bookends"
+msgstr "bookends váltása"
+
+#: menu/main_menu.lua:284
+msgid "Cycle starred presets"
+msgstr "Csillagozott előbeállítások váltása"
+
+#: menu/main_menu.lua:284
+msgid "cycle presets"
+msgstr "előbeállítások váltása"
+
+#: menu/main_menu.lua:285
+msgid "Open preset library"
+msgstr "Előbeállítás-könyvtár megnyitása"
+
+#: menu/main_menu.lua:285
+msgid "preset library"
+msgstr "előbeállítás-könyvtár"
+
+#: menu/main_menu.lua:288
+msgid "Skim document"
+msgstr "Dokumentum áttekintése"
+
+#: menu/main_menu.lua:288
+msgid "skim document"
+msgstr "dokumentum áttekintése"
+
+#: menu/main_menu.lua:318
 msgid "Enable bookends"
 msgstr "Bookends engedélyezése"
 
-#: menu/main_menu.lua:291 menu/main_menu.lua:306
+#: menu/main_menu.lua:329 menu/main_menu.lua:344
 msgid "Auto-hide overlay after inactivity"
 msgstr "Overlay automatikus elrejtése"
 
-#: menu/main_menu.lua:294
+#: menu/main_menu.lua:332
 msgid ""
 "Hides the Bookends overlay after this many seconds without screen input. "
 "Choose what shows it again: a page turn, a tap, or only the visibility "
@@ -1580,23 +1616,23 @@ msgstr ""
 "képernyőről. Válaszd ki, mi hozza vissza: lapozás, koppintás, vagy csak a "
 "láthatóságváltó gesztus."
 
-#: menu/main_menu.lua:325 menu/main_menu.lua:329
+#: menu/main_menu.lua:363 menu/main_menu.lua:367
 msgid "Never"
 msgstr "Soha"
 
-#: menu/main_menu.lua:327
+#: menu/main_menu.lua:365
 msgid "Hide after"
 msgstr "Elrejtés ennyi után"
 
-#: menu/main_menu.lua:348 menu/main_menu.lua:350
+#: menu/main_menu.lua:386 menu/main_menu.lua:388
 msgid "Disable stock status bar"
 msgstr "Beépített állapotsor letiltása"
 
-#: menu/main_menu.lua:348
+#: menu/main_menu.lua:386
 msgid "recommended"
 msgstr "ajánlott"
 
-#: menu/main_menu.lua:353
+#: menu/main_menu.lua:391
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1606,70 +1642,41 @@ msgstr ""
 "folyamatot, és csökkentheti az e-ink villódzást egyes eszközökön. Az "
 "állapotsor minden funkciója elérhető Bookends tokenként."
 
-#: menu/main_menu.lua:374 menu/main_menu.lua:384
+#: menu/main_menu.lua:412 menu/main_menu.lua:422
 #: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Alapértelmezett betűtípus"
 
-#: menu/main_menu.lua:411
+#: menu/main_menu.lua:446
 msgid "Bottom center tap gesture"
 msgstr "Alul középre koppintás gesztusa"
 
-#: menu/main_menu.lua:413
-msgid "toggle bookends"
-msgstr "bookends váltása"
+#: menu/main_menu.lua:447
+msgid "What a tap at the bottom center of the screen does."
+msgstr "Mi történjen, ha a képernyő aljára, középre koppintasz."
 
-#: menu/main_menu.lua:415
-msgid "cycle presets"
-msgstr "előbeállítások váltása"
+#: menu/main_menu.lua:456
+msgid "Bottom center long-press gesture"
+msgstr "Alul középre hosszú érintés gesztusa"
 
-#: menu/main_menu.lua:417
-msgid "preset library"
-msgstr "előbeállítás-könyvtár"
-
-#: menu/main_menu.lua:421
+#: menu/main_menu.lua:457
 msgid ""
-"Configure what happens when you tap the centre of the status bar area, and "
-"whether long-pressing the status bar opens the skim dialog."
+"What a long-press at the bottom center of the screen does, below the text or "
+"on a progress bar there. A corner with its own long-press gesture keeps it.\n"
+"\n"
+"This is separate from the long-press setting of KOReader's own status bar."
 msgstr ""
-"Itt állíthatod be, mi történjen, ha az állapotsor közepére koppintasz, és "
-"hogy az állapotsor hosszú érintése megnyitja-e az átfutás párbeszédablakot."
+"Mi történjen, ha hosszan megérinted a képernyő alját középen, a szöveg alatt "
+"vagy egy ott lévő folyamatjelzőn. Az a sarok, amelyhez saját hosszú érintés "
+"gesztus tartozik, megtartja azt.\n"
+"\n"
+"Ez független a KOReader saját állapotsorának hosszú érintés beállításától."
 
-#: menu/main_menu.lua:432
-msgid "Pass through"
-msgstr "Áteresztés"
-
-#: menu/main_menu.lua:440
-msgid "Toggle bookends"
-msgstr "Bookends váltása"
-
-#: menu/main_menu.lua:454
-msgid "Cycle starred presets"
-msgstr "Csillagozott előbeállítások váltása"
-
-#: menu/main_menu.lua:468
-msgid "Open preset library"
-msgstr "Előbeállítás-könyvtár megnyitása"
-
-#: menu/main_menu.lua:483
-msgid "Long-press the status bar to skim document"
-msgstr "Állapotsor hosszú érintése az átfutáshoz"
-
-#: menu/main_menu.lua:491
-msgid ""
-"Opens the skim dialog when you long-press below the text at the bottom of "
-"the page, or on a progress bar anywhere. Replaces the stock status bar's "
-"long-press to skim feature."
-msgstr ""
-"Megnyitja az átfutás párbeszédablakot, ha hosszan megérinted a lap alján a "
-"szöveg alatti részt vagy bármelyik folyamatjelzőt. Az állapotsor eredeti "
-"hosszan-érintéses átfutás funkcióját helyettesíti."
-
-#: menu/main_menu.lua:498
+#: menu/main_menu.lua:462
 msgid "Include current page in pages-left tokens"
 msgstr "A jelenlegi oldal beleszámítása a hátralévő oldalakat jelző tokenekbe"
 
-#: menu/main_menu.lua:499
+#: menu/main_menu.lua:463
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1677,11 +1684,11 @@ msgstr ""
 "A %L (hátralévő oldalak a könyvben) és %l (hátralévő oldalak a fejezetben) "
 "tokeneket érinti. Ki (alapértelmezett): „n−1 → 0”. Be: „n → 1”."
 
-#: menu/main_menu.lua:512
+#: menu/main_menu.lua:476
 msgid "Disable automatic clock/battery refresh"
 msgstr "Automatikus óra-/akkumulátorfrissítés letiltása"
 
-#: menu/main_menu.lua:525
+#: menu/main_menu.lua:489
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1692,23 +1699,23 @@ msgstr ""
 "eszközökön hasznos, ahol ez az időzítő zavarja az alvó/ébresztő üzemmódot "
 "(pl. egyes Pocketbook modelleken)."
 
-#: menu/main_menu.lua:528
+#: menu/main_menu.lua:492
 msgid "Notify on wake when update available"
 msgstr "Értesítés ébredéskor, ha frissítés elérhető"
 
-#: menu/main_menu.lua:548
+#: menu/main_menu.lua:512
 msgid "Update available"
 msgstr "Frissítés elérhető"
 
-#: menu/main_menu.lua:550
+#: menu/main_menu.lua:514
 msgid "Installed version"
 msgstr "Telepített verzió"
 
-#: menu/main_menu.lua:558
+#: menu/main_menu.lua:522
 msgid "Auto preset by file type"
 msgstr "Automatikus előbeállítás fájltípus szerint"
 
-#: menu/main_menu.lua:559
+#: menu/main_menu.lua:523
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1718,47 +1725,47 @@ msgstr ""
 "dokumentum fájlkiterjesztése alapján (pl. elrejtés képregényarchívumoknál, "
 "egyszerűbb előbeállítás PDF-eknél)."
 
-#: menu/main_menu.lua:565
+#: menu/main_menu.lua:529
 msgid "Advanced"
 msgstr "Speciális"
 
-#: menu/main_menu.lua:584
+#: menu/main_menu.lua:548
 msgid "Check for updates"
 msgstr "Frissítések keresése"
 
-#: menu/main_menu.lua:586
+#: menu/main_menu.lua:550
 msgid "Install branch"
 msgstr "Branch telepítése"
 
-#: menu/main_menu.lua:594
+#: menu/main_menu.lua:558
 msgid "Reset to latest stable release"
 msgstr "Visszaállítás a legújabb stabil kiadásra"
 
-#: menu/main_menu.lua:605 menu/main_menu.lua:608
+#: menu/main_menu.lua:569 menu/main_menu.lua:572
 msgid "Installed: v"
 msgstr "Telepítve: v"
 
-#: menu/main_menu.lua:639
+#: menu/main_menu.lua:603
 msgid "Change"
 msgstr "Módosítás"
 
-#: menu/main_menu.lua:649
+#: menu/main_menu.lua:613
 msgid "Remove rule"
 msgstr "Szabály törlése"
 
-#: menu/main_menu.lua:667
+#: menu/main_menu.lua:631
 msgid "Add rule…"
 msgstr "Szabály hozzáadása…"
 
-#: menu/main_menu.lua:685
+#: menu/main_menu.lua:649
 msgid "Preset library…"
 msgstr "Előbeállítás-könyvtár…"
 
-#: menu/main_menu.lua:695
+#: menu/main_menu.lua:659
 msgid "Build on a phone or computer…"
 msgstr "Építés telefonon vagy számítógépen…"
 
-#: menu/main_menu.lua:696
+#: menu/main_menu.lua:660
 msgid ""
 "Shows an address and a QR code. Open it on a phone or computer on the same "
 "Wi-Fi to lay out a preset there with a live preview, then send it to this "
@@ -1768,27 +1775,27 @@ msgstr ""
 "telefonon vagy számítógépen, hogy ott élő előnézettel összeállíts egy "
 "előbeállítást, majd küldd át erre az eszközre."
 
-#: menu/main_menu.lua:727 menu/main_menu.lua:731
+#: menu/main_menu.lua:691 menu/main_menu.lua:695
 msgid "Font scale"
 msgstr "Betűméret-arány"
 
-#: menu/main_menu.lua:759
+#: menu/main_menu.lua:723
 msgid "Scale spacing…"
 msgstr "Térközök méretezése…"
 
-#: menu/main_menu.lua:765
+#: menu/main_menu.lua:729
 msgid "Scale spacing"
 msgstr "Térközök méretezése"
 
-#: menu/main_menu.lua:782
+#: menu/main_menu.lua:746
 msgid "Truncation gap between regions"
 msgstr "Csonkolási hézag a régiók között"
 
-#: menu/main_menu.lua:786
+#: menu/main_menu.lua:750
 msgid "Truncation gap"
 msgstr "Csonkolási hézag"
 
-#: menu/main_menu.lua:797
+#: menu/main_menu.lua:761
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Bal/jobb oldal előnyben, a hosszú középső szöveg csonkolása"
 
@@ -3292,6 +3299,26 @@ msgstr "Szerkesztés"
 #: kit/popup_kit.lua:1138
 msgid "Back"
 msgstr "Vissza"
+
+#~ msgid ""
+#~ "Configure what happens when you tap the centre of the status bar area, "
+#~ "and whether long-pressing the status bar opens the skim dialog."
+#~ msgstr ""
+#~ "Itt állíthatod be, mi történjen, ha az állapotsor közepére koppintasz, és "
+#~ "hogy az állapotsor hosszú érintése megnyitja-e az átfutás "
+#~ "párbeszédablakot."
+
+#~ msgid "Long-press the status bar to skim document"
+#~ msgstr "Állapotsor hosszú érintése az átfutáshoz"
+
+#~ msgid ""
+#~ "Opens the skim dialog when you long-press below the text at the bottom of "
+#~ "the page, or on a progress bar anywhere. Replaces the stock status bar's "
+#~ "long-press to skim feature."
+#~ msgstr ""
+#~ "Megnyitja az átfutás párbeszédablakot, ha hosszan megérinted a lap alján "
+#~ "a szöveg alatti részt vagy bármelyik folyamatjelzőt. Az állapotsor "
+#~ "eredeti hosszan-érintéses átfutás funkcióját helyettesíti."
 
 #, fuzzy
 #~ msgid "Tick colour"

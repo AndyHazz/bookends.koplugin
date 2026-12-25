@@ -580,15 +580,7 @@ function Bookends:setupTouchZones()
                 ratio_w = DTAP_ZONE_MINIBAR.w, ratio_h = DTAP_ZONE_MINIBAR.h,
             },
             handler = function(ges)
-                local action = self.settings:readSetting("bottom_center_tap_action")
-                if action == "toggle" then
-                    self:onToggleBookends()
-                    return true
-                elseif action == "cycle" then
-                    self:onCycleBookendsPreset()
-                    return true
-                elseif action == "library" then
-                    self:onOpenPresetManager()
+                if self:_runBottomCenterAction(self.settings:readSetting("bottom_center_tap_action")) then
                     return true
                 end
                 -- Pass through: let KOReader's other tap zones (page turn etc.) handle this.
@@ -653,10 +645,10 @@ function Bookends:setupTouchZones()
 end
 
 -- belowText(pos) -> whether pos is in the page's bottom margin, under the
--- last line of text, where the bottom row is drawn. A long-press there opens
--- Skim like the stock status bar's, even where nothing is drawn (#137). Never
+-- last line of text, where the bottom row is drawn. The long-press gesture works
+-- there like the stock status bar's, even where nothing is drawn (#137). Never
 -- over text: in scroll mode the text runs to the bottom, and a paged document
--- (PDF, comic) fills the screen, so there only the bars count.
+-- (PDF, comic) fills the screen, so there only a bar at the bottom counts.
 -- Measured from the screen's bottom edge, so with KOReader's own status bar
 -- showing the strip is smaller than the real gap, never larger.
 function Bookends:_belowText(pos)
@@ -691,24 +683,60 @@ function Bookends:_cornerGestureAt(pos)
     return false
 end
 
-function Bookends:onHoldBookends(ges)
-    if not self.enabled or not self.skim_on_hold or self._format_hidden or self._auto_hidden then return end
-    local pos = ges.pos
-    if self:_cornerGestureAt(pos) then return end
-    if self:_belowText(pos) then
-        self.ui:handleEvent(require("ui/event"):new("ShowSkimtoDialog"))
-        return true
-    end
-    local rects = self._hold_rects
-    if not rects or #rects == 0 then return end
-    local PAD = Screen:scaleBySize(15)
-    for _, r in ipairs(rects) do
-        if pos.x >= r.x - PAD and pos.x < r.x + r.w + PAD
-           and pos.y >= r.y - PAD and pos.y < r.y + r.h + PAD then
-            local Event = require("ui/event")
-            self.ui:handleEvent(Event:new("ShowSkimtoDialog"))
+-- onBottomBar(pos) -> whether pos is on (or a finger's width from) a full-width
+-- progress bar in the lower half of the screen. Bars up the sides don't count.
+function Bookends:_onBottomBar(pos)
+    local PAD, H = Screen:scaleBySize(15), Screen:getHeight()
+    for _i, r in ipairs(self._hold_rects or {}) do
+        if r.h <= H * 0.5 and r.y + r.h * 0.5 >= H * 0.5
+                and pos.x >= r.x - PAD and pos.x < r.x + r.w + PAD
+                and pos.y >= r.y - PAD and pos.y < r.y + r.h + PAD then
             return true
         end
+    end
+    return false
+end
+
+-- What a tap or a long-press at the bottom center can do. Returns true when it
+-- did something; anything else ("none", nil, a later version's action) passes
+-- the gesture on.
+function Bookends:_runBottomCenterAction(action)
+    if action == "toggle" then
+        self:onToggleBookends()
+    elseif action == "cycle" then
+        self:onCycleBookendsPreset()
+    elseif action == "library" then
+        self:onOpenPresetManager()
+    elseif action == "skim" then
+        self.ui:handleEvent(require("ui/event"):new("ShowSkimtoDialog"))
+    else
+        return false
+    end
+    return true
+end
+
+-- The long-press action: "skim" (the default), "toggle", "cycle", "library" or
+-- "none". Up to 5.31.0 this was an on/off switch for Skim, skim_on_hold: read
+-- it until an action is picked, and keep it right for anyone going back.
+function Bookends:getHoldAction()
+    return self.settings:readSetting("bottom_center_hold_action")
+        or (self.settings:readSetting("skim_on_hold") == false and "none" or "skim")
+end
+
+function Bookends:setHoldAction(action)
+    self.settings:saveSetting("bottom_center_hold_action", action)
+    self.settings:saveSetting("skim_on_hold", action == "skim")
+end
+
+function Bookends:onHoldBookends(ges)
+    local action = self:getHoldAction()
+    -- Skim stands in for the stock bar's, so it goes when Bookends does. The
+    -- others work hidden or not, as they do on a tap: toggle has to bring it back.
+    if action == "skim" and (not self.enabled or self._format_hidden or self._auto_hidden) then return end
+    local pos = ges.pos
+    if self:_cornerGestureAt(pos) then return end
+    if self:_belowText(pos) or self:_onBottomBar(pos) then
+        return self:_runBottomCenterAction(action) or nil
     end
 end
 
@@ -846,7 +874,6 @@ function Bookends:loadSettings()
         truncation_priority = self.settings:readSetting("truncation_priority", "center"),
     }
 
-    self.skim_on_hold = self.settings:readSetting("skim_on_hold", true)
     self.auto_hide_seconds = tonumber(self.settings:readSetting("auto_hide_seconds", 0)) or 0
     -- What brings an auto-hidden overlay back: "page" (a page turn, the
     -- default), "tap" or "gesture" (only the visibility toggle).

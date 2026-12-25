@@ -274,6 +274,44 @@ function Bookends:buildMainMenu()
 end
 
 --- Global Bookends settings (never saved with presets).
+-- One of the two bottom center gestures: its row names the action picked, and
+-- opens the list to pick from. get() and set() use "none" for Pass through.
+function Bookends:bottomCenterMenuItem(label, help_text, get, set, opts)
+    opts = opts or {}
+    local actions = {
+        { "none",    _("Pass through") },
+        { "toggle",  _("Toggle bookends"),       _("toggle bookends") },
+        { "cycle",   _("Cycle starred presets"), _("cycle presets") },
+        { "library", _("Open preset library"),   _("preset library") },
+    }
+    if opts.skim then
+        table.insert(actions, 2, { "skim", _("Skim document"), _("skim document") })
+    end
+    return {
+        text_func = function()
+            local current = get()
+            for _i, a in ipairs(actions) do
+                if a[1] == current and a[3] then return label .. " (" .. a[3] .. ")" end
+            end
+            return label
+        end,
+        help_text = help_text,
+        sub_item_table_func = function()
+            local items = {}
+            for _i, a in ipairs(actions) do
+                table.insert(items, {
+                    text = a[2],
+                    checked_func = function() return get() == a[1] end,
+                    callback = function() set(a[1]) end,
+                    radio = true,
+                })
+            end
+            return items
+        end,
+        separator = opts.separator,
+    }
+end
+
 function Bookends:buildBookendsSettingsMenu()
     return {
         {
@@ -405,95 +443,21 @@ function Bookends:buildBookendsSettingsMenu()
             end,
         },
         self:pageBackgroundMenuItem(),
-        {
-            text_func = function()
-                local action = self.settings:readSetting("bottom_center_tap_action")
-                local label = _("Bottom center tap gesture")
-                if action == "toggle" then
-                    return label .. " (" .. _("toggle bookends") .. ")"
-                elseif action == "cycle" then
-                    return label .. " (" .. _("cycle presets") .. ")"
-                elseif action == "library" then
-                    return label .. " (" .. _("preset library") .. ")"
+        self:bottomCenterMenuItem(_("Bottom center tap gesture"),
+            _("What a tap at the bottom center of the screen does."),
+            function() return self.settings:readSetting("bottom_center_tap_action") or "none" end,
+            function(action)
+                if action == "none" then
+                    self.settings:delSetting("bottom_center_tap_action")
+                else
+                    self.settings:saveSetting("bottom_center_tap_action", action)
                 end
-                return label
-            end,
-            help_text = _("Configure what happens when you tap the centre of the status bar area, and whether long-pressing the status bar opens the skim dialog."),
-            sub_item_table_func = function()
-                local function setTapAction(val)
-                    if val == nil then
-                        self.settings:delSetting("bottom_center_tap_action")
-                    else
-                        self.settings:saveSetting("bottom_center_tap_action", val)
-                    end
-                end
-                return {
-                    {
-                        text = _("Pass through"),
-                        checked_func = function()
-                            return not self.settings:readSetting("bottom_center_tap_action")
-                        end,
-                        callback = function() setTapAction(nil) end,
-                        radio = true,
-                    },
-                    {
-                        text = _("Toggle bookends"),
-                        checked_func = function()
-                            return self.settings:readSetting("bottom_center_tap_action") == "toggle"
-                        end,
-                        callback = function()
-                            if self.settings:readSetting("bottom_center_tap_action") == "toggle" then
-                                setTapAction(nil)
-                            else
-                                setTapAction("toggle")
-                            end
-                        end,
-                        radio = true,
-                    },
-                    {
-                        text = _("Cycle starred presets"),
-                        checked_func = function()
-                            return self.settings:readSetting("bottom_center_tap_action") == "cycle"
-                        end,
-                        callback = function()
-                            if self.settings:readSetting("bottom_center_tap_action") == "cycle" then
-                                setTapAction(nil)
-                            else
-                                setTapAction("cycle")
-                            end
-                        end,
-                        radio = true,
-                    },
-                    {
-                        text = _("Open preset library"),
-                        checked_func = function()
-                            return self.settings:readSetting("bottom_center_tap_action") == "library"
-                        end,
-                        callback = function()
-                            if self.settings:readSetting("bottom_center_tap_action") == "library" then
-                                setTapAction(nil)
-                            else
-                                setTapAction("library")
-                            end
-                        end,
-                        radio = true,
-                        separator = true,
-                    },
-                    {
-                        text = _("Long-press the status bar to skim document"),
-                        checked_func = function()
-                            return self.skim_on_hold
-                        end,
-                        callback = function()
-                            self.skim_on_hold = not self.skim_on_hold
-                            self.settings:saveSetting("skim_on_hold", self.skim_on_hold)
-                        end,
-                        help_text = _("Opens the skim dialog when you long-press below the text at the bottom of the page, or on a progress bar anywhere. Replaces the stock status bar's long-press to skim feature."),
-                    },
-                }
-            end,
-            separator = true,
-        },
+            end),
+        self:bottomCenterMenuItem(_("Bottom center long-press gesture"),
+            _("What a long-press at the bottom center of the screen does, below the text or on a progress bar there. A corner with its own long-press gesture keeps it.\n\nThis is separate from the long-press setting of KOReader's own status bar."),
+            function() return self:getHoldAction() end,
+            function(action) self:setHoldAction(action) end,
+            { skim = true, separator = true }),
         {
             text = _("Include current page in pages-left tokens"),
             help_text = _("Affects %L (pages left in book) and %l (pages left in chapter). Off (default): 'n−1 → 0'. On: 'n → 1'."),
