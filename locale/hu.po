@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:29+0000\n"
+"POT-Creation-Date: 2026-12-25 23:56+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -2538,8 +2538,8 @@ msgid "Date last opened"
 msgstr "Utolsó megnyitás dátuma"
 
 #: menu/tokens_catalogue.lua:63
-msgid "Publication year, from calibre, Bookshelf or the book file"
-msgstr "Megjelenési év a calibre-ből, a Bookshelfből vagy a könyvfájlból"
+msgid "Publication year, from the book file (or calibre/Bookshelf)"
+msgstr "Megjelenési év a könyvfájlból (vagy calibre/Bookshelf)"
 
 #: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"

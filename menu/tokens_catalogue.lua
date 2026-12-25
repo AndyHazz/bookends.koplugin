@@ -60,7 +60,7 @@ M.TOKENS = {
     { description = _("File size"), token = "%size", chip = "book" },
     { description = _("Date added (file date)"), token = "%added", chip = "book" },
     { description = _("Date last opened"), token = "%opened", chip = "book" },
-    { description = _("Publication year, from calibre, Bookshelf or the book file"), token = "%published", chip = "book" },
+    { description = _("Publication year, from the book file (or calibre/Bookshelf)"), token = "%published", chip = "book" },
     { description = _("Star glyph when the book is a favourite"), token = "%favourite", chip = "book" },
     { description = _("A highlight from this book"), token = "%quote", chip = "book" },
     { description = _("Title and author for the quote"), token = "%quote_source", chip = "book" },

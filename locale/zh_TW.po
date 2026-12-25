@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:29+0000\n"
+"POT-Creation-Date: 2026-12-25 23:56+0000\n"
 "PO-Revision-Date: 2026-10-18 17:37+0800\n"
 "Last-Translator: gsWang <gs.wang@outlook.com>\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -2499,8 +2499,8 @@ msgid "Date last opened"
 msgstr "上次開啟日期"
 
 #: menu/tokens_catalogue.lua:63
-msgid "Publication year, from calibre, Bookshelf or the book file"
-msgstr "出版年份，取自 calibre、Bookshelf 或書籍檔案"
+msgid "Publication year, from the book file (or calibre/Bookshelf)"
+msgstr "出版年份，取自書籍檔案（或 calibre/Bookshelf）"
 
 #: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"

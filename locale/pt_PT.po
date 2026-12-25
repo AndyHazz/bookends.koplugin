@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:29+0000\n"
+"POT-Creation-Date: 2026-12-25 23:56+0000\n"
 "PO-Revision-Date: 2026-07-21 16:20+0000\n"
 "Last-Translator: CookieCaptainD\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -2544,8 +2544,8 @@ msgid "Date last opened"
 msgstr "Data da última abertura"
 
 #: menu/tokens_catalogue.lua:63
-msgid "Publication year, from calibre, Bookshelf or the book file"
-msgstr "Ano de publicação, do calibre, do Bookshelf ou do ficheiro do livro"
+msgid "Publication year, from the book file (or calibre/Bookshelf)"
+msgstr "Ano de publicação, do ficheiro do livro (ou do calibre/Bookshelf)"
 
 #: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"

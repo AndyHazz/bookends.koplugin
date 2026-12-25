@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:29+0000\n"
+"POT-Creation-Date: 2026-12-25 23:56+0000\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2534,8 +2534,8 @@ msgid "Date last opened"
 msgstr "Dátum posledného otvorenia"
 
 #: menu/tokens_catalogue.lua:63
-msgid "Publication year, from calibre, Bookshelf or the book file"
-msgstr "Rok vydania z calibre, Bookshelf alebo súboru knihy"
+msgid "Publication year, from the book file (or calibre/Bookshelf)"
+msgstr "Rok vydania zo súboru knihy (alebo z calibre/Bookshelf)"
 
 #: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"

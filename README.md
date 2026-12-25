@@ -138,7 +138,7 @@ Tokens are placeholders that expand to live values. Type `%` followed by a name,
 | `%size` | File size | *2 KB* |
 | `%added` | Date added, from the file's own date | *2024-03-09* |
 | `%opened` | Date the book was last opened | *2024-07-03* |
-| `%published` | Publication year: calibre's, Bookshelf's (a date you set there, or an OPDS catalogue's), else the book file's own | *1965* |
+| `%published` | Publication year from the book file. A calibre date takes priority, and so does a date set in Bookshelf if you use it | *1965* |
 | `%favourite` | A star when the book is in Favourites, empty otherwise | *★* |
 | `%quote` | A highlight from this book, in quotation marks | *"The spice must flow."* |
 | `%quote_source` | Title and author, to caption `%quote` | *Dune, Frank Herbert* |

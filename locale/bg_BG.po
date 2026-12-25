@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:29+0000\n"
+"POT-Creation-Date: 2026-12-25 23:56+0000\n"
 "PO-Revision-Date: 2026-04-21 14:00+0000\n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -2545,8 +2545,8 @@ msgid "Date last opened"
 msgstr "Дата на последно отваряне"
 
 #: menu/tokens_catalogue.lua:63
-msgid "Publication year, from calibre, Bookshelf or the book file"
-msgstr "Година на издаване, от calibre, Bookshelf или файла на книгата"
+msgid "Publication year, from the book file (or calibre/Bookshelf)"
+msgstr "Година на издаване, от файла на книгата (или calibre/Bookshelf)"
 
 #: menu/tokens_catalogue.lua:64
 msgid "Star glyph when the book is a favourite"
