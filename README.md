@@ -25,12 +25,12 @@ The guide covers this [step by step](https://andyhazz.github.io/bookends-docs/ge
 1. Download the [latest release zip](https://github.com/AndyHazz/bookends.koplugin/releases/latest) and extract `bookends.koplugin/` to your KOReader plugins directory ([paths](#installation))
 2. Open a book → **typeset/document menu** (style icon) → **Bookends** → **Bookends settings** → tick **Enable bookends**
 3. Tap a position (e.g., Bottom-center) → **Add line**
-4. Type a format string or use the **Tokens** and **Symbols** buttons to insert placeholders
+4. Type a format string or use the **Tokens** and **Icons** buttons to insert placeholders
 5. Tap **Save** — your overlay appears immediately
 
 ### Recipes
 
-A few examples to show how format strings work. Type these in the line editor, or use the **Tokens** and **Symbols** buttons to build them visually.
+A few examples to show how format strings work. Type these in the line editor, or use the **Tokens** and **Icons** buttons to build them visually.
 
 | You type | You get |
 |----------|---------|
@@ -392,9 +392,9 @@ Progress on EPUB documents updates smoothly per screen turn using pixel-level po
 </details>
 
 <details>
-<summary><strong>Symbols</strong> — Nerd Fonts glyph picker</summary>
+<summary><strong>Icons</strong> — Nerd Fonts glyph picker</summary>
 
-The **Symbols** button in the line editor opens a picker with categorised glyphs from the Nerd Fonts set (bundled with KOReader). Categories include:
+The **Icons** button in the line editor opens a picker with categorised glyphs from the Nerd Fonts set (bundled with KOReader). Categories include:
 
 - **Dynamic** — Battery and Wi-Fi icons that change with device state
 - **Device** — Lightbulb, sun, moon, power, Wi-Fi, cloud, memory chip
