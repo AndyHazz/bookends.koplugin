@@ -361,6 +361,63 @@ function BuilderLink.backgroundState(bookends)
     return out
 end
 
+-- The image and settings in use on the page now: the ones being tried out, or
+-- the saved ones.
+local function backgroundReader(bookends)
+    local bg = bookends.page_background
+    if bg and bg.reader then return bg:reader() end
+    return function(k) return bookends.settings:readSetting(k) end
+end
+
+local function knownImage(P, name)
+    local lfs = require("libs/libkoreader-lfs")
+    return not name:find("[/\\%c]") and P.split(name) ~= nil
+        and lfs.attributes(P.dir() .. "/" .. name, "mode") == "file"
+end
+
+-- tryBackground(bookends, data) -> true | nil, message. As applyBackground, on
+-- the page only: nothing is saved.
+function BuilderLink.tryBackground(bookends, data)
+    local P = backgrounds()
+    if not P then return nil, _("This version of Bookends has no page backgrounds.") end
+    local bg = bookends.page_background
+    if not (bg and bg.setTrial) then return true end   -- a PDF: nothing to draw behind
+    local saved = function(k) return bookends.settings:readSetting(k) end
+    local trial = { [P.KEY_IMAGE] = saved(P.KEY_IMAGE) }
+    if data.none == true then
+        trial[P.KEY_IMAGE] = nil
+    elseif type(data.image) == "string" then
+        if not knownImage(P, data.image) then
+            return nil, _("That image isn't in this device's backgrounds folder.")
+        end
+        trial[P.KEY_IMAGE] = data.image
+    end
+    local function pick(k) if data[k] ~= nil then return data[k] end return saved(k) end
+    for key in pairs(P.CHOICES) do trial[key] = P.choice(pick, key) end
+    for _i, k in ipairs(LEVEL_KEYS) do trial[k] = P.level(pick, k) end
+    bg:setTrial(trial)
+    pcall(bookends._pageBackgroundChanged, bookends)
+    return true
+end
+
+-- endBackground(bookends, s): back to the saved background, and uploaded
+-- images that were never sent are deleted.
+function BuilderLink.endBackground(bookends, s)
+    local bg = bookends.page_background
+    if bg and bg.trial then
+        bg:setTrial(nil)
+        pcall(bookends._pageBackgroundChanged, bookends)
+    end
+    local P = s.uploads and backgrounds()
+    if P then
+        local in_use = bookends.settings:readSetting(P.KEY_IMAGE)
+        for name in pairs(s.uploads) do
+            if name ~= in_use then os.remove(P.dir() .. "/" .. name) end
+        end
+        s.uploads = nil
+    end
+end
+
 -- applyBackground(bookends, data) -> true | nil, message. data: none = true
 -- for no image, or image = a file in the backgrounds folder; any of the
 -- choice and level settings. Anything not understood is left as it was.
@@ -371,13 +428,10 @@ function BuilderLink.applyBackground(bookends, data)
     if data.none == true then
         settings:delSetting(P.KEY_IMAGE)
     elseif type(data.image) == "string" then
-        local name = data.image
-        local lfs = require("libs/libkoreader-lfs")
-        if name:find("[/\\%c]") or not P.split(name)
-                or lfs.attributes(P.dir() .. "/" .. name, "mode") ~= "file" then
+        if not knownImage(P, data.image) then
             return nil, _("That image isn't in this device's backgrounds folder.")
         end
-        settings:saveSetting(P.KEY_IMAGE, name)
+        settings:saveSetting(P.KEY_IMAGE, data.image)
     end
     for key, spec in pairs(P.CHOICES) do
         for _i, allowed in ipairs(spec) do
@@ -389,6 +443,9 @@ function BuilderLink.applyBackground(bookends, data)
             local v = P.level(function() return data[k] end, k)
             if v == 0 then settings:delSetting(k) else settings:saveSetting(k, v) end
         end
+    end
+    if bookends.page_background and bookends.page_background.setTrial then
+        bookends.page_background:setTrial(nil)
     end
     if bookends._pageBackgroundChanged then pcall(bookends._pageBackgroundChanged, bookends) end
     return true
@@ -420,11 +477,12 @@ function BuilderLink.keepUpload(part, name)
         final = stem .. " (" .. n .. ")" .. ext
         n = n + 1
     end
+    local is_new = not lfs.attributes(dir .. "/" .. final, "mode")
     if not os.rename(part, dir .. "/" .. final) then
         os.remove(part)
         return nil, _("Couldn't save the image on this device.")
     end
-    return final
+    return final, is_new
 end
 
 -- The shell page ---------------------------------------------------------------
@@ -547,7 +605,7 @@ iframe{flex:1;width:100%;border:0}
     if (m.bookends === 'ready') {
       ready = true;
       if (msg.textContent === S.slow) note('');
-      post({ bookends: 'hello', version: 1, preset: carried, session: D.session, live: true });
+      post({ bookends: 'hello', version: 1, preset: carried, session: D.session, live: true, bgLive: true });
       carried = null;
       state = null;
       ping();
@@ -566,14 +624,16 @@ iframe{flex:1;width:100%;border:0}
           post({ bookends: 'reply', id: m.id, result: r });
         });
       });
-    } else if (m.bookends === 'bg-send' && m.settings && typeof m.settings === 'object') {
+    } else if (m.bookends === 'bg-image') {
+      call('GET', '/background/image', null, null, true).then(function (i) { post({ bookends: 'reply', id: m.id, result: i }); });
+    } else if ((m.bookends === 'bg-send' || m.bookends === 'bg-try') && m.settings && typeof m.settings === 'object') {
       var put = m.file && m.file.bytes
         ? call('PUT', '/background/image', m.file.bytes, String(m.file.name || 'image.png'))
         : Promise.resolve({ ok: true });
       put.then(function (u) {
         if (!u.ok) return post({ bookends: 'reply', id: m.id, result: u });
         if (u.name) m.settings.image = u.name;
-        call('POST', '/background', JSON.stringify(m.settings)).then(function (r) {
+        call('POST', m.bookends === 'bg-try' ? '/background/preview' : '/background', JSON.stringify(m.settings)).then(function (r) {
           if (r.ok && u.name) r.name = u.name;
           post({ bookends: 'reply', id: m.id, result: r });
         });
@@ -629,12 +689,13 @@ local function routes(bookends, s)
             return reply(200, { ok = true, preset = BuilderLink.current(bookends) })
         end },
         ["GET /background"] = { needs_code = true, handler = function()
+            BuilderLink.endBackground(bookends, s)   -- what is saved, as for /preset
             return reply(200, BuilderLink.backgroundState(bookends))
         end },
         -- The image in use, so the builder can show it.
         ["GET /background/image"] = { needs_code = true, handler = function()
             local P = backgrounds()
-            local name = P and bookends.settings:readSetting(P.KEY_IMAGE)
+            local name = P and backgroundReader(bookends)(P.KEY_IMAGE)
             if type(name) ~= "string" then return 404 end
             local lfs = require("libs/libkoreader-lfs")
             local path = P.pathOf(name)
@@ -658,16 +719,30 @@ local function routes(bookends, s)
             end,
             handler = function(req)
                 local name = BuilderLink.cleanFileName(req.headers["x-bookends-name"], backgrounds())
-                local kept, err = BuilderLink.keepUpload(req.body_file, name)
-                if not kept then return reply(422, { ok = false, error = err }) end
+                local kept, is_new = BuilderLink.keepUpload(req.body_file, name)
+                if not kept then return reply(422, { ok = false, error = is_new }) end
+                if is_new then
+                    s.uploads = s.uploads or {}
+                    s.uploads[kept] = true
+                end
                 return reply(200, { ok = true, name = kept })
             end,
         },
+        -- Every change to it, drawn and not saved.
+        ["POST /background/preview"] = { needs_code = true, max_body = 4096, handler = function(req)
+            local data = BuilderLink.fromJson(req.body)
+            if not data then return reply(400, { ok = false, error = _("That request couldn't be read.") }) end
+            local ok, err = BuilderLink.tryBackground(bookends, data)
+            if not ok then return reply(422, { ok = false, error = err }) end
+            return reply(200, { ok = true })
+        end },
         ["POST /background"] = { needs_code = true, max_body = 4096, handler = function(req)
             local data = BuilderLink.fromJson(req.body)
             if not data then return reply(400, { ok = false, error = _("That request couldn't be read.") }) end
             local ok, err = BuilderLink.applyBackground(bookends, data)
             if not ok then return reply(422, { ok = false, error = err }) end
+            -- A sent upload is the reader's now, also if another replaces it.
+            if s.uploads and type(data.image) == "string" then s.uploads[data.image] = nil end
             s.status = _("Page background changed.")
             return reply(200, { ok = true })
         end },
@@ -771,7 +846,16 @@ local function stopSession(reason)
     if s.server then pcall(s.server.stop, s.server) end
     if s.kindle and s.port then pcall(firewall, "-D", s.port) end
     if s.standby then pcall(ui.allowStandby, ui) end
-    if s.bookends then BuilderLink.endPreview(s.bookends, s) end
+    if s.bookends then
+        local bg = s.bookends.page_background
+        local unsent = s.original or (bg and bg.trial)
+        BuilderLink.endPreview(s.bookends, s)
+        pcall(BuilderLink.endBackground, s.bookends, s)
+        -- Bookends asks for its refresh on the next tick. Stopped by the timer,
+        -- the page is repainted before that, which then finds nothing to do and
+        -- leaves the old page on an e-ink screen. So it is asked for here.
+        if unsent and s.bookends.ui then ui:setDirty(s.bookends.ui, "ui") end
+    end
     if s.panel and not s.panel_closed then
         s.panel_closed = true
         pcall(ui.close, ui, s.panel)

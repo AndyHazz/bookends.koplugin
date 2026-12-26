@@ -189,5 +189,89 @@ test("an invalid preset, or one with no positions, is refused", function()
     eq(b.live, "own"); assert(not b._previewing)
 end)
 
+-- The page background: the same rules, for a setting instead of a preset.
+local files, removed = {}, {}
+package.loaded["libs/libkoreader-lfs"] = { attributes = function(path, what)
+    local size = files[path:match("[^/]+$")]
+    if not size then return nil end
+    return what == "size" and size or "file"
+end }
+package.loaded["datastorage"] = { getFullDataDir = function() return "/x" end, getDataDir = function() return "/x" end,
+    getSettingsDir = function() return "/x/settings" end }
+local PB = require("bookends_page_background")
+local real_remove, real_rename = os.remove, os.rename
+os.remove = function(path) local n = path:match("[^/]+$"); removed[n] = true; files[n] = nil; return true end
+os.rename = function(from, to) files[to:match("[^/]+$")] = files[from:match("[^/]+$")]; return true end
+
+local function paged(saved)
+    files, removed = { ["a.png"] = 1, ["b.png"] = 2 }, {}
+    local store = saved
+    local b = plugin("own")
+    b.redraws = 0
+    b.settings = { readSetting = function(_s, k) return store[k] end, saveSetting = function(_s, k, v) store[k] = v end,
+        delSetting = function(_s, k) store[k] = nil end, isTrue = function() return true end }
+    local ui = { rolling = true, view = { drawPageView = function() end, drawScrollView = function() end } }
+    b.ui = ui
+    b.page_background = PB.attach(b)
+    function b:_pageBackgroundChanged() self.redraws = self.redraws + 1; self.page_background:changed() end
+    local function shown(k) return b.page_background:reader()(k) end
+    return b, store, shown
+end
+local function route(b, s, name, data)
+    BuilderLink._decode = function() return data end
+    local st = BuilderLink._routes(b, s)[name].handler({ body = "x" })
+    return st
+end
+
+test("a background change is on the page and not in the settings", function()
+    local b, store, shown = paged{ page_bg_image = "a.png", page_bg_contrast = 10 }
+    eq(route(b, {}, "POST /background/preview", { image = "b.png", page_bg_brightness = 40, page_bg_scaling = "tile" }), 200)
+    eq(shown("page_bg_image"), "b.png"); eq(shown("page_bg_brightness"), 40); eq(shown("page_bg_scaling"), "tile")
+    eq(shown("page_bg_contrast"), 10, "what was not sent"); eq(b.redraws, 1)
+    eq(store.page_bg_image, "a.png"); eq(store.page_bg_brightness, nil); eq(store.page_bg_scaling, nil)
+end)
+
+test("no image can be tried too, and stopping brings the saved one back", function()
+    local b, store, shown = paged{ page_bg_image = "a.png" }
+    route(b, {}, "POST /background/preview", { none = true })
+    eq(shown("page_bg_image"), nil); eq(b.page_background:isOn(), false)
+    BuilderLink.endBackground(b, {})
+    eq(shown("page_bg_image"), "a.png"); eq(b.page_background:isOn(), true); eq(store.page_bg_image, "a.png"); eq(b.redraws, 2)
+    BuilderLink.endBackground(b, {}); eq(b.redraws, 2, "nothing left to undo")
+end)
+
+test("Send saves it, and stopping keeps it", function()
+    local b, store, shown = paged{ page_bg_image = "a.png" }
+    local s = {}
+    route(b, s, "POST /background/preview", { image = "b.png" })
+    eq(route(b, s, "POST /background", { image = "b.png", page_bg_brightness = 20 }), 200)
+    BuilderLink.endBackground(b, s)
+    eq(store.page_bg_image, "b.png"); eq(store.page_bg_brightness, 20); eq(shown("page_bg_image"), "b.png")
+end)
+
+test("an image that isn't there leaves the page alone", function()
+    local b, _store, shown = paged{ page_bg_image = "a.png" }
+    eq(route(b, {}, "POST /background/preview", { image = "../../x.png" }), 422)
+    eq(route(b, {}, "POST /background/preview", { image = "gone.png" }), 422)
+    eq(shown("page_bg_image"), "a.png"); eq(b.redraws, 0)
+end)
+
+test("an upload never sent is deleted, one that was sent or already there is not", function()
+    local b = paged{ page_bg_image = "a.png" }
+    local s = { uploads = { ["mine.png"] = true, ["sent.png"] = true } }
+    files["mine.png"], files["sent.png"] = 5, 6
+    route(b, s, "POST /background", { image = "sent.png" })
+    route(b, s, "POST /background", { image = "b.png" })
+    BuilderLink.endBackground(b, s)
+    eq(removed["mine.png"], true); eq(removed["sent.png"], nil); eq(removed["b.png"], nil); eq(removed["a.png"], nil)
+end)
+
+test("a book with no page background: nothing to draw, nothing breaks", function()
+    local b = paged{ page_bg_image = "a.png" }; b.page_background = nil
+    eq(route(b, {}, "POST /background/preview", { image = "b.png" }), 200)
+    BuilderLink.endBackground(b, {})
+end)
+os.remove, os.rename = real_remove, real_rename
+
 print(("%d passed, %d failed"):format(pass, fail))
 if fail > 0 then os.exit(1) end

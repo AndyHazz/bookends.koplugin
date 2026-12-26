@@ -657,6 +657,21 @@ function Background:changed()
     self.stale = true
 end
 
+-- reader() -> fn(key), the settings the background is drawn from: the saved
+-- ones, or the ones being tried out (setTrial).
+function Background:reader()
+    local trial, s = self.trial, self.plugin.settings
+    if trial then return function(k) return trial[k] end end
+    return function(k) return s and s:readSetting(k) end
+end
+
+-- setTrial(values): draw from these page_bg_* values instead of the saved ones
+-- until setTrial(nil). Only in memory, so nothing has to be put back after a
+-- crash. The caller repaints (Bookends:_pageBackgroundChanged).
+function Background:setTrial(values)
+    self.trial = values
+end
+
 -- needsWholePage() -> true when the next repaint changes the page itself and
 -- not only the overlay: the background's settings changed, or it came on or
 -- went off, since the page was last drawn. A refresh of the overlay's own
@@ -674,7 +689,7 @@ function Background:isOn()
     local p = self.plugin
     if self.detached or self.failed or p._is_subprocess or p._format_hidden then return false end
     local s = p.settings
-    return s ~= nil and s:isTrue("enabled") and s:readSetting(M.KEY_IMAGE) ~= nil
+    return s ~= nil and s:isTrue("enabled") and self:reader()(M.KEY_IMAGE) ~= nil
 end
 
 -- files(name) -> the image's and its night version's { path, stamp }, or nil
@@ -707,8 +722,7 @@ end
 
 -- plan() -> nightPlan for the image in use now.
 function Background:plan()
-    local s = self.plugin.settings
-    local read = function(k) return s:readSetting(k) end
+    local read = self:reader()
     local name = read(M.KEY_IMAGE)
     local dark
     if name then
@@ -741,8 +755,7 @@ end
 -- prepared(w, h, btype) -> the image ready to blend, w x h, or nil when its
 -- file is gone.
 function Background:prepared(w, h, btype)
-    local s = self.plugin.settings
-    local read = function(k) return s:readSetting(k) end
+    local read = self:reader()
     local main, dark = self:files(read(M.KEY_IMAGE))
     if not main then return nil end
     local BB, Device = require("ffi/blitbuffer"), require("device")
