@@ -30,15 +30,20 @@ local function plugin(active)
     function b:getActivePresetFilename() return self.active end
     function b:readPresetFiles()
         local out = {}
-        for f in pairs(self.files) do out[#out + 1] = { filename = f, name = f } end
+        for f in pairs(self.files) do out[#out + 1] = { filename = f, name = f, preset = preset(self.files[f]) } end
         return out
     end
     function b:writePresetFile(name, d) self.files[name] = d.positions.bc.lines[1]; return name end
     function b:updatePresetFile(f, _name, d) self.files[f] = d.positions.bc.lines[1]; return true end
     function b:deletePresetFile(f) self.files[f] = nil end
-    function b:applyManualPresetFile(f)
+    function b:applyPresetFile(f)
         local ok, err = pcall(self.loadPreset, self, preset(self.files[f]))
         if ok then self.active = f end
+        return ok, err
+    end
+    function b:applyManualPresetFile(f)
+        local ok, err = self:applyPresetFile(f)
+        if ok then self.manual = f end
         return ok, err
     end
     function b:markDirty() self.dirty = self.dirty + 1 end
@@ -119,6 +124,62 @@ test("the builder asking for the preset gets the saved one, and the page shows i
     local _st, _ct, body = BuilderLink._routes(b, s)["GET /preset"].handler({})
     assert(body:find('"own"', 1, true) and not body:find('"one"', 1, true), body)
     eq(b.live, "own")
+end)
+
+local function send(b, s, text, name, replaces)
+    local d = preset(text); d.name, d.replaces = name, replaces
+    local ok, res = BuilderLink.install(b, s, d)
+    return ok, res, d
+end
+local function count(b) local n = 0; for _f in pairs(b.files) do n = n + 1 end return n end
+
+test("Send of the preset that was opened updates it", function()
+    local b, s = plugin("own"), {}
+    local ok, name, d = send(b, s, "edited", "own", "own")
+    eq(ok, true); eq(name, "own"); eq(b.files.own, "edited"); eq(count(b), 1, "files"); eq(b.active, "own")
+    eq(d.replaces, nil, "the marker is not saved")
+    eq(b.manual, nil, "the default preset for other books")
+end)
+
+test("and again after pairing afresh, when another preset is in use", function()
+    local b = plugin("own"); b.files.other, b.active = "other", "other"
+    local _ok, name = send(b, {}, "edited", "own", "own")
+    eq(name, "own"); eq(b.files.own, "edited"); eq(b.files.other, "other"); eq(count(b), 2); eq(b.active, "own")
+end)
+
+test("a changed name saves a new one and leaves the first alone", function()
+    local b, s = plugin("own"), {}
+    local _ok, name = send(b, s, "edited", "New", "own")
+    eq(name, "New"); eq(b.files.own, "own"); eq(b.files.New, "edited"); eq(b.active, "New")
+    _ok, name = send(b, s, "again", "New", "New")
+    eq(name, "New"); eq(b.files.New, "again"); eq(count(b), 2)
+end)
+
+test("a preset from elsewhere never replaces one of the same name", function()
+    local b, s = plugin("own"), {}
+    local _ok, name = send(b, s, "gallery", "own", nil)
+    eq(name, "own (2)"); eq(b.files.own, "own")
+    _ok, name = send(b, s, "gallery 2", "own (2)", "own (2)")
+    eq(name, "own (2)"); eq(count(b), 2)
+end)
+
+test("nor one that was sent earlier in the same pairing", function()
+    local b, s = plugin("own"), {}
+    send(b, s, "edited", "own", "own")
+    local _ok, name = send(b, s, "gallery", "own", nil)
+    eq(name, "own (2)"); eq(b.files.own, "edited")
+end)
+
+test("one that was deleted since is saved again", function()
+    local b = plugin("own"); b.files.gone = nil
+    local _ok, name = send(b, {}, "x", "gone", "gone")
+    eq(name, "gone"); eq(b.files.gone, "x")
+end)
+
+test("an update that won't load puts the old preset back in its file", function()
+    local b, s = plugin("own"), {}
+    eq((send(b, s, "BOOM", "own", "own")), nil)
+    eq(b.files.own, "own"); eq(b.live, "own"); eq(b.active, "own"); eq(b.manual, nil)
 end)
 
 test("an invalid preset, or one with no positions, is refused", function()

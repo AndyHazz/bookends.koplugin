@@ -220,11 +220,25 @@ function BuilderLink.preview(bookends, s, data)
     return true
 end
 
--- install(bookends, s, data) -> true, name | nil, message. The first preset
--- of a session is saved as a new one (never over an existing preset: a taken
--- name gets a number). Sending again under the same name updates that file,
--- so "change, send, look" does not fill the library with copies.
+-- The preset on this device that `replaces` names, the one in use first; or nil.
+local function findPreset(bookends, replaces)
+    if type(replaces) ~= "string" then return nil end
+    local active, found = bookends:getActivePresetFilename(), nil
+    for _i, p in ipairs(bookends:readPresetFiles()) do
+        if p.name == replaces and (not found or p.filename == active) then found = p end
+    end
+    return found
+end
+
+-- install(bookends, s, data) -> true, name | nil, message. data.replaces is
+-- the name of this device's preset it was opened from: sent back under the
+-- same name, it updates that one, as editing it here would. Anything else is
+-- saved as a new preset, never over one that is here (a taken name gets a
+-- number). The builder learns that name from the reply and sends it as
+-- replaces next time, so "change, send, look" does not fill the library.
 function BuilderLink.install(bookends, s, data)
+    local replaces = data.replaces
+    data.replaces = nil
     local clean, verr = bookends.validatePreset(data)
     if not clean then return nil, T(_("That preset isn't valid: %1"), tostring(verr)) end
     if type(clean.positions) ~= "table" then
@@ -235,13 +249,15 @@ function BuilderLink.install(bookends, s, data)
     if type(clean.author) == "string" then clean.author = clean.author:gsub("%c", " ") end
 
     local previous = bookends:getActivePresetFilename()
-    local filename, created
-    if s.filename and s.name == name then
-        if not bookends:updatePresetFile(s.filename, name, clean) then
+    local filename, created, shown
+    local own = findPreset(bookends, replaces)
+    if own and BuilderLink.cleanName(own.name) == name then
+        if not bookends:updatePresetFile(own.filename, own.name, clean) then
             return nil, _("Couldn't save the preset on this device.")
         end
-        filename = s.filename
+        filename, shown = own.filename, own.name
     else
+        own = nil
         local unique, n = name, 2
         while nameTaken(bookends, unique) do
             unique = name .. " (" .. n .. ")"
@@ -250,22 +266,25 @@ function BuilderLink.install(bookends, s, data)
         filename = bookends:writePresetFile(unique, clean)
         if not filename then return nil, _("Couldn't save the preset on this device.") end
         created = true
-        s.shown_name = unique
+        shown = unique
     end
 
     bookends._previewing = false
-    local ok, aerr = bookends:applyManualPresetFile(filename)
+    -- The preset already in use stays in use: a file type's rule may have
+    -- chosen it, and it must not become the default for every book.
+    local apply = filename == previous and bookends.applyPresetFile or bookends.applyManualPresetFile
+    local ok, aerr = apply(bookends, filename)
     if not ok then
         logWarn("received preset would not load:", aerr)
         if created then pcall(bookends.deletePresetFile, bookends, filename) end
+        if own then pcall(bookends.updatePresetFile, bookends, filename, own.name, own.preset) end
         BuilderLink.endPreview(bookends, s)
-        if previous then pcall(bookends.applyManualPresetFile, bookends, previous) end
+        if previous then pcall(bookends.applyPresetFile, bookends, previous) end
         return nil, _("That preset couldn't be loaded, so it was not kept.")
     end
-    s.filename, s.name = filename, name
     s.original, s.drawn = nil, nil
     pcall(bookends.markDirty, bookends)
-    return true, s.shown_name or name
+    return true, shown
 end
 
 -- current(bookends) -> what the page shows now, as a preset table with the
