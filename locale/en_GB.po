@@ -124,7 +124,7 @@ msgid "Waiting for a phone or computer."
 msgstr ""
 
 #: bookends_builder_link.lua:861
-msgid "Connected. Send a preset from the builder when it's ready."
+msgid "Connected. Your changes show here as you make them. Send keeps them."
 msgstr ""
 
 #: bookends_builder_link.lua:865

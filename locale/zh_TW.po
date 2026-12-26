@@ -131,8 +131,8 @@ msgid "Waiting for a phone or computer."
 msgstr "正在等待手機或電腦。"
 
 #: bookends_builder_link.lua:861
-msgid "Connected. Send a preset from the builder when it's ready."
-msgstr "已連線。預設完成後，請從建構器傳送。"
+msgid "Connected. Your changes show here as you make them. Send keeps them."
+msgstr "已連線。您的變更會即時顯示在這裡。點按「Send」即可儲存。"
 
 #: bookends_builder_link.lua:865
 msgid "Stopped after 5 wrong codes."

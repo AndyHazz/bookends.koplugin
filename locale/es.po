@@ -128,8 +128,8 @@ msgid "Waiting for a phone or computer."
 msgstr "Esperando un móvil u ordenador."
 
 #: bookends_builder_link.lua:861
-msgid "Connected. Send a preset from the builder when it's ready."
-msgstr "Conectado. Envía un preset desde el editor cuando lo tengas listo."
+msgid "Connected. Your changes show here as you make them. Send keeps them."
+msgstr "Conectado. Tus cambios se ven aquí mientras los haces. «Send» los guarda."
 
 #: bookends_builder_link.lua:865
 msgid "Stopped after 5 wrong codes."

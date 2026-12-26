@@ -131,8 +131,8 @@ msgid "Waiting for a phone or computer."
 msgstr "Várakozás telefonra vagy számítógépre."
 
 #: bookends_builder_link.lua:861
-msgid "Connected. Send a preset from the builder when it's ready."
-msgstr "Csatlakoztatva. Küldj előbeállítást a szerkesztőből, ha elkészült."
+msgid "Connected. Your changes show here as you make them. Send keeps them."
+msgstr "Csatlakoztatva. A módosításaid azonnal megjelennek itt. A „Send” menti őket."
 
 #: bookends_builder_link.lua:865
 msgid "Stopped after 5 wrong codes."

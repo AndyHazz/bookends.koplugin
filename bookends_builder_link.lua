@@ -178,6 +178,48 @@ local function nameTaken(bookends, name, except_filename)
     return false
 end
 
+-- Live drawing ---------------------------------------------------------------
+-- While a phone or computer is connected the page follows the builder. Nothing
+-- is saved: _previewing holds the autosave off, as the preset library's own
+-- previews do, and s.original is what the page goes back to.
+
+-- endPreview(bookends, s): back to the page as it was before the first change
+-- not sent. Nothing to do when there is none.
+function BuilderLink.endPreview(bookends, s)
+    local original = s.original
+    if not original then return end
+    s.original, s.drawn = nil, nil
+    bookends._previewing = false
+    local ok, err = pcall(bookends.loadPreset, bookends, original)
+    if not ok then logWarn("could not put the page back:", err) end
+    pcall(bookends.markDirty, bookends)
+end
+
+-- preview(bookends, s, data) -> true | nil, message. One that would not load
+-- leaves the last good one on the page.
+function BuilderLink.preview(bookends, s, data)
+    local clean, verr = bookends.validatePreset(data)
+    if not clean then return nil, T(_("That preset isn't valid: %1"), tostring(verr)) end
+    if type(clean.positions) ~= "table" then
+        return nil, _("That preset has no text positions.")
+    end
+    if not s.original then
+        -- A change made in the menus may still be waiting for the autosave.
+        pcall(bookends.autosaveActivePreset, bookends)
+        s.original = bookends:buildPreset()
+    end
+    bookends._previewing = true
+    local ok, err = pcall(bookends.loadPreset, bookends, clean)
+    if not ok then
+        logWarn("live change would not load:", err)
+        if s.drawn then pcall(bookends.loadPreset, bookends, s.drawn)
+        else BuilderLink.endPreview(bookends, s) end
+        return nil, _("That preset couldn't be loaded, so it was not kept.")
+    end
+    s.drawn = bookends:buildPreset()
+    return true
+end
+
 -- install(bookends, s, data) -> true, name | nil, message. The first preset
 -- of a session is saved as a new one (never over an existing preset: a taken
 -- name gets a number). Sending again under the same name updates that file,
@@ -211,14 +253,17 @@ function BuilderLink.install(bookends, s, data)
         s.shown_name = unique
     end
 
+    bookends._previewing = false
     local ok, aerr = bookends:applyManualPresetFile(filename)
     if not ok then
         logWarn("received preset would not load:", aerr)
         if created then pcall(bookends.deletePresetFile, bookends, filename) end
+        BuilderLink.endPreview(bookends, s)
         if previous then pcall(bookends.applyManualPresetFile, bookends, previous) end
         return nil, _("That preset couldn't be loaded, so it was not kept.")
     end
     s.filename, s.name = filename, name
+    s.original, s.drawn = nil, nil
     pcall(bookends.markDirty, bookends)
     return true, s.shown_name or name
 end
@@ -475,7 +520,7 @@ iframe{flex:1;width:100%;border:0}
     if (m.bookends === 'ready') {
       ready = true;
       if (msg.textContent === S.slow) note('');
-      post({ bookends: 'hello', version: 1, preset: carried, session: D.session });
+      post({ bookends: 'hello', version: 1, preset: carried, session: D.session, live: true });
       carried = null;
       state = null;
       ping();
@@ -483,6 +528,8 @@ iframe{flex:1;width:100%;border:0}
       ping();
     } else if (m.bookends === 'send' && m.preset && typeof m.preset === 'object') {
       call('POST', '/preset', JSON.stringify(m.preset)).then(function (r) { post({ bookends: 'reply', id: m.id, result: r }); });
+    } else if (m.bookends === 'preview' && m.preset && typeof m.preset === 'object') {
+      call('POST', '/preview', JSON.stringify(m.preset)).then(function (r) { post({ bookends: 'reply', id: m.id, result: r }); });
     } else if (m.bookends === 'bg-get') {
       // the settings, then the image in use (for the preview) when there is one
       call('GET', '/background').then(function (r) {
@@ -549,6 +596,9 @@ local function routes(bookends, s)
             return reply(200, { ok = true })
         end },
         ["GET /preset"] = { needs_code = true, handler = function()
+            -- What is saved, not changes still being tried out: asking for it
+            -- is how to start over.
+            BuilderLink.endPreview(bookends, s)
             return reply(200, { ok = true, preset = BuilderLink.current(bookends) })
         end },
         ["GET /background"] = { needs_code = true, handler = function()
@@ -592,6 +642,14 @@ local function routes(bookends, s)
             local ok, err = BuilderLink.applyBackground(bookends, data)
             if not ok then return reply(422, { ok = false, error = err }) end
             s.status = _("Page background changed.")
+            return reply(200, { ok = true })
+        end },
+        -- Every change in the builder, drawn and not saved.
+        ["POST /preview"] = { needs_code = true, max_body = BuilderLink.MAX_BODY, handler = function(req)
+            local data = BuilderLink.fromJson(req.body)
+            if not data then return reply(400, { ok = false, error = _("That preset couldn't be read.") }) end
+            local ok, err = BuilderLink.preview(bookends, s, data)
+            if not ok then return reply(422, { ok = false, error = err }) end
             return reply(200, { ok = true })
         end },
         ["POST /preset"] = { needs_code = true, max_body = BuilderLink.MAX_BODY, handler = function(req)
@@ -686,6 +744,7 @@ local function stopSession(reason)
     if s.server then pcall(s.server.stop, s.server) end
     if s.kindle and s.port then pcall(firewall, "-D", s.port) end
     if s.standby then pcall(ui.allowStandby, ui) end
+    if s.bookends then BuilderLink.endPreview(s.bookends, s) end
     if s.panel and not s.panel_closed then
         s.panel_closed = true
         pcall(ui.close, ui, s.panel)
@@ -851,7 +910,7 @@ local function begin(bookends)
     local code = BuilderLink.newCode()
     if not code then return info(_("Couldn't make a pairing code on this device.")) end
 
-    local s = { ip = ip, code = code, last = now(), id = now(),
+    local s = { ip = ip, code = code, last = now(), id = now(), bookends = bookends,
         status = _("Waiting for a phone or computer.") }
     -- Uploaded images are written straight into the backgrounds folder (as
     -- upload.part, which the picker does not list) and renamed when whole.
@@ -873,7 +932,7 @@ local function begin(bookends)
                 s.last = now()
                 if not s.seen then
                     s.seen = true
-                    s.status = _("Connected. Send a preset from the builder when it's ready.")
+                    s.status = _("Connected. Your changes show here as you make them. Send keeps them.")
                 end
             end,
             on_lockout = function()
