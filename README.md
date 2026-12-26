@@ -9,6 +9,9 @@
 
 Customisable text overlays for KOReader — page numbers, reading stats, progress bars, clocks, and more, placed anywhere on the reading screen.
 
+<p align="center"><b><a href="https://andyhazz.github.io/bookends-docs/">Read the user guide</a></b>: installing, writing your lines, every token and setting.<br>
+Or browse the <a href="https://andyhazz.github.io/bookends-docs/presets/gallery/">preset gallery</a> and try the <a href="https://andyhazz.github.io/bookends-docs/presets/builder/">preset builder</a> in your browser.</p>
+
 ### Screenshots
 
 | Main menu | Line editor | Preset gallery |
@@ -16,6 +19,8 @@ Customisable text overlays for KOReader — page numbers, reading stats, progres
 | ![Main menu](screenshots/main-menu.png) | ![Line editor](screenshots/line-editor.png) | ![Preset gallery](screenshots/preset-gallery.png) |
 
 ### Quick start
+
+The guide covers this [step by step](https://andyhazz.github.io/bookends-docs/get-started/first-line/).
 
 1. Download the [latest release zip](https://github.com/AndyHazz/bookends.koplugin/releases/latest) and extract `bookends.koplugin/` to your KOReader plugins directory ([paths](#installation))
 2. Open a book → **typeset/document menu** (style icon) → **Bookends** → **Bookends settings** → tick **Enable bookends**
@@ -47,6 +52,8 @@ A virtual **(No overlay)** row lets you star "nothing" for the cycle — useful 
 When a preset is "active", your subsequent overlay edits **autosave back to the file** — no separate save step. Tweak in the regular menus, it's saved.
 
 **Gallery tab** — community presets from [**AndyHazz/bookends-presets**](https://github.com/AndyHazz/bookends-presets). Tap a preset to preview it live; tap **Install** to save it locally. Presets already installed on your device show a ✓ indicator. Fresh installs ship with **Basic bookends** as a starter; the classic *Rich Detail*, *Speed Reader*, *Classic Alternating* and *SimpleUI status bar* presets are available from the Gallery.
+
+You can also [browse the gallery online](https://andyhazz.github.io/bookends-docs/presets/gallery/) and [build a preset on your phone or computer](https://andyhazz.github.io/bookends-docs/presets/phone/).
 
 Want to share a preset? See the [gallery repo's README](https://github.com/AndyHazz/bookends-presets#for-contributors--how-to-submit-a-preset) for the submission flow.
 
@@ -96,6 +103,8 @@ Show an image behind the text of the page: a paper texture, fine dots or a decor
 Works with EPUB and other reflowable books, not PDF, DjVu or comics. Text does not reflow, and the choice is separate from presets.
 
 ## Reference
+
+This is in the guide too: [tokens](https://andyhazz.github.io/bookends-docs/reference/tokens/), with search, [condition keys](https://andyhazz.github.io/bookends-docs/reference/conditions/) and [settings](https://andyhazz.github.io/bookends-docs/reference/settings/).
 
 Everything below is the full feature reference. Expand any section you need.
 
