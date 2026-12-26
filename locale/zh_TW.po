@@ -2669,11 +2669,11 @@ msgstr "數字日期（28/03/2026）"
 
 #: menu/tokens_catalogue.lua:105
 msgid "Weekday (Friday)"
-msgstr "星期（星期五）"
+msgstr "長星期（星期五）"
 
 #: menu/tokens_catalogue.lua:106
 msgid "Weekday short (Fri)"
-msgstr "星期簡稱（週五）"
+msgstr "短星期（週五）"
 
 #: menu/tokens_catalogue.lua:107
 msgid "Custom date/time format (strftime spec)"
