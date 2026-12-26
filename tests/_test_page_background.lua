@@ -210,6 +210,57 @@ test("a changed background asks for the whole page until it is drawn", function(
     eq(bg:needsWholePage(), true, "Bookends turned on")
 end)
 
+-- ReaderView:paintTo ends by setting dialog.dithered from CREngine's own
+-- picture count, which knows nothing of an image blended in afterwards. That
+-- flag is what turns on the colour refresh (KOReader's framebuffer_mxcfb).
+test("a page with a background is flagged as having a picture on it", function()
+    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png" }
+    local settings = { isTrue = function(_s, k) return set[k] == true end,
+        readSetting = function(_s, k) return set[k] end }
+    local dialog, from_cre = {}, nil
+    local View = { drawPageView = function() end, drawScrollView = function() end }
+    View.__index = View
+    function View:paintTo(bb, x, y)
+        self:drawPageView(bb, x, y)
+        self.dialog.dithered = from_cre
+    end
+    local view = setmetatable({ dialog = dialog }, View)
+    local bg = PB.attach({ settings = settings, ui = { rolling = true, view = view, document = {} } })
+    local painted = true
+    bg.paint = function() return painted end
+    view:paintTo({}, 0, 0); eq(dialog.dithered, true, "background drawn")
+    painted = false
+    view:paintTo({ blitFrom = function() end }, 0, 0); eq(dialog.dithered, nil, "it could not be drawn")
+    painted = true; set[PB.KEY_IMAGE] = nil; bg:changed()
+    view:paintTo({}, 0, 0); eq(dialog.dithered, nil, "none set")
+    from_cre = true
+    view:paintTo({}, 0, 0); eq(dialog.dithered, true, "the book's own picture")
+    from_cre, set[PB.KEY_IMAGE] = nil, "a.png"
+    bg:detach()
+    view:paintTo({}, 0, 0); eq(dialog.dithered, nil, "detached")
+    eq(rawget(view, "paintTo"), nil, "hook removed")
+end)
+
+test("the colour refresh is asked for only with a background on a colour screen", function()
+    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png" }
+    local settings = { isTrue = function(_s, k) return set[k] == true end,
+        readSetting = function(_s, k) return set[k] end }
+    local view = { drawPageView = function() end, drawScrollView = function() end }
+    local bg = PB.attach({ settings = settings, ui = { rolling = true, view = view, document = {} } })
+    local kaleido, colour = true, true
+    local was = package.loaded["device"]
+    package.loaded["device"] = { hasKaleidoWfm = function() return kaleido end,
+        screen = { isColorEnabled = function() return colour end } }
+    eq(bg:wantsColourRefresh(), true)
+    colour = false; eq(bg:wantsColourRefresh(), false, "colour turned off"); colour = true
+    kaleido = false; eq(bg:wantsColourRefresh(), false, "no colour screen"); kaleido = true
+    set[PB.KEY_IMAGE] = nil; eq(bg:wantsColourRefresh(), false, "no background")
+    set[PB.KEY_IMAGE] = "a.png"
+    package.loaded["device"].hasKaleidoWfm = nil
+    eq(bg:wantsColourRefresh(), false, "a KOReader without the check")
+    package.loaded["device"] = was
+end)
+
 -- Images from another folder: a fake file system and folder.
 do
     local fs = {

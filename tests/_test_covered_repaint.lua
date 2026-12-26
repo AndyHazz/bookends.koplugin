@@ -96,6 +96,23 @@ test("uncovered: markOverlayDirty marks ReaderUI dirty for both bands", function
     eq(dirtied[1].mode, "ui")
 end)
 
+test("on a background on a colour screen the bands take the colour refresh", function()
+    covering = reader_ui
+    local colour = true
+    local self = newInstance()
+    self.page_background = { needsWholePage = function() return false end,
+        wantsColourRefresh = function() return colour end }
+    self:markOverlayDirty(); drainTicks()
+    eq(dirtied[1].mode, "partial"); eq(dirtied[2].mode, "partial")
+    dirtied, ticks = {}, {}
+    self:_refreshOverlayBands()
+    eq(dirtied[1].mode, "partial", "catch-up")
+    dirtied, ticks, covering = {}, {}, { name = "TouchMenu" }
+    eq(self:_bandRefreshMode(), "ui", "under a menu")
+    covering, colour = reader_ui, false
+    eq(self:_bandRefreshMode(), "ui", "no colour")
+end)
+
 test("covered: markOverlayDirty issues no setDirty at all", function()
     covering = { name = "TouchMenu" }
     local self = newInstance()

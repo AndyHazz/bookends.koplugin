@@ -1234,7 +1234,7 @@ function Bookends:_scheduleRepaint(dispatcher)
             self._repaint_scheduled = false
             if not self.dirty then return end
             if self.page_background and self.page_background:needsWholePage() then
-                UIManager:setDirty(self.ui, "ui")
+                UIManager:setDirty(self.ui, self.page_background:wantsColourRefresh() and "partial" or "ui")
             else
                 dispatcher()
             end
@@ -1254,6 +1254,20 @@ function Bookends:_scheduleRepaint(dispatcher)
         pcall(self.autosaveActivePreset, self)
     end
     UIManager:scheduleIn(2, self._pending_autosave)
+end
+
+-- _bandRefreshMode() -> the refresh for the overlay's own bands: "ui", or
+-- "partial" when they lie on a page background on colour e-ink (see
+-- wantsColourRefresh). Not under a menu or dialog, where edits are previewed
+-- and "ui" is quicker. A "partial" counts towards KOReader's full refresh every
+-- few pages; a clock tick should neither count nor become the flash.
+function Bookends:_bandRefreshMode()
+    local bg = self.page_background
+    if not (bg and bg:wantsColourRefresh()) then return "ui" end
+    local top = UIManager:getTopmostVisibleWidget()
+    if top and top ~= self.ui then return "ui" end
+    if UIManager.avoidFlashOnNextRepaint then UIManager:avoidFlashOnNextRepaint() end
+    return "partial"
 end
 
 -- _edgeStrips() -> top, bottom: the full-width strips the overlay painted
@@ -1287,8 +1301,8 @@ end
 -- into a whole-screen flash (maintainer, PW5). With no band painted on
 -- either side, before or after, the whole screen as before.
 function Bookends:markDirty(refresh_mode)
-    local mode = refresh_mode or "ui"
     self:_scheduleRepaint(function()
+        local mode = refresh_mode or self:_bandRefreshMode()
         local top0, bot0 = self:_edgeStrips()
         local function side(before, pick)
             return function()
@@ -1331,11 +1345,13 @@ function Bookends:_refreshOverlayBands()
     if not self._top_paint_rect and not self._bottom_paint_rect then
         return self:markOverlayDirty()
     end
+    -- With no widget named, KOReader does not look up the picture hint itself.
+    local mode, dithered = self:_bandRefreshMode(), self.ui.dithered
     if self._top_paint_rect then
-        UIManager:setDirty(nil, "ui", self._top_paint_rect)
+        UIManager:setDirty(nil, mode, self._top_paint_rect, dithered)
     end
     if self._bottom_paint_rect then
-        UIManager:setDirty(nil, "ui", self._bottom_paint_rect)
+        UIManager:setDirty(nil, mode, self._bottom_paint_rect, dithered)
     end
 end
 
@@ -1390,11 +1406,12 @@ function Bookends:markOverlayDirty()
         return self:markDirty()
     end
     self:_scheduleRepaint(function()
+        local mode = self:_bandRefreshMode()
         if self._top_paint_rect then
-            UIManager:setDirty(self.ui, "ui", self._top_paint_rect)
+            UIManager:setDirty(self.ui, mode, self._top_paint_rect)
         end
         if self._bottom_paint_rect then
-            UIManager:setDirty(self.ui, "ui", self._bottom_paint_rect)
+            UIManager:setDirty(self.ui, mode, self._bottom_paint_rect)
         end
     end)
 end

@@ -611,7 +611,7 @@ function M.attach(plugin)
         -- own hook on this instance is called through and put back.
         local previous, original = rawget(view, name), view[name]
         local hook = function(v, bb, x, y)
-            self.stale, self.shown = nil, self:isOn()
+            self.stale, self.shown, self.drawn = nil, self:isOn(), nil
             if not self.shown then
                 if self.image then self:free() end
                 return original(v, bb, x, y)
@@ -619,10 +619,25 @@ function M.attach(plugin)
             local before = self:bufferTag()
             local held
             original(v, M.holdPage(bb, ui.document, function(...) held = { ... } end), x, y)
-            if not self:paint(bb, x, y, before) and held then bb:blitFrom(unpack(held, 1, 7)) end
+            self.drawn = self:paint(bb, x, y, before)
+            if not self.drawn and held then bb:blitFrom(unpack(held, 1, 7)) end
         end
         self.hooks[name] = { hook = hook, previous = previous }
         view[name] = hook
+    end
+    -- KOReader refreshes a page with pictures on it differently: dithered where
+    -- the screen can, and on colour e-ink with the colour waveforms and their
+    -- saturation boost. It decides at the end of ReaderView:paintTo, from
+    -- CREngine's count of the pictures it drew, which ours is not in.
+    if view.paintTo then
+        local previous, original = rawget(view, "paintTo"), view.paintTo
+        local hook = function(v, ...)
+            self.drawn = nil
+            original(v, ...)
+            if self.drawn and v.dialog then v.dialog.dithered = true end
+        end
+        self.hooks.paintTo = { hook = hook, previous = previous }
+        view.paintTo = hook
     end
     return self
 end
@@ -678,6 +693,15 @@ end
 -- bands would leave the rest of the old page on an e-ink screen.
 function Background:needsWholePage()
     return self.stale == true or self:isOn() ~= (self.shown or false)
+end
+
+-- wantsColourRefresh() -> true when the page is on colour e-ink with a
+-- background. There KOReader gives colour to "partial" and "full" refreshes
+-- only, so a "ui" one would leave a duller patch in the page.
+function Background:wantsColourRefresh()
+    local Device = require("device")
+    return self:isOn() and Device.hasKaleidoWfm ~= nil and Device:hasKaleidoWfm()
+        and Device.screen:isColorEnabled() and true or false
 end
 
 function Background:bufferTag()
