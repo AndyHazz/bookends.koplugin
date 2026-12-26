@@ -499,7 +499,15 @@ iframe{flex:1;width:100%;border:0}
     state = key;
     post({ bookends: 'state', connected: connected, reason: reason || null });
   }
+  // The e-reader serves one request at a time and turns away a second (503),
+  // so they wait here: a Send pressed while a change is being drawn was lost.
+  var line = Promise.resolve();
   function call(method, path, body, name, raw) {
+    var done = line.then(function () { return request(method, path, body, name, raw); });
+    line = done.then(function () {}, function () {});
+    return done;
+  }
+  function request(method, path, body, name, raw) {
     if (!code) { note(S.need, true); tell(false, 'code'); return Promise.resolve({ ok: false, error: S.need }); }
     var head = { 'X-Bookends-Code': code };
     if (name) head['X-Bookends-Name'] = encodeURIComponent(name);
