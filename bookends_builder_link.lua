@@ -751,13 +751,14 @@ local function showPanel(s)
         background = Blitbuffer.COLOR_WHITE,
         column,
     }
+    local movable = MovableContainer:new{ frame }
     local panel = FocusManager:new{
         layout = { { stop } },
         align = "center",
         dimen = Geom:new{ x = 0, y = 0, w = sw, h = sh },
         CenterContainer:new{
             dimen = Geom:new{ w = sw, h = sh },
-            MovableContainer:new{ frame },
+            movable,
         },
     }
     if Device:isTouchDevice() then
@@ -797,7 +798,7 @@ local function showPanel(s)
         if session == s then stopSession() end
     end
     panel.onSuspend, panel.onPowerOff, panel.onReboot = onSleep, onSleep, onSleep
-    panel.frame, panel.column = frame, column
+    panel.frame, panel.column, panel.movable = frame, column, movable
     ui:show(panel)
     return panel
 end
@@ -810,6 +811,15 @@ local function updatePanel(s)
         local old = frame and frame.dimen and frame.dimen:copy()
         s.status_widget:setText(s.status)
         if s.panel and s.panel.column and s.panel.column.resetLayout then s.panel.column:resetLayout() end
+        -- Both containers keep the size of their first paint. A status that
+        -- wraps to more lines makes the frame taller, and a refresh of the old
+        -- height left its bottom edge off an e-ink screen.
+        if old then
+            local size = frame:getSize()
+            for _i, w in ipairs({ frame, s.panel.movable }) do
+                if w.dimen then w.dimen.w, w.dimen.h = size.w, size.h end
+            end
+        end
         UI():setDirty("all", function()
             local now_d = frame and frame.dimen
             if old and now_d then return "ui", old:combine(now_d) end
@@ -817,6 +827,8 @@ local function updatePanel(s)
         end)
     end)
 end
+
+BuilderLink._updatePanel = updatePanel   -- for tests
 
 local function tick(s)
     if session ~= s then return end
