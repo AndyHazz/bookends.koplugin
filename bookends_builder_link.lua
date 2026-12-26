@@ -475,7 +475,7 @@ iframe{flex:1;width:100%;border:0}
     if (m.bookends === 'ready') {
       ready = true;
       if (msg.textContent === S.slow) note('');
-      post({ bookends: 'hello', version: 1, preset: carried });
+      post({ bookends: 'hello', version: 1, preset: carried, session: D.session });
       carried = null;
       state = null;
       ping();
@@ -517,11 +517,14 @@ iframe{flex:1;width:100%;border:0}
 </script></body></html>
 ]]
 
-function BuilderLink.pageHtml()
+-- session: tells one pairing from the next, so the builder opens the current
+-- preset once for each. Not the code, which stays with this page.
+function BuilderLink.pageHtml(session_id)
     local url = builderUrl()
     local data = BuilderLink.toJson({
         builder = url,
         origin = originOf(url),
+        session = tostring(session_id or ""),
         strings = {
             go = _("Connect"),
             need = _("Type the code shown on your e-reader."),
@@ -538,7 +541,7 @@ end
 local function routes(bookends, s)
     return {
         ["GET /"] = { needs_code = false, any_site = true, handler = function()
-            return 200, "text/html; charset=utf-8", BuilderLink.pageHtml()
+            return 200, "text/html; charset=utf-8", BuilderLink.pageHtml(s.id)
         end },
         -- Sent while the builder is being used, so the idle timer counts
         -- time without editing, not time without sending.
@@ -848,7 +851,7 @@ local function begin(bookends)
     local code = BuilderLink.newCode()
     if not code then return info(_("Couldn't make a pairing code on this device.")) end
 
-    local s = { ip = ip, code = code, last = now(),
+    local s = { ip = ip, code = code, last = now(), id = now(),
         status = _("Waiting for a phone or computer.") }
     -- Uploaded images are written straight into the backgrounds folder (as
     -- upload.part, which the picker does not list) and renamed when whole.
