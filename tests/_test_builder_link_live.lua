@@ -249,6 +249,13 @@ test("Send saves it, and stopping keeps it", function()
     eq(store.page_bg_image, "b.png"); eq(store.page_bg_brightness, 20); eq(shown("page_bg_image"), "b.png")
 end)
 
+test("a setting the website doesn't know about survives a preview and a Send", function()
+    local b, store, shown = paged{ page_bg_image = "a.png", page_bg_quality = "high" }
+    local s = {}
+    route(b, s, "POST /background/preview", { image = "b.png" }); eq(shown("page_bg_quality"), "high")
+    route(b, s, "POST /background", { image = "b.png" }); eq(store.page_bg_quality, "high")
+end)
+
 test("an image that isn't there leaves the page alone", function()
     local b, _store, shown = paged{ page_bg_image = "a.png" }
     eq(route(b, {}, "POST /background/preview", { image = "../../x.png" }), 422)

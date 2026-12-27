@@ -31,8 +31,8 @@ package.loaded["ui/uimanager"] = {
     scheduleIn = function() end,
     unschedule = function() end,
     nextTick = function(_, fn) table.insert(ticks, fn) end,
-    setDirty = function(_, widget, mode, region)
-        table.insert(dirtied, { widget = widget, mode = mode, region = region })
+    setDirty = function(_, widget, mode, region, dithered)
+        table.insert(dirtied, { widget = widget, mode = mode, region = region, dithered = dithered })
     end,
     getTopmostVisibleWidget = function() return covering end,
 }
@@ -96,21 +96,20 @@ test("uncovered: markOverlayDirty marks ReaderUI dirty for both bands", function
     eq(dirtied[1].mode, "ui")
 end)
 
-test("on a background on a colour screen the bands take the colour refresh", function()
+-- Measured on a Kobo Libra Colour: a "partial" of each band holds KOReader for
+-- 1.2 s at every clock tick, a "ui" for 0.1 s.
+test("a clock tick stays a quick refresh on a high quality background", function()
     covering = reader_ui
-    local colour = true
     local self = newInstance()
     self.page_background = { needsWholePage = function() return false end,
-        wantsColourRefresh = function() return colour end }
+        wantsColourRefresh = function() return true end }
     self:markOverlayDirty(); drainTicks()
-    eq(dirtied[1].mode, "partial"); eq(dirtied[2].mode, "partial")
+    eq(dirtied[1].mode, "ui"); eq(dirtied[2].mode, "ui")
     dirtied, ticks = {}, {}
+    self.ui.dithered = true
     self:_refreshOverlayBands()
-    eq(dirtied[1].mode, "partial", "catch-up")
-    dirtied, ticks, covering = {}, {}, { name = "TouchMenu" }
-    eq(self:_bandRefreshMode(), "ui", "under a menu")
-    covering, colour = reader_ui, false
-    eq(self:_bandRefreshMode(), "ui", "no colour")
+    eq(dirtied[1].mode, "ui", "catch-up"); eq(dirtied[1].dithered, true, "keeps the page's picture hint")
+    self.ui.dithered = nil
 end)
 
 test("covered: markOverlayDirty issues no setDirty at all", function()

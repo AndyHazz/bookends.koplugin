@@ -34,6 +34,7 @@ test("unknown stored choices read as the default", function()
     eq(PB.choice(reader{ page_bg_scaling = "fit" }, "page_bg_scaling"), "auto")
     eq(PB.choice(reader{ page_bg_night = 7 }, "page_bg_night"), "invert")
     eq(PB.choice(reader{}, "page_bg_edge"), "soft")
+    eq(PB.choice(reader{}, "page_bg_quality"), "fast")
     eq(PB.choice(reader{ page_bg_edge = "hard" }, "page_bg_edge"), "hard")
 end)
 
@@ -213,8 +214,8 @@ end)
 -- ReaderView:paintTo ends by setting dialog.dithered from CREngine's own
 -- picture count, which knows nothing of an image blended in afterwards. That
 -- flag is what turns on the colour refresh (KOReader's framebuffer_mxcfb).
-test("a page with a background is flagged as having a picture on it", function()
-    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png" }
+test("high quality flags a page with a background as having a picture on it", function()
+    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png", page_bg_quality = "high" }
     local settings = { isTrue = function(_s, k) return set[k] == true end,
         readSetting = function(_s, k) return set[k] end }
     local dialog, from_cre = {}, nil
@@ -229,6 +230,11 @@ test("a page with a background is flagged as having a picture on it", function()
     local painted = true
     bg.paint = function() return painted end
     view:paintTo({}, 0, 0); eq(dialog.dithered, true, "background drawn")
+    set.page_bg_quality = nil
+    view:paintTo({}, 0, 0); eq(dialog.dithered, nil, "fast, the default")
+    from_cre = true
+    view:paintTo({}, 0, 0); eq(dialog.dithered, true, "fast, on a page with the book's own picture")
+    from_cre, set.page_bg_quality = nil, "high"
     painted = false
     view:paintTo({ blitFrom = function() end }, 0, 0); eq(dialog.dithered, nil, "it could not be drawn")
     painted = true; set[PB.KEY_IMAGE] = nil; bg:changed()
@@ -241,8 +247,8 @@ test("a page with a background is flagged as having a picture on it", function()
     eq(rawget(view, "paintTo"), nil, "hook removed")
 end)
 
-test("the colour refresh is asked for only with a background on a colour screen", function()
-    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png" }
+test("the colour refresh is asked for only in high quality with a background on a colour screen", function()
+    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png", page_bg_quality = "high" }
     local settings = { isTrue = function(_s, k) return set[k] == true end,
         readSetting = function(_s, k) return set[k] end }
     local view = { drawPageView = function() end, drawScrollView = function() end }
@@ -252,12 +258,22 @@ test("the colour refresh is asked for only with a background on a colour screen"
     package.loaded["device"] = { hasKaleidoWfm = function() return kaleido end,
         screen = { isColorEnabled = function() return colour end } }
     eq(bg:wantsColourRefresh(), true)
+    set.page_bg_quality = nil; eq(bg:wantsColourRefresh(), false, "fast"); set.page_bg_quality = "high"
     colour = false; eq(bg:wantsColourRefresh(), false, "colour turned off"); colour = true
     kaleido = false; eq(bg:wantsColourRefresh(), false, "no colour screen"); kaleido = true
     set[PB.KEY_IMAGE] = nil; eq(bg:wantsColourRefresh(), false, "no background")
     set[PB.KEY_IMAGE] = "a.png"
     package.loaded["device"].hasKaleidoWfm = nil
     eq(bg:wantsColourRefresh(), false, "a KOReader without the check")
+    package.loaded["device"] = was
+end)
+
+test("quality is offered only where the screen can do something with it", function()
+    local was = package.loaded["device"]
+    package.loaded["device"] = { screen = { hw_dithering = true } }
+    eq(PB.qualityMatters(), true)
+    package.loaded["device"] = { screen = { hw_dithering = false } }
+    eq(PB.qualityMatters(), false)
     package.loaded["device"] = was
 end)
 

@@ -34,7 +34,15 @@ M.CHOICES = {
     page_bg_night   = { default = "invert", "invert", "keep" },
     page_bg_area    = { default = "page", "page", "text" },
     page_bg_edge    = { default = "soft", "soft", "hard" },
+    page_bg_quality = { default = "fast", "fast", "high" },
 }
+
+-- qualityMatters() -> whether page_bg_quality does anything on this screen:
+-- KOReader passes the picture hint on only where the screen dithers in
+-- hardware, which includes every colour e-ink one it knows.
+function M.qualityMatters()
+    return require("device").screen.hw_dithering == true
+end
 
 function M.choice(read, key)
     local spec = M.CHOICES[key]
@@ -628,13 +636,15 @@ function M.attach(plugin)
     -- KOReader refreshes a page with pictures on it differently: dithered where
     -- the screen can, and on colour e-ink with the colour waveforms and their
     -- saturation boost. It decides at the end of ReaderView:paintTo, from
-    -- CREngine's count of the pictures it drew, which ours is not in.
+    -- CREngine's count of the pictures it drew, which ours is not in. A choice,
+    -- and off by default, as it is slower: on a Kobo Libra Colour 0.74 s a page
+    -- turn against 0.48, for colour about 25% stronger.
     if view.paintTo then
         local previous, original = rawget(view, "paintTo"), view.paintTo
         local hook = function(v, ...)
             self.drawn = nil
             original(v, ...)
-            if self.drawn and v.dialog then v.dialog.dithered = true end
+            if self.drawn and self:highQuality() and v.dialog then v.dialog.dithered = true end
         end
         self.hooks.paintTo = { hook = hook, previous = previous }
         view.paintTo = hook
@@ -695,12 +705,18 @@ function Background:needsWholePage()
     return self.stale == true or self:isOn() ~= (self.shown or false)
 end
 
--- wantsColourRefresh() -> true when the page is on colour e-ink with a
--- background. There KOReader gives colour to "partial" and "full" refreshes
--- only, so a "ui" one would leave a duller patch in the page.
+function Background:highQuality()
+    return M.choice(self:reader(), "page_bg_quality") == "high"
+end
+
+-- wantsColourRefresh() -> true when a change to the whole page should get
+-- KOReader's colour refresh: a high quality background on colour e-ink. It
+-- gives colour to "partial" and "full" refreshes only, not to "ui". Not for the
+-- overlay's own bands: KOReader waits for each of those, 1.2 s a clock tick.
 function Background:wantsColourRefresh()
     local Device = require("device")
-    return self:isOn() and Device.hasKaleidoWfm ~= nil and Device:hasKaleidoWfm()
+    return self:isOn() and self:highQuality()
+        and Device.hasKaleidoWfm ~= nil and Device:hasKaleidoWfm()
         and Device.screen:isColorEnabled() and true or false
 end
 

@@ -13,6 +13,7 @@ local LABELS = {
     page_bg_night   = { invert = _("Invert"), keep = _("Leave as it is") },
     page_bg_area    = { page = _("Whole image"), text = _("Behind the text") },
     page_bg_edge    = { soft = _("Soft"), hard = _("Hard") },
+    page_bg_quality = { fast = _("Fast"), high = _("High") },
 }
 
 function Bookends:_pageBackgroundChanged()
@@ -89,7 +90,7 @@ function Bookends:buildPageBackgroundMenu()
         }
     end
 
-    return {
+    local items = {
         {
             text_func = function()
                 local name = read(PageBackground.KEY_IMAGE)
@@ -116,6 +117,11 @@ function Bookends:buildPageBackgroundMenu()
             return hasImage() and PageBackground.choice(read, "page_bg_area") == "text"
         end),
     }
+    if PageBackground.qualityMatters() then
+        table.insert(items, 2, choiceItem("page_bg_quality", _("Image quality"),
+            _("High gives the image KOReader's refresh for pictures: stronger colours on a colour screen, and smoother shades. Page turns can take longer.")))
+    end
+    return items
 end
 
 end
