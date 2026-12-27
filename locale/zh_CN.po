@@ -132,7 +132,7 @@ msgstr "正在等待手机或电脑。"
 
 #: bookends_builder_link.lua:861
 msgid "Connected. Your changes show here as you make them. Send keeps them."
-msgstr "已连接。你的更改会实时显示在这里。点按“发送”即可保存。"
+msgstr "已连接。你的更改会实时显示在这里。点按“Send”即可保存。"
 
 #: bookends_builder_link.lua:865
 msgid "Stopped after 5 wrong codes."
