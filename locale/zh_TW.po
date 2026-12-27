@@ -5,8 +5,8 @@ msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 23:56+0000\n"
-"PO-Revision-Date: 2026-10-18 17:37+0800\n"
-"Last-Translator: gsWang <gs.wang@outlook.com>\n"
+"PO-Revision-Date: 2026-12-26 22:44+0800\n"
+"Last-Translator: gsWang\n"
 "Language-Team: Chinese (Traditional)\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
@@ -38,7 +38,7 @@ msgstr "無法載入該預設，因此未保留。"
 #: bookends_builder_link.lua:305 bookends_builder_link.lua:346
 #: bookends_builder_link.lua:574
 msgid "This version of Bookends has no page backgrounds."
-msgstr "此版本的閱讀資訊欄不支援頁面背景。"
+msgstr "此版本的資訊欄不支援頁面背景。"
 
 #: bookends_builder_link.lua:314
 msgid "That image isn't in this device's backgrounds folder."
@@ -132,7 +132,7 @@ msgstr "正在等待手機或電腦。"
 
 #: bookends_builder_link.lua:861
 msgid "Connected. Your changes show here as you make them. Send keeps them."
-msgstr "已連線。您的變更會即時顯示在這裡。點按「Send」即可儲存。"
+msgstr "已連線。你的變更會即時顯示在這裡。點按「傳送」即可儲存。"
 
 #: bookends_builder_link.lua:865
 msgid "Stopped after 5 wrong codes."
@@ -187,7 +187,7 @@ msgstr "字型"
 
 #: bookends_line_editor.lua:130
 msgid "Font..."
-msgstr "字型…"
+msgstr "字型"
 
 #: bookends_line_editor.lua:142
 msgid "Odd pg"
@@ -203,15 +203,15 @@ msgstr "所有頁"
 
 #: bookends_line_editor.lua:180
 msgid "- Progress bar"
-msgstr "- 進度條"
+msgstr "- 進度列"
 
 #: bookends_line_editor.lua:180
 msgid "+ Progress bar"
-msgstr "+ 進度條"
+msgstr "+ 進度列"
 
 #: bookends_line_editor.lua:185
 msgid "Bar style…"
-msgstr "進度條樣式…"
+msgstr "進度列樣式"
 
 #: bookends_line_editor.lua:216 menu/progress_bar_menu.lua:173
 msgid "Bordered"
@@ -229,7 +229,7 @@ msgstr "圓角"
 
 #: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Metro"
-msgstr "Metro"
+msgstr "地鐵"
 
 #: bookends_line_editor.lua:217 menu/progress_bar_menu.lua:173
 msgid "Wave"
@@ -245,7 +245,7 @@ msgstr "空心環形"
 
 #: bookends_line_editor.lua:218 menu/progress_bar_menu.lua:173
 msgid "Pacman"
-msgstr "吃豆人"
+msgstr "小精靈"
 
 #: bookends_line_editor.lua:231 bookends_line_editor.lua:301
 #: bookends_line_editor.lua:322 bookends_line_editor.lua:488
@@ -296,7 +296,7 @@ msgstr "刻度寬度"
 
 #: bookends_line_editor.lua:361
 msgid "Bar colours"
-msgstr "進度條顏色"
+msgstr "進度列顏色"
 
 #: bookends_line_editor.lua:373 bookends_line_editor.lua:452
 #: menu/progress_bar_menu.lua:557
@@ -412,7 +412,7 @@ msgstr "粗細"
 
 #: bookends_line_editor.lua:524 menu/progress_bar_menu.lua:270
 msgid "Bar thickness"
-msgstr "進度條粗細"
+msgstr "進度列粗細"
 
 #: bookends_line_editor.lua:526 menu/progress_bar_menu.lua:275
 msgid "Read"
@@ -437,11 +437,11 @@ msgstr "2 個標記點"
 
 #: bookends_line_editor.lua:566
 msgid "Bar style"
-msgstr "進度條樣式"
+msgstr "進度列樣式"
 
 #: bookends_line_editor.lua:584
 msgid "Font size, line %1"
-msgstr "字級，第 %1 行"
+msgstr "字型大小，第 %1 行"
 
 #: bookends_line_editor.lua:644
 msgid "Position"
@@ -463,7 +463,7 @@ msgstr "儲存"
 
 #: bookends_line_editor.lua:764 menu/preset_manager_modal.lua:1721
 msgid "%1, line %2"
-msgstr "%1，行 %2"
+msgstr "%1，第 %2 行"
 
 #: bookends_line_editor.lua:916 menu/progress_bar_menu.lua:82
 msgid "Move up"
@@ -475,11 +475,11 @@ msgstr "下移"
 
 #: bookends_line_editor.lua:963
 msgid "Move to %1"
-msgstr "移動到 %1"
+msgstr "移至 %1"
 
 #: bookends_line_editor.lua:973
 msgid "Line %1: %2"
-msgstr "行 %1：%2"
+msgstr "第 %1 行：%2"
 
 #: bookends_line_editor.lua:975 menu/preset_manager_modal.lua:1615
 #: menu/preset_manager_modal.lua:2033
@@ -524,7 +524,7 @@ msgstr "無法檢查更新。"
 
 #: bookends_updater.lua:326
 msgid "Bookends is up to date."
-msgstr "外掛已是最新版本。"
+msgstr "資訊欄已是最新版本。"
 
 #: bookends_updater.lua:327
 msgid "Version: v%1"
@@ -554,7 +554,7 @@ msgstr "已安裝：v%1"
 
 #: bookends_updater.lua:379
 msgid "Latest: v%1"
-msgstr "最新：v%1"
+msgstr "最新版本：v%1"
 
 #: bookends_updater.lua:402
 msgid "Downloading update..."
@@ -590,7 +590,7 @@ msgstr "安裝失敗：%1"
 
 #: bookends_updater.lua:584
 msgid "Bookends updated to v%1."
-msgstr "閱讀資訊欄已更新至 v%1。"
+msgstr "資訊欄已更新至 v%1。"
 
 #: bookends_updater.lua:585
 msgid "Restart KOReader now?"
@@ -638,15 +638,15 @@ msgstr "等寬字型"
 
 #: bookends_utils.lua:12
 msgid "Cursive"
-msgstr "手寫體"
+msgstr "手寫字型"
 
 #: bookends_utils.lua:13
 msgid "Fantasy"
-msgstr "裝飾體"
+msgstr "裝飾字型"
 
 #: main.lua:64
 msgid "Dismiss"
-msgstr "忽略"
+msgstr "關閉"
 
 #: main.lua:160
 msgid "Top-left"
@@ -674,23 +674,23 @@ msgstr "右下"
 
 #: main.lua:340
 msgid "Bookends presets folder"
-msgstr "閱讀資訊欄預設資料夾"
+msgstr "資訊欄預設資料夾"
 
 #: main.lua:351
 msgid "Bookends page backgrounds folder"
-msgstr "閱讀資訊欄頁面背景資料夾"
+msgstr "資訊欄頁面背景資料夾"
 
 #: main.lua:370
 msgid "Bookends: toggle visibility"
-msgstr "閱讀資訊欄：切換顯示狀態"
+msgstr "資訊欄：切換顯示狀態"
 
 #: main.lua:376
 msgid "Bookends: cycle preset"
-msgstr "閱讀資訊欄：切換預設"
+msgstr "資訊欄：切換預設"
 
 #: main.lua:382
 msgid "Bookends: set visibility"
-msgstr "閱讀資訊欄：設定顯示狀態"
+msgstr "資訊欄：設定顯示狀態"
 
 #: main.lua:385
 msgid "on"
@@ -703,7 +703,7 @@ msgstr "關閉"
 
 #: main.lua:390
 msgid "Bookends: open preset library"
-msgstr "閱讀資訊欄：開啟預設庫"
+msgstr "資訊欄：開啟預設庫"
 
 #: main.lua:479 main.lua:517 menu/preset_manager_modal.lua:1894
 msgid "My setup"
@@ -711,7 +711,7 @@ msgstr "我的設定"
 
 #: main.lua:480 main.lua:518 menu/preset_manager_modal.lua:1898
 msgid "Imported from your earlier Bookends settings"
-msgstr "從之前的外掛設定匯入"
+msgstr "從之前的資訊欄設定匯入"
 
 #: main.lua:819
 msgid "Preset error: %1"
@@ -737,19 +737,19 @@ msgstr "粗斜體"
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
-msgstr "第一次輕觸會喚回閱讀資訊欄，不會翻頁。顯示開關手勢同樣有效。"
+msgstr "第一次輕觸會喚回資訊欄，不會翻頁。顯示開關手勢同樣有效。"
 
 #: main.lua:3002
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
-msgstr "輕觸照常翻頁。只有顯示開關手勢才會喚回閱讀資訊欄。"
+msgstr "輕觸照常翻頁。只有顯示開關手勢才會喚回資訊欄。"
 
 #: main.lua:3004
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
-msgstr "翻到每一頁時顯示閱讀資訊欄，隨後再次隱藏。顯示開關手勢同樣有效。"
+msgstr "翻到每一頁時顯示資訊欄，隨後再次隱藏。顯示開關手勢同樣有效。"
 
 #: main.lua:3006
 msgid "Page turn"
@@ -801,8 +801,8 @@ msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
 msgstr ""
-"此操作將清除開發分支設定，並安裝閱讀資訊欄的最新穩定版，然後重新啟動 "
-"KOReader，是否繼續？"
+"此操作將清除開發分支設定，並安裝資訊欄的最新穩定版，然後重新啟動 KOReader，是"
+"否繼續？"
 
 #: main.lua:3982
 msgid "Reset"
@@ -810,12 +810,12 @@ msgstr "重設"
 
 #: main.lua:4000
 msgid "Bookends update available: v%1"
-msgstr "閱讀資訊欄有可用更新：v%1"
+msgstr "資訊欄有可用更新：v%1"
 
 #: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
-msgstr "調整邊界"
+msgstr "調整邊距"
 
 #: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
@@ -835,13 +835,13 @@ msgstr "右"
 
 #: _meta.lua:19 menu/main_menu.lua:18
 msgid "Bookends"
-msgstr "閱讀資訊欄"
+msgstr "資訊欄"
 
 #: _meta.lua:20
 msgid ""
 "Configurable text overlays at screen corners and edges with token expansion "
 "and icon support."
-msgstr "可以在螢幕四周顯示自訂文字，並自動讀取系統資訊，除了文字，還支援圖示。"
+msgstr "可以在螢幕四角與邊緣顯示可自訂的文字覆蓋層，支援詞元展開與圖示。"
 
 #: menu/backgrounds_library.lua:76
 msgid "%1 (+ dark)"
@@ -899,7 +899,7 @@ msgstr ""
 
 #: menu/backgrounds_library.lua:207
 msgid "Browse…"
-msgstr "瀏覽…"
+msgstr "瀏覽"
 
 #: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
 msgid "No background"
@@ -925,11 +925,11 @@ msgstr "透明"
 
 #: menu/colours_menu.lua:91 menu/colours_menu.lua:95
 msgid "Progress bar colour"
-msgstr "進度條顏色"
+msgstr "進度列顏色"
 
 #: menu/colours_menu.lua:104 menu/colours_menu.lua:108
 msgid "Progress bar track colour"
-msgstr "進度條軌道顏色"
+msgstr "進度列軌道顏色"
 
 #: menu/colours_menu.lua:129
 msgid "Invert tick color on read portion"
@@ -1086,11 +1086,11 @@ msgstr "方塊"
 
 #: menu/icons_catalogue.lua:179
 msgid "Star (filled)"
-msgstr "星號（實心）"
+msgstr "星形（實心）"
 
 #: menu/icons_catalogue.lua:180
 msgid "Star (outline)"
-msgstr "星號（輪廓）"
+msgstr "星形（空心）"
 
 #: menu/icons_catalogue.lua:181
 msgid "Infinity"
@@ -1470,7 +1470,7 @@ msgstr "圖示庫"
 
 #: menu/icons_library.lua:403
 msgid "Search %1 icons by name…"
-msgstr "依名稱搜尋 %1 個圖示…"
+msgstr "依名稱搜尋 %1 個圖示"
 
 #: menu/icons_library.lua:440
 msgid "Drop .svg or .png files in koreader/icons/"
@@ -1478,7 +1478,7 @@ msgstr "將 .svg 或 .png 檔案放入 koreader/icons/ 目錄"
 
 #: menu/library_modal.lua:569
 msgid "Search…"
-msgstr "搜尋…"
+msgstr "搜尋"
 
 #: menu/library_modal.lua:605 menu/library_modal.lua:686
 msgid "Search"
@@ -1486,7 +1486,7 @@ msgstr "搜尋"
 
 #: menu/library_modal.lua:753
 msgid "More…"
-msgstr "更多…"
+msgstr "更多"
 
 #: menu/main_menu.lua:49
 msgid "min"
@@ -1531,11 +1531,11 @@ msgstr "隱藏"
 
 #: menu/main_menu.lua:183 menu/main_menu.lua:185
 msgid "Bookends settings"
-msgstr "外掛設定"
+msgstr "資訊欄設定"
 
 #: menu/main_menu.lua:183
 msgid "plugin update available"
-msgstr "有外掛程式更新"
+msgstr "有可用更新"
 
 #: menu/main_menu.lua:200 menu/main_menu.lua:202
 msgid "Preset"
@@ -1543,11 +1543,11 @@ msgstr "預設"
 
 #: menu/main_menu.lua:252
 msgid "Full width progress bars"
-msgstr "全寬進度條"
+msgstr "全寬進度列"
 
 #: menu/main_menu.lua:264
 msgid "Save current as new preset…"
-msgstr "將目前儲存為新預設…"
+msgstr "將目前設定另存為新預設"
 
 #: menu/main_menu.lua:282
 msgid "Pass through"
@@ -1587,7 +1587,7 @@ msgstr "快覽文件"
 
 #: menu/main_menu.lua:318
 msgid "Enable bookends"
-msgstr "啟用外掛"
+msgstr "啟用資訊欄"
 
 #: menu/main_menu.lua:329 menu/main_menu.lua:344
 msgid "Auto-hide overlay after inactivity"
@@ -1599,8 +1599,8 @@ msgid ""
 "Choose what shows it again: a page turn, a tap, or only the visibility "
 "toggle gesture."
 msgstr ""
-"在螢幕無操作達到設定秒數後，隱藏閱讀資訊欄。可選擇何時重新顯示：翻頁、輕觸，"
-"或僅使用顯示開關手勢。"
+"在螢幕無操作達到設定秒數後，隱藏資訊欄。可選擇何時重新顯示：翻頁、輕觸，或僅"
+"使用顯示開關手勢。"
 
 #: menu/main_menu.lua:363 menu/main_menu.lua:367
 msgid "Never"
@@ -1612,11 +1612,11 @@ msgstr "隱藏時間"
 
 #: menu/main_menu.lua:386 menu/main_menu.lua:388
 msgid "Disable stock status bar"
-msgstr "停用系統狀態列"
+msgstr "停用內建狀態列"
 
 #: menu/main_menu.lua:386
 msgid "recommended"
-msgstr "推薦"
+msgstr "建議"
 
 #: menu/main_menu.lua:391
 msgid ""
@@ -1625,7 +1625,7 @@ msgid ""
 "available as Bookends tokens."
 msgstr ""
 "隱藏 KOReader 內建的狀態列，此舉可簡化繪製流程，並可在部分裝置上減少電子墨水"
-"螢幕閃爍，所有狀態列功能都可用作閱讀資訊欄的詞元。"
+"螢幕閃爍，所有狀態列功能都可用作資訊欄的詞元。"
 
 #: menu/main_menu.lua:412 menu/main_menu.lua:422
 #: menu/preset_manager_modal.lua:1710
@@ -1651,7 +1651,7 @@ msgid ""
 "\n"
 "This is separate from the long-press setting of KOReader's own status bar."
 msgstr ""
-"設定長按螢幕底部置中位置（文字下方，或該處的進度條）時執行的動作。已設定長按"
+"設定長按螢幕底部置中位置（文字下方，或該處的進度列）時執行的動作。已設定長按"
 "手勢的角落仍使用其自身的手勢。\n"
 "\n"
 "此設定與 KOReader 內建狀態列的長按設定互相獨立。"
@@ -1665,8 +1665,8 @@ msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
 msgstr ""
-"影響 %L（書籍剩餘頁數）和 %l（章節剩餘頁數）。關閉（預設）：\"n−1 → 0\"。開"
-"啟：\"n → 1\"。"
+"影響 %L（書籍剩餘頁數）和 %l（章節剩餘頁數）。關閉（預設）：「n−1 → 0」。開"
+"啟：「n → 1」。"
 
 #: menu/main_menu.lua:476
 msgid "Disable automatic clock/battery refresh"
@@ -1678,8 +1678,8 @@ msgid ""
 "left tokens updating without a page turn. Useful on devices where this timer "
 "interferes with sleep/wake (e.g. some Pocketbook models)."
 msgstr ""
-"停止用於在不翻頁的情況下持續更新時鐘、電量與剩餘時間詞元的 60 秒背景計時器。"
-"適用於該計時器會干擾休眠／喚醒的裝置（例如部分 Pocketbook 機型）。"
+"停止用於在不翻頁的情況下持續更新時鐘、電量與剩餘時間這三類詞元的 60 秒背景計"
+"時器。適用於該計時器會干擾休眠／喚醒的裝置（例如部分 Pocketbook 機型）。"
 
 #: menu/main_menu.lua:492
 msgid "Notify on wake when update available"
@@ -1703,8 +1703,8 @@ msgid ""
 "document's file extension (e.g. hide for comic archives, use a plainer "
 "preset for PDFs)."
 msgstr ""
-"依據檔案的副檔名自動隱藏閱讀資訊欄，或切換到指定的預設（例如漫畫壓縮檔隱藏顯"
-"示、PDF 使用較樸素的預設）。"
+"依據檔案的副檔名自動隱藏資訊欄，或切換到指定的預設（例如漫畫壓縮檔隱藏顯示、"
+"PDF 使用較樸素的預設）。"
 
 #: menu/main_menu.lua:529
 msgid "Advanced"
@@ -1736,15 +1736,15 @@ msgstr "刪除規則"
 
 #: menu/main_menu.lua:631
 msgid "Add rule…"
-msgstr "新增規則…"
+msgstr "新增規則"
 
 #: menu/main_menu.lua:649
 msgid "Preset library…"
-msgstr "預設庫…"
+msgstr "預設庫"
 
 #: menu/main_menu.lua:659
 msgid "Build on a phone or computer…"
-msgstr "在手機或電腦上建構…"
+msgstr "在手機或電腦上建構"
 
 #: menu/main_menu.lua:660
 msgid ""
@@ -1761,7 +1761,7 @@ msgstr "字型縮放"
 
 #: menu/main_menu.lua:723
 msgid "Scale spacing…"
-msgstr "縮放間距…"
+msgstr "縮放間距"
 
 #: menu/main_menu.lua:729
 msgid "Scale spacing"
@@ -1917,23 +1917,23 @@ msgstr "新增行"
 
 #: menu/position_menu.lua:58
 msgid "long press lines to manage"
-msgstr "長按任一行即可管理"
+msgstr "長按行以管理"
 
 #: menu/position_menu.lua:71
 msgid "Extra top margin"
-msgstr "額外上邊界"
+msgstr "額外上邊距"
 
 #: menu/position_menu.lua:71
 msgid "Extra bottom margin"
-msgstr "額外下邊界"
+msgstr "額外下邊距"
 
 #: menu/position_menu.lua:94
 msgid "Extra left margin"
-msgstr "額外左邊界"
+msgstr "額外左邊距"
 
 #: menu/position_menu.lua:94
 msgid "Extra right margin"
-msgstr "額外右邊界"
+msgstr "額外右邊距"
 
 #: menu/preset_manager_modal.lua:296
 msgid "+ New blank preset"
@@ -1949,7 +1949,7 @@ msgid ""
 "install the ones you like. Once installed, you can edit each preset freely "
 "on the My presets tab."
 msgstr ""
-"瀏覽他人分享的預設，在自己的狀態列上即時預覽，並安裝喜歡的樣式。安裝後可在"
+"瀏覽他人分享的預設，在自己的狀態列上即時預覽，並安裝喜歡的預設。安裝後可在"
 "「我的預設」分頁中自由編輯每一個預設。"
 
 #: menu/preset_manager_modal.lua:325
@@ -1973,7 +1973,7 @@ msgstr "此檔案類型的預設"
 
 #: menu/preset_manager_modal.lua:536 menu/preset_manager_modal.lua:621
 msgid "Search my presets by name or author…"
-msgstr "依名稱或作者搜尋我的預設…"
+msgstr "依名稱或作者搜尋我的預設"
 
 #: menu/preset_manager_modal.lua:565
 msgid "Preset library"
@@ -2013,11 +2013,11 @@ msgstr "正在載入藝廊…"
 
 #: menu/preset_manager_modal.lua:623
 msgid "Search gallery presets by name or author…"
-msgstr "依名稱或作者搜尋藝廊預設…"
+msgstr "依名稱或作者搜尋藝廊預設"
 
 #: menu/preset_manager_modal.lua:670
 msgid "Manage…"
-msgstr "管理…"
+msgstr "管理"
 
 #: menu/preset_manager_modal.lua:692 menu/preset_manager_modal.lua:695
 #: menu/preset_manager_modal.lua:2132
@@ -2042,23 +2042,23 @@ msgstr "無標題"
 
 #: menu/preset_manager_modal.lua:1595
 msgid "Rename…"
-msgstr "重新命名…"
+msgstr "重新命名"
 
 #: menu/preset_manager_modal.lua:1599
 msgid "Edit description…"
-msgstr "編輯描述…"
+msgstr "編輯描述"
 
 #: menu/preset_manager_modal.lua:1603
 msgid "Edit author…"
-msgstr "編輯作者…"
+msgstr "編輯作者"
 
 #: menu/preset_manager_modal.lua:1607
 msgid "Duplicate"
-msgstr "建立副本"
+msgstr "複製"
 
 #: menu/preset_manager_modal.lua:1611
 msgid "Submit to gallery…"
-msgstr "提交到藝廊…"
+msgstr "提交到藝廊"
 
 #: menu/preset_manager_modal.lua:1758
 msgid "Edit description"
@@ -2082,7 +2082,7 @@ msgstr "分享前請重新命名"
 
 #: menu/preset_manager_modal.lua:1872
 msgid "Who should we credit as the author?"
-msgstr "應署名誰為作者？"
+msgstr "作者應署名為誰？"
 
 #: menu/preset_manager_modal.lua:1880
 msgid "One-line description of this preset"
@@ -2093,8 +2093,8 @@ msgid ""
 "'%1' is one of Bookends' default placeholder names. Give your preset "
 "something distinctive — that's how it'll appear in the gallery."
 msgstr ""
-"「%1」是閱讀資訊欄預設的預留位置名稱。為你的預設取個獨特的名字，它會以這個名"
-"字出現在藝廊中。"
+"「%1」是資訊欄預設的預留位置名稱。為你的預設取個獨特的名字，它會以這個名字出"
+"現在藝廊中。"
 
 #: menu/preset_manager_modal.lua:1908
 msgid ""
@@ -2115,7 +2115,7 @@ msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting, so it doesn't collide with the existing entry."
 msgstr ""
-"藝廊中已有名為「%1」的預設。提交前請先透過「管理… > 重新命名…」重新命名你的預"
+"藝廊中已有名為「%1」的預設。提交前請先透過「管理 > 重新命名」重新命名你的預"
 "設，以免與現有項目衝突。"
 
 #: menu/preset_manager_modal.lua:1962
@@ -2137,7 +2137,7 @@ msgid ""
 "A preset called '%1' is already in the gallery. Rename your preset (Manage… "
 "→ Rename…) before submitting."
 msgstr ""
-"藝廊中已有名為「%1」的預設。提交前請先透過「管理… > 重新命名…」重新命名你的預"
+"藝廊中已有名為「%1」的預設。提交前請先透過「管理 > 重新命名」重新命名你的預"
 "設。"
 
 #: menu/preset_manager_modal.lua:1986
@@ -2217,7 +2217,7 @@ msgstr "取代"
 
 #: menu/preset_manager_modal.lua:2123
 msgid "Install as new name…"
-msgstr "以新名稱安裝…"
+msgstr "以新名稱安裝"
 
 #: menu/preset_manager_modal.lua:2127
 msgid "Install as"
@@ -2225,7 +2225,7 @@ msgstr "安裝為"
 
 #: menu/progress_bar_menu.lua:68
 msgid "Bar"
-msgstr "進度條"
+msgstr "進度列"
 
 #: menu/progress_bar_menu.lua:70
 msgid "chapter"
@@ -2249,7 +2249,7 @@ msgstr "右側"
 
 #: menu/progress_bar_menu.lua:101
 msgid "Bar %1"
-msgstr "進度條 %1"
+msgstr "進度列 %1"
 
 #: menu/progress_bar_menu.lua:112
 msgid "Long press to change render order"
@@ -2257,7 +2257,7 @@ msgstr "長按可調整繪製順序"
 
 #: menu/progress_bar_menu.lua:116
 msgid "Inline progress bars can be added via the line editor"
-msgstr "可透過行編輯器新增行內進度條"
+msgstr "可透過行編輯器新增行內進度列"
 
 #: menu/progress_bar_menu.lua:132
 msgid "Enable"
@@ -2309,7 +2309,7 @@ msgstr "直徑"
 
 #: menu/progress_bar_menu.lua:302
 msgid "Default %1"
-msgstr "預設%1"
+msgstr "預設 %1"
 
 #: menu/progress_bar_menu.lua:308
 msgid "Position relative to line text"
@@ -2322,8 +2322,8 @@ msgid ""
 "different screen. Adjust margins then sets that distance; negative values "
 "move the bar in towards the text."
 msgstr ""
-"讓進度條與頂端或底部的一行行文字保持固定距離，這樣即使文字變大或變小（例如換"
-"到另一個螢幕）也不會移位。距離可在隨後的「調整邊界」中設定；負值則會把進度條"
+"讓進度列與頂端或底部的一行行文字保持固定距離，這樣即使文字變大或變小（例如換"
+"到另一個螢幕）也不會移位。距離可在隨後的「調整邊距」中設定；負值則會把進度列"
 "往文字方向拉近。"
 
 #: menu/progress_bar_menu.lua:343 menu/progress_bar_menu.lua:345
@@ -2336,7 +2336,7 @@ msgstr "使用自訂顏色"
 
 #: menu/progress_bar_menu.lua:438
 msgid "Reset custom to defaults"
-msgstr "重設自訂為預設值"
+msgstr "將自訂設定重設為預設值"
 
 #: menu/progress_bar_menu.lua:520
 msgid "Marker size"
@@ -2464,7 +2464,7 @@ msgstr "作者數量"
 
 #: menu/tokens_catalogue.lua:54
 msgid "Short author list ('A, B, et al.' for 3+)"
-msgstr "簡短作者清單（3 位以上時為「第一位作者、第二位作者 等」）"
+msgstr "簡短作者清單（3 位以上時為「第一位作者、第二位作者等」）"
 
 #: menu/tokens_catalogue.lua:55
 msgid "Reading status value (unread/reading/on_hold/finished)"
@@ -2508,7 +2508,7 @@ msgstr "書籍加入我的最愛時顯示星形符號"
 
 #: menu/tokens_catalogue.lua:65
 msgid "A highlight from this book"
-msgstr "本書中的一條劃線"
+msgstr "本書中的一條高亮"
 
 #: menu/tokens_catalogue.lua:66
 msgid "Title and author for the quote"
@@ -2537,7 +2537,7 @@ msgstr "按名稱呼叫 Calibre 自訂列，例如 %calibre{mood}"
 
 #: menu/tokens_catalogue.lua:72
 msgid "Highlights count"
-msgstr "劃線數量"
+msgstr "高亮數量"
 
 #: menu/tokens_catalogue.lua:73
 msgid "Notes count"
@@ -2549,7 +2549,7 @@ msgstr "書籤數量"
 
 #: menu/tokens_catalogue.lua:75
 msgid "Annotations count (bookmarks + highlights + notes)"
-msgstr "標註數量（書籤、劃線及筆記）"
+msgstr "標註數量（書籤、高亮及筆記）"
 
 #: menu/tokens_catalogue.lua:76
 msgid "Current page number"
@@ -2565,19 +2565,19 @@ msgstr "已讀百分比"
 
 #: menu/tokens_catalogue.lua:79
 msgid "Book % with 1 decimal (e.g. 45.3%)"
-msgstr "已讀百分比（1位小數）"
+msgstr "已讀百分比（1 位小數）"
 
 #: menu/tokens_catalogue.lua:80
 msgid "Book % with 2 decimal places"
-msgstr "已讀百分比（2位小數）"
+msgstr "已讀百分比（2 位小數）"
 
 #: menu/tokens_catalogue.lua:81
 msgid "Book % with 3 decimal places"
-msgstr "已讀百分比（3位小數）"
+msgstr "已讀百分比（3 位小數）"
 
 #: menu/tokens_catalogue.lua:82
 msgid "Book % with 4 decimal places"
-msgstr "已讀百分比（4位小數）"
+msgstr "已讀百分比（4 位小數）"
 
 #: menu/tokens_catalogue.lua:83
 msgid "Book percentage left"
@@ -2585,19 +2585,19 @@ msgstr "剩餘百分比"
 
 #: menu/tokens_catalogue.lua:84
 msgid "Book % left with 1 decimal"
-msgstr "剩餘百分比（1位小數）"
+msgstr "剩餘百分比（1 位小數）"
 
 #: menu/tokens_catalogue.lua:85
 msgid "Book % left with 2 decimals"
-msgstr "剩餘百分比（2位小數）"
+msgstr "剩餘百分比（2 位小數）"
 
 #: menu/tokens_catalogue.lua:86
 msgid "Book % left with 3 decimals"
-msgstr "剩餘百分比（3位小數）"
+msgstr "剩餘百分比（3 位小數）"
 
 #: menu/tokens_catalogue.lua:87
 msgid "Book % left with 4 decimals"
-msgstr "剩餘百分比（4位小數）"
+msgstr "剩餘百分比（4 位小數）"
 
 #: menu/tokens_catalogue.lua:88
 msgid "Chapter percentage read"
@@ -2605,7 +2605,7 @@ msgstr "章節已讀百分比"
 
 #: menu/tokens_catalogue.lua:89
 msgid "Chapter percentage left"
-msgstr "章節未讀百分比"
+msgstr "章節剩餘百分比"
 
 #: menu/tokens_catalogue.lua:90
 msgid "Pages read in chapter"
@@ -2617,11 +2617,11 @@ msgstr "章節總頁數"
 
 #: menu/tokens_catalogue.lua:92
 msgid "Pages left in chapter"
-msgstr "章節未讀頁數"
+msgstr "章節剩餘頁數"
 
 #: menu/tokens_catalogue.lua:93
 msgid "Pages left in book"
-msgstr "書籍未讀頁數"
+msgstr "書籍剩餘頁數"
 
 #: menu/tokens_catalogue.lua:94
 msgid "Elastic gap: pushes the rest of the line to the far edge"
@@ -2629,31 +2629,31 @@ msgstr "彈性間隔：將本行其餘內容推至最遠端"
 
 #: menu/tokens_catalogue.lua:95
 msgid "Progress bar (configure type in line editor)"
-msgstr "進度條（在行編輯器中配置類型）"
+msgstr "進度列（在行編輯器中設定類型）"
 
 #: menu/tokens_catalogue.lua:96
 msgid "Fixed-width progress bar (100px)"
-msgstr "固定寬度進度條（100px）"
+msgstr "固定寬度進度列（100px）"
 
 #: menu/tokens_catalogue.lua:97
 msgid "Progress bar, 10px tall"
-msgstr "進度條（高10px）"
+msgstr "進度列（高 10px）"
 
 #: menu/tokens_catalogue.lua:98
 msgid "Progress bar, 200px wide and 4px tall"
-msgstr "進度條（寬200px且高4px）"
+msgstr "進度列（寬 200px 且高 4px）"
 
 #: menu/tokens_catalogue.lua:99
 msgid "Current time (24h, same as %time_24h)"
-msgstr "目前時間（24小時制，同 %time_24h）"
+msgstr "目前時間（24 小時制，同 %time_24h）"
 
 #: menu/tokens_catalogue.lua:100
 msgid "12-hour clock"
-msgstr "12小時制"
+msgstr "12 小時制"
 
 #: menu/tokens_catalogue.lua:101
 msgid "24-hour clock"
-msgstr "24小時制"
+msgstr "24 小時制"
 
 #: menu/tokens_catalogue.lua:102
 msgid "Date short (28 Mar)"
@@ -2869,7 +2869,7 @@ msgstr "書籤數量 + 標籤"
 
 #: menu/tokens_catalogue.lua:155
 msgid "Highlight(s) count + label"
-msgstr "劃線數量 + 標籤"
+msgstr "高亮數量 + 標籤"
 
 #: menu/tokens_catalogue.lua:156
 msgid "Hourglass session timer + pages"
@@ -2877,11 +2877,11 @@ msgstr "沙漏工作階段計時 + 頁數"
 
 #: menu/tokens_catalogue.lua:157
 msgid "Sparkles 1"
-msgstr "裝飾樣式 1"
+msgstr "裝飾樣式 #1"
 
 #: menu/tokens_catalogue.lua:158
 msgid "Sparkles 2"
-msgstr "裝飾樣式 2"
+msgstr "裝飾樣式 #2"
 
 #: menu/tokens_catalogue.lua:162
 msgid "If Wi-Fi is on"
@@ -2893,7 +2893,7 @@ msgstr "已連線"
 
 #: menu/tokens_catalogue.lua:164
 msgid "Battery 0–100"
-msgstr "電量 0–100"
+msgstr "電量 0~100"
 
 #: menu/tokens_catalogue.lua:165
 msgid "If charging"
@@ -2905,11 +2905,11 @@ msgstr "翻頁方向已翻轉"
 
 #: menu/tokens_catalogue.lua:167
 msgid "Book progress 0–100"
-msgstr "書籍進度 0–100"
+msgstr "書籍進度 0~100"
 
 #: menu/tokens_catalogue.lua:168
 msgid "Chapter progress 0–100"
-msgstr "章節進度 0–100"
+msgstr "章節進度 0~100"
 
 #: menu/tokens_catalogue.lua:170
 msgid "Total chapters"
@@ -2977,7 +2977,7 @@ msgstr "EPUB/PDF/CBZ/…"
 
 #: menu/tokens_catalogue.lua:190
 msgid "Current HH:MM (24h)"
-msgstr "目前 HH:MM（24小時制）"
+msgstr "目前 HH:MM（24 小時制）"
 
 #: menu/tokens_catalogue.lua:191
 msgid "Mon–Sun"
@@ -3005,11 +3005,11 @@ msgstr "章節標題（1/2/3 級）"
 
 #: menu/tokens_catalogue.lua:197
 msgid "If book has 2+ authors"
-msgstr "有多位作者"
+msgstr "有 2 位以上（含 2 位）作者"
 
 #: menu/tokens_catalogue.lua:198
 msgid "Author with et al. for multi-author"
-msgstr "多位作者時帶 et al."
+msgstr "多位作者時帶「等」"
 
 #: menu/tokens_catalogue.lua:199
 msgid "Wi-Fi icon only when Wi-Fi enabled"
@@ -3057,7 +3057,7 @@ msgstr "非系列書籍"
 
 #: menu/tokens_catalogue.lua:210
 msgid "Fall back to shallower chapter"
-msgstr "退回到更淺章節"
+msgstr "退回到層級更淺的章節"
 
 #: menu/tokens_catalogue.lua:211
 msgid "Chapter number then title"
@@ -3065,7 +3065,7 @@ msgstr "章節編號後跟標題"
 
 #: menu/tokens_catalogue.lua:212
 msgid "Long books (20+ chapters)"
-msgstr "長書（20章以上）"
+msgstr "篇幅較長的書（20 章及以上）"
 
 #: menu/tokens_catalogue.lua:216
 msgid "Time left in chapter, Kindle style"
@@ -3155,7 +3155,7 @@ msgstr ""
 "詞元\n"
 "\n"
 "詞元是預留位置，每次繪製預設時都會用最新的即時資料取代。「書籍／進度／時間／"
-"工作階段／裝置」這幾個資訊方塊中的每個項目都是一個詞元，寫成 %name 的形式。它"
+"工作階段／裝置」這幾個分類標籤中的每個項目都是一個詞元，寫成 %name 的形式。它"
 "們會行內展開：\n"
 "  %title — %page_num/%page_count\n"
 "  → 1984 — 12/268\n"
@@ -3170,7 +3170,7 @@ msgstr ""
 "\n"
 "用標籤包住一段文字，就能單獨改變那一小段的樣式：\n"
 "  [b]…[/b] 粗體   [i]…[/i] 斜體   [u]…[/u] 大寫\n"
-"  [c=50]…[/c] 灰階 0–100   [c=#RRGGBB]…[/c] 顏色\n"
+"  [c=50]…[/c] 灰階 0~100   [c=#RRGGBB]…[/c] 顏色\n"
 "  [font=Name]…[/font] 為該段切換字型\n"
 "\n"
 "其中的 Name 是 KOReader 字型選單中顯示的名稱，例如 [font=Noto Sans]%title[/"
@@ -3197,7 +3197,7 @@ msgstr ""
 "=@title]…[/if] 可以在章節標題與書名相同時把它隱藏。\n"
 "\n"
 "完整的條件狀態鍵清單（wifi、batt、light_pct、night、time、format……）請瀏覽 "
-"If/else 資訊方塊，裡面的每個參考項目都列出該條件的正確鍵名與運算子語法。\n"
+"If/else 分類標籤，裡面的每個參考項目都列出該條件的正確鍵名與運算子語法。\n"
 "\n"
 "範例\n"
 "\n"
@@ -3212,7 +3212,7 @@ msgstr "★ 我的最愛"
 
 #: menu/tokens_library.lua:408
 msgid "Search tokens by name, value, or expression…"
-msgstr "依名稱、值或運算式搜尋詞元…"
+msgstr "依名稱、值或運算式搜尋詞元"
 
 #: menu/tokens_library.lua:413
 msgid "No favourites yet. Tap the ☆ on any token to add it."
@@ -3254,75 +3254,3 @@ msgstr "編輯"
 #: kit/popup_kit.lua:1138
 msgid "Back"
 msgstr "返回"
-
-#~ msgid ""
-#~ "Configure what happens when you tap the centre of the status bar area, "
-#~ "and whether long-pressing the status bar opens the skim dialog."
-#~ msgstr ""
-#~ "設定輕觸狀態列區域中央時要執行的動作，以及長按狀態列時是否開啟略讀對話框。"
-
-#~ msgid "Long-press the status bar to skim document"
-#~ msgstr "長按狀態列略讀文件"
-
-#~ msgid ""
-#~ "Opens the skim dialog when you long-press below the text at the bottom of "
-#~ "the page, or on a progress bar anywhere. Replaces the stock status bar's "
-#~ "long-press to skim feature."
-#~ msgstr ""
-#~ "在頁面底部文字下方的空白處或任何進度條上長按時，開啟略讀對話框。此功能取代"
-#~ "原生狀態列的長按略讀。"
-
-#, fuzzy
-#~ msgid "Tick colour"
-#~ msgstr "刻度顏色"
-
-#~ msgid "Disable custom colours"
-#~ msgstr "停用自訂顏色"
-
-#~ msgid "Enable custom colours"
-#~ msgstr "啟用自訂顏色"
-
-#~ msgid "size"
-#~ msgstr "大小"
-
-#~ msgid "offset"
-#~ msgstr "偏移"
-
-#~ msgid "colour"
-#~ msgstr "顏色"
-
-#~ msgid "tick colour"
-#~ msgstr "刻度顏色"
-
-#~ msgid "auto"
-#~ msgstr "自動"
-
-#~ msgid "line"
-#~ msgstr "行"
-
-#~ msgid "Installed: "
-#~ msgstr "已安裝："
-
-#~ msgid "Set font"
-#~ msgstr "設定字型"
-
-#~ msgid "per style"
-#~ msgstr "按樣式"
-
-#~ msgid "Progress bar colour (% black)"
-#~ msgstr "進度條顏色（% 黑色）"
-
-#~ msgid "Progress bar track colour (% black)"
-#~ msgstr "進度條軌道顏色（% 黑色）"
-
-#~ msgid "Tick color (% black)"
-#~ msgstr "刻度顏色（% 黑色）"
-
-#~ msgid "Border color (% black)"
-#~ msgstr "邊框顏色（% 黑色）"
-
-#~ msgid "Tick inversion color (% black)"
-#~ msgstr "刻度反轉顏色（% 黑色）"
-
-#~ msgid "by"
-#~ msgstr "by"
