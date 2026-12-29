@@ -121,7 +121,7 @@ function Bookends:buildPageBackgroundMenu()
     }
     if PageBackground.qualityMatters() then
         table.insert(items, 2, choiceItem("page_bg_quality", _("Image quality"),
-            _("High gives the image KOReader's refresh for pictures: stronger colours on a colour screen, and smoother shades. Page turns can take longer.")))
+            _("High gives the image KOReader's refresh for pictures. It is cleaner, mainly on color screens, but page turns can take longer.")))
     end
     if PageBackground.numbersShown(self.ui) then
         items[#items + 1] = choiceItem("page_bg_numbers", _("Page numbers in the margin"),

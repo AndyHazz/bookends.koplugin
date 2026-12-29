@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:56+0000\n"
+"POT-Creation-Date: 2026-12-29 21:53+0000\n"
 "PO-Revision-Date: 2026-12-26 22:44+0800\n"
 "Last-Translator: gsWang\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -15,56 +15,56 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
-#: bookends_builder_link.lua:187
+#: bookends_builder_link.lua:202 bookends_builder_link.lua:243
 msgid "That preset isn't valid: %1"
 msgstr "該預設無效：%1"
 
-#: bookends_builder_link.lua:189
+#: bookends_builder_link.lua:204 bookends_builder_link.lua:245
 msgid "That preset has no text positions."
 msgstr "該預設沒有文字位置。"
 
-#: bookends_builder_link.lua:191
-msgid "Phone preset"
-msgstr "手機預設"
-
-#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
-msgid "Couldn't save the preset on this device."
-msgstr "無法在此裝置上儲存預設。"
-
-#: bookends_builder_link.lua:219
+#: bookends_builder_link.lua:217 bookends_builder_link.lua:283
 msgid "That preset couldn't be loaded, so it was not kept."
 msgstr "無法載入該預設，因此未保留。"
 
-#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
-#: bookends_builder_link.lua:574
+#: bookends_builder_link.lua:247
+msgid "Phone preset"
+msgstr "手機預設"
+
+#: bookends_builder_link.lua:256 bookends_builder_link.lua:267
+msgid "Couldn't save the preset on this device."
+msgstr "無法在此裝置上儲存預設。"
+
+#: bookends_builder_link.lua:382 bookends_builder_link.lua:427
+#: bookends_builder_link.lua:468 bookends_builder_link.lua:716
 msgid "This version of Bookends has no page backgrounds."
 msgstr "此版本的資訊欄不支援頁面背景。"
 
-#: bookends_builder_link.lua:314
+#: bookends_builder_link.lua:391 bookends_builder_link.lua:433
 msgid "That image isn't in this device's backgrounds folder."
 msgstr "該圖片不在此裝置的背景資料夾中。"
 
-#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+#: bookends_builder_link.lua:472 bookends_builder_link.lua:718
 msgid "That file isn't an image this device can show."
 msgstr "該檔案不是此裝置可顯示的圖片。"
 
-#: bookends_builder_link.lua:361
+#: bookends_builder_link.lua:484
 msgid "Couldn't save the image on this device."
 msgstr "無法在此裝置上儲存圖片。"
 
-#: bookends_builder_link.lua:526
+#: bookends_builder_link.lua:664
 msgid "Connect"
 msgstr "連線"
 
-#: bookends_builder_link.lua:527
+#: bookends_builder_link.lua:665
 msgid "Type the code shown on your e-reader."
 msgstr "請輸入閱讀器上顯示的代碼。"
 
-#: bookends_builder_link.lua:528
+#: bookends_builder_link.lua:666
 msgid "That code wasn't right. Type the code shown on your e-reader."
 msgstr "代碼不正確。請輸入閱讀器上顯示的代碼。"
 
-#: bookends_builder_link.lua:529
+#: bookends_builder_link.lua:667
 msgid ""
 "Your e-reader has stopped listening. Open Build on a phone or computer there "
 "again, then type its new code here."
@@ -72,86 +72,86 @@ msgstr ""
 "你的閱讀器已停止監聽。請在閱讀器上重新開啟「在手機或電腦上建構」，然後在此輸"
 "入新的代碼。"
 
-#: bookends_builder_link.lua:530
+#: bookends_builder_link.lua:668
 msgid "Your e-reader gave an answer this page couldn't read."
 msgstr "你的閱讀器傳回了此頁面無法讀取的回應。"
 
-#: bookends_builder_link.lua:531
+#: bookends_builder_link.lua:669
 msgid ""
 "The builder is taking a while to load. It needs an internet connection on "
 "this phone or computer."
 msgstr "建構器載入較慢。此手機或電腦需要連上網路。"
 
-#: bookends_builder_link.lua:588
+#: bookends_builder_link.lua:735 bookends_builder_link.lua:742
 msgid "That request couldn't be read."
 msgstr "無法讀取該請求。"
 
-#: bookends_builder_link.lua:591
+#: bookends_builder_link.lua:747
 msgid "Page background changed."
 msgstr "頁面背景已變更。"
 
-#: bookends_builder_link.lua:598
+#: bookends_builder_link.lua:753 bookends_builder_link.lua:762
 msgid "That preset couldn't be read."
 msgstr "無法讀取該預設。"
 
-#: bookends_builder_link.lua:602
+#: bookends_builder_link.lua:766
 msgid "Received “%1”. It is now on the page."
 msgstr "已收到「%1」，現已套用到頁面上。"
 
-#: bookends_builder_link.lua:726
+#: bookends_builder_link.lua:900
 msgid "Build on a phone or computer"
 msgstr "在手機或電腦上建構"
 
-#: bookends_builder_link.lua:728
+#: bookends_builder_link.lua:902
 msgid "On the same Wi-Fi, scan this code or open:"
 msgstr "在同一 Wi-Fi 下，掃描此 QR 碼或開啟："
 
-#: bookends_builder_link.lua:738
+#: bookends_builder_link.lua:912
 msgid "Code: %1"
 msgstr "代碼：%1"
 
-#: bookends_builder_link.lua:745
+#: bookends_builder_link.lua:919
 msgid "Stop"
 msgstr "停止"
 
-#: bookends_builder_link.lua:824
+#: bookends_builder_link.lua:1010
 msgid "Stopped after 10 minutes without use."
 msgstr "閒置 10 分鐘，已停止。"
 
-#: bookends_builder_link.lua:835
+#: bookends_builder_link.lua:1021
 msgid "Couldn't find this device's network address."
 msgstr "找不到此裝置的網路位址。"
 
-#: bookends_builder_link.lua:837
+#: bookends_builder_link.lua:1023
 msgid "Couldn't make a pairing code on this device."
 msgstr "無法在此裝置上產生配對碼。"
 
-#: bookends_builder_link.lua:840
+#: bookends_builder_link.lua:1026
 msgid "Waiting for a phone or computer."
 msgstr "正在等待手機或電腦。"
 
-#: bookends_builder_link.lua:861
+#: bookends_builder_link.lua:1047
 msgid "Connected. Your changes show here as you make them. Send keeps them."
 msgstr "已連線。你的變更會即時顯示在這裡。點按「Send」即可儲存。"
 
-#: bookends_builder_link.lua:865
+#: bookends_builder_link.lua:1051
 msgid "Stopped after 5 wrong codes."
 msgstr "輸入錯誤的代碼達 5 次，已停止。"
 
-#: bookends_builder_link.lua:869
+#: bookends_builder_link.lua:1055
 msgid "Stopped: the web server failed."
 msgstr "已停止：網頁伺服器發生故障。"
 
-#: bookends_builder_link.lua:878
+#: bookends_builder_link.lua:1064
 msgid "Couldn't start: ports %1 to %2 are all in use."
 msgstr "無法啟動：連接埠 %1 至 %2 都已被占用。"
 
-#: bookends_builder_link.lua:899
+#: bookends_builder_link.lua:1085
 msgid "Couldn't start the pairing screen."
 msgstr "無法啟動配對畫面。"
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3179 main.lua:3737 main.lua:3960
+#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -161,18 +161,18 @@ msgstr "無法啟動配對畫面。"
 msgid "Cancel"
 msgstr "取消"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3184 main.lua:3190 main.lua:3443
-#: main.lua:3747 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
+#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "預設"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3209 main.lua:3756
+#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "完成"
 
-#: bookends_line_editor.lua:115 main.lua:1415
+#: bookends_line_editor.lua:115 main.lua:1417
 msgid "Regular"
 msgstr "一般"
 
@@ -218,8 +218,8 @@ msgid "Bordered"
 msgstr "邊框"
 
 #: bookends_line_editor.lua:216 bookends_line_editor.lua:238
-#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
-#: menu/progress_bar_menu.lua:470
+#: menu/page_background_menu.lua:17 menu/progress_bar_menu.lua:173
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "實心"
 
@@ -455,7 +455,7 @@ msgstr "圖示"
 msgid "Tokens"
 msgstr "詞元"
 
-#: bookends_line_editor.lua:723 main.lua:3962 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -531,7 +531,7 @@ msgid "Version: v%1"
 msgstr "版本：v%1"
 
 #: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
-#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/backgrounds_library.lua:234 menu/icons_library.lua:458
 #: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
 msgid "Close"
 msgstr "關閉"
@@ -721,82 +721,82 @@ msgstr "預設錯誤：%1"
 msgid "Preset: %1"
 msgstr "預設：%1"
 
-#: main.lua:1416
+#: main.lua:1418
 msgid "Bold"
 msgstr "粗體"
 
-#: main.lua:1417
+#: main.lua:1419
 msgid "Italic"
 msgstr "斜體"
 
-#: main.lua:1418
+#: main.lua:1420
 msgid "Bold italic"
 msgstr "粗斜體"
 
-#: main.lua:3000
+#: main.lua:3002
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
 msgstr "第一次輕觸會喚回資訊欄，不會翻頁。顯示開關手勢同樣有效。"
 
-#: main.lua:3002
+#: main.lua:3004
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
 msgstr "輕觸照常翻頁。只有顯示開關手勢才會喚回資訊欄。"
 
-#: main.lua:3004
+#: main.lua:3006
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
 msgstr "翻到每一頁時顯示資訊欄，隨後再次隱藏。顯示開關手勢同樣有效。"
 
-#: main.lua:3006
+#: main.lua:3008
 msgid "Page turn"
 msgstr "翻頁"
 
-#: main.lua:3007
+#: main.lua:3009
 msgid "Tap"
 msgstr "輕觸"
 
-#: main.lua:3008
+#: main.lua:3010
 msgid "Gesture only"
 msgstr "僅手勢"
 
-#: main.lua:3010
+#: main.lua:3012
 msgid "Show again on"
 msgstr "再次顯示的方式"
 
-#: main.lua:3217 menu/page_background_menu.lua:44
-#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+#: main.lua:3219 menu/page_background_menu.lua:46
+#: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1：%2"
 
-#: main.lua:3459
+#: main.lua:3461
 msgid "Select font"
 msgstr "選擇字型"
 
-#: main.lua:3527
+#: main.lua:3529
 msgid "Font-family fonts"
 msgstr "字型家族"
 
-#: main.lua:3578
+#: main.lua:3580
 msgid "Fonts"
 msgstr "字型"
 
-#: main.lua:3658 menu/library_modal.lua:1078
+#: main.lua:3660 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "第 %1 / %2 頁"
 
-#: main.lua:3956 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
 msgid "Development branch"
 msgstr "開發分支"
 
-#: main.lua:3958
+#: main.lua:3960
 msgid "Branch name (leave empty for stable)"
 msgstr "分支名稱（留空則使用穩定版）"
 
-#: main.lua:3981
+#: main.lua:3983
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -804,32 +804,32 @@ msgstr ""
 "此操作將清除開發分支設定，並安裝資訊欄的最新穩定版，然後重新啟動 KOReader，是"
 "否繼續？"
 
-#: main.lua:3982
+#: main.lua:3984
 msgid "Reset"
 msgstr "重設"
 
-#: main.lua:4000
+#: main.lua:4002
 msgid "Bookends update available: v%1"
 msgstr "資訊欄有可用更新：v%1"
 
-#: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "調整邊距"
 
-#: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "上"
 
-#: main.lua:4011 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "下"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "左"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "右"
 
@@ -851,7 +851,7 @@ msgstr "%1（+ 深色）"
 msgid "Cannot read this image"
 msgstr "無法讀取此圖片"
 
-#: menu/backgrounds_library.lua:121
+#: menu/backgrounds_library.lua:119
 msgid ""
 "This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
 "With Scaling on Automatic, an image no more than half this size each way "
@@ -861,6 +861,9 @@ msgid ""
 "%3\n"
 "\n"
 "Browse picks an image from any other folder.\n"
+"\n"
+"With This book chosen, the image is for the open book only, and so is No "
+"background. All books goes back to the image the other books use.\n"
 "\n"
 "To use a different image in night mode, put one beside it with .dark before "
 "the extension, for example paper.png and paper.dark.png. Without one, the "
@@ -876,16 +879,19 @@ msgstr ""
 "\n"
 "「瀏覽」可從其他任意資料夾選取圖片。\n"
 "\n"
+"選擇「本書」後，圖片只用於目前開啟的書，「無背景」也是如此。「全部書籍」則恢"
+"復為其他書使用的圖片。\n"
+"\n"
 "如需在夜間模式下使用另一張圖片，請在同一位置放一張檔名在副檔名前加 .dark 的圖"
 "片，例如 paper.png 和 paper.dark.png。沒有的話，圖片會在夜間反轉，或保持原樣"
 "（頁面背景 > 夜間無深色版本時）。"
 
-#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
-#: menu/page_background_menu.lua:28
+#: menu/backgrounds_library.lua:192 menu/backgrounds_library.lua:222
+#: menu/page_background_menu.lua:30
 msgid "Page background"
 msgstr "頁面背景"
 
-#: menu/backgrounds_library.lua:196
+#: menu/backgrounds_library.lua:207
 msgid ""
 "No images yet. Add PNG or JPEG files to:\n"
 "%1\n"
@@ -897,15 +903,23 @@ msgstr ""
 "\n"
 "或使用「瀏覽」從任意資料夾中選取。"
 
-#: menu/backgrounds_library.lua:207
+#: menu/backgrounds_library.lua:217
+msgid "All books"
+msgstr "全部書籍"
+
+#: menu/backgrounds_library.lua:218
+msgid "This book"
+msgstr "本書"
+
+#: menu/backgrounds_library.lua:226
 msgid "Browse…"
 msgstr "瀏覽"
 
-#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
+#: menu/backgrounds_library.lua:227 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "無背景"
 
-#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+#: menu/backgrounds_library.lua:235 menu/tokens_library.lua:460
 msgid "Help"
 msgstr "說明"
 
@@ -1819,11 +1833,23 @@ msgstr "柔和"
 msgid "Hard"
 msgstr "銳利"
 
-#: menu/page_background_menu.lua:29
+#: menu/page_background_menu.lua:16
+msgid "Fast"
+msgstr "快速"
+
+#: menu/page_background_menu.lua:16
+msgid "High"
+msgstr "高"
+
+#: menu/page_background_menu.lua:17
+msgid "See-through"
+msgstr "透明"
+
+#: menu/page_background_menu.lua:31
 msgid "Page background: %1"
 msgstr "頁面背景：%1"
 
-#: menu/page_background_menu.lua:31
+#: menu/page_background_menu.lua:33
 msgid ""
 "Shows an image behind the text of the page: a paper texture, fine dots or a "
 "decorative border.\n"
@@ -1834,19 +1860,23 @@ msgstr ""
 "\n"
 "適用於 EPUB 等可重排的書籍。不適用於 PDF、DjVu 或漫畫。"
 
-#: menu/page_background_menu.lua:74
+#: menu/page_background_menu.lua:76
 msgid "%1 (night)"
 msgstr "%1（夜間）"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:98
+msgid "Image for this book"
+msgstr "本書的圖片"
+
+#: menu/page_background_menu.lua:98
 msgid "Image"
 msgstr "圖片"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:99
 msgid "None"
 msgstr "無"
 
-#: menu/page_background_menu.lua:98
+#: menu/page_background_menu.lua:101
 msgid ""
 "Images are read from:\n"
 "%1\n"
@@ -1861,21 +1891,21 @@ msgstr ""
 "在選取器中點「瀏覽」可從任意資料夾選取。如需在夜間使用另一張圖片，請加入一張"
 "同名並以 .dark 結尾的圖片，例如 paper.png 和 paper.dark.png。"
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid "Scaling"
 msgstr "縮放"
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid ""
 "Automatic repeats small images as tiles and stretches larger ones to the "
 "screen."
 msgstr "「自動」會將小圖片重複拼貼，並將較大的圖片延展至整個螢幕。"
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid "At night without a dark version"
 msgstr "夜間無深色版本時"
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid ""
 "What happens in night mode when the image has no .dark version. Night text "
 "is white, so a pale image left as it is will hide it."
@@ -1883,25 +1913,50 @@ msgstr ""
 "圖片沒有 .dark 版本時，夜間模式下如何處理。夜間文字為白色，保持原樣的淺色圖片"
 "會把文字蓋住。"
 
-#: menu/page_background_menu.lua:112
+#: menu/page_background_menu.lua:115
 msgid "Brightness"
 msgstr "亮度"
 
-#: menu/page_background_menu.lua:113
+#: menu/page_background_menu.lua:116
 msgid "Contrast"
 msgstr "對比"
 
-#: menu/page_background_menu.lua:114
+#: menu/page_background_menu.lua:117
 msgid "Apply brightness and contrast to"
 msgstr "亮度和對比套用於"
 
-#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+#: menu/page_background_menu.lua:118 menu/progress_bar_menu.lua:580
 msgid "Edge"
 msgstr "邊緣"
 
-#: menu/page_background_menu.lua:115
+#: menu/page_background_menu.lua:118
 msgid "How the adjusted area behind the text meets the rest of the image."
 msgstr "調整後的文字後方區域與圖片其餘部分的銜接方式。"
+
+#: menu/page_background_menu.lua:123
+msgid "Image quality"
+msgstr "圖片品質"
+
+#: menu/page_background_menu.lua:124
+msgid ""
+"High gives the image KOReader's refresh for pictures. It is cleaner, mainly "
+"on color screens, but page turns can take longer."
+msgstr ""
+"「高」會使用 KOReader 顯示圖片時的重新整理方式。畫面更乾淨，在彩色螢幕上尤其"
+"明顯，但翻頁可能較慢。"
+
+#: menu/page_background_menu.lua:127
+msgid "Page numbers in the margin"
+msgstr "頁邊的頁碼"
+
+#: menu/page_background_menu.lua:128
+msgid ""
+"Whether KOReader's own page numbers beside the text are drawn straight onto "
+"the image or in a plain box. The box can be easier to read on a dark or busy "
+"image."
+msgstr ""
+"KOReader 內建的內文旁頁碼是直接繪製在圖片上，還是放在純色方框中。在深色或花俏"
+"的圖片上，方框可能更易讀。"
 
 #: menu/position_menu.lua:16
 msgid "Enabled"

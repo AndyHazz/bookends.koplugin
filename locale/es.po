@@ -3,63 +3,63 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:56+0000\n"
+"POT-Creation-Date: 2026-12-29 21:53+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: bookends_builder_link.lua:187
+#: bookends_builder_link.lua:202 bookends_builder_link.lua:243
 msgid "That preset isn't valid: %1"
 msgstr "Ese preset no es válido: %1"
 
-#: bookends_builder_link.lua:189
+#: bookends_builder_link.lua:204 bookends_builder_link.lua:245
 msgid "That preset has no text positions."
 msgstr "Ese preset no tiene posiciones de texto."
 
-#: bookends_builder_link.lua:191
-msgid "Phone preset"
-msgstr "Preset del móvil"
-
-#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
-msgid "Couldn't save the preset on this device."
-msgstr "No se pudo guardar el preset en este dispositivo."
-
-#: bookends_builder_link.lua:219
+#: bookends_builder_link.lua:217 bookends_builder_link.lua:283
 msgid "That preset couldn't be loaded, so it was not kept."
 msgstr "No se pudo cargar ese preset, así que no se ha guardado."
 
-#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
-#: bookends_builder_link.lua:574
+#: bookends_builder_link.lua:247
+msgid "Phone preset"
+msgstr "Preset del móvil"
+
+#: bookends_builder_link.lua:256 bookends_builder_link.lua:267
+msgid "Couldn't save the preset on this device."
+msgstr "No se pudo guardar el preset en este dispositivo."
+
+#: bookends_builder_link.lua:382 bookends_builder_link.lua:427
+#: bookends_builder_link.lua:468 bookends_builder_link.lua:716
 msgid "This version of Bookends has no page backgrounds."
 msgstr "Esta versión de Bookends no tiene fondos de página."
 
-#: bookends_builder_link.lua:314
+#: bookends_builder_link.lua:391 bookends_builder_link.lua:433
 msgid "That image isn't in this device's backgrounds folder."
 msgstr "Esa imagen no está en la carpeta de fondos de este dispositivo."
 
-#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+#: bookends_builder_link.lua:472 bookends_builder_link.lua:718
 msgid "That file isn't an image this device can show."
 msgstr "Ese archivo no es una imagen que este dispositivo pueda mostrar."
 
-#: bookends_builder_link.lua:361
+#: bookends_builder_link.lua:484
 msgid "Couldn't save the image on this device."
 msgstr "No se pudo guardar la imagen en este dispositivo."
 
-#: bookends_builder_link.lua:526
+#: bookends_builder_link.lua:664
 msgid "Connect"
 msgstr "Conectar"
 
-#: bookends_builder_link.lua:527
+#: bookends_builder_link.lua:665
 msgid "Type the code shown on your e-reader."
 msgstr "Escribe el código que aparece en tu lector."
 
-#: bookends_builder_link.lua:528
+#: bookends_builder_link.lua:666
 msgid "That code wasn't right. Type the code shown on your e-reader."
 msgstr ""
 "Ese código no era correcto. Escribe el código que aparece en tu lector."
 
-#: bookends_builder_link.lua:529
+#: bookends_builder_link.lua:667
 msgid ""
 "Your e-reader has stopped listening. Open Build on a phone or computer there "
 "again, then type its new code here."
@@ -67,11 +67,11 @@ msgstr ""
 "Tu lector ha dejado de escuchar. Abre de nuevo Crear desde un móvil u "
 "ordenador en el lector y escribe aquí su nuevo código."
 
-#: bookends_builder_link.lua:530
+#: bookends_builder_link.lua:668
 msgid "Your e-reader gave an answer this page couldn't read."
 msgstr "Tu lector ha dado una respuesta que esta página no pudo leer."
 
-#: bookends_builder_link.lua:531
+#: bookends_builder_link.lua:669
 msgid ""
 "The builder is taking a while to load. It needs an internet connection on "
 "this phone or computer."
@@ -79,76 +79,77 @@ msgstr ""
 "El editor tarda en cargar. Necesita conexión a internet en este móvil u "
 "ordenador."
 
-#: bookends_builder_link.lua:588
+#: bookends_builder_link.lua:735 bookends_builder_link.lua:742
 msgid "That request couldn't be read."
 msgstr "No se pudo leer esa solicitud."
 
-#: bookends_builder_link.lua:591
+#: bookends_builder_link.lua:747
 msgid "Page background changed."
 msgstr "Fondo de página cambiado."
 
-#: bookends_builder_link.lua:598
+#: bookends_builder_link.lua:753 bookends_builder_link.lua:762
 msgid "That preset couldn't be read."
 msgstr "No se pudo leer ese preset."
 
-#: bookends_builder_link.lua:602
+#: bookends_builder_link.lua:766
 msgid "Received “%1”. It is now on the page."
 msgstr "Se recibió «%1». Ya está en la página."
 
-#: bookends_builder_link.lua:726
+#: bookends_builder_link.lua:900
 msgid "Build on a phone or computer"
 msgstr "Crear desde un móvil u ordenador"
 
-#: bookends_builder_link.lua:728
+#: bookends_builder_link.lua:902
 msgid "On the same Wi-Fi, scan this code or open:"
 msgstr "En la misma red Wi-Fi, escanea este código o abre:"
 
-#: bookends_builder_link.lua:738
+#: bookends_builder_link.lua:912
 msgid "Code: %1"
 msgstr "Código: %1"
 
-#: bookends_builder_link.lua:745
+#: bookends_builder_link.lua:919
 msgid "Stop"
 msgstr "Detener"
 
-#: bookends_builder_link.lua:824
+#: bookends_builder_link.lua:1010
 msgid "Stopped after 10 minutes without use."
 msgstr "Detenido tras 10 minutos sin uso."
 
-#: bookends_builder_link.lua:835
+#: bookends_builder_link.lua:1021
 msgid "Couldn't find this device's network address."
 msgstr "No se encontró la dirección de red de este dispositivo."
 
-#: bookends_builder_link.lua:837
+#: bookends_builder_link.lua:1023
 msgid "Couldn't make a pairing code on this device."
 msgstr "No se pudo crear un código de emparejamiento en este dispositivo."
 
-#: bookends_builder_link.lua:840
+#: bookends_builder_link.lua:1026
 msgid "Waiting for a phone or computer."
 msgstr "Esperando un móvil u ordenador."
 
-#: bookends_builder_link.lua:861
+#: bookends_builder_link.lua:1047
 msgid "Connected. Your changes show here as you make them. Send keeps them."
-msgstr "Conectado. Tus cambios se ven aquí mientras los haces. «Send» los guarda."
+msgstr ""
+"Conectado. Tus cambios se ven aquí mientras los haces. «Send» los guarda."
 
-#: bookends_builder_link.lua:865
+#: bookends_builder_link.lua:1051
 msgid "Stopped after 5 wrong codes."
 msgstr "Detenido tras 5 códigos incorrectos."
 
-#: bookends_builder_link.lua:869
+#: bookends_builder_link.lua:1055
 msgid "Stopped: the web server failed."
 msgstr "Detenido: falló el servidor web."
 
-#: bookends_builder_link.lua:878
+#: bookends_builder_link.lua:1064
 msgid "Couldn't start: ports %1 to %2 are all in use."
 msgstr "No se pudo iniciar: los puertos %1 a %2 están todos en uso."
 
-#: bookends_builder_link.lua:899
+#: bookends_builder_link.lua:1085
 msgid "Couldn't start the pairing screen."
 msgstr "No se pudo iniciar la pantalla de emparejamiento."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3179 main.lua:3737 main.lua:3960
+#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -158,18 +159,18 @@ msgstr "No se pudo iniciar la pantalla de emparejamiento."
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3184 main.lua:3190 main.lua:3443
-#: main.lua:3747 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
+#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Predeterminado"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3209 main.lua:3756
+#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Hecho"
 
-#: bookends_line_editor.lua:115 main.lua:1415
+#: bookends_line_editor.lua:115 main.lua:1417
 msgid "Regular"
 msgstr "Normal"
 
@@ -215,8 +216,8 @@ msgid "Bordered"
 msgstr "Con borde"
 
 #: bookends_line_editor.lua:216 bookends_line_editor.lua:238
-#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
-#: menu/progress_bar_menu.lua:470
+#: menu/page_background_menu.lua:17 menu/progress_bar_menu.lua:173
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "Sólido"
 
@@ -452,7 +453,7 @@ msgstr "Iconos"
 msgid "Tokens"
 msgstr "Tokens"
 
-#: bookends_line_editor.lua:723 main.lua:3962 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -528,7 +529,7 @@ msgid "Version: v%1"
 msgstr "Versión: v%1"
 
 #: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
-#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/backgrounds_library.lua:234 menu/icons_library.lua:458
 #: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
 msgid "Close"
 msgstr "Cerrar"
@@ -719,19 +720,19 @@ msgstr "Error de preset: %1"
 msgid "Preset: %1"
 msgstr "Preset: %1"
 
-#: main.lua:1416
+#: main.lua:1418
 msgid "Bold"
 msgstr "Negrita"
 
-#: main.lua:1417
+#: main.lua:1419
 msgid "Italic"
 msgstr "Cursiva"
 
-#: main.lua:1418
+#: main.lua:1420
 msgid "Bold italic"
 msgstr "Negrita cursiva"
 
-#: main.lua:3000
+#: main.lua:3002
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -739,7 +740,7 @@ msgstr ""
 "El primer toque hace volver Bookends; no pasa la página. El gesto de "
 "alternar visibilidad también funciona."
 
-#: main.lua:3002
+#: main.lua:3004
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -747,7 +748,7 @@ msgstr ""
 "Los toques pasan la página como siempre. Solo el gesto de alternar "
 "visibilidad hace volver Bookends."
 
-#: main.lua:3004
+#: main.lua:3006
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -755,52 +756,52 @@ msgstr ""
 "Bookends aparece en cada página nueva y luego se oculta de nuevo. El gesto "
 "de alternar visibilidad también funciona."
 
-#: main.lua:3006
+#: main.lua:3008
 msgid "Page turn"
 msgstr "Paso de página"
 
-#: main.lua:3007
+#: main.lua:3009
 msgid "Tap"
 msgstr "Toque"
 
-#: main.lua:3008
+#: main.lua:3010
 msgid "Gesture only"
 msgstr "Solo gesto"
 
-#: main.lua:3010
+#: main.lua:3012
 msgid "Show again on"
 msgstr "Mostrar de nuevo con"
 
-#: main.lua:3217 menu/page_background_menu.lua:44
-#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+#: main.lua:3219 menu/page_background_menu.lua:46
+#: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3459
+#: main.lua:3461
 msgid "Select font"
 msgstr "Seleccionar fuente"
 
-#: main.lua:3527
+#: main.lua:3529
 msgid "Font-family fonts"
 msgstr "Fuentes por familia"
 
-#: main.lua:3578
+#: main.lua:3580
 msgid "Fonts"
 msgstr "Fuentes"
 
-#: main.lua:3658 menu/library_modal.lua:1078
+#: main.lua:3660 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Página %1 de %2"
 
-#: main.lua:3956 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
 msgid "Development branch"
 msgstr "Branch de desarrollo"
 
-#: main.lua:3958
+#: main.lua:3960
 msgid "Branch name (leave empty for stable)"
 msgstr "Nombre del branch (dejar vacío para estable)"
 
-#: main.lua:3981
+#: main.lua:3983
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -808,32 +809,32 @@ msgstr ""
 "Esto borrará el ajuste de branch de desarrollo e instalará la última versión "
 "estable de Bookends y, a continuación, reiniciará KOReader. ¿Continuar?"
 
-#: main.lua:3982
+#: main.lua:3984
 msgid "Reset"
 msgstr "Restablecer"
 
-#: main.lua:4000
+#: main.lua:4002
 msgid "Bookends update available: v%1"
 msgstr "Actualización de Bookends disponible: v%1"
 
-#: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Ajustar márgenes"
 
-#: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Arriba"
 
-#: main.lua:4011 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Abajo"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Izquierda"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Derecha"
 
@@ -857,7 +858,7 @@ msgstr "%1 (+ oscuro)"
 msgid "Cannot read this image"
 msgstr "No se puede leer esta imagen"
 
-#: menu/backgrounds_library.lua:121
+#: menu/backgrounds_library.lua:119
 msgid ""
 "This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
 "With Scaling on Automatic, an image no more than half this size each way "
@@ -867,6 +868,9 @@ msgid ""
 "%3\n"
 "\n"
 "Browse picks an image from any other folder.\n"
+"\n"
+"With This book chosen, the image is for the open book only, and so is No "
+"background. All books goes back to the image the other books use.\n"
 "\n"
 "To use a different image in night mode, put one beside it with .dark before "
 "the extension, for example paper.png and paper.dark.png. Without one, the "
@@ -883,17 +887,20 @@ msgstr ""
 "\n"
 "Examinar elige una imagen de cualquier otra carpeta.\n"
 "\n"
+"Con Este libro, la imagen es solo para el libro abierto, igual que Sin "
+"fondo. Todos los libros vuelve a la imagen que usan los demás libros.\n"
+"\n"
 "Para usar otra imagen en modo nocturno, pon junto a ella una con .dark antes "
 "de la extensión, por ejemplo paper.png y paper.dark.png. Sin ella, la imagen "
 "se invierte de noche o se deja como está (Fondo de página > De noche sin "
 "versión oscura)."
 
-#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
-#: menu/page_background_menu.lua:28
+#: menu/backgrounds_library.lua:192 menu/backgrounds_library.lua:222
+#: menu/page_background_menu.lua:30
 msgid "Page background"
 msgstr "Fondo de página"
 
-#: menu/backgrounds_library.lua:196
+#: menu/backgrounds_library.lua:207
 msgid ""
 "No images yet. Add PNG or JPEG files to:\n"
 "%1\n"
@@ -905,15 +912,23 @@ msgstr ""
 "\n"
 "o usa Examinar para elegir una de cualquier carpeta."
 
-#: menu/backgrounds_library.lua:207
+#: menu/backgrounds_library.lua:217
+msgid "All books"
+msgstr "Todos los libros"
+
+#: menu/backgrounds_library.lua:218
+msgid "This book"
+msgstr "Este libro"
+
+#: menu/backgrounds_library.lua:226
 msgid "Browse…"
 msgstr "Examinar…"
 
-#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
+#: menu/backgrounds_library.lua:227 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "Sin fondo"
 
-#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+#: menu/backgrounds_library.lua:235 menu/tokens_library.lua:460
 msgid "Help"
 msgstr "Ayuda"
 
@@ -1839,11 +1854,23 @@ msgstr "Suave"
 msgid "Hard"
 msgstr "Nítido"
 
-#: menu/page_background_menu.lua:29
+#: menu/page_background_menu.lua:16
+msgid "Fast"
+msgstr "Rápida"
+
+#: menu/page_background_menu.lua:16
+msgid "High"
+msgstr "Alta"
+
+#: menu/page_background_menu.lua:17
+msgid "See-through"
+msgstr "Transparente"
+
+#: menu/page_background_menu.lua:31
 msgid "Page background: %1"
 msgstr "Fondo de página: %1"
 
-#: menu/page_background_menu.lua:31
+#: menu/page_background_menu.lua:33
 msgid ""
 "Shows an image behind the text of the page: a paper texture, fine dots or a "
 "decorative border.\n"
@@ -1856,19 +1883,23 @@ msgstr ""
 "Para EPUB y otros libros de texto reajustable. No disponible para PDF, DjVu "
 "ni cómics."
 
-#: menu/page_background_menu.lua:74
+#: menu/page_background_menu.lua:76
 msgid "%1 (night)"
 msgstr "%1 (noche)"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:98
+msgid "Image for this book"
+msgstr "Imagen de este libro"
+
+#: menu/page_background_menu.lua:98
 msgid "Image"
 msgstr "Imagen"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:99
 msgid "None"
 msgstr "Ninguna"
 
-#: menu/page_background_menu.lua:98
+#: menu/page_background_menu.lua:101
 msgid ""
 "Images are read from:\n"
 "%1\n"
@@ -1884,11 +1915,11 @@ msgstr ""
 "de noche, añade una con el mismo nombre terminado en .dark, por ejemplo "
 "paper.png y paper.dark.png."
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid "Scaling"
 msgstr "Escalado"
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid ""
 "Automatic repeats small images as tiles and stretches larger ones to the "
 "screen."
@@ -1896,11 +1927,11 @@ msgstr ""
 "Automático repite las imágenes pequeñas en mosaico y estira las mayores "
 "hasta llenar la pantalla."
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid "At night without a dark version"
 msgstr "De noche sin versión oscura"
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid ""
 "What happens in night mode when the image has no .dark version. Night text "
 "is white, so a pale image left as it is will hide it."
@@ -1909,26 +1940,53 @@ msgstr ""
 "texto nocturno es blanco, así que una imagen clara dejada como está lo "
 "ocultará."
 
-#: menu/page_background_menu.lua:112
+#: menu/page_background_menu.lua:115
 msgid "Brightness"
 msgstr "Brillo"
 
-#: menu/page_background_menu.lua:113
+#: menu/page_background_menu.lua:116
 msgid "Contrast"
 msgstr "Contraste"
 
-#: menu/page_background_menu.lua:114
+#: menu/page_background_menu.lua:117
 msgid "Apply brightness and contrast to"
 msgstr "Aplicar brillo y contraste a"
 
-#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+#: menu/page_background_menu.lua:118 menu/progress_bar_menu.lua:580
 msgid "Edge"
 msgstr "Borde"
 
-#: menu/page_background_menu.lua:115
+#: menu/page_background_menu.lua:118
 msgid "How the adjusted area behind the text meets the rest of the image."
 msgstr ""
 "Cómo se une la zona ajustada detrás del texto con el resto de la imagen."
+
+#: menu/page_background_menu.lua:123
+msgid "Image quality"
+msgstr "Calidad de imagen"
+
+#: menu/page_background_menu.lua:124
+msgid ""
+"High gives the image KOReader's refresh for pictures. It is cleaner, mainly "
+"on color screens, but page turns can take longer."
+msgstr ""
+"Alta usa para la imagen el refresco que KOReader reserva para las "
+"ilustraciones. Es más limpio, sobre todo en pantallas en color, pero pasar "
+"página puede tardar más."
+
+#: menu/page_background_menu.lua:127
+msgid "Page numbers in the margin"
+msgstr "Números de página en el margen"
+
+#: menu/page_background_menu.lua:128
+msgid ""
+"Whether KOReader's own page numbers beside the text are drawn straight onto "
+"the image or in a plain box. The box can be easier to read on a dark or busy "
+"image."
+msgstr ""
+"Indica si los números de página de KOReader junto al texto se dibujan "
+"directamente sobre la imagen o en un recuadro liso. El recuadro puede leerse "
+"mejor sobre una imagen oscura o recargada."
 
 #: menu/position_menu.lua:16
 msgid "Enabled"

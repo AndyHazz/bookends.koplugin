@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:56+0000\n"
+"POT-Creation-Date: 2026-12-29 21:53+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -12,56 +12,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: bookends_builder_link.lua:187
+#: bookends_builder_link.lua:202 bookends_builder_link.lua:243
 msgid "That preset isn't valid: %1"
 msgstr "Az előbeállítás érvénytelen: %1"
 
-#: bookends_builder_link.lua:189
+#: bookends_builder_link.lua:204 bookends_builder_link.lua:245
 msgid "That preset has no text positions."
 msgstr "Az előbeállításban nincsenek szöveges pozíciók."
 
-#: bookends_builder_link.lua:191
-msgid "Phone preset"
-msgstr "Telefonos előbeállítás"
-
-#: bookends_builder_link.lua:199 bookends_builder_link.lua:209
-msgid "Couldn't save the preset on this device."
-msgstr "Nem sikerült elmenteni az előbeállítást ezen az eszközön."
-
-#: bookends_builder_link.lua:219
+#: bookends_builder_link.lua:217 bookends_builder_link.lua:283
 msgid "That preset couldn't be loaded, so it was not kept."
 msgstr "Az előbeállítást nem sikerült betölteni, ezért nem lett megtartva."
 
-#: bookends_builder_link.lua:305 bookends_builder_link.lua:346
-#: bookends_builder_link.lua:574
+#: bookends_builder_link.lua:247
+msgid "Phone preset"
+msgstr "Telefonos előbeállítás"
+
+#: bookends_builder_link.lua:256 bookends_builder_link.lua:267
+msgid "Couldn't save the preset on this device."
+msgstr "Nem sikerült elmenteni az előbeállítást ezen az eszközön."
+
+#: bookends_builder_link.lua:382 bookends_builder_link.lua:427
+#: bookends_builder_link.lua:468 bookends_builder_link.lua:716
 msgid "This version of Bookends has no page backgrounds."
 msgstr "A Bookends ezen verziójában nincsenek oldalhátterek."
 
-#: bookends_builder_link.lua:314
+#: bookends_builder_link.lua:391 bookends_builder_link.lua:433
 msgid "That image isn't in this device's backgrounds folder."
 msgstr "Ez a kép nincs az eszköz háttérmappájában."
 
-#: bookends_builder_link.lua:350 bookends_builder_link.lua:576
+#: bookends_builder_link.lua:472 bookends_builder_link.lua:718
 msgid "That file isn't an image this device can show."
 msgstr "Ezt a fájlt az eszköz nem tudja képként megjeleníteni."
 
-#: bookends_builder_link.lua:361
+#: bookends_builder_link.lua:484
 msgid "Couldn't save the image on this device."
 msgstr "Nem sikerült elmenteni a képet ezen az eszközön."
 
-#: bookends_builder_link.lua:526
+#: bookends_builder_link.lua:664
 msgid "Connect"
 msgstr "Kapcsolódás"
 
-#: bookends_builder_link.lua:527
+#: bookends_builder_link.lua:665
 msgid "Type the code shown on your e-reader."
 msgstr "Írd be az e-olvasón látható kódot."
 
-#: bookends_builder_link.lua:528
+#: bookends_builder_link.lua:666
 msgid "That code wasn't right. Type the code shown on your e-reader."
 msgstr "Ez a kód nem volt jó. Írd be az e-olvasón látható kódot."
 
-#: bookends_builder_link.lua:529
+#: bookends_builder_link.lua:667
 msgid ""
 "Your e-reader has stopped listening. Open Build on a phone or computer there "
 "again, then type its new code here."
@@ -69,12 +69,12 @@ msgstr ""
 "Az e-olvasód már nem figyel. Nyisd meg rajta újra az Építés telefonon vagy "
 "számítógépen funkciót, majd írd be itt az új kódját."
 
-#: bookends_builder_link.lua:530
+#: bookends_builder_link.lua:668
 msgid "Your e-reader gave an answer this page couldn't read."
 msgstr ""
 "Az e-olvasó olyan választ adott, amelyet ez az oldal nem tudott beolvasni."
 
-#: bookends_builder_link.lua:531
+#: bookends_builder_link.lua:669
 msgid ""
 "The builder is taking a while to load. It needs an internet connection on "
 "this phone or computer."
@@ -82,76 +82,77 @@ msgstr ""
 "A szerkesztő betöltése sokáig tart. Ehhez internetkapcsolat kell ezen a "
 "telefonon vagy számítógépen."
 
-#: bookends_builder_link.lua:588
+#: bookends_builder_link.lua:735 bookends_builder_link.lua:742
 msgid "That request couldn't be read."
 msgstr "A kérést nem sikerült beolvasni."
 
-#: bookends_builder_link.lua:591
+#: bookends_builder_link.lua:747
 msgid "Page background changed."
 msgstr "Az oldalháttér megváltozott."
 
-#: bookends_builder_link.lua:598
+#: bookends_builder_link.lua:753 bookends_builder_link.lua:762
 msgid "That preset couldn't be read."
 msgstr "Az előbeállítást nem sikerült beolvasni."
 
-#: bookends_builder_link.lua:602
+#: bookends_builder_link.lua:766
 msgid "Received “%1”. It is now on the page."
 msgstr "Megérkezett: „%1”. Most már az oldalon van."
 
-#: bookends_builder_link.lua:726
+#: bookends_builder_link.lua:900
 msgid "Build on a phone or computer"
 msgstr "Építés telefonon vagy számítógépen"
 
-#: bookends_builder_link.lua:728
+#: bookends_builder_link.lua:902
 msgid "On the same Wi-Fi, scan this code or open:"
 msgstr "Ugyanazon a Wi-Fi-hálózaton olvasd be ezt a kódot, vagy nyisd meg:"
 
-#: bookends_builder_link.lua:738
+#: bookends_builder_link.lua:912
 msgid "Code: %1"
 msgstr "Kód: %1"
 
-#: bookends_builder_link.lua:745
+#: bookends_builder_link.lua:919
 msgid "Stop"
 msgstr "Leállítás"
 
-#: bookends_builder_link.lua:824
+#: bookends_builder_link.lua:1010
 msgid "Stopped after 10 minutes without use."
 msgstr "Leállt, mert 10 percig nem használták."
 
-#: bookends_builder_link.lua:835
+#: bookends_builder_link.lua:1021
 msgid "Couldn't find this device's network address."
 msgstr "Nem található az eszköz hálózati címe."
 
-#: bookends_builder_link.lua:837
+#: bookends_builder_link.lua:1023
 msgid "Couldn't make a pairing code on this device."
 msgstr "Nem sikerült párosítási kódot készíteni ezen az eszközön."
 
-#: bookends_builder_link.lua:840
+#: bookends_builder_link.lua:1026
 msgid "Waiting for a phone or computer."
 msgstr "Várakozás telefonra vagy számítógépre."
 
-#: bookends_builder_link.lua:861
+#: bookends_builder_link.lua:1047
 msgid "Connected. Your changes show here as you make them. Send keeps them."
-msgstr "Csatlakoztatva. A módosításaid azonnal megjelennek itt. A „Send” menti őket."
+msgstr ""
+"Csatlakoztatva. A módosításaid azonnal megjelennek itt. A „Send” menti őket."
 
-#: bookends_builder_link.lua:865
+#: bookends_builder_link.lua:1051
 msgid "Stopped after 5 wrong codes."
 msgstr "Leállt 5 hibás kód után."
 
-#: bookends_builder_link.lua:869
+#: bookends_builder_link.lua:1055
 msgid "Stopped: the web server failed."
 msgstr "Leállt: a webszerver hibára futott."
 
-#: bookends_builder_link.lua:878
+#: bookends_builder_link.lua:1064
 msgid "Couldn't start: ports %1 to %2 are all in use."
 msgstr "Nem sikerült elindítani: a portok (%1 - %2) mind foglaltak."
 
-#: bookends_builder_link.lua:899
+#: bookends_builder_link.lua:1085
 msgid "Couldn't start the pairing screen."
 msgstr "Nem sikerült elindítani a párosítási képernyőt."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3179 main.lua:3737 main.lua:3960
+#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -161,18 +162,18 @@ msgstr "Nem sikerült elindítani a párosítási képernyőt."
 msgid "Cancel"
 msgstr "Mégse"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3184 main.lua:3190 main.lua:3443
-#: main.lua:3747 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
+#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3209 main.lua:3756
+#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Kész"
 
-#: bookends_line_editor.lua:115 main.lua:1415
+#: bookends_line_editor.lua:115 main.lua:1417
 msgid "Regular"
 msgstr "Normál"
 
@@ -218,8 +219,8 @@ msgid "Bordered"
 msgstr "Szegélyezett"
 
 #: bookends_line_editor.lua:216 bookends_line_editor.lua:238
-#: menu/progress_bar_menu.lua:173 menu/progress_bar_menu.lua:174
-#: menu/progress_bar_menu.lua:470
+#: menu/page_background_menu.lua:17 menu/progress_bar_menu.lua:173
+#: menu/progress_bar_menu.lua:174 menu/progress_bar_menu.lua:470
 msgid "Solid"
 msgstr "Teli"
 
@@ -455,7 +456,7 @@ msgstr "Ikonok"
 msgid "Tokens"
 msgstr "Tokenek"
 
-#: bookends_line_editor.lua:723 main.lua:3962 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -531,7 +532,7 @@ msgid "Version: v%1"
 msgstr "Verzió: v%1"
 
 #: bookends_updater.lua:355 bookends_updater.lua:587 main.lua:63
-#: menu/backgrounds_library.lua:215 menu/icons_library.lua:458
+#: menu/backgrounds_library.lua:234 menu/icons_library.lua:458
 #: menu/preset_manager_modal.lua:687 menu/tokens_library.lua:457
 msgid "Close"
 msgstr "Bezárás"
@@ -721,19 +722,19 @@ msgstr "Előbeállítás hiba: %1"
 msgid "Preset: %1"
 msgstr "Előbeállítás: %1"
 
-#: main.lua:1416
+#: main.lua:1418
 msgid "Bold"
 msgstr "Félkövér"
 
-#: main.lua:1417
+#: main.lua:1419
 msgid "Italic"
 msgstr "Dőlt"
 
-#: main.lua:1418
+#: main.lua:1420
 msgid "Bold italic"
 msgstr "Félkövér dőlt"
 
-#: main.lua:3000
+#: main.lua:3002
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -741,7 +742,7 @@ msgstr ""
 "Az első koppintás visszahozza a Bookendst, de nem lapoz. A láthatóságváltó "
 "gesztus is működik."
 
-#: main.lua:3002
+#: main.lua:3004
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -749,7 +750,7 @@ msgstr ""
 "A koppintás a megszokott módon lapoz. Csak a láthatóságváltó gesztus hozza "
 "vissza a Bookendst."
 
-#: main.lua:3004
+#: main.lua:3006
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -757,52 +758,52 @@ msgstr ""
 "A Bookends minden új oldalon megjelenik, majd újra elrejtőzik. A "
 "láthatóságváltó gesztus is működik."
 
-#: main.lua:3006
+#: main.lua:3008
 msgid "Page turn"
 msgstr "Lapozás"
 
-#: main.lua:3007
+#: main.lua:3009
 msgid "Tap"
 msgstr "Koppintás"
 
-#: main.lua:3008
+#: main.lua:3010
 msgid "Gesture only"
 msgstr "Csak gesztus"
 
-#: main.lua:3010
+#: main.lua:3012
 msgid "Show again on"
 msgstr "Újbóli megjelenés"
 
-#: main.lua:3217 menu/page_background_menu.lua:44
-#: menu/page_background_menu.lua:77 menu/page_background_menu.lua:96
+#: main.lua:3219 menu/page_background_menu.lua:46
+#: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3459
+#: main.lua:3461
 msgid "Select font"
 msgstr "Betűtípus kiválasztása"
 
-#: main.lua:3527
+#: main.lua:3529
 msgid "Font-family fonts"
 msgstr "Betűtípus-családok"
 
-#: main.lua:3578
+#: main.lua:3580
 msgid "Fonts"
 msgstr "Betűtípusok"
 
-#: main.lua:3658 menu/library_modal.lua:1078
+#: main.lua:3660 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "%1 / %2 oldal"
 
-#: main.lua:3956 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
 msgid "Development branch"
 msgstr "Fejlesztői branch"
 
-#: main.lua:3958
+#: main.lua:3960
 msgid "Branch name (leave empty for stable)"
 msgstr "Branch neve (üresen hagyva: stabil)"
 
-#: main.lua:3981
+#: main.lua:3983
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -810,32 +811,32 @@ msgstr ""
 "Ez törli a fejlesztői branch beállítást, és telepíti a Bookends legújabb "
 "stabil kiadását, majd újraindítja a KOReadert. Folytatod?"
 
-#: main.lua:3982
+#: main.lua:3984
 msgid "Reset"
 msgstr "Visszaállítás"
 
-#: main.lua:4000
+#: main.lua:4002
 msgid "Bookends update available: v%1"
 msgstr "Bookends frissítés elérhető: v%1"
 
-#: main.lua:4008 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Margók beállítása"
 
-#: main.lua:4010 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Fent"
 
-#: main.lua:4011 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Lent"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Bal"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Jobb"
 
@@ -859,7 +860,7 @@ msgstr "%1 (+ sötét)"
 msgid "Cannot read this image"
 msgstr "A kép nem olvasható"
 
-#: menu/backgrounds_library.lua:121
+#: menu/backgrounds_library.lua:119
 msgid ""
 "This screen is %1 × %2 pixels (portrait). An image this size fits exactly. "
 "With Scaling on Automatic, an image no more than half this size each way "
@@ -869,6 +870,9 @@ msgid ""
 "%3\n"
 "\n"
 "Browse picks an image from any other folder.\n"
+"\n"
+"With This book chosen, the image is for the open book only, and so is No "
+"background. All books goes back to the image the other books use.\n"
 "\n"
 "To use a different image in night mode, put one beside it with .dark before "
 "the extension, for example paper.png and paper.dark.png. Without one, the "
@@ -884,17 +888,21 @@ msgstr ""
 "\n"
 "A Tallózás bármelyik másik mappából választ képet.\n"
 "\n"
+"Az Ez a könyv választásakor a kép csak a megnyitott könyvre vonatkozik, "
+"ahogy a Nincs háttér is. Az Összes könyv visszatér a többi könyv által "
+"használt képhez.\n"
+"\n"
 "Éjszakai módban másik kép használatához tegyél mellé egyet, amelynek nevében "
 "a kiterjesztés előtt .dark szerepel, például paper.png és paper.dark.png. Ha "
 "nincs ilyen, a kép éjszaka invertálódik, vagy változatlan marad (Oldalháttér "
 "> Éjszaka sötét változat nélkül)."
 
-#: menu/backgrounds_library.lua:181 menu/backgrounds_library.lua:203
-#: menu/page_background_menu.lua:28
+#: menu/backgrounds_library.lua:192 menu/backgrounds_library.lua:222
+#: menu/page_background_menu.lua:30
 msgid "Page background"
 msgstr "Oldalháttér"
 
-#: menu/backgrounds_library.lua:196
+#: menu/backgrounds_library.lua:207
 msgid ""
 "No images yet. Add PNG or JPEG files to:\n"
 "%1\n"
@@ -906,15 +914,23 @@ msgstr ""
 "\n"
 "vagy válassz a Tallózással bármelyik mappából."
 
-#: menu/backgrounds_library.lua:207
+#: menu/backgrounds_library.lua:217
+msgid "All books"
+msgstr "Összes könyv"
+
+#: menu/backgrounds_library.lua:218
+msgid "This book"
+msgstr "Ez a könyv"
+
+#: menu/backgrounds_library.lua:226
 msgid "Browse…"
 msgstr "Tallózás…"
 
-#: menu/backgrounds_library.lua:208 menu/colours_menu.lua:215
+#: menu/backgrounds_library.lua:227 menu/colours_menu.lua:215
 msgid "No background"
 msgstr "Nincs háttér"
 
-#: menu/backgrounds_library.lua:216 menu/tokens_library.lua:460
+#: menu/backgrounds_library.lua:235 menu/tokens_library.lua:460
 msgid "Help"
 msgstr "Segítség"
 
@@ -1839,11 +1855,23 @@ msgstr "Lágy"
 msgid "Hard"
 msgstr "Éles"
 
-#: menu/page_background_menu.lua:29
+#: menu/page_background_menu.lua:16
+msgid "Fast"
+msgstr "Gyors"
+
+#: menu/page_background_menu.lua:16
+msgid "High"
+msgstr "Magas"
+
+#: menu/page_background_menu.lua:17
+msgid "See-through"
+msgstr "Átlátszó"
+
+#: menu/page_background_menu.lua:31
 msgid "Page background: %1"
 msgstr "Oldalháttér: %1"
 
-#: menu/page_background_menu.lua:31
+#: menu/page_background_menu.lua:33
 msgid ""
 "Shows an image behind the text of the page: a paper texture, fine dots or a "
 "decorative border.\n"
@@ -1856,19 +1884,23 @@ msgstr ""
 "EPUB és más újraszedhető könyvekhez. PDF, DjVu és képregények esetén nem "
 "érhető el."
 
-#: menu/page_background_menu.lua:74
+#: menu/page_background_menu.lua:76
 msgid "%1 (night)"
 msgstr "%1 (éjszakai)"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:98
+msgid "Image for this book"
+msgstr "Kép ehhez a könyvhöz"
+
+#: menu/page_background_menu.lua:98
 msgid "Image"
 msgstr "Kép"
 
-#: menu/page_background_menu.lua:96
+#: menu/page_background_menu.lua:99
 msgid "None"
 msgstr "Nincs"
 
-#: menu/page_background_menu.lua:98
+#: menu/page_background_menu.lua:101
 msgid ""
 "Images are read from:\n"
 "%1\n"
@@ -1884,11 +1916,11 @@ msgstr ""
 "másik kép használatához adj hozzá egyet ugyanazzal a névvel, de .dark "
 "végződéssel, például paper.png és paper.dark.png."
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid "Scaling"
 msgstr "Méretezés"
 
-#: menu/page_background_menu.lua:110
+#: menu/page_background_menu.lua:113
 msgid ""
 "Automatic repeats small images as tiles and stretches larger ones to the "
 "screen."
@@ -1896,11 +1928,11 @@ msgstr ""
 "Az Automatikus a kis képeket csempeként ismétli, a nagyobbakat a képernyőre "
 "nyújtja."
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid "At night without a dark version"
 msgstr "Éjszaka sötét változat nélkül"
 
-#: menu/page_background_menu.lua:111
+#: menu/page_background_menu.lua:114
 msgid ""
 "What happens in night mode when the image has no .dark version. Night text "
 "is white, so a pale image left as it is will hide it."
@@ -1908,25 +1940,51 @@ msgstr ""
 "Mi történjen éjszakai módban, ha a képnek nincs .dark változata. Az éjszakai "
 "szöveg fehér, így egy változatlanul hagyott világos kép elrejti."
 
-#: menu/page_background_menu.lua:112
+#: menu/page_background_menu.lua:115
 msgid "Brightness"
 msgstr "Fényerő"
 
-#: menu/page_background_menu.lua:113
+#: menu/page_background_menu.lua:116
 msgid "Contrast"
 msgstr "Kontraszt"
 
-#: menu/page_background_menu.lua:114
+#: menu/page_background_menu.lua:117
 msgid "Apply brightness and contrast to"
 msgstr "Fényerő és kontraszt hatóköre"
 
-#: menu/page_background_menu.lua:115 menu/progress_bar_menu.lua:580
+#: menu/page_background_menu.lua:118 menu/progress_bar_menu.lua:580
 msgid "Edge"
 msgstr "Szél"
 
-#: menu/page_background_menu.lua:115
+#: menu/page_background_menu.lua:118
 msgid "How the adjusted area behind the text meets the rest of the image."
 msgstr "Hogyan olvad a szöveg mögötti módosított terület a kép többi részébe."
+
+#: menu/page_background_menu.lua:123
+msgid "Image quality"
+msgstr "Képminőség"
+
+#: menu/page_background_menu.lua:124
+msgid ""
+"High gives the image KOReader's refresh for pictures. It is cleaner, mainly "
+"on color screens, but page turns can take longer."
+msgstr ""
+"A Magas a KOReader képekhez használt frissítését alkalmazza. Ez tisztább, "
+"főleg színes kijelzőn, de a lapozás tovább tarthat."
+
+#: menu/page_background_menu.lua:127
+msgid "Page numbers in the margin"
+msgstr "Oldalszámok a margón"
+
+#: menu/page_background_menu.lua:128
+msgid ""
+"Whether KOReader's own page numbers beside the text are drawn straight onto "
+"the image or in a plain box. The box can be easier to read on a dark or busy "
+"image."
+msgstr ""
+"A KOReader saját, szöveg melletti oldalszámai közvetlenül a képre vagy "
+"egyszínű mezőbe kerüljenek-e. A mező sötét vagy zsúfolt képen könnyebben "
+"olvasható lehet."
 
 #: menu/position_menu.lua:16
 msgid "Enabled"
