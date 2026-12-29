@@ -35,6 +35,7 @@ test("unknown stored choices read as the default", function()
     eq(PB.choice(reader{ page_bg_night = 7 }, "page_bg_night"), "invert")
     eq(PB.choice(reader{}, "page_bg_edge"), "soft")
     eq(PB.choice(reader{}, "page_bg_quality"), "fast")
+    eq(PB.choice(reader{}, "page_bg_numbers"), "clear")
     eq(PB.choice(reader{ page_bg_edge = "hard" }, "page_bg_edge"), "hard")
 end)
 
@@ -245,6 +246,52 @@ test("high quality flags a page with a background as having a picture on it", fu
     bg:detach()
     view:paintTo({}, 0, 0); eq(dialog.dithered, nil, "detached")
     eq(rawget(view, "paintTo"), nil, "hook removed")
+end)
+
+-- KOReader's page numbers in the margin (ReaderPageMap) are text boxes filled
+-- with white, copied over the page once the background is already on it.
+test("the margin's page numbers go on as ink, and only over a background", function()
+    local set = { enabled = true, [PB.KEY_IMAGE] = "a.png" }
+    local settings = { isTrue = function(_s, k) return set[k] == true end,
+        readSetting = function(_s, k) return set[k] end }
+    local view = { drawPageView = function() end, drawScrollView = function() end }
+    local PageMap = { paintTo = function(_s, bb, x, y) bb:blitFrom("label", x + 5, y + 6, 0, 0, 7, 8) end }
+    PageMap.__index = PageMap
+    local pagemap = setmetatable({}, PageMap)
+    local bg = PB.attach({ settings = settings,
+        ui = { rolling = true, view = view, document = {}, pagemap = pagemap } })
+    local painted, log = true, {}
+    bg.paint = function() return painted end
+    local real = PB.ink
+    PB.ink = function(_out, src, x, y, _ox, _oy, w, h) log[#log + 1] = table.concat({ "ink", src, x, y, w, h }, " "); return true end
+    local bb = { blitFrom = function(_s, src, x, y) log[#log + 1] = table.concat({ "blit", tostring(src), tostring(x), tostring(y) }, " ") end }
+    local function draw()
+        log = {}
+        view:drawPageView(bb, 0, 0); pagemap:paintTo(bb, 100, 200)
+        return table.concat(log, ";")
+    end
+    eq(draw(), "ink label 105 206 7 8", "over a background")
+    set.page_bg_numbers = "solid"
+    eq(draw(), "blit label 105 206", "solid chosen")
+    set.page_bg_numbers = nil
+    painted = false
+    eq(draw(), "blit label 105 206", "the background could not be drawn")
+    painted = true; set[PB.KEY_IMAGE] = nil; bg:changed()
+    eq(draw(), "blit label 105 206", "none set")
+    set[PB.KEY_IMAGE] = "a.png"; bg:changed()
+    PB.ink = function() return false end
+    eq(draw(), "blit label 105 206", "a buffer that cannot go on as ink")
+    draw(); bg:detach(); PB.ink = real; log = {}
+    pagemap:paintTo(bb, 100, 200); eq(table.concat(log, ";"), "blit label 105 206", "detached")
+    eq(rawget(pagemap, "paintTo"), nil, "hook removed")
+end)
+
+test("the choice for the margin's page numbers is offered only when the book shows them", function()
+    eq(PB.numbersShown(nil), false)
+    eq(PB.numbersShown({}), false, "no page map module")
+    eq(PB.numbersShown({ pagemap = { has_pagemap = true } }), false, "not shown")
+    eq(PB.numbersShown({ pagemap = { show_page_labels = true } }), false, "book has none")
+    eq(PB.numbersShown({ pagemap = { has_pagemap = true, show_page_labels = true } }), true)
 end)
 
 test("the colour refresh is asked for only in high quality with a background on a colour screen", function()

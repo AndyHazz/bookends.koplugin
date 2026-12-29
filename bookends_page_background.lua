@@ -35,6 +35,7 @@ M.CHOICES = {
     page_bg_area    = { default = "page", "page", "text" },
     page_bg_edge    = { default = "soft", "soft", "hard" },
     page_bg_quality = { default = "fast", "fast", "high" },
+    page_bg_numbers = { default = "clear", "clear", "solid" },
 }
 
 -- qualityMatters() -> whether page_bg_quality does anything on this screen:
@@ -363,20 +364,29 @@ function M.applyLUT(bb, lut, areas, soft)
     end
 end
 
+-- ink(out, src, dx, dy, ox, oy, w, h) -> true once src's ink is on out and its
+-- white left off. src is greyscale, black on white, and comes back unchanged.
+-- Inverted, it is a map of how much ink each pixel carries; painting black
+-- through that map is a multiply, done in C.
+function M.ink(out, src, dx, dy, ox, oy, w, h)
+    if not isGrey(src) then return false end
+    local sw, sh = src:getWidth(), src:getHeight()
+    src:invertRect(0, 0, sw, sh)
+    local ok, err = pcall(out.colorblitFrom, out, src, dx, dy, ox, oy, w, h,
+        require("ffi/blitbuffer").COLOR_BLACK)
+    src:invertRect(0, 0, sw, sh) -- its owner draws from this buffer again
+    if not ok then error(err) end
+    return true
+end
+
 -- compose(page, image, out): out = page x image, all of one type. ox, oy is
 -- where the page's top left falls on the image. page comes back unchanged.
 function M.compose(page, image, out, ox, oy)
-    local Blitbuffer = require("ffi/blitbuffer")
     local w, h = page:getWidth(), page:getHeight()
     ox, oy = ox or 0, oy or 0
     if isGrey(page) then
-        -- Inverted, the page is a map of how much ink each pixel carries.
-        -- Painting black through that map is the multiply, done in C.
         out:blitFrom(image, 0, 0, ox, oy, w, h)
-        page:invertRect(0, 0, w, h)
-        local ok, err = pcall(out.colorblitFrom, out, page, 0, 0, 0, 0, w, h, Blitbuffer.COLOR_BLACK)
-        page:invertRect(0, 0, w, h) -- KOReader reuses this buffer
-        if not ok then error(err) end
+        M.ink(out, page, 0, 0, 0, 0, w, h)
         return
     end
     local bit = require("bit")
@@ -591,20 +601,35 @@ end
 local Background = {}
 Background.__index = Background
 
--- holdPage(bb, doc, hold) -> a stand-in for bb that hands the blit of the
--- document's page buffer to hold() and passes everything else through. The
--- plain page must not reach the framebuffer before the blended one: that is a
--- second write to slow memory, and a panel refresh already under way would
--- show it.
-function M.holdPage(bb, doc, hold)
+-- standIn(bb, blit) -> a stand-in for bb whose blitFrom is blit(...) and which
+-- passes everything else through.
+local function standIn(bb, blit)
     return setmetatable({}, { __index = function(_t, k)
         local v = bb[k]
         if type(v) ~= "function" then return v end
         return function(_self, ...)
-            if k == "blitFrom" and (...) == doc.buffer then return hold(...) end
+            if k == "blitFrom" then return blit(...) end
             return v(bb, ...)
         end
     end })
+end
+
+-- holdPage(bb, doc, hold) -> a stand-in for bb that hands the blit of the
+-- document's page buffer to hold(). The plain page must not reach the
+-- framebuffer before the blended one: that is a second write to slow memory,
+-- and a panel refresh already under way would show it.
+function M.holdPage(bb, doc, hold)
+    return standIn(bb, function(...)
+        if (...) == doc.buffer then return hold(...) end
+        return bb:blitFrom(...)
+    end)
+end
+
+-- numbersShown(ui) -> whether this book has KOReader's page numbers in the
+-- margin on.
+function M.numbersShown(ui)
+    local p = ui and ui.pagemap
+    return p ~= nil and p.has_pagemap == true and p.show_page_labels == true
 end
 
 -- attach(plugin) -> the background for this reader, hooked into its view. nil
@@ -630,7 +655,7 @@ function M.attach(plugin)
             self.drawn = self:paint(bb, x, y, before)
             if not self.drawn and held then bb:blitFrom(unpack(held, 1, 7)) end
         end
-        self.hooks[name] = { hook = hook, previous = previous }
+        self.hooks[name] = { on = view, hook = hook, previous = previous }
         view[name] = hook
     end
     -- KOReader refreshes a page with pictures on it differently: dithered where
@@ -646,17 +671,36 @@ function M.attach(plugin)
             original(v, ...)
             if self.drawn and self:highQuality() and v.dialog then v.dialog.dithered = true end
         end
-        self.hooks.paintTo = { hook = hook, previous = previous }
+        self.hooks.paintTo = { on = view, hook = hook, previous = previous }
         view.paintTo = hook
+    end
+    -- KOReader's page numbers in the margin are text boxes filled with white,
+    -- which would cut blocks out of the image. ReaderView paints them after
+    -- the page, so self.drawn is already this page's.
+    local pagemap = ui.pagemap
+    if pagemap and pagemap.paintTo then
+        local previous, original = rawget(pagemap, "paintTo"), pagemap.paintTo
+        local hook = function(m, bb, x, y)
+            if self.drawn and not self.detached and M.choice(self:reader(), "page_bg_numbers") == "clear" then
+                local target = bb
+                bb = standIn(target, function(...)
+                    if not M.ink(target, ...) then return target:blitFrom(...) end
+                end)
+            end
+            return original(m, bb, x, y)
+        end
+        self.hooks.numbers = { on = pagemap, name = "paintTo", hook = hook, previous = previous }
+        pagemap.paintTo = hook
     end
     return self
 end
 
 function Background:detach()
-    for name, h in pairs(self.hooks) do
+    for key, h in pairs(self.hooks) do
         -- Only undo our own: something hooked after us keeps working, and our
         -- hook, still under it, does nothing once `detached` is set.
-        if rawget(self.view, name) == h.hook then self.view[name] = h.previous end
+        local name = h.name or key
+        if rawget(h.on, name) == h.hook then h.on[name] = h.previous end
     end
     self.detached = true
     self:free()

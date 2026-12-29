@@ -14,6 +14,7 @@ local LABELS = {
     page_bg_area    = { page = _("Whole image"), text = _("Behind the text") },
     page_bg_edge    = { soft = _("Soft"), hard = _("Hard") },
     page_bg_quality = { fast = _("Fast"), high = _("High") },
+    page_bg_numbers = { clear = _("See-through"), solid = _("Solid") },
 }
 
 function Bookends:_pageBackgroundChanged()
@@ -120,6 +121,10 @@ function Bookends:buildPageBackgroundMenu()
     if PageBackground.qualityMatters() then
         table.insert(items, 2, choiceItem("page_bg_quality", _("Image quality"),
             _("High gives the image KOReader's refresh for pictures: stronger colours on a colour screen, and smoother shades. Page turns can take longer.")))
+    end
+    if PageBackground.numbersShown(self.ui) then
+        items[#items + 1] = choiceItem("page_bg_numbers", _("Page numbers in the margin"),
+            _("Whether KOReader's own page numbers beside the text are drawn straight onto the image or in a plain box. The box can be easier to read on a dark or busy image."))
     end
     return items
 end
