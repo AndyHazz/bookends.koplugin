@@ -714,9 +714,13 @@ function M.attach(plugin)
     if view.paintTo then
         local previous, original = rawget(view, "paintTo"), view.paintTo
         local hook = function(v, ...)
+            -- the same image as last time, so it is on the screen already
+            local settled = self.shown and not self.stale
             self.drawn = nil
+            self:unhookTurn()
             original(v, ...)
             if self.drawn and self:highQuality() and v.dialog then v.dialog.dithered = true end
+            if self.drawn and settled then self:softenTurn() end
         end
         self.hooks.paintTo = { on = view, hook = hook, previous = previous }
         view.paintTo = hook
@@ -750,6 +754,7 @@ function Background:detach()
         if rawget(h.on, name) == h.hook then h.on[name] = h.previous end
     end
     self.detached = true
+    self:unhookTurn()
     self:free()
 end
 
@@ -798,6 +803,61 @@ end
 
 function Background:highQuality()
     return M.choice(self:reader(), "page_bg_quality") == "high"
+end
+
+-- softenTurn(): have the page turn now being painted refresh only the pixels
+-- that change. KOReader queues it as "partial", and on many screens sends that
+-- as an update of EVERY pixel, because the waveform is one it calls REAGL:
+-- nothing to see on white paper, a flash of the whole page over an image. Only
+-- what is still "partial" at paint time is touched, so KOReader has already
+-- counted the turn and made its periodic and chapter refreshes "full".
+--
+-- The waveform stays the one KOReader would use, at night and in colour too.
+-- KOReader itself sends it for changed pixels only on some Kobos (the Mark 7s
+-- and the Elipsa 2E).
+function Background:softenTurn()
+    local Screen = require("device").screen
+    if not (Screen.waveform_reagl and Screen.mech_refresh and Screen.refreshPartialImp) then return end
+    for _i, r in ipairs(require("ui/uimanager")._refresh_stack or {}) do
+        local g = r.region
+        if r.mode == "partial" and g.w >= Screen:getWidth() and g.h >= Screen:getHeight() then
+            return self:hookTurn(Screen)
+        end
+    end
+end
+
+-- What KOReader's framebuffer code (ffi/framebuffer_mxcfb.lua) recognises the
+-- waveforms by that it sends as an update of everything.
+local WHOLE = { "waveform_reagl", "waveform_color_reagl", "night_is_reagl" }
+
+-- hookTurn(Screen): the next partial refresh goes out with those unset, and
+-- the hook is gone again.
+function Background:hookTurn(Screen)
+    local previous = rawget(Screen, "refreshPartialImp")
+    local hook = function(fb, x, y, w, h, dither)
+        self:unhookTurn()
+        local waveform, Device = fb.waveform_reagl, require("device")
+        -- KOReader picks the colour waveform by recognising the plain one, and
+        -- adds the colour boost with it, so both are done here instead.
+        if dither and fb.waveform_color_reagl and Device.hasKaleidoWfm and Device:hasKaleidoWfm()
+                and fb:isColorEnabled() then
+            waveform = fb.waveform_color_reagl
+            fb.update_data.flags = fb.CFA_PROCESSING_FLAG or 0
+        end
+        local saved = {}
+        for _i, k in ipairs(WHOLE) do saved[k] = rawget(fb, k); fb[k] = false end
+        local ok, err = pcall(fb.mech_refresh, fb, false, waveform, x, y, w, h, dither)
+        for _i, k in ipairs(WHOLE) do fb[k] = saved[k] end
+        if not ok then error(err, 0) end
+    end
+    self.turn_hook = { on = Screen, hook = hook, previous = previous }
+    Screen.refreshPartialImp = hook
+end
+
+function Background:unhookTurn()
+    local t = self.turn_hook
+    if t and rawget(t.on, "refreshPartialImp") == t.hook then t.on.refreshPartialImp = t.previous end
+    self.turn_hook = nil
 end
 
 -- wantsColourRefresh() -> true when a change to the whole page should get

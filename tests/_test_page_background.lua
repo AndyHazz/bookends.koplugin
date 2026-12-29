@@ -216,6 +216,8 @@ end)
 -- picture count, which knows nothing of an image blended in afterwards. That
 -- flag is what turns on the colour refresh (KOReader's framebuffer_mxcfb).
 test("high quality flags a page with a background as having a picture on it", function()
+    local was_device, was_ui = package.loaded["device"], package.loaded["ui/uimanager"]
+    package.loaded["device"], package.loaded["ui/uimanager"] = { screen = {} }, {}
     local set = { enabled = true, [PB.KEY_IMAGE] = "a.png", page_bg_quality = "high" }
     local settings = { isTrue = function(_s, k) return set[k] == true end,
         readSetting = function(_s, k) return set[k] end }
@@ -246,6 +248,7 @@ test("high quality flags a page with a background as having a picture on it", fu
     bg:detach()
     view:paintTo({}, 0, 0); eq(dialog.dithered, nil, "detached")
     eq(rawget(view, "paintTo"), nil, "hook removed")
+    package.loaded["device"], package.loaded["ui/uimanager"] = was_device, was_ui
 end)
 
 -- KOReader's page numbers in the margin (ReaderPageMap) are text boxes filled
@@ -355,6 +358,93 @@ test("the colour refresh is asked for only in high quality with a background on 
     eq(bg:wantsColourRefresh(), false, "a KOReader without the check")
     package.loaded["device"] = was
 end)
+
+-- A page turn is queued as "partial", which KOReader sends on many screens as
+-- an update of every pixel; over an image that is a flash of the whole page.
+do
+    local was_device, was_ui = package.loaded["device"], package.loaded["ui/uimanager"]
+    local sent
+    local Fb = { waveform_reagl = 4, waveform_color_reagl = 11, night_is_reagl = true, CFA_PROCESSING_FLAG = 1536 }
+    Fb.__index = Fb
+    function Fb:refreshPartialImp() sent = "koreader's own" end
+    -- what KOReader's driver code would make an update of everything
+    function Fb:mech_refresh(flash, wfm, _x, _y, _w, _h, dither)
+        local whole = flash or wfm == self.waveform_reagl or wfm == self.waveform_color_reagl
+            or (self.night_mode and self.night_is_reagl)
+        sent = ("wfm %d dither=%s flags=%d %s"):format(wfm, tostring(dither), self.update_data.flags, whole and "all" or "changed")
+        if self.broken then error("ioctl") end
+    end
+    -- turn(mode, dither, w, h) -> what a repaint with that refresh queued sent
+    local function rig(set)
+        local screen = setmetatable({ update_data = { flags = 0 }, isColorEnabled = function() return true end,
+            getWidth = function() return 100 end, getHeight = function() return 200 end }, Fb)
+        package.loaded["device"] = { screen = screen, hasKaleidoWfm = function() return true end }
+        local um = {}
+        package.loaded["ui/uimanager"] = um
+        set.enabled = true; set[PB.KEY_IMAGE] = "a.png"
+        local settings = { isTrue = function(_s, k) return set[k] == true end, readSetting = function(_s, k) return set[k] end }
+        local View = { drawPageView = function() end, drawScrollView = function() end }
+        View.__index = View
+        function View:paintTo(bb, x, y) self:drawPageView(bb, x, y); self.dialog.dithered = nil end
+        local view = setmetatable({ dialog = {} }, View)
+        local bg = PB.attach({ settings = settings, ui = { rolling = true, view = view, document = {} } })
+        bg.paint = function() return true end
+        local function turn(mode, w, h)
+            um._refresh_stack = { { mode = mode, region = { x = 0, y = 0, w = w or 100, h = h or 200 } } }
+            sent = "nothing"
+            view:paintTo({ blitFrom = function() end }, 0, 0)
+            eq(um._refresh_stack[1].mode, mode)
+            if mode == "partial" then
+                screen.update_data.flags = 0
+                screen:refreshPartialImp(0, 0, w or 100, h or 200, view.dialog.dithered)
+            end
+            return sent
+        end
+        return turn, bg, screen
+    end
+    local OWN, CHANGED = "koreader's own", "wfm 4 dither=nil flags=0 changed"
+
+    test("a page turn over a background refreshes only what changed", function()
+        local set = {}
+        local turn, bg, screen = rig(set)
+        eq(turn("partial"), OWN, "the image is not on the screen yet")
+        eq(turn("partial"), CHANGED); eq(turn("partial"), CHANGED)
+        eq(turn("partial", 100, 40), OWN, "not a page turn")
+        bg:changed(); eq(turn("partial"), OWN, "the image changed"); eq(turn("partial"), CHANGED)
+        set[PB.KEY_IMAGE] = nil; eq(turn("partial"), OWN, "no background")
+        set[PB.KEY_IMAGE] = "a.png"; eq(turn("partial"), OWN, "back on"); eq(turn("partial"), CHANGED)
+        turn("full"); eq(rawget(screen, "refreshPartialImp"), nil, "KOReader's periodic and chapter refresh")
+        bg:detach(); eq(turn("partial"), OWN, "detached")
+    end)
+
+    test("a high quality turn keeps the colour waveform and its boost", function()
+        local turn = rig{ page_bg_quality = "high" }
+        turn("partial"); eq(turn("partial"), "wfm 11 dither=true flags=1536 changed")
+    end)
+
+    test("so do turns at night", function()
+        local turn, _bg, screen = rig{}
+        screen.night_mode = true
+        turn("partial"); eq(turn("partial"), CHANGED)
+    end)
+
+    test("the screen object is put back after each turn, whatever happens", function()
+        local turn, _bg, screen = rig{}
+        turn("partial"); screen.broken = true
+        eq(pcall(turn, "partial"), false)
+        for _i, k in ipairs{ "refreshPartialImp", "waveform_reagl", "waveform_color_reagl", "night_is_reagl" } do
+            eq(rawget(screen, k), nil, k)
+        end
+        screen.broken = nil; turn("partial"); eq(rawget(screen, "refreshPartialImp"), nil)
+    end)
+
+    test("a screen that never redraws everything for a page turn is left alone", function()
+        local turn, _bg, screen = rig{}
+        screen.waveform_reagl = false
+        turn("partial"); eq(turn("partial"), OWN)
+    end)
+    package.loaded["device"], package.loaded["ui/uimanager"] = was_device, was_ui
+end
 
 test("quality is offered only where the screen can do something with it", function()
     local was = package.loaded["device"]
