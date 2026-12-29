@@ -844,6 +844,13 @@ function Background:hookTurn(Screen)
             waveform = fb.waveform_color_reagl
             fb.update_data.flags = fb.CFA_PROCESSING_FLAG or 0
         end
+        -- KOReader lets the last update finish before one with this waveform,
+        -- also by recognising it. Quick turns would run into each other.
+        local last = fb.marker
+        if last and last ~= 0 and last ~= fb.dont_wait_for_marker and fb.mech_wait_update_complete then
+            fb:mech_wait_update_complete(last)
+            fb.dont_wait_for_marker = last
+        end
         local saved = {}
         for _i, k in ipairs(WHOLE) do saved[k] = rawget(fb, k); fb[k] = false end
         local ok, err = pcall(fb.mech_refresh, fb, false, waveform, x, y, w, h, dither)

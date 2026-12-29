@@ -428,6 +428,16 @@ do
         turn("partial"); eq(turn("partial"), CHANGED)
     end)
 
+    test("a turn waits for the one before it to finish on the screen", function()
+        local turn, _bg, screen = rig{}
+        local waited = {}
+        screen.mech_wait_update_complete = function(_fb, marker) waited[#waited + 1] = marker end
+        turn("partial"); eq(#waited, 0)
+        screen.marker = 0; turn("partial"); eq(#waited, 0, "nothing sent yet")
+        screen.marker = 7; turn("partial"); eq(table.concat(waited, ","), "7")
+        screen.dont_wait_for_marker = 7; turn("partial"); eq(#waited, 1, "KOReader has waited for it already")
+    end)
+
     test("the screen object is put back after each turn, whatever happens", function()
         local turn, _bg, screen = rig{}
         turn("partial"); screen.broken = true
