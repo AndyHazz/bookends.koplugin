@@ -18,5 +18,5 @@ return {
     name = "bookends",
     fullname = _("Bookends"),
     description = _([[Configurable text overlays at screen corners and edges with token expansion and icon support.]]),
-    version = "6.0.1",
+    version = "6.1.0",
 }
