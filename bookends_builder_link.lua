@@ -348,7 +348,7 @@ end
 function BuilderLink.backgroundState(bookends)
     local P = backgrounds()
     if not P then return { ok = true, available = false } end
-    local function read(k) return bookends.settings:readSetting(k) end
+    local read = P.saved(bookends)
     local out = { ok = true, available = true, settings = {}, images = {}, max = BuilderLink.MAX_IMAGE }
     for key in pairs(P.CHOICES) do out.settings[key] = P.choice(read, key) end
     for _i, k in ipairs(LEVEL_KEYS) do out.settings[k] = P.level(read, k) end
@@ -382,7 +382,7 @@ function BuilderLink.tryBackground(bookends, data)
     if not P then return nil, _("This version of Bookends has no page backgrounds.") end
     local bg = bookends.page_background
     if not (bg and bg.setTrial) then return true end   -- a PDF: nothing to draw behind
-    local saved = function(k) return bookends.settings:readSetting(k) end
+    local saved = P.saved(bookends)
     local trial = { [P.KEY_IMAGE] = saved(P.KEY_IMAGE) }
     if data.none == true then
         trial[P.KEY_IMAGE] = nil
@@ -410,9 +410,10 @@ function BuilderLink.endBackground(bookends, s)
     end
     local P = s.uploads and backgrounds()
     if P then
-        local in_use = bookends.settings:readSetting(P.KEY_IMAGE)
+        -- The one for all books stays too, when this book has its own.
+        local in_use, shared = P.image(bookends), bookends.settings:readSetting(P.KEY_IMAGE)
         for name in pairs(s.uploads) do
-            if name ~= in_use then os.remove(P.dir() .. "/" .. name) end
+            if name ~= in_use and name ~= shared then os.remove(P.dir() .. "/" .. name) end
         end
         s.uploads = nil
     end
@@ -426,12 +427,12 @@ function BuilderLink.applyBackground(bookends, data)
     if not P then return nil, _("This version of Bookends has no page backgrounds.") end
     local settings = bookends.settings
     if data.none == true then
-        settings:delSetting(P.KEY_IMAGE)
+        P.setImage(bookends, nil)
     elseif type(data.image) == "string" then
         if not knownImage(P, data.image) then
             return nil, _("That image isn't in this device's backgrounds folder.")
         end
-        settings:saveSetting(P.KEY_IMAGE, data.image)
+        P.setImage(bookends, data.image)
     end
     for key, spec in pairs(P.CHOICES) do
         for _i, allowed in ipairs(spec) do

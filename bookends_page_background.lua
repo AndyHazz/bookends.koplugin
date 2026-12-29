@@ -23,6 +23,7 @@ local M = {}
 
 M.SUBDIR = "bookends_backgrounds"
 M.KEY_IMAGE = "page_bg_image"                     -- file name in the folder, or a full path; absent = none
+M.KEY_OWN = "bookends_page_bg_image"               -- in the BOOK's settings: its own image, false = none
 M.KEY_BROWSE = "page_bg_browse_dir"               -- the folder Browse last chose from
 M.KEY_SEEDED = "page_bg_starters_copied"
 
@@ -552,6 +553,52 @@ function M.list()
     return M.entries(files)
 end
 
+-- The image is one for all books, unless the open book has its own (or has
+-- chosen none), kept with the book in its KOReader settings.
+local function bookSettings(plugin) return plugin.ui and plugin.ui.doc_settings end
+
+-- hasOwn(plugin) -> whether the open book has a choice of its own.
+function M.hasOwn(plugin)
+    local book = bookSettings(plugin)
+    return book ~= nil and book:readSetting(M.KEY_OWN) ~= nil
+end
+
+-- image(plugin) -> the image saved for the open book, or nil.
+function M.image(plugin)
+    if M.hasOwn(plugin) then return bookSettings(plugin):readSetting(M.KEY_OWN) or nil end
+    local s = plugin.settings
+    return s and s:readSetting(M.KEY_IMAGE)
+end
+
+-- setImage(plugin, file): save it (nil = none) where the one in use comes from.
+function M.setImage(plugin, file)
+    if M.hasOwn(plugin) then
+        bookSettings(plugin):saveSetting(M.KEY_OWN, file or false)
+    elseif file then
+        plugin.settings:saveSetting(M.KEY_IMAGE, file)
+    else
+        plugin.settings:delSetting(M.KEY_IMAGE)
+    end
+end
+
+-- setOwn(plugin, own): give the open book its own choice, starting from the
+-- image in use, or let it go back to the one for all books.
+function M.setOwn(plugin, own)
+    local book = bookSettings(plugin)
+    if not book or own == M.hasOwn(plugin) then return end
+    if own then book:saveSetting(M.KEY_OWN, M.image(plugin) or false)
+    else book:delSetting(M.KEY_OWN) end
+end
+
+-- saved(plugin) -> fn(key), the saved settings the background is drawn from.
+function M.saved(plugin)
+    return function(k)
+        if k == M.KEY_IMAGE then return M.image(plugin) end
+        local s = plugin.settings
+        return s and s:readSetting(k)
+    end
+end
+
 -- ensureDir(settings): make the folder and, once ever, copy the starter
 -- images in. Once: deleting a starter is the reader's decision.
 function M.ensureDir(settings)
@@ -729,9 +776,9 @@ end
 -- reader() -> fn(key), the settings the background is drawn from: the saved
 -- ones, or the ones being tried out (setTrial).
 function Background:reader()
-    local trial, s = self.trial, self.plugin.settings
+    local trial = self.trial
     if trial then return function(k) return trial[k] end end
-    return function(k) return s and s:readSetting(k) end
+    return M.saved(self.plugin)
 end
 
 -- setTrial(values): draw from these page_bg_* values instead of the saved ones

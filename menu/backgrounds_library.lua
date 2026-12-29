@@ -112,13 +112,11 @@ function BackgroundsLibrary._renderCell(item, dimen, is_current, previews)
     }
 end
 
---- settings: the plugin's. on_change() is called after the choice is stored,
---- on_close() once the window has gone.
 -- helpText() -> what Help shows: this screen's size, the folder and how
 -- night versions are named.
 function BackgroundsLibrary.helpText()
     local w, h = Screen:getWidth(), Screen:getHeight()
-    return T(_("This screen is %1 × %2 pixels (portrait). An image this size fits exactly. With Scaling on Automatic, an image no more than half this size each way repeats as tiles, and anything larger is stretched to the screen.\n\nImages in this folder are listed here:\n%3\n\nBrowse picks an image from any other folder.\n\nTo use a different image in night mode, put one beside it with .dark before the extension, for example paper.png and paper.dark.png. Without one, the image is inverted at night or left as it is (Page background > At night without a dark version)."),
+    return T(_("This screen is %1 × %2 pixels (portrait). An image this size fits exactly. With Scaling on Automatic, an image no more than half this size each way repeats as tiles, and anything larger is stretched to the screen.\n\nImages in this folder are listed here:\n%3\n\nBrowse picks an image from any other folder.\n\nWith This book chosen, the image is for the open book only, and so is No background. All books goes back to the image the other books use.\n\nTo use a different image in night mode, put one beside it with .dark before the extension, for example paper.png and paper.dark.png. Without one, the image is inverted at night or left as it is (Page background > At night without a dark version)."),
         math.min(w, h), math.max(w, h), PageBackground.dir())
 end
 
@@ -137,24 +135,37 @@ function BackgroundsLibrary.items(current)
     return items
 end
 
-function BackgroundsLibrary.show(settings, on_change, on_close)
+--- show(plugin, on_change, on_close): on_change() is called after a choice is
+--- stored, on_close() once the window has gone.
+function BackgroundsLibrary.show(plugin, on_change, on_close)
+    local settings = plugin.settings
     PageBackground.ensureDir(settings)
-    local function current() return settings:readSetting(PageBackground.KEY_IMAGE) end
+    local function current() return PageBackground.image(plugin) end
     local items = BackgroundsLibrary.items(current())
     local previews = newPreviews(settings)
     local modal
     local function choose(file)
         if file == current() then return end
-        if file then
-            settings:saveSetting(PageBackground.KEY_IMAGE, file)
-        else
-            settings:delSetting(PageBackground.KEY_IMAGE)
-        end
+        PageBackground.setImage(plugin, file)
         on_change()
         -- An image from another folder leaves the list once it is no longer
         -- in use, and joins it when chosen.
         items = BackgroundsLibrary.items(current())
         modal:refresh()
+    end
+    local function showCurrent()
+        modal.page = 1
+        for i, item in ipairs(items) do
+            if item.file == current() then modal.page = math.ceil(i / perPage()) end
+        end
+    end
+    -- Whose image it is. "All books" gives up the book's own.
+    local function setScope(scope)
+        local before = current()
+        PageBackground.setOwn(plugin, scope == "book")
+        if current() ~= before then on_change() end
+        items = BackgroundsLibrary.items(current())
+        showCurrent() -- the window redraws itself after a tap here
     end
     local function browse()
         local lfs = require("libs/libkoreader-lfs")
@@ -200,6 +211,14 @@ function BackgroundsLibrary.show(settings, on_change, on_close)
                 },
             }
         end,
+        chip_strip = function()
+            local own = PageBackground.hasOwn(plugin)
+            return {
+                { key = "all", label = _("All books"), is_active = not own },
+                { key = "book", label = _("This book"), is_active = own },
+            }
+        end,
+        on_chip_tap = setScope,
         help_title = _("Page background"),
         help_text = BackgroundsLibrary.helpText(),
         header_actions = function()
@@ -217,12 +236,8 @@ function BackgroundsLibrary.show(settings, on_change, on_close)
         },
     } }
     -- Open on the page holding the current choice.
-    for i, item in ipairs(items) do
-        if item.file == current() and i > perPage() then
-            modal.page = math.ceil(i / perPage())
-            modal:refresh()
-        end
-    end
+    showCurrent()
+    if modal.page > 1 then modal:refresh() end
     local closeWidget = modal.onCloseWidget
     modal.onCloseWidget = function(m, ...)
         if closeWidget then closeWidget(m, ...) end

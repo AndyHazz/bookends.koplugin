@@ -294,6 +294,47 @@ test("the choice for the margin's page numbers is offered only when the book sho
     eq(PB.numbersShown({ pagemap = { has_pagemap = true, show_page_labels = true } }), true)
 end)
 
+-- One image for all books, and a book may have its own (or none) instead.
+local function shelf(shared)
+    local set, book = { enabled = true, [PB.KEY_IMAGE] = shared }, {}
+    local function store(t)
+        return { isTrue = function(_s, k) return t[k] == true end,
+            readSetting = function(_s, k) return t[k] end,
+            saveSetting = function(_s, k, v) t[k] = v end,
+            delSetting = function(_s, k) t[k] = nil end }
+    end
+    local plugin = { settings = store(set), ui = { rolling = true, document = {}, doc_settings = store(book),
+        view = { drawPageView = function() end, drawScrollView = function() end } } }
+    return plugin, set, book
+end
+
+test("a book's own image is used instead of the one for all books", function()
+    local plugin, set, book = shelf("a.png")
+    local bg = PB.attach(plugin)
+    eq(PB.image(plugin), "a.png"); eq(PB.hasOwn(plugin), false)
+    PB.setOwn(plugin, true)
+    eq(PB.hasOwn(plugin), true); eq(PB.image(plugin), "a.png", "starts from the image in use")
+    PB.setImage(plugin, "b.png")
+    eq(PB.image(plugin), "b.png"); eq(bg:reader()(PB.KEY_IMAGE), "b.png", "drawn"); eq(set[PB.KEY_IMAGE], "a.png", "other books keep theirs")
+    PB.setImage(plugin, nil)
+    eq(PB.image(plugin), nil, "none for this book"); eq(PB.hasOwn(plugin), true); eq(bg:isOn(), false)
+    eq(set[PB.KEY_IMAGE], "a.png")
+    PB.setOwn(plugin, false)
+    eq(PB.image(plugin), "a.png"); eq(PB.hasOwn(plugin), false); eq(bg:isOn(), true); eq(next(book), nil, "nothing left in the book")
+    PB.setImage(plugin, "c.png"); eq(set[PB.KEY_IMAGE], "c.png", "for all books again"); eq(next(book), nil)
+end)
+
+test("a book can have an image where the others have none", function()
+    local plugin, set = shelf(nil)
+    local bg = PB.attach(plugin)
+    PB.setOwn(plugin, true); eq(PB.hasOwn(plugin), true); eq(bg:isOn(), false)
+    PB.setImage(plugin, "b.png"); eq(bg:isOn(), true); eq(set[PB.KEY_IMAGE], nil)
+    eq(bg:reader()("enabled"), true, "every other setting is the shared one")
+    plugin.ui.doc_settings = nil
+    eq(PB.image(plugin), nil, "no book open"); eq(PB.hasOwn(plugin), false)
+    PB.setOwn(plugin, true); eq(PB.hasOwn(plugin), false)
+end)
+
 test("the colour refresh is asked for only in high quality with a background on a colour screen", function()
     local set = { enabled = true, [PB.KEY_IMAGE] = "a.png", page_bg_quality = "high" }
     local settings = { isTrue = function(_s, k) return set[k] == true end,

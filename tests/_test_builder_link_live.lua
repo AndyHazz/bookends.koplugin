@@ -256,6 +256,25 @@ test("a setting the website doesn't know about survives a preview and a Send", f
     route(b, s, "POST /background", { image = "b.png" }); eq(store.page_bg_quality, "high")
 end)
 
+test("in a book with its own image, the phone changes that one", function()
+    local b, store, shown = paged{ page_bg_image = "a.png" }
+    local book = {}
+    b.ui.doc_settings = { readSetting = function(_s, k) return book[k] end, saveSetting = function(_s, k, v) book[k] = v end,
+        delSetting = function(_s, k) book[k] = nil end }
+    PB.setOwn(b, true); PB.setImage(b, "b.png")
+    eq(BuilderLink.backgroundState(b).image, "b.png")
+    local s = { uploads = { ["b.png"] = true } }
+    route(b, s, "POST /background/preview", { page_bg_brightness = 5 }); eq(shown("page_bg_image"), "b.png")
+    BuilderLink.endBackground(b, s); eq(removed["b.png"], nil, "in use by this book")
+    s.uploads = { ["a.png"] = true }
+    BuilderLink.endBackground(b, s); eq(removed["a.png"], nil, "in use by the others")
+    files["c.png"] = 3
+    route(b, s, "POST /background", { image = "c.png" })
+    eq(shown("page_bg_image"), "c.png"); eq(store.page_bg_image, "a.png")
+    route(b, s, "POST /background", { none = true })
+    eq(shown("page_bg_image"), nil); eq(store.page_bg_image, "a.png")
+end)
+
 test("an image that isn't there leaves the page alone", function()
     local b, _store, shown = paged{ page_bg_image = "a.png" }
     eq(route(b, {}, "POST /background/preview", { image = "../../x.png" }), 422)

@@ -25,7 +25,7 @@ end
 function Bookends:pageBackgroundMenuItem()
     return {
         text_func = function()
-            local name = self.settings:readSetting(PageBackground.KEY_IMAGE)
+            local name = PageBackground.image(self)
             local label = name and PageBackground.label(name)
             if not label then return _("Page background") end
             return T(_("Page background: %1"), label)
@@ -39,7 +39,7 @@ end
 function Bookends:buildPageBackgroundMenu()
     local settings = self.settings
     local function read(k) return settings:readSetting(k) end
-    local function hasImage() return read(PageBackground.KEY_IMAGE) ~= nil end
+    local function hasImage() return PageBackground.image(self) ~= nil end
 
     local function choiceItem(key, title, help_text, enabled_func)
         return {
@@ -94,14 +94,15 @@ function Bookends:buildPageBackgroundMenu()
     local items = {
         {
             text_func = function()
-                local name = read(PageBackground.KEY_IMAGE)
-                return T("%1: %2", _("Image"), name and PageBackground.label(name) or _("None"))
+                local name = PageBackground.image(self)
+                local title = PageBackground.hasOwn(self) and _("Image for this book") or _("Image")
+                return T("%1: %2", title, name and PageBackground.label(name) or _("None"))
             end,
             help_text = T(_("Images are read from:\n%1\n\nBrowse in the picker takes one from any folder. To use a different image at night, add one with the same name ending in .dark, for example paper.png and paper.dark.png."), PageBackground.dir()),
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 local restore = self:hideMenu(touchmenu_instance)
-                require("menu.backgrounds_library").show(settings,
+                require("menu.backgrounds_library").show(self,
                     function() self:_pageBackgroundChanged() end,
                     function()
                         restore()
