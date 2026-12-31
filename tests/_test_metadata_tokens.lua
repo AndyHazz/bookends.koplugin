@@ -22,7 +22,8 @@ package.loaded["bookends_overlay_widget"] = {
 }
 package.loaded["bookends_i18n"] = { gettext = function(str) return str end }
 package.loaded["libs/libkoreader-lfs"] = {
-    attributes = function(_path, what)
+    attributes = function(path, what)
+        if path:find("^/nowhere/") then return nil end
         if what == "modification" then return 1710000000 end
         if what == "size" then return 2048 end
         return { modification = 1710000000, size = 2048, mode = "file" }
@@ -129,6 +130,43 @@ test("[if:status=...] tests the same word %status shows", function()
     eq(ex(fmt, with("abandoned")), "H")
     eq(ex(fmt, with("complete")), "F")
     eq(ex("[if:status!=finished]%status_label[/if]", with("reading")), "Reading")
+end)
+
+test("[if:rating] gates on a rating and compares as a number", function()
+    local function rated(n)
+        return mkUI{ doc_settings = {
+            readSetting = function() return { status = "reading", rating = n } end } }
+    end
+    for _i, key in ipairs{ "rating", "rating_number" } do
+        local fmt = "[if:" .. key .. "]yes[else]no[/if]"
+        eq(ex(fmt, rated(4)), "yes")
+        eq(ex(fmt, rated(nil)), "no")
+        eq(ex(fmt, rated(0)), "no")
+        eq(ex("[if:" .. key .. ">=4]good[/if]", rated(4)), "good")
+        eq(ex("[if:" .. key .. ">=4]good[/if]", rated(3)), "")
+        -- Unrated is not a low rating.
+        eq(ex("[if:" .. key .. "<3]poor[/if]", rated(nil)), "")
+    end
+end)
+
+test("[if:description], [if:added] and [if:quote] gate on their token", function()
+    local bare = mkUI{ annotation = setmetatable({ annotations = {} },
+            { __index = mkUI().annotation }),
+        document = setmetatable({ file = "/nowhere/none.epub",
+            getProps = function() return { title = "Dune" } end },
+            { __index = mkUI().document }) }
+    for _i, key in ipairs{ "description", "added", "quote" } do
+        local fmt = "[if:" .. key .. "]yes[else]no[/if]"
+        eq(ex(fmt), "yes")
+        eq(ex("%" .. key, bare), "")
+        eq(ex(fmt, bare), "no")
+    end
+    eq(ex("[if:added=2024-03-09]then[/if]"), "then")
+    -- Markup with no words in it is not a description.
+    local empty = mkUI{ document = setmetatable({
+        getProps = function() return { description = "<p> </p>" } end },
+        { __index = mkUI().document }) }
+    eq(ex("[if:description]yes[else]no[/if]", empty), "no")
 end)
 
 -- KOReader stores its Abandoned status as "dnf"; its stored word "abandoned"

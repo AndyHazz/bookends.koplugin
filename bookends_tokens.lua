@@ -1667,6 +1667,61 @@ local function readSummary(ui)
     return ok and type(v) == "table" and v or nil
 end
 
+-- The values below are each shared by a token and the condition of the same name,
+-- so [if:quote] cannot disagree with %quote. All give "" when there is nothing.
+
+-- ratingNumber(ui) -> the reader's own rating, 1-5.
+local function ratingNumber(ui)
+    local summary = readSummary(ui)
+    local r = summary and tonumber(summary.rating)
+    return r and r >= 1 and math.floor(r) or ""
+end
+
+-- descriptionLine(ui) -> the book's blurb as plain text on one line.
+local function descriptionLine(ui)
+    local doc = ui.document
+    local ok, props
+    if doc then ok, props = pcall(doc.getProps, doc) end
+    if not ok then props = {} end
+    local raw = (ui.doc_props or {}).description or props.description or ""
+    -- A <dc:description> is HTML. Untreated it renders literally - a device
+    -- screenshot showed "<p>The first ever collection of..." on the status line.
+    -- Bookshelf has always sanitised this; the port in 85aa7c8 took the token
+    -- and left the sanitiser behind, so it now lives in the vendored module
+    -- where only one copy can exist.
+    local text = Semantics.cleanDescription(raw)
+    -- Then flatten: cleanDescription keeps paragraph breaks, which is right for
+    -- bookshelf's hero card and wrong for a status line, where an embedded \n
+    -- starts a new visual row and would silently push the rest of the overlay
+    -- around. One line, single-spaced.
+    text = text:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+    return text
+end
+
+-- addedDate(ui) -> the file's own date, YYYY-MM-DD. Mirrors bookshelf's
+-- date_added, which is the file mtime.
+local function addedDate(ui)
+    local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
+    local file = ui.document and ui.document.file
+    if not (ok_lfs and lfs and lfs.attributes and file) then return "" end
+    local ok, v = pcall(lfs.attributes, file, "modification")
+    return ok and Semantics.isoDate(tonumber(v)) or ""
+end
+
+-- quoteText(ui) -> a highlight from THIS book, in quotation marks.
+-- Deterministic (the first highlight) rather than rotating: a status bar
+-- repaints constantly, and a quote that changed on every repaint would be
+-- unreadable. Bookshelf rotates its quote per selected book, which has no
+-- analogue here.
+local function quoteText(ui)
+    for _i, item in ipairs((ui.annotation and ui.annotation.annotations) or {}) do
+        if type(item.text) == "string" and item.text ~= "" then
+            return "\xE2\x80\x9C" .. item.text .. "\xE2\x80\x9D"
+        end
+    end
+    return ""
+end
+
 function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, paint_ctx, stats_cache, format_str)
     if paint_ctx and paint_ctx._condition_state then
         local cached = paint_ctx._condition_state
@@ -1958,6 +2013,14 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         local summary = readSummary(ui)
         state.status = Semantics.status(summary and summary.status)
     end
+    -- The number, not the stars %rating shows, so [if:rating>=4] compares.
+    if refs("rating", "rating_number") then
+        state.rating = ratingNumber(ui)
+        state.rating_number = state.rating
+    end
+    if refs("description") then state.description = descriptionLine(ui) end
+    if refs("added") then state.added = addedDate(ui) end
+    if refs("quote") then state.quote = quoteText(ui) end
 
     -- Book metadata (mirrors %T / %A / %S derivation in Tokens.expand)
     if doc then
@@ -3493,33 +3556,19 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     -- answer then is an empty string so the line auto-hides.
     local status_str, status_label_str = "", ""
     local rating_stars, rating_num = "", ""
-    if needs("status", "status_label", "rating", "rating_number") then
+    if needs("status", "status_label") then
         local summary = readSummary(ui)
         status_str = Semantics.status(summary and summary.status)
         status_label_str = Semantics.statusLabel(status_str, STATUS_LABELS)
-        local r = summary and tonumber(summary.rating)
+    end
+    if needs("rating", "rating_number") then
+        local r = ratingNumber(ui)
         rating_stars = Semantics.stars(r)
-        rating_num = (r and r > 0) and tostring(math.floor(r)) or ""
+        rating_num = tostring(r)
     end
 
     local description_str = ""
-    if needs("description") then
-        local doc_props = ui.doc_props or {}
-        local ok, props = pcall(doc.getProps, doc)
-        if not ok then props = {} end
-        local raw = doc_props.description or props.description or ""
-        -- A <dc:description> is HTML. Untreated it renders literally - a
-        -- device screenshot showed "<p>The first ever collection of..." on the
-        -- status line. Bookshelf has always sanitised this; the port in
-        -- 85aa7c8 took the token and left the sanitiser behind, so it now
-        -- lives in the vendored module where only one copy can exist.
-        description_str = Semantics.cleanDescription(raw)
-        -- Then flatten: cleanDescription keeps paragraph breaks, which is
-        -- right for bookshelf's hero card and wrong for a status line, where
-        -- an embedded \n starts a new visual row and would silently push the
-        -- rest of the overlay around. One line, single-spaced.
-        description_str = description_str:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
-    end
+    if needs("description") then description_str = descriptionLine(ui) end
 
     -- %published: the publication year (bookends_published). Gated: the
     -- first lookup for a book may read its file.
@@ -3529,21 +3578,15 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     end
 
     local size_str, added_str, opened_str = "", "", ""
-    if needs("size", "added") then
+    if needs("size") then
         local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
         local file = doc and doc.file
         if ok_lfs and lfs and lfs.attributes and file then
-            if needs("size") then
-                local ok, v = pcall(lfs.attributes, file, "size")
-                if ok then size_str = Semantics.fileSize(tonumber(v)) or "" end
-            end
-            if needs("added") then
-                -- Mirrors bookshelf's date_added, which is the file mtime.
-                local ok, v = pcall(lfs.attributes, file, "modification")
-                if ok then added_str = Semantics.isoDate(tonumber(v)) or "" end
-            end
+            local ok, v = pcall(lfs.attributes, file, "size")
+            if ok then size_str = Semantics.fileSize(tonumber(v)) or "" end
         end
     end
+    if needs("added") then added_str = addedDate(ui) end
     if needs("opened") then
         -- Mirrors bookshelf: ReadHistory, not the file mtime. A book absent
         -- from the history has no date rather than a date in 1970.
@@ -3580,24 +3623,17 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         end
     end
 
-    -- %quote / %quote_source: a highlight from THIS book. Deterministic (the
-    -- first highlight) rather than rotating: a status bar repaints constantly,
-    -- and a quote that changed on every repaint would be unreadable. Bookshelf
-    -- rotates its quote per selected book, which has no analogue here.
+    -- %quote / %quote_source: a highlight, and the book it is from.
     local quote_str, quote_source_str = "", ""
     if needs("quote", "quote_source") then
-        local ann = ui.annotation
-        for _idx, item in ipairs((ann and ann.annotations) or {}) do
-            if type(item.text) == "string" and item.text ~= "" then
-                quote_str = "\xE2\x80\x9C" .. item.text .. "\xE2\x80\x9D"
-                local bits = {}
-                if title and title ~= "" then bits[#bits + 1] = tostring(title) end
-                if first_author and first_author ~= "" then
-                    bits[#bits + 1] = first_author
-                end
-                quote_source_str = table.concat(bits, ", ")
-                break
+        quote_str = quoteText(ui)
+        if quote_str ~= "" then
+            local bits = {}
+            if title and title ~= "" then bits[#bits + 1] = tostring(title) end
+            if first_author and first_author ~= "" then
+                bits[#bits + 1] = first_author
             end
+            quote_source_str = table.concat(bits, ", ")
         end
     end
 
