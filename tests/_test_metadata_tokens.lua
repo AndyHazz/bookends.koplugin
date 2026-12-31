@@ -117,6 +117,20 @@ test("%status_label reads as words", function()
     eq(ex("%status_label"), "Finished")
 end)
 
+test("[if:status=...] tests the same word %status shows", function()
+    local function with(status)
+        return mkUI{ doc_settings = {
+            readSetting = function() return status and { status = status } end } }
+    end
+    local fmt = "[if:status=unread]U[/if][if:status=reading]R[/if]"
+        .. "[if:status=on_hold]H[/if][if:status=finished]F[/if]"
+    eq(ex(fmt, with(nil)), "U")
+    eq(ex(fmt, with("reading")), "R")
+    eq(ex(fmt, with("abandoned")), "H")
+    eq(ex(fmt, with("complete")), "F")
+    eq(ex("[if:status!=finished]%status_label[/if]", with("reading")), "Reading")
+end)
+
 test("%status is 'unread' when there is no DocSettings summary", function()
     local ui = mkUI{ doc_settings = { readSetting = function() return nil end } }
     eq(ex("%status", ui), "unread")

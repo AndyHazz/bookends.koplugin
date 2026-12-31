@@ -1655,6 +1655,15 @@ local function addPluginContentConditionKeys(state, ui, format_str)
     end
 end
 
+-- readSummary(ui) -> the open book's { status, rating, ... } from its sidecar,
+-- or nil when it has none yet.
+local function readSummary(ui)
+    local ds = ui.doc_settings
+    if not (ds and ds.readSetting) then return nil end
+    local ok, v = pcall(function() return ds:readSetting("summary") end)
+    return ok and type(v) == "table" and v or nil
+end
+
 function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, paint_ctx, stats_cache, format_str)
     if paint_ctx and paint_ctx._condition_state then
         local cached = paint_ctx._condition_state
@@ -1939,6 +1948,12 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         state.format = Tokens.getFileExtension(doc)
         local name = doc.file:match("([^/]+)$") or ""
         state.filename = (name:gsub("%.[^.]+$", ""))
+    end
+
+    -- Reading status, the same untranslated word as %status.
+    if refs("status") then
+        local summary = readSummary(ui)
+        state.status = Semantics.status(summary and summary.status)
     end
 
     -- Book metadata (mirrors %T / %A / %S derivation in Tokens.expand)
@@ -3476,12 +3491,7 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     local status_str, status_label_str = "", ""
     local rating_stars, rating_num = "", ""
     if needs("status", "status_label", "rating", "rating_number") then
-        local summary
-        local ds = ui.doc_settings
-        if ds and ds.readSetting then
-            local ok, v = pcall(function() return ds:readSetting("summary") end)
-            if ok and type(v) == "table" then summary = v end
-        end
+        local summary = readSummary(ui)
         status_str = Semantics.status(summary and summary.status)
         status_label_str = Semantics.statusLabel(status_str, STATUS_LABELS)
         local r = summary and tonumber(summary.rating)
