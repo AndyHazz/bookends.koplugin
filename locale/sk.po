@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:58+0000\n"
+"POT-Creation-Date: 2026-12-31 10:53+0000\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -148,7 +148,7 @@ msgid "Couldn't start the pairing screen."
 msgstr "Párovaciu obrazovku sa nepodarilo spustiť."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
+#: bookends_line_editor.lua:979 main.lua:3182 main.lua:3740 main.lua:3963
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -158,18 +158,18 @@ msgstr "Párovaciu obrazovku sa nepodarilo spustiť."
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
-#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3187 main.lua:3193 main.lua:3446
+#: main.lua:3750 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Predvolené"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
+#: bookends_dialog_helpers.lua:220 main.lua:3212 main.lua:3759
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Hotovo"
 
-#: bookends_line_editor.lua:115 main.lua:1417
+#: bookends_line_editor.lua:115 main.lua:1418
 msgid "Regular"
 msgstr "Normálne"
 
@@ -399,7 +399,7 @@ msgstr "Zľava doprava"
 msgid "Right to left"
 msgstr "Sprava doľava"
 
-#: bookends_line_editor.lua:510
+#: bookends_line_editor.lua:510 menu/main_menu.lua:319
 msgid "Auto"
 msgstr "Auto"
 
@@ -415,7 +415,7 @@ msgstr "Hrúbka lišty"
 msgid "Read"
 msgstr "Prečítané"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:446
+#: bookends_line_editor.lua:527 bookends_tokens.lua:451
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Neprečítané"
@@ -452,7 +452,7 @@ msgstr "Ikony"
 msgid "Tokens"
 msgstr "Tokeny"
 
-#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3965 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -483,27 +483,27 @@ msgstr "Riadok %1: %2"
 msgid "Delete"
 msgstr "Zmazať"
 
-#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:452 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Číta sa"
 
-#: bookends_tokens.lua:448
+#: bookends_tokens.lua:453
 msgid "On hold"
 msgstr "Pozastavené"
 
-#: bookends_tokens.lua:449
+#: bookends_tokens.lua:454
 msgid "Finished"
 msgstr "Dokončené"
 
-#: bookends_tokens.lua:450
+#: bookends_tokens.lua:455
 msgid "Abandoned"
 msgstr "Nedočítané"
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid " and "
 msgstr " a "
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid ", et al."
 msgstr " a kol."
 
@@ -723,19 +723,19 @@ msgstr "Chyba predvoľby: %1"
 msgid "Preset: %1"
 msgstr "Predvoľba: %1"
 
-#: main.lua:1418
+#: main.lua:1419
 msgid "Bold"
 msgstr "Tučné"
 
-#: main.lua:1419
+#: main.lua:1420
 msgid "Italic"
 msgstr "Kurzíva"
 
-#: main.lua:1420
+#: main.lua:1421
 msgid "Bold italic"
 msgstr "Tučná kurzíva"
 
-#: main.lua:3002
+#: main.lua:3003
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -743,7 +743,7 @@ msgstr ""
 "Prvé ťuknutie vráti Bookends späť a stranu neprelistuje. Funguje aj gesto "
 "prepnutia zobrazenia."
 
-#: main.lua:3004
+#: main.lua:3005
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -751,7 +751,7 @@ msgstr ""
 "Ťuknutia listujú ako zvyčajne. Bookends vráti späť iba gesto prepnutia "
 "zobrazenia."
 
-#: main.lua:3006
+#: main.lua:3007
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -759,52 +759,52 @@ msgstr ""
 "Bookends sa zobrazí na každej novej strane a potom sa opäť skryje. Funguje "
 "aj gesto prepnutia zobrazenia."
 
-#: main.lua:3008
+#: main.lua:3009
 msgid "Page turn"
 msgstr "Otočenie strany"
 
-#: main.lua:3009
+#: main.lua:3010
 msgid "Tap"
 msgstr "Ťuknutie"
 
-#: main.lua:3010
+#: main.lua:3011
 msgid "Gesture only"
 msgstr "Iba gesto"
 
-#: main.lua:3012
+#: main.lua:3013
 msgid "Show again on"
 msgstr "Znova zobraziť pri"
 
-#: main.lua:3219 menu/page_background_menu.lua:46
+#: main.lua:3220 menu/page_background_menu.lua:46
 #: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3461
+#: main.lua:3462
 msgid "Select font"
 msgstr "Vyberte písmo"
 
-#: main.lua:3529
+#: main.lua:3530
 msgid "Font-family fonts"
 msgstr "Rodiny písiem"
 
-#: main.lua:3580
+#: main.lua:3581
 msgid "Fonts"
 msgstr "Písma"
 
-#: main.lua:3660 menu/library_modal.lua:1078
+#: main.lua:3661 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Strana %1 z %2"
 
-#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3959 menu/main_menu.lua:573 menu/main_menu.lua:575
 msgid "Development branch"
 msgstr "Vývojová vetva"
 
-#: main.lua:3960
+#: main.lua:3961
 msgid "Branch name (leave empty for stable)"
 msgstr "Názov vetvy (prázdne = stabilná verzia)"
 
-#: main.lua:3983
+#: main.lua:3984
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -812,32 +812,32 @@ msgstr ""
 "Týmto sa zruší nastavenie vývojovej vetvy, nainštaluje sa najnovšie stabilné "
 "vydanie Bookends a KOReader sa reštartuje. Pokračovať?"
 
-#: main.lua:3984
+#: main.lua:3985
 msgid "Reset"
 msgstr "Obnoviť"
 
-#: main.lua:4002
+#: main.lua:4003
 msgid "Bookends update available: v%1"
 msgstr "Dostupná aktualizácia Bookends: v%1"
 
-#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4011 menu/main_menu.lua:747 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Upraviť okraje"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Hore"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Dole"
 
-#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Vľavo"
 
-#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4016 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Vpravo"
 
@@ -1537,7 +1537,7 @@ msgstr "Uložená predvoľba:"
 msgid "Rename preset"
 msgstr "Premenovať predvoľbu"
 
-#: menu/main_menu.lua:108 menu/main_menu.lua:677
+#: menu/main_menu.lua:108 menu/main_menu.lua:715
 #: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Premenovať"
@@ -1614,15 +1614,34 @@ msgstr "Prebehnúť dokument"
 msgid "skim document"
 msgstr "prebehnúť dokument"
 
-#: menu/main_menu.lua:318
+#: menu/main_menu.lua:320
+msgid "First Last"
+msgstr "Meno Priezvisko"
+
+#: menu/main_menu.lua:321
+msgid "Last, First"
+msgstr "Priezvisko, Meno"
+
+#: menu/main_menu.lua:327 menu/main_menu.lua:330
+msgid "Author name formatting"
+msgstr "Formátovanie mena autora"
+
+#: menu/main_menu.lua:332
+msgid ""
+"How the author tokens show a name. Auto leaves it as the book stores it. "
+"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
+"the reverse."
+msgstr "Ako tokeny autora zobrazujú meno. Auto ho ponechá tak, ako je uložené v knihe. Meno Priezvisko zobrazí \"King, Stephen\" ako \"Stephen King\" a Priezvisko, Meno naopak."
+
+#: menu/main_menu.lua:356
 msgid "Enable bookends"
 msgstr "Zapnúť bookends"
 
-#: menu/main_menu.lua:329 menu/main_menu.lua:344
+#: menu/main_menu.lua:367 menu/main_menu.lua:382
 msgid "Auto-hide overlay after inactivity"
 msgstr "Automaticky skryť prekrytie"
 
-#: menu/main_menu.lua:332
+#: menu/main_menu.lua:370
 msgid ""
 "Hides the Bookends overlay after this many seconds without screen input. "
 "Choose what shows it again: a page turn, a tap, or only the visibility "
@@ -1632,23 +1651,23 @@ msgstr ""
 "Vyberte, čo ho zobrazí znova: otočenie strany, ťuknutie alebo iba gesto "
 "prepnutia zobrazenia."
 
-#: menu/main_menu.lua:363 menu/main_menu.lua:367
+#: menu/main_menu.lua:401 menu/main_menu.lua:405
 msgid "Never"
 msgstr "Nikdy"
 
-#: menu/main_menu.lua:365
+#: menu/main_menu.lua:403
 msgid "Hide after"
 msgstr "Skryť po"
 
-#: menu/main_menu.lua:386 menu/main_menu.lua:388
+#: menu/main_menu.lua:424 menu/main_menu.lua:426
 msgid "Disable stock status bar"
 msgstr "Vypnúť pôvodný stavový riadok"
 
-#: menu/main_menu.lua:386
+#: menu/main_menu.lua:424
 msgid "recommended"
 msgstr "odporúčané"
 
-#: menu/main_menu.lua:391
+#: menu/main_menu.lua:429
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1658,24 +1677,24 @@ msgstr ""
 "niektorých zariadeniach zníži blikanie e-ink displeja. Všetky funkcie "
 "stavového riadku sú dostupné ako tokeny Bookends."
 
-#: menu/main_menu.lua:412 menu/main_menu.lua:422
+#: menu/main_menu.lua:450 menu/main_menu.lua:460
 #: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Predvolené písmo"
 
-#: menu/main_menu.lua:446
+#: menu/main_menu.lua:484
 msgid "Bottom center tap gesture"
 msgstr "Ťuknutie v strede dole"
 
-#: menu/main_menu.lua:447
+#: menu/main_menu.lua:485
 msgid "What a tap at the bottom center of the screen does."
 msgstr "Čo urobí ťuknutie v strede dole na obrazovke."
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:494
 msgid "Bottom center long-press gesture"
 msgstr "Dlhé stlačenie v strede dole"
 
-#: menu/main_menu.lua:457
+#: menu/main_menu.lua:495
 msgid ""
 "What a long-press at the bottom center of the screen does, below the text or "
 "on a progress bar there. A corner with its own long-press gesture keeps it.\n"
@@ -1689,11 +1708,11 @@ msgstr ""
 "Toto je nezávislé od nastavenia dlhého stlačenia vlastného stavového riadku "
 "KOReadera."
 
-#: menu/main_menu.lua:462
+#: menu/main_menu.lua:500
 msgid "Include current page in pages-left tokens"
 msgstr "Započítať aktuálnu stranu do tokenov zostávajúcich strán"
 
-#: menu/main_menu.lua:463
+#: menu/main_menu.lua:501
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1701,11 +1720,11 @@ msgstr ""
 "Ovplyvňuje %L (strany do konca knihy) a %l (strany do konca kapitoly). "
 "Vypnuté (predvolené): 'n−1 → 0'. Zapnuté: 'n → 1'."
 
-#: menu/main_menu.lua:476
+#: menu/main_menu.lua:514
 msgid "Disable automatic clock/battery refresh"
 msgstr "Vypnúť automatickú obnovu hodín a batérie"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:527
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1716,23 +1735,23 @@ msgstr ""
 "kde tento časovač narúša uspávanie a prebúdzanie (napr. niektoré modely "
 "PocketBook)."
 
-#: menu/main_menu.lua:492
+#: menu/main_menu.lua:530
 msgid "Notify on wake when update available"
 msgstr "Po prebudení upozorniť na dostupnú aktualizáciu"
 
-#: menu/main_menu.lua:512
+#: menu/main_menu.lua:550
 msgid "Update available"
 msgstr "Dostupná aktualizácia"
 
-#: menu/main_menu.lua:514
+#: menu/main_menu.lua:552
 msgid "Installed version"
 msgstr "Nainštalovaná verzia"
 
-#: menu/main_menu.lua:522
+#: menu/main_menu.lua:560
 msgid "Auto preset by file type"
 msgstr "Automatická predvoľba podľa typu súboru"
 
-#: menu/main_menu.lua:523
+#: menu/main_menu.lua:561
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1742,47 +1761,47 @@ msgstr ""
 "prípony dokumentu (napr. skryť pri komiksových archívoch, jednoduchšia "
 "predvoľba pre PDF)."
 
-#: menu/main_menu.lua:529
+#: menu/main_menu.lua:567
 msgid "Advanced"
 msgstr "Rozšírené"
 
-#: menu/main_menu.lua:548
+#: menu/main_menu.lua:586
 msgid "Check for updates"
 msgstr "Skontrolovať aktualizácie"
 
-#: menu/main_menu.lua:550
+#: menu/main_menu.lua:588
 msgid "Install branch"
 msgstr "Nainštalovať vetvu"
 
-#: menu/main_menu.lua:558
+#: menu/main_menu.lua:596
 msgid "Reset to latest stable release"
 msgstr "Vrátiť sa na najnovšie stabilné vydanie"
 
-#: menu/main_menu.lua:569 menu/main_menu.lua:572
+#: menu/main_menu.lua:607 menu/main_menu.lua:610
 msgid "Installed: v"
 msgstr "Nainštalované: v"
 
-#: menu/main_menu.lua:603
+#: menu/main_menu.lua:641
 msgid "Change"
 msgstr "Zmeniť"
 
-#: menu/main_menu.lua:613
+#: menu/main_menu.lua:651
 msgid "Remove rule"
 msgstr "Odstrániť pravidlo"
 
-#: menu/main_menu.lua:631
+#: menu/main_menu.lua:669
 msgid "Add rule…"
 msgstr "Pridať pravidlo…"
 
-#: menu/main_menu.lua:649
+#: menu/main_menu.lua:687
 msgid "Preset library…"
 msgstr "Knižnica predvolieb…"
 
-#: menu/main_menu.lua:659
+#: menu/main_menu.lua:697
 msgid "Build on a phone or computer…"
 msgstr "Zostaviť na telefóne alebo počítači…"
 
-#: menu/main_menu.lua:660
+#: menu/main_menu.lua:698
 msgid ""
 "Shows an address and a QR code. Open it on a phone or computer on the same "
 "Wi-Fi to lay out a preset there with a live preview, then send it to this "
@@ -1792,27 +1811,27 @@ msgstr ""
 "sieti Wi-Fi, vytvorte tam predvoľbu so živým náhľadom a potom ju odošlite do "
 "tohto zariadenia."
 
-#: menu/main_menu.lua:691 menu/main_menu.lua:695
+#: menu/main_menu.lua:729 menu/main_menu.lua:733
 msgid "Font scale"
 msgstr "Mierka písma"
 
-#: menu/main_menu.lua:723
+#: menu/main_menu.lua:761
 msgid "Scale spacing…"
 msgstr "Mierka rozostupov…"
 
-#: menu/main_menu.lua:729
+#: menu/main_menu.lua:767
 msgid "Scale spacing"
 msgstr "Mierka rozostupov"
 
-#: menu/main_menu.lua:746
+#: menu/main_menu.lua:784
 msgid "Truncation gap between regions"
 msgstr "Medzera pri skracovaní medzi oblasťami"
 
-#: menu/main_menu.lua:750
+#: menu/main_menu.lua:788
 msgid "Truncation gap"
 msgstr "Medzera pri skracovaní"
 
-#: menu/main_menu.lua:761
+#: menu/main_menu.lua:799
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Uprednostniť ľavú/pravú stranu a skrátiť dlhý text v strede"
 

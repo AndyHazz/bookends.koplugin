@@ -312,6 +312,44 @@ function Bookends:bottomCenterMenuItem(label, help_text, get, set, opts)
     }
 end
 
+-- How the author tokens show a name (#141). Bookshelf has the same setting,
+-- under the same names, for its own covers and cards.
+function Bookends:authorFormatMenuItem()
+    local forms = {
+        { "auto",       _("Auto") },
+        { "first_last", _("First Last") },
+        { "last_first", _("Last, First") },
+    }
+    return {
+        text_func = function()
+            for _i, f in ipairs(forms) do
+                if f[1] == Tokens.author_format and f[1] ~= "auto" then
+                    return _("Author name formatting") .. " (" .. f[2] .. ")"
+                end
+            end
+            return _("Author name formatting")
+        end,
+        help_text = _("How the author tokens show a name. Auto leaves it as the book stores it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does the reverse."),
+        sub_item_table_func = function()
+            local items = {}
+            for _i, f in ipairs(forms) do
+                table.insert(items, {
+                    text = f[2],
+                    checked_func = function() return Tokens.author_format == f[1] end,
+                    callback = function()
+                        self.settings:saveSetting("author_format", f[1])
+                        Tokens.author_format = f[1]
+                        self:markDirty()
+                    end,
+                    radio = true,
+                })
+            end
+            return items
+        end,
+        separator = true,
+    }
+end
+
 function Bookends:buildBookendsSettingsMenu()
     return {
         {
@@ -470,8 +508,8 @@ function Bookends:buildBookendsSettingsMenu()
                 Tokens.pages_left_includes_current = val
                 self:markDirty()
             end,
-            separator = true,
         },
+        self:authorFormatMenuItem(),
         {
             text = _("Disable automatic clock/battery refresh"),
             checked_func = function()

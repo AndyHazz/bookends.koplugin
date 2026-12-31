@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:58+0000\n"
+"POT-Creation-Date: 2026-12-31 10:53+0000\n"
 "PO-Revision-Date: 2026-07-21 16:20+0000\n"
 "Last-Translator: CookieCaptainD\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -159,7 +159,7 @@ msgid "Couldn't start the pairing screen."
 msgstr "Não foi possível iniciar o ecrã de emparelhamento."
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
+#: bookends_line_editor.lua:979 main.lua:3182 main.lua:3740 main.lua:3963
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -169,18 +169,18 @@ msgstr "Não foi possível iniciar o ecrã de emparelhamento."
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
-#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3187 main.lua:3193 main.lua:3446
+#: main.lua:3750 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "Predefinição"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
+#: bookends_dialog_helpers.lua:220 main.lua:3212 main.lua:3759
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "Concluído"
 
-#: bookends_line_editor.lua:115 main.lua:1417
+#: bookends_line_editor.lua:115 main.lua:1418
 msgid "Regular"
 msgstr "Normal"
 
@@ -410,7 +410,7 @@ msgstr "Da esquerda para a direita"
 msgid "Right to left"
 msgstr "Da direita para a esquerda"
 
-#: bookends_line_editor.lua:510
+#: bookends_line_editor.lua:510 menu/main_menu.lua:319
 msgid "Auto"
 msgstr "Automático"
 
@@ -426,7 +426,7 @@ msgstr "Espessura da barra"
 msgid "Read"
 msgstr "Lido"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:446
+#: bookends_line_editor.lua:527 bookends_tokens.lua:451
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Não lido"
@@ -463,7 +463,7 @@ msgstr "Ícones"
 msgid "Tokens"
 msgstr "Variáveis"
 
-#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3965 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -494,27 +494,27 @@ msgstr "Linha %1: %2"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:452 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Leitura"
 
-#: bookends_tokens.lua:448
+#: bookends_tokens.lua:453
 msgid "On hold"
 msgstr "Em espera"
 
-#: bookends_tokens.lua:449
+#: bookends_tokens.lua:454
 msgid "Finished"
 msgstr "Concluído"
 
-#: bookends_tokens.lua:450
+#: bookends_tokens.lua:455
 msgid "Abandoned"
 msgstr "Abandonado"
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid " and "
 msgstr " e "
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid ", et al."
 msgstr ", et al."
 
@@ -733,19 +733,19 @@ msgstr "Erro de predefinição: %1"
 msgid "Preset: %1"
 msgstr "Predefinição: %1"
 
-#: main.lua:1418
+#: main.lua:1419
 msgid "Bold"
 msgstr "Negrito"
 
-#: main.lua:1419
+#: main.lua:1420
 msgid "Italic"
 msgstr "Itálico"
 
-#: main.lua:1420
+#: main.lua:1421
 msgid "Bold italic"
 msgstr "Negrito e itálico"
 
-#: main.lua:3002
+#: main.lua:3003
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
@@ -753,7 +753,7 @@ msgstr ""
 "O primeiro toque faz o Bookends reaparecer; não muda de página. O gesto de "
 "alternar visibilidade também funciona."
 
-#: main.lua:3004
+#: main.lua:3005
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
@@ -761,7 +761,7 @@ msgstr ""
 "Os toques viram a página como habitual. Apenas o gesto de alternar "
 "visibilidade faz o Bookends reaparecer."
 
-#: main.lua:3006
+#: main.lua:3007
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
@@ -769,52 +769,52 @@ msgstr ""
 "O Bookends aparece em cada nova página e depois volta a ocultar-se. O gesto "
 "de alternar visibilidade também funciona."
 
-#: main.lua:3008
+#: main.lua:3009
 msgid "Page turn"
 msgstr "Mudança de página"
 
-#: main.lua:3009
+#: main.lua:3010
 msgid "Tap"
 msgstr "Toque"
 
-#: main.lua:3010
+#: main.lua:3011
 msgid "Gesture only"
 msgstr "Só o gesto"
 
-#: main.lua:3012
+#: main.lua:3013
 msgid "Show again on"
 msgstr "Mostrar de novo com"
 
-#: main.lua:3219 menu/page_background_menu.lua:46
+#: main.lua:3220 menu/page_background_menu.lua:46
 #: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: main.lua:3461
+#: main.lua:3462
 msgid "Select font"
 msgstr "Selecionar tipo de letra"
 
-#: main.lua:3529
+#: main.lua:3530
 msgid "Font-family fonts"
 msgstr "Tipos de letra genéricos"
 
-#: main.lua:3580
+#: main.lua:3581
 msgid "Fonts"
 msgstr "Tipos de letra"
 
-#: main.lua:3660 menu/library_modal.lua:1078
+#: main.lua:3661 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "Página %1 de %2"
 
-#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3959 menu/main_menu.lua:573 menu/main_menu.lua:575
 msgid "Development branch"
 msgstr "Ramo de desenvolvimento"
 
-#: main.lua:3960
+#: main.lua:3961
 msgid "Branch name (leave empty for stable)"
 msgstr "Nome do ramo (deixe em branco para estável)"
 
-#: main.lua:3983
+#: main.lua:3984
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -822,32 +822,32 @@ msgstr ""
 "Isto irá limpar a definição da ramificação de desenvolvimento e instalar a "
 "versão estável mais recente do Bookends, reiniciando o KOReader. Continuar?"
 
-#: main.lua:3984
+#: main.lua:3985
 msgid "Reset"
 msgstr "Repor"
 
-#: main.lua:4002
+#: main.lua:4003
 msgid "Bookends update available: v%1"
 msgstr "Atualização do Bookends disponível: v%1"
 
-#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4011 menu/main_menu.lua:747 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "Ajustar margens"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "Superior"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "Inferior"
 
-#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "Esquerda"
 
-#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4016 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "Direita"
 
@@ -1547,7 +1547,7 @@ msgstr "Predefinição guardada:"
 msgid "Rename preset"
 msgstr "Mudar nome da predefinição"
 
-#: menu/main_menu.lua:108 menu/main_menu.lua:677
+#: menu/main_menu.lua:108 menu/main_menu.lua:715
 #: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "Mudar nome"
@@ -1624,15 +1624,34 @@ msgstr "Folhear documento"
 msgid "skim document"
 msgstr "folhear documento"
 
-#: menu/main_menu.lua:318
+#: menu/main_menu.lua:320
+msgid "First Last"
+msgstr "Nome Apelido"
+
+#: menu/main_menu.lua:321
+msgid "Last, First"
+msgstr "Apelido, Nome"
+
+#: menu/main_menu.lua:327 menu/main_menu.lua:330
+msgid "Author name formatting"
+msgstr "Formatação do nome do autor"
+
+#: menu/main_menu.lua:332
+msgid ""
+"How the author tokens show a name. Auto leaves it as the book stores it. "
+"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
+"the reverse."
+msgstr "Como os tokens de autor mostram um nome. Auto mantém-no como está guardado no livro. Nome Apelido mostra \"King, Stephen\" como \"Stephen King\", e Apelido, Nome faz o contrário."
+
+#: menu/main_menu.lua:356
 msgid "Enable bookends"
 msgstr "Ativar Bookends"
 
-#: menu/main_menu.lua:329 menu/main_menu.lua:344
+#: menu/main_menu.lua:367 menu/main_menu.lua:382
 msgid "Auto-hide overlay after inactivity"
 msgstr "Ocultar camada automaticamente"
 
-#: menu/main_menu.lua:332
+#: menu/main_menu.lua:370
 msgid ""
 "Hides the Bookends overlay after this many seconds without screen input. "
 "Choose what shows it again: a page turn, a tap, or only the visibility "
@@ -1642,23 +1661,23 @@ msgstr ""
 "com o ecrã. Escolha o que a volta a mostrar: uma mudança de página, um toque "
 "ou apenas o gesto de alternar visibilidade."
 
-#: menu/main_menu.lua:363 menu/main_menu.lua:367
+#: menu/main_menu.lua:401 menu/main_menu.lua:405
 msgid "Never"
 msgstr "Nunca"
 
-#: menu/main_menu.lua:365
+#: menu/main_menu.lua:403
 msgid "Hide after"
 msgstr "Ocultar após"
 
-#: menu/main_menu.lua:386 menu/main_menu.lua:388
+#: menu/main_menu.lua:424 menu/main_menu.lua:426
 msgid "Disable stock status bar"
 msgstr "Desativar barra de estado nativa"
 
-#: menu/main_menu.lua:386
+#: menu/main_menu.lua:424
 msgid "recommended"
 msgstr "recomendado"
 
-#: menu/main_menu.lua:391
+#: menu/main_menu.lua:429
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1669,24 +1688,24 @@ msgstr ""
 "funcionalidades da barra de estado ficam disponíveis como variáveis do "
 "Bookends."
 
-#: menu/main_menu.lua:412 menu/main_menu.lua:422
+#: menu/main_menu.lua:450 menu/main_menu.lua:460
 #: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "Tipo de letra predefinido"
 
-#: menu/main_menu.lua:446
+#: menu/main_menu.lua:484
 msgid "Bottom center tap gesture"
 msgstr "Gesto de toque no centro inferior"
 
-#: menu/main_menu.lua:447
+#: menu/main_menu.lua:485
 msgid "What a tap at the bottom center of the screen does."
 msgstr "O que faz um toque no centro inferior do ecrã."
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:494
 msgid "Bottom center long-press gesture"
 msgstr "Gesto de toque longo no centro inferior"
 
-#: menu/main_menu.lua:457
+#: menu/main_menu.lua:495
 msgid ""
 "What a long-press at the bottom center of the screen does, below the text or "
 "on a progress bar there. A corner with its own long-press gesture keeps it.\n"
@@ -1699,11 +1718,11 @@ msgstr ""
 "\n"
 "É independente da definição de toque longo da barra de estado do KOReader."
 
-#: menu/main_menu.lua:462
+#: menu/main_menu.lua:500
 msgid "Include current page in pages-left tokens"
 msgstr "Incluir página atual nas variáveis de páginas restantes"
 
-#: menu/main_menu.lua:463
+#: menu/main_menu.lua:501
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1711,11 +1730,11 @@ msgstr ""
 "Afeta %L (páginas restantes no livro) e %l (páginas restantes no capítulo). "
 "Desligado (predefinição): 'n−1 → 0'. Ligado: 'n → 1'."
 
-#: menu/main_menu.lua:476
+#: menu/main_menu.lua:514
 msgid "Disable automatic clock/battery refresh"
 msgstr "Desativar atualização automática do relógio/bateria"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:527
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1726,23 +1745,23 @@ msgstr ""
 "onde este temporizador interfere com a suspensão/ativação (ex.: alguns "
 "modelos PocketBook)."
 
-#: menu/main_menu.lua:492
+#: menu/main_menu.lua:530
 msgid "Notify on wake when update available"
 msgstr "Notificar ao reativar se houver atualização"
 
-#: menu/main_menu.lua:512
+#: menu/main_menu.lua:550
 msgid "Update available"
 msgstr "Atualização disponível"
 
-#: menu/main_menu.lua:514
+#: menu/main_menu.lua:552
 msgid "Installed version"
 msgstr "Versão instalada"
 
-#: menu/main_menu.lua:522
+#: menu/main_menu.lua:560
 msgid "Auto preset by file type"
 msgstr "Predefinição automática por tipo de ficheiro"
 
-#: menu/main_menu.lua:523
+#: menu/main_menu.lua:561
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1752,47 +1771,47 @@ msgstr ""
 "com base na extensão do ficheiro do documento (ex.: ocultar para arquivos de "
 "banda desenhada, usar uma predefinição mais simples para PDFs)."
 
-#: menu/main_menu.lua:529
+#: menu/main_menu.lua:567
 msgid "Advanced"
 msgstr "Avançado"
 
-#: menu/main_menu.lua:548
+#: menu/main_menu.lua:586
 msgid "Check for updates"
 msgstr "Procurar atualizações"
 
-#: menu/main_menu.lua:550
+#: menu/main_menu.lua:588
 msgid "Install branch"
 msgstr "Instalar ramo"
 
-#: menu/main_menu.lua:558
+#: menu/main_menu.lua:596
 msgid "Reset to latest stable release"
 msgstr "Repor para a versão estável mais recente"
 
-#: menu/main_menu.lua:569 menu/main_menu.lua:572
+#: menu/main_menu.lua:607 menu/main_menu.lua:610
 msgid "Installed: v"
 msgstr "Instalada: v"
 
-#: menu/main_menu.lua:603
+#: menu/main_menu.lua:641
 msgid "Change"
 msgstr "Alterar"
 
-#: menu/main_menu.lua:613
+#: menu/main_menu.lua:651
 msgid "Remove rule"
 msgstr "Remover regra"
 
-#: menu/main_menu.lua:631
+#: menu/main_menu.lua:669
 msgid "Add rule…"
 msgstr "Adicionar regra…"
 
-#: menu/main_menu.lua:649
+#: menu/main_menu.lua:687
 msgid "Preset library…"
 msgstr "Biblioteca de predefinições…"
 
-#: menu/main_menu.lua:659
+#: menu/main_menu.lua:697
 msgid "Build on a phone or computer…"
 msgstr "Criar no telemóvel ou computador…"
 
-#: menu/main_menu.lua:660
+#: menu/main_menu.lua:698
 msgid ""
 "Shows an address and a QR code. Open it on a phone or computer on the same "
 "Wi-Fi to lay out a preset there with a live preview, then send it to this "
@@ -1802,27 +1821,27 @@ msgstr ""
 "mesmo Wi-Fi para compor uma predefinição aí com pré-visualização em direto e "
 "depois enviá-la para este dispositivo."
 
-#: menu/main_menu.lua:691 menu/main_menu.lua:695
+#: menu/main_menu.lua:729 menu/main_menu.lua:733
 msgid "Font scale"
 msgstr "Escala da letra"
 
-#: menu/main_menu.lua:723
+#: menu/main_menu.lua:761
 msgid "Scale spacing…"
 msgstr "Escala do espaçamento…"
 
-#: menu/main_menu.lua:729
+#: menu/main_menu.lua:767
 msgid "Scale spacing"
 msgstr "Escala do espaçamento"
 
-#: menu/main_menu.lua:746
+#: menu/main_menu.lua:784
 msgid "Truncation gap between regions"
 msgstr "Espaço de truncagem entre regiões"
 
-#: menu/main_menu.lua:750
+#: menu/main_menu.lua:788
 msgid "Truncation gap"
 msgstr "Espaço de truncagem"
 
-#: menu/main_menu.lua:761
+#: menu/main_menu.lua:799
 msgid "Prioritise left/right and truncate long center text"
 msgstr "Dar prioridade à esquerda/direita e truncar texto longo no centro"
 

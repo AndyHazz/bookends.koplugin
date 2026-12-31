@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:58+0000\n"
+"POT-Creation-Date: 2026-12-31 10:53+0000\n"
 "PO-Revision-Date: 2026-12-26 22:44+0800\n"
 "Last-Translator: gsWang\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -151,7 +151,7 @@ msgid "Couldn't start the pairing screen."
 msgstr "無法啟動配對畫面。"
 
 #: bookends_dialog_helpers.lua:213 bookends_line_editor.lua:708
-#: bookends_line_editor.lua:979 main.lua:3181 main.lua:3739 main.lua:3962
+#: bookends_line_editor.lua:979 main.lua:3182 main.lua:3740 main.lua:3963
 #: menu/main_menu.lua:66 menu/main_menu.lua:106 menu/main_menu.lua:144
 #: menu/preset_manager_modal.lua:1508 menu/preset_manager_modal.lua:1630
 #: menu/preset_manager_modal.lua:1671 menu/preset_manager_modal.lua:1772
@@ -161,18 +161,18 @@ msgstr "無法啟動配對畫面。"
 msgid "Cancel"
 msgstr "取消"
 
-#: bookends_dialog_helpers.lua:216 main.lua:3186 main.lua:3192 main.lua:3445
-#: main.lua:3749 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
+#: bookends_dialog_helpers.lua:216 main.lua:3187 main.lua:3193 main.lua:3446
+#: main.lua:3750 menu/progress_bar_menu.lua:604 kit/color_palette.lua:722
 #: kit/slider.lua:193
 msgid "Default"
 msgstr "預設"
 
-#: bookends_dialog_helpers.lua:220 main.lua:3211 main.lua:3758
+#: bookends_dialog_helpers.lua:220 main.lua:3212 main.lua:3759
 #: menu/preset_manager_modal.lua:553
 msgid "Done"
 msgstr "完成"
 
-#: bookends_line_editor.lua:115 main.lua:1417
+#: bookends_line_editor.lua:115 main.lua:1418
 msgid "Regular"
 msgstr "一般"
 
@@ -402,7 +402,7 @@ msgstr "由左至右"
 msgid "Right to left"
 msgstr "由右至左"
 
-#: bookends_line_editor.lua:510
+#: bookends_line_editor.lua:510 menu/main_menu.lua:319
 msgid "Auto"
 msgstr "自動"
 
@@ -418,7 +418,7 @@ msgstr "進度列粗細"
 msgid "Read"
 msgstr "已讀"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:446
+#: bookends_line_editor.lua:527 bookends_tokens.lua:451
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "未讀"
@@ -455,7 +455,7 @@ msgstr "圖示"
 msgid "Tokens"
 msgstr "詞元"
 
-#: bookends_line_editor.lua:723 main.lua:3964 menu/main_menu.lua:68
+#: bookends_line_editor.lua:723 main.lua:3965 menu/main_menu.lua:68
 #: menu/preset_manager_modal.lua:1512 menu/preset_manager_modal.lua:1672
 #: menu/preset_manager_modal.lua:1773
 msgid "Save"
@@ -486,27 +486,27 @@ msgstr "第 %1 行：%2"
 msgid "Delete"
 msgstr "刪除"
 
-#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:452 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "閱讀"
 
-#: bookends_tokens.lua:448
+#: bookends_tokens.lua:453
 msgid "On hold"
 msgstr "擱置"
 
-#: bookends_tokens.lua:449
+#: bookends_tokens.lua:454
 msgid "Finished"
 msgstr "讀完"
 
-#: bookends_tokens.lua:450
+#: bookends_tokens.lua:455
 msgid "Abandoned"
 msgstr "棄讀"
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid " and "
 msgstr " 和 "
 
-#: bookends_tokens.lua:3579
+#: bookends_tokens.lua:1778
 msgid ", et al."
 msgstr " 等"
 
@@ -725,82 +725,82 @@ msgstr "預設錯誤：%1"
 msgid "Preset: %1"
 msgstr "預設：%1"
 
-#: main.lua:1418
+#: main.lua:1419
 msgid "Bold"
 msgstr "粗體"
 
-#: main.lua:1419
+#: main.lua:1420
 msgid "Italic"
 msgstr "斜體"
 
-#: main.lua:1420
+#: main.lua:1421
 msgid "Bold italic"
 msgstr "粗斜體"
 
-#: main.lua:3002
+#: main.lua:3003
 msgid ""
 "The first tap brings Bookends back; it doesn't turn the page. The visibility "
 "toggle gesture works too."
 msgstr "第一次輕觸會喚回資訊欄，不會翻頁。顯示開關手勢同樣有效。"
 
-#: main.lua:3004
+#: main.lua:3005
 msgid ""
 "Taps turn the page as usual. Only the visibility toggle gesture brings "
 "Bookends back."
 msgstr "輕觸照常翻頁。只有顯示開關手勢才會喚回資訊欄。"
 
-#: main.lua:3006
+#: main.lua:3007
 msgid ""
 "Bookends shows on each new page, then hides again. The visibility toggle "
 "gesture works too."
 msgstr "翻到每一頁時顯示資訊欄，隨後再次隱藏。顯示開關手勢同樣有效。"
 
-#: main.lua:3008
+#: main.lua:3009
 msgid "Page turn"
 msgstr "翻頁"
 
-#: main.lua:3009
+#: main.lua:3010
 msgid "Tap"
 msgstr "輕觸"
 
-#: main.lua:3010
+#: main.lua:3011
 msgid "Gesture only"
 msgstr "僅手勢"
 
-#: main.lua:3012
+#: main.lua:3013
 msgid "Show again on"
 msgstr "再次顯示的方式"
 
-#: main.lua:3219 menu/page_background_menu.lua:46
+#: main.lua:3220 menu/page_background_menu.lua:46
 #: menu/page_background_menu.lua:79 menu/page_background_menu.lua:99
 msgid "%1: %2"
 msgstr "%1：%2"
 
-#: main.lua:3461
+#: main.lua:3462
 msgid "Select font"
 msgstr "選擇字型"
 
-#: main.lua:3529
+#: main.lua:3530
 msgid "Font-family fonts"
 msgstr "字型家族"
 
-#: main.lua:3580
+#: main.lua:3581
 msgid "Fonts"
 msgstr "字型"
 
-#: main.lua:3660 menu/library_modal.lua:1078
+#: main.lua:3661 menu/library_modal.lua:1078
 msgid "Page %1 of %2"
 msgstr "第 %1 / %2 頁"
 
-#: main.lua:3958 menu/main_menu.lua:535 menu/main_menu.lua:537
+#: main.lua:3959 menu/main_menu.lua:573 menu/main_menu.lua:575
 msgid "Development branch"
 msgstr "開發分支"
 
-#: main.lua:3960
+#: main.lua:3961
 msgid "Branch name (leave empty for stable)"
 msgstr "分支名稱（留空則使用穩定版）"
 
-#: main.lua:3983
+#: main.lua:3984
 msgid ""
 "This will clear the development branch setting and install the latest stable "
 "release of Bookends, then restart KOReader. Continue?"
@@ -808,32 +808,32 @@ msgstr ""
 "此操作將清除開發分支設定，並安裝資訊欄的最新穩定版，然後重新啟動 KOReader，是"
 "否繼續？"
 
-#: main.lua:3984
+#: main.lua:3985
 msgid "Reset"
 msgstr "重設"
 
-#: main.lua:4002
+#: main.lua:4003
 msgid "Bookends update available: v%1"
 msgstr "資訊欄有可用更新：v%1"
 
-#: main.lua:4010 menu/main_menu.lua:709 menu/progress_bar_menu.lua:329
+#: main.lua:4011 menu/main_menu.lua:747 menu/progress_bar_menu.lua:329
 #: menu/progress_bar_menu.lua:578
 msgid "Adjust margins"
 msgstr "調整邊距"
 
-#: main.lua:4012 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Top"
 msgstr "上"
 
-#: main.lua:4013 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Bottom"
 msgstr "下"
 
-#: main.lua:4014 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
+#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:583
 msgid "Left"
 msgstr "左"
 
-#: main.lua:4015 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
+#: main.lua:4016 menu/progress_bar_menu.lua:188 menu/progress_bar_menu.lua:584
 msgid "Right"
 msgstr "右"
 
@@ -1526,7 +1526,7 @@ msgstr "已儲存預設："
 msgid "Rename preset"
 msgstr "重新命名預設"
 
-#: menu/main_menu.lua:108 menu/main_menu.lua:677
+#: menu/main_menu.lua:108 menu/main_menu.lua:715
 #: menu/preset_manager_modal.lua:1631 menu/preset_manager_modal.lua:1818
 msgid "Rename"
 msgstr "重新命名"
@@ -1603,15 +1603,34 @@ msgstr "快覽文件"
 msgid "skim document"
 msgstr "快覽文件"
 
-#: menu/main_menu.lua:318
+#: menu/main_menu.lua:320
+msgid "First Last"
+msgstr "名 姓"
+
+#: menu/main_menu.lua:321
+msgid "Last, First"
+msgstr "姓, 名"
+
+#: menu/main_menu.lua:327 menu/main_menu.lua:330
+msgid "Author name formatting"
+msgstr "作者姓名格式"
+
+#: menu/main_menu.lua:332
+msgid ""
+"How the author tokens show a name. Auto leaves it as the book stores it. "
+"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
+"the reverse."
+msgstr "作者標記如何顯示姓名。「自動」依書中儲存的形式顯示。「名 姓」會將 \"King, Stephen\" 顯示為 \"Stephen King\"，「姓, 名」則相反。"
+
+#: menu/main_menu.lua:356
 msgid "Enable bookends"
 msgstr "啟用資訊欄"
 
-#: menu/main_menu.lua:329 menu/main_menu.lua:344
+#: menu/main_menu.lua:367 menu/main_menu.lua:382
 msgid "Auto-hide overlay after inactivity"
 msgstr "閒置後自動隱藏資訊欄"
 
-#: menu/main_menu.lua:332
+#: menu/main_menu.lua:370
 msgid ""
 "Hides the Bookends overlay after this many seconds without screen input. "
 "Choose what shows it again: a page turn, a tap, or only the visibility "
@@ -1620,23 +1639,23 @@ msgstr ""
 "在螢幕無操作達到設定秒數後，隱藏資訊欄。可選擇何時重新顯示：翻頁、輕觸，或僅"
 "使用顯示開關手勢。"
 
-#: menu/main_menu.lua:363 menu/main_menu.lua:367
+#: menu/main_menu.lua:401 menu/main_menu.lua:405
 msgid "Never"
 msgstr "永不"
 
-#: menu/main_menu.lua:365
+#: menu/main_menu.lua:403
 msgid "Hide after"
 msgstr "隱藏時間"
 
-#: menu/main_menu.lua:386 menu/main_menu.lua:388
+#: menu/main_menu.lua:424 menu/main_menu.lua:426
 msgid "Disable stock status bar"
 msgstr "停用內建狀態列"
 
-#: menu/main_menu.lua:386
+#: menu/main_menu.lua:424
 msgid "recommended"
 msgstr "建議"
 
-#: menu/main_menu.lua:391
+#: menu/main_menu.lua:429
 msgid ""
 "Hides KOReader's built-in status bar. This simplifies the render pipeline "
 "and can reduce e-ink flicker on some devices. All status bar features are "
@@ -1645,24 +1664,24 @@ msgstr ""
 "隱藏 KOReader 內建的狀態列，此舉可簡化繪製流程，並可在部分裝置上減少電子墨水"
 "螢幕閃爍，所有狀態列功能都可用作資訊欄的詞元。"
 
-#: menu/main_menu.lua:412 menu/main_menu.lua:422
+#: menu/main_menu.lua:450 menu/main_menu.lua:460
 #: menu/preset_manager_modal.lua:1710
 msgid "Default font"
 msgstr "預設字型"
 
-#: menu/main_menu.lua:446
+#: menu/main_menu.lua:484
 msgid "Bottom center tap gesture"
 msgstr "底部置中輕觸手勢"
 
-#: menu/main_menu.lua:447
+#: menu/main_menu.lua:485
 msgid "What a tap at the bottom center of the screen does."
 msgstr "設定輕觸螢幕底部置中位置時執行的動作。"
 
-#: menu/main_menu.lua:456
+#: menu/main_menu.lua:494
 msgid "Bottom center long-press gesture"
 msgstr "底部置中長按手勢"
 
-#: menu/main_menu.lua:457
+#: menu/main_menu.lua:495
 msgid ""
 "What a long-press at the bottom center of the screen does, below the text or "
 "on a progress bar there. A corner with its own long-press gesture keeps it.\n"
@@ -1674,11 +1693,11 @@ msgstr ""
 "\n"
 "此設定與 KOReader 內建狀態列的長按設定互相獨立。"
 
-#: menu/main_menu.lua:462
+#: menu/main_menu.lua:500
 msgid "Include current page in pages-left tokens"
 msgstr "剩餘頁數詞元中計入目前頁"
 
-#: menu/main_menu.lua:463
+#: menu/main_menu.lua:501
 msgid ""
 "Affects %L (pages left in book) and %l (pages left in chapter). Off "
 "(default): 'n−1 → 0'. On: 'n → 1'."
@@ -1686,11 +1705,11 @@ msgstr ""
 "影響 %L（書籍剩餘頁數）和 %l（章節剩餘頁數）。關閉（預設）：「n−1 → 0」。開"
 "啟：「n → 1」。"
 
-#: menu/main_menu.lua:476
+#: menu/main_menu.lua:514
 msgid "Disable automatic clock/battery refresh"
 msgstr "停用時鐘／電量的自動重新整理"
 
-#: menu/main_menu.lua:489
+#: menu/main_menu.lua:527
 msgid ""
 "Stops the 60-second background timer that keeps the clock, battery, and time-"
 "left tokens updating without a page turn. Useful on devices where this timer "
@@ -1699,23 +1718,23 @@ msgstr ""
 "停止用於在不翻頁的情況下持續更新時鐘、電量與剩餘時間這三類詞元的 60 秒背景計"
 "時器。適用於該計時器會干擾休眠／喚醒的裝置（例如部分 Pocketbook 機型）。"
 
-#: menu/main_menu.lua:492
+#: menu/main_menu.lua:530
 msgid "Notify on wake when update available"
 msgstr "喚醒時通知可用更新"
 
-#: menu/main_menu.lua:512
+#: menu/main_menu.lua:550
 msgid "Update available"
 msgstr "有可用更新"
 
-#: menu/main_menu.lua:514
+#: menu/main_menu.lua:552
 msgid "Installed version"
 msgstr "已安裝版本"
 
-#: menu/main_menu.lua:522
+#: menu/main_menu.lua:560
 msgid "Auto preset by file type"
 msgstr "按檔案類型自動套用預設"
 
-#: menu/main_menu.lua:523
+#: menu/main_menu.lua:561
 msgid ""
 "Automatically hide Bookends, or switch to a specific preset, based on the "
 "document's file extension (e.g. hide for comic archives, use a plainer "
@@ -1724,47 +1743,47 @@ msgstr ""
 "依據檔案的副檔名自動隱藏資訊欄，或切換到指定的預設（例如漫畫壓縮檔隱藏顯示、"
 "PDF 使用較樸素的預設）。"
 
-#: menu/main_menu.lua:529
+#: menu/main_menu.lua:567
 msgid "Advanced"
 msgstr "進階"
 
-#: menu/main_menu.lua:548
+#: menu/main_menu.lua:586
 msgid "Check for updates"
 msgstr "檢查更新"
 
-#: menu/main_menu.lua:550
+#: menu/main_menu.lua:588
 msgid "Install branch"
 msgstr "安裝分支"
 
-#: menu/main_menu.lua:558
+#: menu/main_menu.lua:596
 msgid "Reset to latest stable release"
 msgstr "重設為最新穩定版本"
 
-#: menu/main_menu.lua:569 menu/main_menu.lua:572
+#: menu/main_menu.lua:607 menu/main_menu.lua:610
 msgid "Installed: v"
 msgstr "已安裝：v"
 
-#: menu/main_menu.lua:603
+#: menu/main_menu.lua:641
 msgid "Change"
 msgstr "變更"
 
-#: menu/main_menu.lua:613
+#: menu/main_menu.lua:651
 msgid "Remove rule"
 msgstr "刪除規則"
 
-#: menu/main_menu.lua:631
+#: menu/main_menu.lua:669
 msgid "Add rule…"
 msgstr "新增規則"
 
-#: menu/main_menu.lua:649
+#: menu/main_menu.lua:687
 msgid "Preset library…"
 msgstr "預設庫"
 
-#: menu/main_menu.lua:659
+#: menu/main_menu.lua:697
 msgid "Build on a phone or computer…"
 msgstr "在手機或電腦上建構"
 
-#: menu/main_menu.lua:660
+#: menu/main_menu.lua:698
 msgid ""
 "Shows an address and a QR code. Open it on a phone or computer on the same "
 "Wi-Fi to lay out a preset there with a live preview, then send it to this "
@@ -1773,27 +1792,27 @@ msgstr ""
 "顯示一個位址和 QR 碼。在同一 Wi-Fi 下的手機或電腦上開啟它，即可在那裡即時預覽"
 "並編排預設，然後傳送到此裝置。"
 
-#: menu/main_menu.lua:691 menu/main_menu.lua:695
+#: menu/main_menu.lua:729 menu/main_menu.lua:733
 msgid "Font scale"
 msgstr "字型縮放"
 
-#: menu/main_menu.lua:723
+#: menu/main_menu.lua:761
 msgid "Scale spacing…"
 msgstr "縮放間距"
 
-#: menu/main_menu.lua:729
+#: menu/main_menu.lua:767
 msgid "Scale spacing"
 msgstr "縮放間距"
 
-#: menu/main_menu.lua:746
+#: menu/main_menu.lua:784
 msgid "Truncation gap between regions"
 msgstr "區域間截斷間隙"
 
-#: menu/main_menu.lua:750
+#: menu/main_menu.lua:788
 msgid "Truncation gap"
 msgstr "截斷間隙"
 
-#: menu/main_menu.lua:761
+#: menu/main_menu.lua:799
 msgid "Prioritise left/right and truncate long center text"
 msgstr "優先左右區域，截斷過長的中間文字"
 

@@ -71,7 +71,7 @@ done
 
 # Vendored under each repo's own prefix: "bookends_name:bookshelf_name".
 # The bytes must still match; only the file name differs.
-RENAMED="bookends_pubdate.lua:bookshelf_pubdate.lua"
+RENAMED="bookends_pubdate.lua:bookshelf_pubdate.lua bookends_author_name.lua:bookshelf_author_name.lua"
 for pair in $RENAMED; do
     a=${pair%%:*}; b=${pair#*:}
     if [ -f "$ours_dir/$a" ]; then mine="$ours_dir/$a"; other="$theirs_dir/$b"

@@ -6,6 +6,7 @@ local SPACER_PLACEHOLDER = require("bookends_overlay_widget").SPACER_PLACEHOLDER
 local Semantics = require("token_semantics")
 local CalibreMeta = require("calibre_metadata")
 local Published = require("bookends_published")
+local AuthorName = require("bookends_author_name")
 -- gettext, bound to T rather than the conventional `_`: this file uses `_` as
 -- a throwaway elsewhere, and one careless rebinding would silently turn every
 -- translated string back into its msgid.
@@ -30,6 +31,10 @@ local Tokens = {}
 -- include the current page in their count (e.g. 'n→1' instead of 'n−1→0').
 -- Default false matches stock KOReader's default behaviour.
 Tokens.pages_left_includes_current = false
+
+-- Set by main.lua too: how the author tokens show a name (#141). "auto" is as
+-- the book stores it, "first_last" and "last_first" as AuthorName.formatted.
+Tokens.author_format = "auto"
 
 -- Returns the current page number across page-mode and scroll-mode for both
 -- CRE and KOPT. In CRE scroll mode, ReaderView:onPosUpdate only updates
@@ -750,13 +755,37 @@ function Tokens._readStatsBookSummary(ui, cache)
     return result
 end
 
--- Split KOReader's newline-separated authors string into a list. Drops empties
--- because KOReader can yield trailing "\n" or "\n\n" runs from messy metadata.
+-- What follows a name rather than being one: "Martin Luther King, Jr.".
+local NAME_SUFFIX = { jr = true, sr = true, ii = true, iii = true, iv = true,
+    phd = true, md = true, esq = true }
+
+-- formatAuthor(name) -> the name in the reader's chosen form. AuthorName does
+-- the turning; it was written for sorting, so it answers with the first of
+-- several names and takes "Jr." for a first name. Both are dealt with here.
+local function formatAuthor(name)
+    if Tokens.author_format == "auto" then return name end
+    for _i, sep in ipairs{ ";", "&", " and " } do
+        local a, b = name:find(sep, 1, true)
+        if a then
+            return formatAuthor(name:sub(1, a - 1)) .. sep .. formatAuthor(name:sub(b + 1))
+        end
+    end
+    local before, core, after = name:match("^(%s*)(.-)(%s*)$")
+    local rest, suffix = core:match("^(.+),%s*([^,]+)$")
+    if rest and NAME_SUFFIX[(suffix:lower():gsub("%.", ""))] then
+        core, after = rest, ", " .. suffix .. after
+    end
+    return before .. AuthorName.formatted(core, Tokens.author_format) .. after
+end
+
+-- Split KOReader's newline-separated authors string into a list, each name as
+-- the reader wants it. Drops empties because KOReader can yield trailing "\n"
+-- or "\n\n" runs from messy metadata.
 local function splitAuthors(authors_raw)
     local list = {}
     if not authors_raw or authors_raw == "" then return list end
     for a in (authors_raw .. "\n"):gmatch("([^\n]*)\n") do
-        if a ~= "" then table.insert(list, a) end
+        if a ~= "" then table.insert(list, formatAuthor(a)) end
     end
     return list
 end

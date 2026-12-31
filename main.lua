@@ -886,6 +886,7 @@ function Bookends:loadSettings()
     -- Mirror to the Tokens module so %L / %l can read without a settings
     -- handle. main.lua owns the settings; Tokens just consults the flag.
     Tokens.pages_left_includes_current = self.settings:isTrue("pages_left_includes_current")
+    Tokens.author_format = self.settings:readSetting("author_format", "auto")
 
     -- Per-position settings
     self.positions = {}
