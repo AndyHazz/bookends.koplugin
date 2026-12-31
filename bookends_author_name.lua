@@ -7,6 +7,7 @@
 --                                  (separators: " & ", " and ", ";",
 --                                  newline); formatted() shows them all
 --   "Forename Surname, Jr."     -> the suffix is neither name
+--   "Dorling Kindersley, Inc."  -> a company, kept whole
 -- Compound surnames with particles ("Le Guin", "van der Berg",
 -- "de la Cruz", "Nikki St. Crowe") are kept whole when the preceding
 -- word is a known particle. Used as a fallback only -- when Calibre
@@ -35,16 +36,49 @@ local PARTICLES = {
 
 -- What can follow a name without being part of it, lowercase, no periods.
 local SUFFIXES = {
-    jr = true, sr = true, ii = true, iii = true, iv = true,
-    phd = true, md = true, esq = true,
+    jr = true, sr = true, junior = true, iii = true,
+    ["p\xC3\xA8re"] = true, fils = true,  -- Dumas, father and son
+    phd = true, md = true, esq = true, edd = true, psyd = true,
+    dphil = true, mba = true, msc = true, bsc = true,
+}
+-- These are also names or initials ("Pere" is Catalan for Peter, "van der
+-- Berg, M.A."), so they count only after a full "Surname, Forename, ".
+local LATE_SUFFIXES = {
+    pere = true, v = true, ma = true, ba = true, jd = true, rn = true,
+    dds = true, dvm = true, cpa = true, sj = true, mbe = true, obe = true,
+    cbe = true,
+}
+-- Words that end a company's name, which is never turned round.
+local COMPANY = {
+    inc = true, incorporated = true, ltd = true, limited = true, llc = true,
+    llp = true, plc = true, corp = true, corporation = true, company = true,
+    pty = true, gmbh = true, kg = true,
 }
 
 local function trim(s)
     return (s:match("^%s*(.-)%s*$"))
 end
 
+local function bare(word)
+    return (word:lower():gsub("%.", ""))
+end
+
 local function isSuffix(word)
-    return SUFFIXES[(word:lower():gsub("%.", ""))] == true
+    -- Numerals only in capitals and without periods: "Ii" and "Vi" are
+    -- names, "I.V." is initials.
+    return SUFFIXES[bare(word)] == true or word:match("^[IVX][IVX]+%.?$") ~= nil
+end
+
+-- isCommaSuffix(word, rest): is `word` a suffix, standing after "rest, "?
+-- After a lone word the comma is the surname's ("Rahman, Md"), so it is a
+-- forename.
+local function isCommaSuffix(word, rest)
+    if rest:find(",", 1, true) then
+        return isSuffix(word) or bare(word) == "senior"
+            or LATE_SUFFIXES[bare(word)] == true
+    end
+    return rest:find("%S%s+%S") ~= nil
+        and (isSuffix(word) or bare(word) == "senior")
 end
 
 local function wordsOf(s)
@@ -81,6 +115,20 @@ function AuthorName.firstOf(raw)
     return raw
 end
 
+-- "Dorling Kindersley, Inc." -> "Dorling Kindersley", { "Inc." }, or nil when
+-- the name is not a company's. "Co" is also a surname, so it needs its period.
+local function splitCompany(s)
+    local found = {}
+    while true do
+        local rest, last = s:match("^(.-)[%s,]+([^%s,]+)$")
+        if not rest or rest == "" then break end
+        if not (COMPANY[bare(last)] or last:lower() == "co.") then break end
+        table.insert(found, 1, last)
+        s = rest
+    end
+    if #found > 0 then return s, found end
+end
+
 -- Take trailing suffix words off a word list, leaving at least `keep` words.
 local function popSuffixes(words, keep, found)
     while #words > keep and isSuffix(words[#words]) do
@@ -96,14 +144,14 @@ end
 -- tying every such author at the empty string.
 local function parse(name)
     local s, suffixes = trim((name:gsub("^[%s,]+", ""))), {}
-    -- "Forename Surname, Jr." and "Surname, Forename, Jr.". After a lone
-    -- word the comma is the surname's ("Rahman, Md"), so that is a name.
+    -- A company has no forename: its whole name serves as both, like a
+    -- single-word author's.
+    local company, endings = splitCompany(s)
+    if company then return company, company, endings end
+    -- "Forename Surname, Jr." and "Surname, Forename, Jr.".
     while true do
         local rest, last = s:match("^(.+),%s*([^,%s]+)$")
-        if not rest or not isSuffix(last)
-                or not (rest:find(",", 1, true) or #wordsOf(rest) > 1) then
-            break
-        end
+        if not rest or not isCommaSuffix(last, rest) then break end
         table.insert(suffixes, 1, last)
         s = trim(rest)
     end
