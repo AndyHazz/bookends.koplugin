@@ -322,6 +322,38 @@ test("the folder is not scanned when neither token is used", function()
     eq(scans, 0, "directory scans")
 end)
 
+test("[if:file_num] and [if:file_count] compare as numbers", function()
+    setFolder({ ["ch01.cbz"] = {}, ["ch02.cbz"] = {}, ["ch03.cbz"] = {} })
+    local function ex(fmt, name) return (Tokens.expand(fmt, expandUI(name), 0, 0)) end
+    eq(ex("[if:file_count>1]%file_num/%file_count[/if]", "ch02.cbz"), "2/3")
+    eq(ex("[if:file_num=@file_count]last[else]more[/if]", "ch03.cbz"), "last")
+    eq(ex("[if:file_num=@file_count]last[else]more[/if]", "ch02.cbz"), "more")
+    setFolder({ ["ch01.cbz"] = {} })
+    eq(ex("[if:file_count>1]%file_num/%file_count[/if]", "ch01.cbz"), "")
+end)
+
+test("a condition about something else does not scan the folder", function()
+    setFolder({ ["ch01.cbz"] = {}, ["ch02.cbz"] = {} })
+    local scans = 0
+    local real_dir = package.loaded["libs/libkoreader-lfs"].dir
+    package.loaded["libs/libkoreader-lfs"].dir = function(p)
+        scans = scans + 1
+        return real_dir(p)
+    end
+    Tokens.expand("[if:page_num>1]%page_num[/if]", expandUI("ch01.cbz"), 0, 0)
+    package.loaded["libs/libkoreader-lfs"].dir = real_dir
+    eq(scans, 0, "directory scans")
+end)
+
+test("[if:file_num] is false when the folder is unreadable", function()
+    setFolder({ ["ch01.cbz"] = {} })
+    unreadable = true
+    Tokens.flushFolderCache()
+    eq((Tokens.expand("[if:file_num]yes[else]no[/if][if:file_count]yes[else]no[/if]",
+        expandUI("ch01.cbz"), 0, 0)), "nono")
+    unreadable = false
+end)
+
 test("a line of only folder tokens auto-hides when the folder is unreadable", function()
     setFolder({ ["ch01.cbz"] = {} })
     unreadable = true

@@ -192,15 +192,14 @@ test("the other metadata tokens gate on themselves", function()
 end)
 
 -- A condition that is missing says nothing: it only ever reads false. So every
--- book token the picker offers must have a value for conditions, or be listed.
+-- book token the picker offers must have a value for conditions.
 test("every book token in the picker works as a condition", function()
-    local NOT_YET = { file_num = true, file_count = true }
     local state = Tokens.buildConditionState(mkUI(), 0, 0)
     local f = assert(io.open("menu/tokens_catalogue.lua"))
     local n = 0
     for line in f:lines() do
         local key = line:match('token = "%%([%w_]+)", chip = "book"')
-        if key and not NOT_YET[key] then
+        if key then
             n = n + 1
             assert(state[key] ~= nil, "%" .. key .. " has no condition")
         end

@@ -2071,6 +2071,11 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     end
     if refs("description") then state.description = descriptionLine(ui) end
     if refs("added") then state.added = addedDate(ui) end
+    -- Asked for by name only: the first look at a folder lists its files.
+    if refs("file_num", "file_count") then
+        local num, count = Tokens.folderPosition(ui)
+        state.file_num, state.file_count = num or "", count or ""
+    end
     if refs("size") then state.size = sizeText(ui) end
     if refs("opened") then state.opened = openedDate(ui) end
     if refs("favourite", "favorite") then
