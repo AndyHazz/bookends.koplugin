@@ -437,14 +437,17 @@ end
 -- keys already on the new vocabulary (batt, title, author, book_pct, speed,
 -- session, session_pages, wifi, connected, charging, light, invert, time,
 -- day, page, format, series) are unchanged and not aliased.
--- Display words for the four canonical statuses. Deferred calls rather than
--- eager strings so the active locale is read at render time, and a table rather
--- than logic inside token_semantics so that module needs no gettext.
+-- Display words for the canonical statuses. "dnf" (did not finish) is KOReader's
+-- stored word for Abandoned; its stored "abandoned" is On hold, and reaches here
+-- as on_hold. Deferred calls rather than eager strings so the active locale is
+-- read at render time, and a table rather than logic inside token_semantics so
+-- that module needs no gettext.
 local STATUS_LABELS = {
     unread   = function() return T("Unread")   end,
     reading  = function() return T("Reading")  end,
     on_hold  = function() return T("On hold")  end,
     finished = function() return T("Finished") end,
+    dnf      = function() return T("Abandoned") end,
 }
 
 local STATE_ALIAS = {

@@ -131,6 +131,20 @@ test("[if:status=...] tests the same word %status shows", function()
     eq(ex("[if:status!=finished]%status_label[/if]", with("reading")), "Reading")
 end)
 
+-- KOReader stores its Abandoned status as "dnf"; its stored word "abandoned"
+-- is the older one and still means On hold.
+test("an Abandoned book is dnf, and On hold keeps its own word", function()
+    local function with(status)
+        return mkUI{ doc_settings = {
+            readSetting = function() return { status = status } end } }
+    end
+    eq(ex("%status", with("dnf")), "dnf")
+    eq(ex("%status_label", with("dnf")), "Abandoned")
+    eq(ex("[if:status=dnf]gave up[/if]", with("dnf")), "gave up")
+    eq(ex("%status_label", with("abandoned")), "On hold")
+    eq(ex("[if:status=dnf]gave up[/if]", with("abandoned")), "")
+end)
+
 test("%status is 'unread' when there is no DocSettings summary", function()
     local ui = mkUI{ doc_settings = { readSetting = function() return nil end } }
     eq(ex("%status", ui), "unread")

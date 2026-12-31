@@ -52,7 +52,7 @@ M.TOKENS = {
     { description = _("Document files in folder"), token = "%file_count", chip = "book" },
     { description = _("Number of authors"), token = "%author_count", chip = "book" },
     { description = _("Short author list ('A, B, et al.' for 3+)"), token = "%authors_short", chip = "book" },
-    { description = _("Reading status value (unread/reading/on_hold/finished)"), token = "%status", chip = "book" },
+    { description = _("Reading status value (unread/reading/on_hold/finished/dnf)"), token = "%status", chip = "book" },
     { description = _("Reading status as a word"), token = "%status_label", chip = "book" },
     { description = _("Your rating as stars"), token = "%rating", chip = "book" },
     { description = _("Your rating as a number"), token = "%rating_number", chip = "book" },

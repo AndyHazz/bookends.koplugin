@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:58+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -419,7 +419,7 @@ msgstr "Sáv vastagsága"
 msgid "Read"
 msgstr "Olvasott"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: bookends_line_editor.lua:527 bookends_tokens.lua:446
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Olvasatlan"
@@ -487,23 +487,27 @@ msgstr "%1. sor: %2"
 msgid "Delete"
 msgstr "Törlés"
 
-#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Olvasás"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:448
 msgid "On hold"
 msgstr "Félretéve"
 
-#: bookends_tokens.lua:447
+#: bookends_tokens.lua:449
 msgid "Finished"
 msgstr "Befejezett"
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:450
+msgid "Abandoned"
+msgstr "Félbehagyott"
+
+#: bookends_tokens.lua:3579
 msgid " and "
 msgstr " és "
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:3579
 msgid ", et al."
 msgstr ", et al."
 
@@ -2564,8 +2568,8 @@ msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Rövid szerzőlista ('A, B, et al.' 3+ esetén)"
 
 #: menu/tokens_catalogue.lua:55
-msgid "Reading status value (unread/reading/on_hold/finished)"
-msgstr "Olvasási állapot értéke (unread/reading/on_hold/finished)"
+msgid "Reading status value (unread/reading/on_hold/finished/dnf)"
+msgstr "Olvasási állapot értéke (unread/reading/on_hold/finished/dnf)"
 
 #: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends 5.7.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:58+0000\n"
 "PO-Revision-Date: 2026-08-21 05:07+0200\n"
 "Last-Translator: advokatb <igor.butsky@gmail.com>\n"
 "Language-Team: advokatb <igor.butsky@gmail.com>\n"
@@ -425,7 +425,7 @@ msgstr "Товщина смуги"
 msgid "Read"
 msgstr "Прочитане"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: bookends_line_editor.lua:527 bookends_tokens.lua:446
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Непрочитане"
@@ -493,23 +493,27 @@ msgstr "Рядок %1: %2"
 msgid "Delete"
 msgstr "Видалити"
 
-#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Читання"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:448
 msgid "On hold"
 msgstr "На черзі"
 
-#: bookends_tokens.lua:447
+#: bookends_tokens.lua:449
 msgid "Finished"
 msgstr "Прочитано"
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:450
+msgid "Abandoned"
+msgstr "Закинуто"
+
+#: bookends_tokens.lua:3579
 msgid " and "
 msgstr " і "
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:3579
 msgid ", et al."
 msgstr ", та ін."
 
@@ -2568,8 +2572,8 @@ msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Короткий список авторів («А, Б, та ін.» для 3+)"
 
 #: menu/tokens_catalogue.lua:55
-msgid "Reading status value (unread/reading/on_hold/finished)"
-msgstr "Значення статусу читання (unread/reading/on_hold/finished)"
+msgid "Reading status value (unread/reading/on_hold/finished/dnf)"
+msgstr "Значення статусу читання (unread/reading/on_hold/finished/dnf)"
 
 #: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"

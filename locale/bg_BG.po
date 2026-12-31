@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:58+0000\n"
 "PO-Revision-Date: 2026-04-21 14:00+0000\n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -418,7 +418,7 @@ msgstr "Дебелина на лентата"
 msgid "Read"
 msgstr "Прочетена"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: bookends_line_editor.lua:527 bookends_tokens.lua:446
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Непрочетена"
@@ -486,23 +486,27 @@ msgstr "Ред %1: %2"
 msgid "Delete"
 msgstr "Изтриване"
 
-#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Четене"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:448
 msgid "On hold"
 msgstr "Оставена"
 
-#: bookends_tokens.lua:447
+#: bookends_tokens.lua:449
 msgid "Finished"
 msgstr "Прочетена"
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:450
+msgid "Abandoned"
+msgstr "Изоставена"
+
+#: bookends_tokens.lua:3579
 msgid " and "
 msgstr " и "
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:3579
 msgid ", et al."
 msgstr ", и др."
 
@@ -2570,8 +2574,8 @@ msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Кратък списък на авторите („A, B, и др.“ за 3+ автора)"
 
 #: menu/tokens_catalogue.lua:55
-msgid "Reading status value (unread/reading/on_hold/finished)"
-msgstr "Стойност на статуса за четене (unread/reading/on_hold/finished)"
+msgid "Reading status value (unread/reading/on_hold/finished/dnf)"
+msgstr "Стойност на статуса за четене (unread/reading/on_hold/finished/dnf)"
 
 #: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"

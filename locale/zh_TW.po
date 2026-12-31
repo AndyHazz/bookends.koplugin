@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:58+0000\n"
 "PO-Revision-Date: 2026-12-26 22:44+0800\n"
 "Last-Translator: gsWang\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -418,7 +418,7 @@ msgstr "進度列粗細"
 msgid "Read"
 msgstr "已讀"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: bookends_line_editor.lua:527 bookends_tokens.lua:446
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "未讀"
@@ -486,23 +486,27 @@ msgstr "第 %1 行：%2"
 msgid "Delete"
 msgstr "刪除"
 
-#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "閱讀"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:448
 msgid "On hold"
 msgstr "擱置"
 
-#: bookends_tokens.lua:447
+#: bookends_tokens.lua:449
 msgid "Finished"
 msgstr "讀完"
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:450
+msgid "Abandoned"
+msgstr "棄讀"
+
+#: bookends_tokens.lua:3579
 msgid " and "
 msgstr " 和 "
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:3579
 msgid ", et al."
 msgstr " 等"
 
@@ -2522,8 +2526,8 @@ msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "簡短作者清單（3 位以上時為「第一位作者、第二位作者等」）"
 
 #: menu/tokens_catalogue.lua:55
-msgid "Reading status value (unread/reading/on_hold/finished)"
-msgstr "閱讀狀態值（unread/reading/on_hold/finished）"
+msgid "Reading status value (unread/reading/on_hold/finished/dnf)"
+msgstr "閱讀狀態值（unread/reading/on_hold/finished/dnf）"
 
 #: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"

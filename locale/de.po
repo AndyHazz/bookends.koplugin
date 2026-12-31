@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:53+0000\n"
+"POT-Creation-Date: 2026-12-31 06:58+0000\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -419,7 +419,7 @@ msgstr "Balkendicke"
 msgid "Read"
 msgstr "Gelesen"
 
-#: bookends_line_editor.lua:527 bookends_tokens.lua:444
+#: bookends_line_editor.lua:527 bookends_tokens.lua:446
 #: menu/progress_bar_menu.lua:276
 msgid "Unread"
 msgstr "Ungelesen"
@@ -487,23 +487,27 @@ msgstr "Zeile %1: %2"
 msgid "Delete"
 msgstr "Löschen"
 
-#: bookends_tokens.lua:445 menu/icons_catalogue.lua:27
+#: bookends_tokens.lua:447 menu/icons_catalogue.lua:27
 msgid "Reading"
 msgstr "Lesen"
 
-#: bookends_tokens.lua:446
+#: bookends_tokens.lua:448
 msgid "On hold"
 msgstr "Zurückgestellt"
 
-#: bookends_tokens.lua:447
+#: bookends_tokens.lua:449
 msgid "Finished"
 msgstr "Beendet"
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:450
+msgid "Abandoned"
+msgstr "Abgebrochen"
+
+#: bookends_tokens.lua:3579
 msgid " and "
 msgstr " und "
 
-#: bookends_tokens.lua:3566
+#: bookends_tokens.lua:3579
 msgid ", et al."
 msgstr ", u. a."
 
@@ -2570,8 +2574,8 @@ msgid "Short author list ('A, B, et al.' for 3+)"
 msgstr "Kurze Autorenliste ('A, B, u. a.' bei 3 oder mehr)"
 
 #: menu/tokens_catalogue.lua:55
-msgid "Reading status value (unread/reading/on_hold/finished)"
-msgstr "Wert des Lesestatus (unread/reading/on_hold/finished)"
+msgid "Reading status value (unread/reading/on_hold/finished/dnf)"
+msgstr "Wert des Lesestatus (unread/reading/on_hold/finished/dnf)"
 
 #: menu/tokens_catalogue.lua:56
 msgid "Reading status as a word"
