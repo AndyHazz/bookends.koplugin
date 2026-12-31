@@ -368,7 +368,7 @@ For the full list of conditional state keys (wifi, batt, light_pct, night, time,
 
 EXAMPLES
 
-  [if:authors>1]%author, et al.[else]%author[/if]
+  [if:author_count>1]%author, et al.[else]%author[/if]
   [if:batt<20]LOW %batt[/if]
   [if:time>=18:00 and time<18:30]6–6:30[/if]
   [if:not series]Standalone[/if]
