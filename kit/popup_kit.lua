@@ -351,6 +351,26 @@ function Kit.focusCard(widget, bb)
     return true
 end
 
+-- _fitRows(o) -> nil when o.items fit even cells across o.width, else the rows
+-- to lay them out in: one, if they fit it at their own widths, or two.
+Kit.FIT_PAD = Space.px(8)
+function Kit._fitRows(o)
+    local n, widest, sum = #o.items, 0, 0
+    for _i, it in ipairs(o.items) do
+        -- The bold (active) width, so picking one never changes the rows.
+        local w = TextWidget:new{ text = it.label or "", face = o.face, bold = true }:getSize().w
+        widest, sum = math.max(widest, w), sum + w + 2 * Kit.FIT_PAD
+    end
+    if widest + 2 * Space.px(6) <= math.floor(o.width / n) then return nil end
+    if sum <= o.width then return { o.items } end
+    local first, second = {}, {}
+    for i, it in ipairs(o.items) do
+        local row = i <= math.ceil(n / 2) and first or second
+        row[#row + 1] = it
+    end
+    return { first, second }
+end
+
 -- segmented(o) -> widget, focus_rows: one rounded control split into cells,
 -- the active cell filled black with a bold white label. It draws its own
 -- outline and dividers.
@@ -362,8 +382,19 @@ end
 --   o.width   total width, split evenly; nil sizes each cell to its label
 --   o.pad_h   label side padding when sized to labels (default Space.px(16))
 --   o.pad_v   label top/bottom padding (default Space.px(12))
+--   o.fit     with o.width: labels too long for even cells are not cut short,
+--             the cells follow their labels instead, over two rows if one
+--             will not hold them (five statuses, a large font, long words)
 function Kit.segmented(o)
     local items, n = o.items, #o.items
+    if o.fit and o.width then
+        local rows = Kit._fitRows(o)
+        if rows then
+            return Kit.segmentedGrid{ rows = rows, active = o.active, face = o.face,
+                width = o.width, pad_h = Kit.FIT_PAD, pad_v = o.pad_v, on_pick = o.on_pick,
+                allow_none = o.allow_none }
+        end
+    end
     local pad_h = o.pad_h or Space.px(16)
     local pad_v = o.pad_v or Space.px(12)
     local labels, widths, label_h = {}, {}, 0
@@ -539,7 +570,7 @@ end
 -- the lot, a line between rows (a wrapped bar of separate rows read as two
 -- unconnected controls). Only the control's own corners are rounded.
 --   o.rows { { {key=, label=}, ... }, ... }, o.active, o.on_pick, o.face,
---   o.width, o.pad_h, o.pad_v
+--   o.width, o.pad_h, o.pad_v, o.allow_none; an item's enabled == false
 function Kit.segmentedGrid(o)
     local pad_h = o.pad_h or Space.px(16)
     local pad_v = o.pad_v or Space.px(12)
@@ -552,7 +583,8 @@ function Kit.segmentedGrid(o)
         for i, it in ipairs(items) do
             local on = it.key == o.active
             labels[i] = TextWidget:new{ text = it.label or "", face = o.face, bold = on,
-                fgcolor = on and white or black }
+                fgcolor = on and white
+                    or (it.enabled == false and Blitbuffer.COLOR_GRAY) or black }
             natural[i] = labels[i]:getSize().w + 2 * pad_h
             sum = sum + natural[i]
             label_h = math.max(label_h, labels[i]:getSize().h)
@@ -573,10 +605,13 @@ function Kit.segmentedGrid(o)
         local cx = 0
         for i, it in ipairs(row.items) do
             local key, w = it.key, row.widths[i]
+            local disabled = it.enabled == false
             local cell = Kit.tapCell(
                 CenterContainer:new{ dimen = Geom:new{ w = w, h = h }, row.labels[i] },
                 w, h, function()
-                    if key ~= o.active and o.on_pick then o.on_pick(key) end
+                    if disabled or not o.on_pick then return end
+                    if key ~= o.active then o.on_pick(key)
+                    elseif o.allow_none then o.on_pick(nil) end
                 end)
             hg[#hg + 1], fr[#fr + 1] = cell, cell
             cells[#cells + 1] = { x = cx, y = (ri - 1) * h, w = w, on = key == o.active,

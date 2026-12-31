@@ -18,7 +18,8 @@
 --             the one(s) on are black
 --   segmented label (optional), items { {key, label} }, active, on_pick(key),
 --             allow_none (a tap on the active one un-picks it): label at the
---             left, the control at the right (full width with no label)
+--             left, the control at the right (full width with no label;
+--             fit = true there: long labels wrap to a second row, not cut)
 --   stepper   label, value (text), on_dec, on_inc: label, then  -  value  +
 --             seg {items, active, on_pick} (optional): a segmented control
 --             in the label's place, filling the line up to the stepper;
@@ -415,7 +416,7 @@ function R.segmented(ctx, b)
     if not b.label then
         local seg, rows = Kit.segmented{ items = b.items, active = b.active,
             on_pick = b.on_pick, allow_none = b.allow_none, face = face, width = ctx.w,
-            pad_v = Space.px(8) }
+            fit = b.fit, pad_v = Space.px(8) }
         for _i, r in ipairs(rows) do ctx.layout[#ctx.layout + 1] = r end
         return seg
     end
