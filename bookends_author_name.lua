@@ -4,7 +4,9 @@
 --   "Forename Surname"          -> surname = last word
 --   "Surname, Forename"         -> surname = part before the comma
 --   "Author1 & Author2"         -> uses Author1 only
---                                  (separators: " & ", " and ", ";")
+--                                  (separators: " & ", " and ", ";",
+--                                  newline); formatted() shows them all
+--   "Forename Surname, Jr."     -> the suffix is neither name
 -- Compound surnames with particles ("Le Guin", "van der Berg",
 -- "de la Cruz", "Nikki St. Crowe") are kept whole when the preceding
 -- word is a known particle. Used as a fallback only -- when Calibre
@@ -31,74 +33,120 @@ local PARTICLES = {
     el  = true, al  = true, bin = true, ibn  = true,
 }
 
--- pickFirstAuthor(s): drop second-and-subsequent authors.
-local function pickFirstAuthor(s)
-    if not s or s == "" then return "" end
-    -- Multiple authors (multiple <dc:creator> elements) arrive NEWLINE-
-    -- separated from BIM -- the same separator splitAuthors() splits on.
-    -- Take the first line before looking for inline separators, otherwise
-    -- a "Forename Surname\nForename2 Surname2" string (no comma, no ";")
-    -- falls through to surnameOf's whitespace walk and yields the LAST
-    -- author's surname (e.g. "Terry Pratchett\nStephen Baxter" -> "Baxter"),
-    -- splitting a co-authored book away from the rest of its series.
-    s = s:match("^[^\r\n]*") or s
-    -- Then split on " & " or " and " or ";". Take the first part.
-    local first = s:match("^(.-)%s*&") or s:match("^(.-)%s+and%s") or s:match("^(.-);")
-    return (first and first ~= "") and first or s
+-- What can follow a name without being part of it, lowercase, no periods.
+local SUFFIXES = {
+    jr = true, sr = true, ii = true, iii = true, iv = true,
+    phd = true, md = true, esq = true,
+}
+
+local function trim(s)
+    return (s:match("^%s*(.-)%s*$"))
+end
+
+local function isSuffix(word)
+    return SUFFIXES[(word:lower():gsub("%.", ""))] == true
+end
+
+local function wordsOf(s)
+    local words = {}
+    for w in s:gmatch("%S+") do words[#words + 1] = w end
+    return words
+end
+
+-- Several authors in one string: multiple <dc:creator> elements arrive
+-- NEWLINE-separated from BIM, others are written " & ", " and " or ";".
+local SEPARATORS = { "%s*[\r\n]+%s*", "%s*&%s*", "%s+and%s+", "%s*;%s*" }
+
+-- nextAuthor(s, pos) -> the author starting at pos, the separator after it
+-- ("" at the end), and where the next one starts (nil at the end).
+local function nextAuthor(s, pos)
+    local from, to
+    for _i, sep in ipairs(SEPARATORS) do
+        local a, b = s:find(sep, pos)
+        if a and (not from or a < from) then from, to = a, b end
+    end
+    if not from then return s:sub(pos), "", nil end
+    return s:sub(pos, from - 1), s:sub(from, to), to + 1
+end
+
+-- firstOf(raw): the first author of the string, as written.
+function AuthorName.firstOf(raw)
+    if type(raw) ~= "string" then return "" end
+    local pos = 1
+    while pos do
+        local name, _sep, after = nextAuthor(raw, pos)
+        if name ~= "" then return name end
+        pos = after
+    end
+    return raw
+end
+
+-- Take trailing suffix words off a word list, leaving at least `keep` words.
+local function popSuffixes(words, keep, found)
+    while #words > keep and isSuffix(words[#words]) do
+        table.insert(found, 1, (table.remove(words):gsub(",$", "")))
+    end
+    return table.concat(words, " ")
+end
+
+-- parse(name) -> surname, given, suffixes (a list, usually empty). `name` is
+-- ONE author. A single-word author (a folder named after a surname, or a
+-- handle like "AndyHazz") has no split to make, so the word is returned as
+-- both: sorting on either key then places it alphabetically rather than
+-- tying every such author at the empty string.
+local function parse(name)
+    local s, suffixes = trim((name:gsub("^[%s,]+", ""))), {}
+    -- "Forename Surname, Jr." and "Surname, Forename, Jr.". After a lone
+    -- word the comma is the surname's ("Rahman, Md"), so that is a name.
+    while true do
+        local rest, last = s:match("^(.+),%s*([^,%s]+)$")
+        if not rest or not isSuffix(last)
+                or not (rest:find(",", 1, true) or #wordsOf(rest) > 1) then
+            break
+        end
+        table.insert(suffixes, 1, last)
+        s = trim(rest)
+    end
+    -- "Surname, Forename", with a suffix possible on either part.
+    local before, after = s:match("^([^,]+),%s*(.*)$")
+    if before then
+        local on_given, on_surname = {}, {}
+        local given   = popSuffixes(wordsOf(after), 1, on_given)
+        local surname = popSuffixes(wordsOf(before), 1, on_surname)
+        for i = #on_given, 1, -1 do table.insert(suffixes, 1, on_given[i]) end
+        for i = #on_surname, 1, -1 do table.insert(suffixes, 1, on_surname[i]) end
+        if given == "" and not surname:find(" ", 1, true) then given = surname end
+        return surname, given, suffixes
+    end
+    -- "Forename Surname". Two words are always forename and surname, so
+    -- "Naosuke Ii" keeps the surname that looks like a numeral.
+    local words = wordsOf(s)
+    popSuffixes(words, 2, suffixes)
+    if #words == 0 then return "", "", suffixes end
+    if #words == 1 then return words[1], words[1], suffixes end
+    -- Walk back from the end picking up known particles.
+    local idx = #words - 1
+    while idx >= 1 and PARTICLES[words[idx]:lower()] do idx = idx - 1 end
+    return table.concat(words, " ", idx + 1), table.concat(words, " ", 1, idx), suffixes
 end
 
 function AuthorName.surnameOf(raw)
     if type(raw) ~= "string" or raw == "" then return "" end
-    local s = pickFirstAuthor(raw)
-    -- "Surname, Forename" form
-    local before_comma = s:match("^([^,]+),")
-    if before_comma then return before_comma:gsub("^%s+", ""):gsub("%s+$", "") end
-    -- "Forename Surname" form -- split on whitespace, take from end.
-    local words = {}
-    for w in s:gmatch("%S+") do words[#words + 1] = w end
-    if #words == 0 then return "" end
-    if #words == 1 then return words[1] end
-    -- Particle handling: walk back from the end picking up known particles.
-    local idx = #words - 1
-    while idx >= 1 do
-        if PARTICLES[words[idx]:lower()] then
-            idx = idx - 1
-        else
-            break
-        end
-    end
-    local out = words[idx + 1]
-    for i = idx + 2, #words do out = out .. " " .. words[i] end
-    return out
+    return (parse(AuthorName.firstOf(raw)))
 end
 
 function AuthorName.givenOf(raw)
     if type(raw) ~= "string" or raw == "" then return "" end
-    local s = pickFirstAuthor(raw)
-    -- "Surname, Forename" form -> after the comma.
-    local after_comma = s:match(",%s*(.+)$")
-    if after_comma then return after_comma:gsub("^%s+", ""):gsub("%s+$", "") end
-    -- "Forename Surname" form -> everything except the surname tail.
-    local words = {}
-    for w in s:gmatch("%S+") do words[#words + 1] = w end
-    if #words == 0 then return "" end
-    -- Single-word authors (folder named after surname, or just a handle
-    -- like "AndyHazz") have no distinct given/surname split. We return
-    -- the word for both surname and given so that sorting on either key
-    -- places the entry in alphabetical position rather than tying every
-    -- single-word author at the empty string.
-    if #words == 1 then return words[1] end
-    -- Mirror surnameOf to find the surname's start.
-    local idx = #words - 1
-    while idx >= 1 do
-        if PARTICLES[words[idx]:lower()] then idx = idx - 1
-        else break end
-    end
-    local out = nil
-    for i = 1, idx do
-        out = out and (out .. " " .. words[i]) or words[i]
-    end
-    return out or ""
+    local _surname, given = parse(AuthorName.firstOf(raw))
+    return given
+end
+
+-- suffixOf(raw): "Jr." or "" - what surnameOf and givenOf leave out, for a
+-- caller that has to tell a father from a son.
+function AuthorName.suffixOf(raw)
+    if type(raw) ~= "string" or raw == "" then return "" end
+    local _surname, _given, suffixes = parse(AuthorName.firstOf(raw))
+    return table.concat(suffixes, " ")
 end
 
 -- surnameSortKey(raw): canonical lowercase surname for SORT + alpha-jump
@@ -130,25 +178,40 @@ end
 --   "first_last" — always "Forename Surname" (e.g. "Richard Osman").
 --   "last_first" — always "Surname, Forename" (e.g. "Osman, Richard").
 --
--- Falls back to raw when the parser can't extract both a given and a
--- surname (single-word "AndyHazz"-style authors, empty input, etc.) so
--- the user never sees a stripped-down version of a name we couldn't
--- parse confidently.
+-- Several authors are each converted, keeping the text between them. A suffix
+-- goes last: "Martin Luther King Jr.", "King, Martin Luther, Jr.".
+--
+-- An author the parser can't split into a given name and a surname
+-- (single-word "AndyHazz"-style names, etc.) is left as stored, so the user
+-- never sees a stripped-down version of a name we couldn't parse confidently.
+local function formatOne(name, mode)
+    local surname, given, suffixes = parse(name)
+    if surname == "" or given == "" or given:lower() == surname:lower() then
+        return name
+    end
+    if mode == "first_last" then
+        table.insert(suffixes, 1, given .. " " .. surname)
+        return table.concat(suffixes, " ")
+    end
+    table.insert(suffixes, 1, surname .. ", " .. given)
+    return table.concat(suffixes, ", ")
+end
+
 function AuthorName.formatted(raw, mode)
     if type(raw) ~= "string" or raw == "" then return raw end
-    if mode == nil or mode == "auto" then return raw end
-    local surname = AuthorName.surnameOf(raw)
-    local given   = AuthorName.givenOf(raw)
-    if not surname or surname == "" then return raw end
-    if not given   or given   == "" then return raw end
-    -- Identical given == surname (single-word author) leaves no work to do.
-    if given:lower() == surname:lower() then return raw end
-    if mode == "first_last" then
-        return given .. " " .. surname
-    elseif mode == "last_first" then
-        return surname .. ", " .. given
+    if mode ~= "first_last" and mode ~= "last_first" then return raw end
+    local out, pos, between = {}, 1, nil
+    while pos do
+        local name, sep, after = nextAuthor(raw, pos)
+        -- A separator with no name on one side ("King, Stephen;") is dropped.
+        if name:find("%S") then
+            if between then out[#out + 1] = between end
+            out[#out + 1] = formatOne(name, mode)
+            between = sep
+        end
+        pos = after
     end
-    return raw
+    return #out > 0 and table.concat(out) or raw
 end
 
 return AuthorName

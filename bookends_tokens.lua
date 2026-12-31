@@ -755,29 +755,6 @@ function Tokens._readStatsBookSummary(ui, cache)
     return result
 end
 
--- What follows a name rather than being one: "Martin Luther King, Jr.".
-local NAME_SUFFIX = { jr = true, sr = true, ii = true, iii = true, iv = true,
-    phd = true, md = true, esq = true }
-
--- formatAuthor(name) -> the name in the reader's chosen form. AuthorName does
--- the turning; it was written for sorting, so it answers with the first of
--- several names and takes "Jr." for a first name. Both are dealt with here.
-local function formatAuthor(name)
-    if Tokens.author_format == "auto" then return name end
-    for _i, sep in ipairs{ ";", "&", " and " } do
-        local a, b = name:find(sep, 1, true)
-        if a then
-            return formatAuthor(name:sub(1, a - 1)) .. sep .. formatAuthor(name:sub(b + 1))
-        end
-    end
-    local before, core, after = name:match("^(%s*)(.-)(%s*)$")
-    local rest, suffix = core:match("^(.+),%s*([^,]+)$")
-    if rest and NAME_SUFFIX[(suffix:lower():gsub("%.", ""))] then
-        core, after = rest, ", " .. suffix .. after
-    end
-    return before .. AuthorName.formatted(core, Tokens.author_format) .. after
-end
-
 -- Split KOReader's newline-separated authors string into a list, each name as
 -- the reader wants it. Drops empties because KOReader can yield trailing "\n"
 -- or "\n\n" runs from messy metadata.
@@ -785,7 +762,9 @@ local function splitAuthors(authors_raw)
     local list = {}
     if not authors_raw or authors_raw == "" then return list end
     for a in (authors_raw .. "\n"):gmatch("([^\n]*)\n") do
-        if a ~= "" then table.insert(list, formatAuthor(a)) end
+        if a ~= "" then
+            table.insert(list, AuthorName.formatted(a, Tokens.author_format))
+        end
     end
     return list
 end

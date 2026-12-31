@@ -54,7 +54,6 @@ test("a condition sees the name on screen", function()
     eq(show("[if:authors>1]many[else]one[/if]", "King, Stephen\nStraub, Peter"), "many")
 end)
 
--- The parser alone answers with the first name of several.
 test("several authors stored as one name all stay", function()
     Tokens.author_format = "first_last"
     eq(show("%author", "King, Stephen & Straub, Peter"), "Stephen King & Peter Straub")
@@ -64,12 +63,11 @@ test("several authors stored as one name all stay", function()
     eq(show("%author", "Stephen King & Peter Straub"), "King, Stephen & Straub, Peter")
 end)
 
--- The parser alone takes "Jr." for a first name.
 test("Jr. and the like stay at the end", function()
     Tokens.author_format = "first_last"
-    eq(show("%author", "Martin Luther King, Jr."), "Martin Luther King, Jr.")
-    eq(show("%author", "King, Martin Luther, Jr."), "Martin Luther King, Jr.")
-    eq(show("%author", "Smith, John, III"), "John Smith, III")
+    eq(show("%author", "Martin Luther King, Jr."), "Martin Luther King Jr.")
+    eq(show("%author", "King, Martin Luther, Jr."), "Martin Luther King Jr.")
+    eq(show("%author", "Smith, John, III"), "John Smith III")
     Tokens.author_format = "last_first"
     eq(show("%author", "Martin Luther King, Jr."), "King, Martin Luther, Jr.")
 end)
