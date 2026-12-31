@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "PO-Revision-Date: 2026-04-21 14:00+0000\n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -402,7 +402,7 @@ msgstr "От ляво надясно"
 msgid "Right to left"
 msgstr "От дясно наляво"
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr "Авт."
 
@@ -502,11 +502,11 @@ msgstr "Прочетена"
 msgid "Abandoned"
 msgstr "Изоставена"
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr " и "
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr ", и др."
 
@@ -1619,6 +1619,10 @@ msgstr "Бърз преглед на документа"
 msgid "skim document"
 msgstr "бърз преглед на документа"
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr "Без промяна"
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr "Име Фамилия"
@@ -1633,10 +1637,13 @@ msgstr "Форматиране на имената на авторите"
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
-msgstr "Как токените за автор показват името. „Авт.“ го оставя така, както е записано в книгата. „Име Фамилия“ показва \"King, Stephen\" като \"Stephen King\", а „Фамилия, Име“ прави обратното."
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
+msgstr ""
+"Как токените за автор показват името. „Без промяна“ го оставя така, както е "
+"записано в книгата. „Име Фамилия“ показва \"King, Stephen\" като \"Stephen "
+"King\", а „Фамилия, Име“ прави обратното."
 
 #: menu/main_menu.lua:356
 msgid "Enable bookends"
@@ -3375,15 +3382,15 @@ msgstr "Избор на цвят"
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr "Невалиден хекс цвят (използвайте #RGB или #RRGGBB)"
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr "%1 от %2"
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr "Редактиране"
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr "Назад"
 

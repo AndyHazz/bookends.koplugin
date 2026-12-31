@@ -313,10 +313,10 @@ function Bookends:bottomCenterMenuItem(label, help_text, get, set, opts)
 end
 
 -- How the author tokens show a name (#141). Bookshelf has the same setting,
--- under the same names, for its own covers and cards.
+-- for its own covers and cards.
 function Bookends:authorFormatMenuItem()
     local forms = {
-        { "auto",       _("Auto") },
+        { "auto",       _("Unchanged") },
         { "first_last", _("First Last") },
         { "last_first", _("Last, First") },
     }
@@ -329,7 +329,7 @@ function Bookends:authorFormatMenuItem()
             end
             return _("Author name formatting")
         end,
-        help_text = _("How the author tokens show a name. Auto leaves it as the book stores it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does the reverse."),
+        help_text = _("How the author tokens show a name. Unchanged leaves it as the book stores it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does the reverse."),
         sub_item_table_func = function()
             local items = {}
             for _i, f in ipairs(forms) do

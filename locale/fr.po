@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -402,7 +402,7 @@ msgstr "De gauche à droite"
 msgid "Right to left"
 msgstr "De droite à gauche"
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr "Auto"
 
@@ -502,11 +502,11 @@ msgstr "Terminé"
 msgid "Abandoned"
 msgstr "Abandonné"
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr " et "
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr ", et al."
 
@@ -1618,6 +1618,10 @@ msgstr "Feuilleter le document"
 msgid "skim document"
 msgstr "feuilleter le document"
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr "Inchangé"
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr "Prénom Nom"
@@ -1632,10 +1636,13 @@ msgstr "Format des noms d'auteur"
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
-msgstr "Comment les jetons d'auteur affichent un nom. Auto le laisse tel qu'il est enregistré dans le livre. Prénom Nom affiche \"King, Stephen\" sous la forme \"Stephen King\", et Nom, Prénom fait l'inverse."
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
+msgstr ""
+"Comment les jetons d'auteur affichent un nom. Inchangé le laisse tel qu'il "
+"est enregistré dans le livre. Prénom Nom affiche \"King, Stephen\" sous la "
+"forme \"Stephen King\", et Nom, Prénom fait l'inverse."
 
 #: menu/main_menu.lua:356
 msgid "Enable bookends"
@@ -3375,15 +3382,15 @@ msgstr "Choisir une couleur"
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr "Couleur hexadécimale invalide (utilisez #RGB ou #RRGGBB)"
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr "%1 sur %2"
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr "Modifier"
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr "Retour"
 

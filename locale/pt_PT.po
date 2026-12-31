@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "PO-Revision-Date: 2026-07-21 16:20+0000\n"
 "Last-Translator: CookieCaptainD\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -410,7 +410,7 @@ msgstr "Da esquerda para a direita"
 msgid "Right to left"
 msgstr "Da direita para a esquerda"
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr "Automático"
 
@@ -510,11 +510,11 @@ msgstr "Concluído"
 msgid "Abandoned"
 msgstr "Abandonado"
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr " e "
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr ", et al."
 
@@ -1624,6 +1624,10 @@ msgstr "Folhear documento"
 msgid "skim document"
 msgstr "folhear documento"
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr "Sem alteração"
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr "Nome Apelido"
@@ -1638,10 +1642,13 @@ msgstr "Formatação do nome do autor"
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
-msgstr "Como os tokens de autor mostram um nome. Auto mantém-no como está guardado no livro. Nome Apelido mostra \"King, Stephen\" como \"Stephen King\", e Apelido, Nome faz o contrário."
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
+msgstr ""
+"Como os tokens de autor mostram um nome. Sem alteração mantém-no como está "
+"guardado no livro. Nome Apelido mostra \"King, Stephen\" como \"Stephen "
+"King\", e Apelido, Nome faz o contrário."
 
 #: menu/main_menu.lua:356
 msgid "Enable bookends"
@@ -3378,15 +3385,15 @@ msgstr "Escolher uma cor"
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr "Cor hexadecimal inválida (use #RGB ou #RRGGBB)"
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr "Editar"
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr "Voltar"
 

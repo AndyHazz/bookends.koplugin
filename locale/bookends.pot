@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -402,7 +402,7 @@ msgstr ""
 msgid "Right to left"
 msgstr ""
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr ""
 
@@ -502,11 +502,11 @@ msgstr ""
 msgid "Abandoned"
 msgstr ""
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr ""
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr ""
 
@@ -1576,6 +1576,10 @@ msgstr ""
 msgid "skim document"
 msgstr ""
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr ""
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr ""
@@ -1590,9 +1594,9 @@ msgstr ""
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
 msgstr ""
 
 #: menu/main_menu.lua:356
@@ -3186,14 +3190,14 @@ msgstr ""
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr ""
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr ""
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr ""
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr ""

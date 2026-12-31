@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "PO-Revision-Date: 2026-12-26 22:44+0800\n"
 "Last-Translator: gsWang\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -402,7 +402,7 @@ msgstr "从左到右"
 msgid "Right to left"
 msgstr "从右到左"
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr "自动"
 
@@ -502,11 +502,11 @@ msgstr "读完"
 msgid "Abandoned"
 msgstr "弃读"
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr " 和 "
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr " 等"
 
@@ -1603,6 +1603,10 @@ msgstr "快速翻页"
 msgid "skim document"
 msgstr "快速翻页"
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr "保持不变"
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr "名 姓"
@@ -1617,10 +1621,12 @@ msgstr "作者姓名格式"
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
-msgstr "作者标记如何显示姓名。“自动”按书中存储的形式显示。“名 姓”将 \"King, Stephen\" 显示为 \"Stephen King\"，“姓, 名”则相反。"
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
+msgstr ""
+"作者标记如何显示姓名。“保持不变”按书中存储的形式显示。“名 姓”将 \"King, "
+"Stephen\" 显示为 \"Stephen King\"，“姓, 名”则相反。"
 
 #: menu/main_menu.lua:356
 msgid "Enable bookends"
@@ -3318,14 +3324,14 @@ msgstr "选择颜色"
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr "无效的十六进制颜色（请使用 #RGB 或 #RRGGBB）"
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr "%1 / %2"
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr "编辑"
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr "返回"

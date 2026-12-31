@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bookends\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:53+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
@@ -403,7 +403,7 @@ msgstr "Balról jobbra"
 msgid "Right to left"
 msgstr "Jobbról balra"
 
-#: bookends_line_editor.lua:510 menu/main_menu.lua:319
+#: bookends_line_editor.lua:510
 msgid "Auto"
 msgstr "Auto"
 
@@ -503,11 +503,11 @@ msgstr "Befejezett"
 msgid "Abandoned"
 msgstr "Félbehagyott"
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid " and "
 msgstr " és "
 
-#: bookends_tokens.lua:1778
+#: bookends_tokens.lua:1757
 msgid ", et al."
 msgstr ", et al."
 
@@ -1618,6 +1618,10 @@ msgstr "Dokumentum áttekintése"
 msgid "skim document"
 msgstr "dokumentum áttekintése"
 
+#: menu/main_menu.lua:319
+msgid "Unchanged"
+msgstr "Változatlan"
+
 #: menu/main_menu.lua:320
 msgid "First Last"
 msgstr "Keresztnév Vezetéknév"
@@ -1632,10 +1636,13 @@ msgstr "Szerzői név formázása"
 
 #: menu/main_menu.lua:332
 msgid ""
-"How the author tokens show a name. Auto leaves it as the book stores it. "
-"First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First does "
-"the reverse."
-msgstr "Hogyan jelenítsék meg a nevet a szerző tokenek. Az Auto úgy hagyja, ahogy a könyv tárolja. A Keresztnév Vezetéknév a(z) \"King, Stephen\" nevet \"Stephen King\" alakban mutatja, a Vezetéknév, Keresztnév pedig fordítva."
+"How the author tokens show a name. Unchanged leaves it as the book stores "
+"it. First Last shows \"King, Stephen\" as \"Stephen King\", and Last, First "
+"does the reverse."
+msgstr ""
+"Hogyan jelenítsék meg a nevet a szerző tokenek. A Változatlan úgy hagyja, "
+"ahogy a könyv tárolja. A Keresztnév Vezetéknév a(z) \"King, Stephen\" nevet "
+"\"Stephen King\" alakban mutatja, a Vezetéknév, Keresztnév pedig fordítva."
 
 #: menu/main_menu.lua:356
 msgid "Enable bookends"
@@ -3369,15 +3376,15 @@ msgstr "Válassz színt"
 msgid "Invalid hex color (use #RGB or #RRGGBB)"
 msgstr "Érvénytelen hexa szín (használj #RGB vagy #RRGGBB formátumot)"
 
-#: kit/editor_page.lua:849
+#: kit/editor_page.lua:850
 msgid "%1 of %2"
 msgstr "%1 / %2"
 
-#: kit/editor_page.lua:997
+#: kit/editor_page.lua:998
 msgid "Edit"
 msgstr "Szerkesztés"
 
-#: kit/popup_kit.lua:1138
+#: kit/popup_kit.lua:1173
 msgid "Back"
 msgstr "Vissza"
 
