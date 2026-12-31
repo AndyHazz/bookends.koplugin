@@ -169,6 +169,46 @@ test("[if:description], [if:added] and [if:quote] gate on their token", function
     eq(ex("[if:description]yes[else]no[/if]", empty), "no")
 end)
 
+test("the other metadata tokens gate on themselves", function()
+    -- A book with nothing to show: no file, history, authors or highlights.
+    local bare = mkUI{
+        doc_settings = { readSetting = function() return nil end },
+        annotation = setmetatable({ annotations = {},
+            getNumberOfAnnotations = function() return 0 end },
+            { __index = mkUI().annotation }),
+        document = setmetatable({ file = "/nowhere/none.epub",
+            getProps = function() return { title = "Dune" } end },
+            { __index = mkUI().document }) }
+    for _i, key in ipairs{ "size", "opened", "favourite", "favorite",
+            "author_count", "authors_short", "quote_source", "annotations" } do
+        local fmt = "[if:" .. key .. "]yes[else]no[/if]"
+        eq(ex(fmt), "yes", key)
+        eq(ex(fmt, bare), "no", key)
+    end
+    eq(ex("[if:status_label=Finished]yes[/if]"), "yes")
+    eq(ex("[if:author_count>2]many[/if]"), "many")
+    eq(ex("[if:annotations>=2]some[/if]"), "some")
+    eq(ex("[if:not favourite]no[/if]", bare), "no")
+end)
+
+-- A condition that is missing says nothing: it only ever reads false. So every
+-- book token the picker offers must have a value for conditions, or be listed.
+test("every book token in the picker works as a condition", function()
+    local NOT_YET = { file_num = true, file_count = true }
+    local state = Tokens.buildConditionState(mkUI(), 0, 0)
+    local f = assert(io.open("menu/tokens_catalogue.lua"))
+    local n = 0
+    for line in f:lines() do
+        local key = line:match('token = "%%([%w_]+)", chip = "book"')
+        if key and not NOT_YET[key] then
+            n = n + 1
+            assert(state[key] ~= nil, "%" .. key .. " has no condition")
+        end
+    end
+    f:close()
+    assert(n > 20, "the picker's list was not read: " .. n)
+end)
+
 -- KOReader stores its Abandoned status as "dnf"; its stored word "abandoned"
 -- is the older one and still means On hold.
 test("an Abandoned book is dnf, and On hold keeps its own word", function()

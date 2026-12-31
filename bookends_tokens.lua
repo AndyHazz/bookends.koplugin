@@ -1698,14 +1698,55 @@ local function descriptionLine(ui)
     return text
 end
 
+-- fileAttribute(ui, what) -> a number about the book's file, or nil.
+local function fileAttribute(ui, what)
+    local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
+    local file = ui.document and ui.document.file
+    if not (ok_lfs and lfs and lfs.attributes and file) then return nil end
+    local ok, v = pcall(lfs.attributes, file, what)
+    return ok and tonumber(v) or nil
+end
+
 -- addedDate(ui) -> the file's own date, YYYY-MM-DD. Mirrors bookshelf's
 -- date_added, which is the file mtime.
 local function addedDate(ui)
-    local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
+    return Semantics.isoDate(fileAttribute(ui, "modification")) or ""
+end
+
+-- sizeText(ui) -> the file's size as shown, "1.4 MB".
+local function sizeText(ui)
+    return Semantics.fileSize(fileAttribute(ui, "size")) or ""
+end
+
+-- openedDate(ui) -> when the book was last opened, YYYY-MM-DD. Mirrors
+-- bookshelf: ReadHistory, not the file mtime. A book absent from the history
+-- has no date rather than a date in 1970.
+local function openedDate(ui)
+    local ok_rh, ReadHistory = pcall(require, "readhistory")
     local file = ui.document and ui.document.file
-    if not (ok_lfs and lfs and lfs.attributes and file) then return "" end
-    local ok, v = pcall(lfs.attributes, file, "modification")
-    return ok and Semantics.isoDate(tonumber(v)) or ""
+    if not (ok_rh and ReadHistory and file) then return "" end
+    for _i, item in ipairs(ReadHistory.hist or {}) do
+        if item.file == file then
+            return Semantics.isoDate(tonumber(item.time)) or ""
+        end
+    end
+    return ""
+end
+
+-- favouriteStar(ui) -> a star for a book in Favourites.
+local function favouriteStar(ui)
+    local ok_rc, ReadCollection = pcall(require, "readcollection")
+    local file = ui.document and ui.document.file
+    if not (ok_rc and ReadCollection and file) then return "" end
+    local fav = ReadCollection.coll and ReadCollection.coll.favorites
+    -- U+2605, matching %rating's filled star
+    return fav and fav[file] ~= nil and "\xE2\x98\x85" or ""
+end
+
+-- authorsShort(list) -> "A", "A and B", or "A, B, et al.".
+local function authorsShort(list)
+    if #list == 0 then return "" end
+    return Semantics.authorsShort(list, T(" and "), T(", et al."))
 end
 
 -- quoteText(ui) -> a highlight from THIS book, in quotation marks.
@@ -1720,6 +1761,15 @@ local function quoteText(ui)
         end
     end
     return ""
+end
+
+-- quoteSource(ui, title, author) -> where quoteText came from.
+local function quoteSource(ui, title, author)
+    if quoteText(ui) == "" then return "" end
+    local bits = {}
+    if title and title ~= "" then bits[#bits + 1] = tostring(title) end
+    if author and author ~= "" then bits[#bits + 1] = author end
+    return table.concat(bits, ", ")
 end
 
 function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, paint_ctx, stats_cache, format_str)
@@ -2009,9 +2059,10 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     end
 
     -- Reading status, the same untranslated word as %status.
-    if refs("status") then
+    if refs("status", "status_label") then
         local summary = readSummary(ui)
         state.status = Semantics.status(summary and summary.status)
+        state.status_label = Semantics.statusLabel(state.status, STATUS_LABELS)
     end
     -- The number, not the stars %rating shows, so [if:rating>=4] compares.
     if refs("rating", "rating_number") then
@@ -2020,6 +2071,12 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     end
     if refs("description") then state.description = descriptionLine(ui) end
     if refs("added") then state.added = addedDate(ui) end
+    if refs("size") then state.size = sizeText(ui) end
+    if refs("opened") then state.opened = openedDate(ui) end
+    if refs("favourite", "favorite") then
+        state.favourite = favouriteStar(ui)
+        state.favorite = state.favourite
+    end
     if refs("quote") then state.quote = quoteText(ui) end
 
     -- Book metadata (mirrors %T / %A / %S derivation in Tokens.expand)
@@ -2037,6 +2094,14 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
         state.author_4 = authors_list[4] or ""
         state.author_5 = authors_list[5] or ""
         state.authors  = #authors_list
+        state.author_count = #authors_list
+        if refs("authors_short") then
+            state.authors_short = authorsShort(authors_list)
+        end
+        if refs("quote_source") then
+            state.quote_source = quoteSource(ui,
+                Tokens.stripPageCountSuffix(state.title), state.author)
+        end
         local series_name = doc_props.series        or props.series  or ""
         local series_index = doc_props.series_index or props.series_index
         state.series_name = series_name
@@ -2224,6 +2289,9 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
             if not item.drawer then bm = bm + 1 end
         end
         state.bookmarks = bm
+        if refs("annotations") and ui.annotation.getNumberOfAnnotations then
+            state.annotations = ui.annotation:getNumberOfAnnotations() or 0
+        end
     end
 
     if paint_ctx then
@@ -3578,63 +3646,24 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
     end
 
     local size_str, added_str, opened_str = "", "", ""
-    if needs("size") then
-        local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
-        local file = doc and doc.file
-        if ok_lfs and lfs and lfs.attributes and file then
-            local ok, v = pcall(lfs.attributes, file, "size")
-            if ok then size_str = Semantics.fileSize(tonumber(v)) or "" end
-        end
-    end
+    if needs("size") then size_str = sizeText(ui) end
     if needs("added") then added_str = addedDate(ui) end
-    if needs("opened") then
-        -- Mirrors bookshelf: ReadHistory, not the file mtime. A book absent
-        -- from the history has no date rather than a date in 1970.
-        local ok_rh, ReadHistory = pcall(require, "readhistory")
-        local file = doc and doc.file
-        if ok_rh and ReadHistory and file then
-            for _idx, item in ipairs(ReadHistory.hist or {}) do
-                if item.file == file then
-                    opened_str = Semantics.isoDate(tonumber(item.time)) or ""
-                    break
-                end
-            end
-        end
-    end
+    if needs("opened") then opened_str = openedDate(ui) end
 
     local favourite_str = ""
-    if needs("favourite", "favorite") then
-        local ok_rc, ReadCollection = pcall(require, "readcollection")
-        local file = doc and doc.file
-        if ok_rc and ReadCollection and file then
-            local fav = ReadCollection.coll and ReadCollection.coll.favorites
-            if fav and fav[file] ~= nil then
-                favourite_str = "\xE2\x98\x85"  -- U+2605, matching %rating's filled star
-            end
-        end
-    end
+    if needs("favourite", "favorite") then favourite_str = favouriteStar(ui) end
 
     local author_count_str, authors_short_str = "", ""
-    if needs("author_count", "authors_short") then
-        if #authors_list > 0 then
-            author_count_str = tostring(#authors_list)
-            authors_short_str = Semantics.authorsShort(
-                authors_list, T(" and "), T(", et al."))
-        end
+    if needs("author_count", "authors_short") and #authors_list > 0 then
+        author_count_str = tostring(#authors_list)
+        authors_short_str = authorsShort(authors_list)
     end
 
     -- %quote / %quote_source: a highlight, and the book it is from.
     local quote_str, quote_source_str = "", ""
-    if needs("quote", "quote_source") then
-        quote_str = quoteText(ui)
-        if quote_str ~= "" then
-            local bits = {}
-            if title and title ~= "" then bits[#bits + 1] = tostring(title) end
-            if first_author and first_author ~= "" then
-                bits[#bits + 1] = first_author
-            end
-            quote_source_str = table.concat(bits, ", ")
-        end
+    if needs("quote") then quote_str = quoteText(ui) end
+    if needs("quote_source") then
+        quote_source_str = quoteSource(ui, title, first_author)
     end
 
     local sysused_str = ""
