@@ -1043,33 +1043,70 @@ function Kit.withShadow(strip, w)
             dimen = Geom:new{ w = w, h = Kit.shadowSize() } } }
 end
 
+-- wrapRow(items, max_w) -> the widgets side by side, on as many lines as
+-- that takes within max_w.
+function Kit.wrapRow(items, max_w)
+    local VerticalGroup = require("ui/widget/verticalgroup")
+    local VerticalSpan  = require("ui/widget/verticalspan")
+    local gap = Space.px(10)
+    local lines, used = { HorizontalGroup:new{ align = "center" } }, 0
+    for _i, wdg in ipairs(items) do
+        local line, w = lines[#lines], wdg:getSize().w
+        if #line > 0 and used + gap + w > max_w then
+            line, used = HorizontalGroup:new{ align = "center" }, 0
+            lines[#lines + 1] = line
+        end
+        if #line > 0 then
+            line[#line + 1] = HorizontalSpan:new{ width = gap }
+            used = used + gap
+        end
+        line[#line + 1], used = wdg, used + w
+    end
+    if #lines == 1 then return lines[1] end
+    local vg = VerticalGroup:new{ align = "left" }
+    for i, line in ipairs(lines) do
+        if i > 1 then vg[#vg + 1] = VerticalSpan:new{ width = Space.px(8) } end
+        vg[#vg + 1] = line
+    end
+    return vg
+end
+
 -- headerRow(o) -> a tab's controls strip: o.left (a source switch; optional)
--- at the content edge, o.buttons (headerButtons) at the right end, on the
--- grey strip the tab's full width. Stacks the two when they don't fit side
--- by side.
+-- or o.left_items (buttons) at the content edge, o.buttons (headerButtons) at
+-- the right end, on the grey strip the tab's full width. Stacks the two when
+-- they don't fit side by side. Buttons wrap: a strip wider than its tab made
+-- the whole window wider (a translation's longer words), and when
+-- o.left_items alone take more than a line, o.buttons follow on from them.
 --   o.width (the tab's), o.inset (its side padding), o.pad_top, o.pad_bottom,
 --   o.top (a full-width line above the row, e.g. a picker's search box)
 function Kit.headerRow(o)
     local VerticalGroup = require("ui/widget/verticalgroup")
     local VerticalSpan  = require("ui/widget/verticalspan")
     local content_w = o.width - 2 * o.inset
-    local btns = HorizontalGroup:new{ align = "center" }
-    for i, b in ipairs(o.buttons or {}) do
-        if i > 1 then btns[#btns + 1] = HorizontalSpan:new{ width = Space.px(10) } end
-        btns[#btns + 1] = b
+    local left, buttons = o.left, o.buttons or {}
+    if o.left_items and #o.left_items > 0 then
+        local lw = -Space.px(10)
+        for _i, b in ipairs(o.left_items) do lw = lw + Space.px(10) + b:getSize().w end
+        local all = {}
+        for _i, b in ipairs(o.left_items) do all[#all + 1] = b end
+        if lw > content_w then
+            for _i, b in ipairs(buttons) do all[#all + 1] = b end
+            buttons = {}
+        end
+        left = Kit.wrapRow(all, content_w)
     end
-    local bw = 0
-    for _i, wdg in ipairs(btns) do bw = bw + wdg:getSize().w end
-    local lw = o.left and o.left:getSize().w or 0
+    local btns = Kit.wrapRow(buttons, content_w)
+    local bw = #btns > 0 and btns:getSize().w or 0
+    local lw = left and left:getSize().w or 0
     local row
-    if not o.left and #btns == 0 then
+    if not left and #btns == 0 then
         row = nil
-    elseif o.left and #btns > 0 and lw + Space.px(10) + bw > content_w then
+    elseif left and #btns > 0 and lw + Space.px(10) + bw > content_w then
         row = VerticalGroup:new{ align = "left",
-            o.left, VerticalSpan:new{ width = Space.px(8) }, btns }
+            left, VerticalSpan:new{ width = Space.px(8) }, btns }
     else
         row = HorizontalGroup:new{ align = "center" }
-        if o.left then row[#row + 1] = o.left end
+        if left then row[#row + 1] = left end
         row[#row + 1] = HorizontalSpan:new{ width = math.max(0, content_w - lw - bw) }
         row[#row + 1] = btns
     end
