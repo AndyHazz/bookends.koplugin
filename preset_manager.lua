@@ -183,16 +183,37 @@ local function validatePreset(data)
 end
 PresetManager.validatePreset = validatePreset
 
---- Low-level write: serialize and save to a path.
+--- Low-level write: serialize and save to a path. Returns true when the file
+--- holds the preset, false when it could not be saved.
+-- Unchanged contents are not written again. Changed ones go to a file beside
+-- it that then takes its place, because opening the preset itself for writing
+-- empties it first, and a crash or a flat battery before the write reached
+-- the disk lost the preset. The ".tmp" ending keeps a file left behind by
+-- such a crash out of the preset list, which reads only ".lua".
 local function writePresetContents(path, name, preset_data)
-    local fout = io.open(path, "w")
-    if fout then
-        fout:write("-- Bookends preset: " .. name .. "\n")
-        fout:write("return " .. serializeTable(preset_data) .. "\n")
-        fout:close()
-        return true
+    local contents = "-- Bookends preset: " .. name .. "\n"
+        .. "return " .. serializeTable(preset_data) .. "\n"
+    local fin = io.open(path, "rb")
+    if fin then
+        local current = fin:read("*a")
+        fin:close()
+        if current == contents then return true end
     end
-    return false
+    local tmp = path .. ".tmp"
+    local fout = io.open(tmp, "wb")
+    if not fout then return false end
+    local ffiUtil = require("ffi/util")
+    local written = fout:write(contents) and fout:flush()
+    -- Onto the disk before the swap. Not every filesystem offers it, so its
+    -- answer does not decide whether the save worked.
+    if written then ffiUtil.fsyncOpenedFile(fout) end
+    local closed = fout:close()
+    if not (written and closed and os.rename(tmp, path)) then
+        os.remove(tmp)
+        return false
+    end
+    ffiUtil.fsyncDirectory(path)
+    return true
 end
 
 -- Remove `filename` from manual_active_preset_filename if it's the
@@ -421,9 +442,9 @@ function PresetManager.attach(Bookends)
             counter = counter + 1
         end
 
-        writePresetContents(dir .. "/" .. filename, name, preset_data)
+        local saved = writePresetContents(dir .. "/" .. filename, name, preset_data)
         self:invalidatePresetCache()
-        return filename
+        return filename, saved
     end
 
     function Bookends:deletePresetFile(filename)
@@ -442,7 +463,9 @@ function PresetManager.attach(Bookends)
         local data = loadPresetFile(old_path)
         if not data then return nil end
 
-        local new_filename = self:writePresetFile(new_name, data)
+        local new_filename, saved = self:writePresetFile(new_name, data)
+        -- The old file is the only copy until the new one is down.
+        if not saved then return nil end
 
         if new_filename ~= old_filename then
             os.remove(old_path)

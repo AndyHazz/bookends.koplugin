@@ -228,16 +228,7 @@ function Bookends:init()
     -- state while active_preset_filename still points at the previous
     -- preset. Without this, the next autosave flush would overwrite the
     -- active preset file with the leaked preview data.
-    do
-        local active = self:getActivePresetFilename()
-        if active then
-            local lfs = require("libs/libkoreader-lfs")
-            local path = self:presetDir() .. "/" .. active
-            if lfs.attributes(path, "mode") == "file" then
-                pcall(self.applyPresetFile, self, active)
-            end
-        end
-    end
+    self:_reapplyActivePreset()
 
     -- Apply any format-based auto-rule for this document (#87). Must run
     -- after the invariant re-apply above so getActivePresetFilename()
@@ -288,6 +279,20 @@ function Bookends:init()
     require("ffi/util").addRunInSubProcessAfterForkFunc("bookends_skip_paint", function()
         Bookends._is_subprocess = true
     end)
+end
+
+function Bookends:_reapplyActivePreset()
+    local active = self:getActivePresetFilename()
+    if not active then return end
+    local lfs = require("libs/libkoreader-lfs")
+    if lfs.attributes(self:presetDir() .. "/" .. active, "mode") ~= "file" then return end
+    pcall(self.applyPresetFile, self, active)
+    -- Nothing has been edited, so there is nothing to save: the settings now
+    -- say what the preset file says. Anything this did put right (a leaked
+    -- preview, a preset from another screen size) goes out with the flush when
+    -- the book closes, and is put right again on the next open if that never
+    -- comes.
+    self:_cancelAutosave()
 end
 
 function Bookends:onCloseDocument()
@@ -1225,7 +1230,10 @@ end
 
 -- Shared dirty-flag bookkeeping + nextTick debounce. Callers supply the
 -- dispatcher that decides which setDirty calls to actually issue.
-function Bookends:_scheduleRepaint(dispatcher)
+-- value_tick: only the values shown have moved on (the clock, the battery), so
+-- no save is scheduled. The minute tick used to write the settings and the
+-- preset every minute a book with a clock was open.
+function Bookends:_scheduleRepaint(dispatcher, value_tick)
     self.dirty = true
     self._tick_cache = nil
     if not self._error_disabled then
@@ -1244,19 +1252,28 @@ function Bookends:_scheduleRepaint(dispatcher)
         end)
     end
 
-    -- Debounced autosave. settings:saveSetting only updates RAM; without this
-    -- debounce, edits aren't persisted until onFlushSettings fires (book close
-    -- / suspend). 2s is tight enough to feel instant and loose enough to
-    -- coalesce a burst of menu taps or nudge-dialog adjustments.
-    if self._pending_autosave then
-        UIManager:unschedule(self._pending_autosave)
-    end
+    if not value_tick then self:_scheduleAutosave() end
+end
+
+-- Debounced autosave. settings:saveSetting only updates RAM; without this
+-- debounce, edits aren't persisted until onFlushSettings fires (book close
+-- / suspend). 2s is tight enough to feel instant and loose enough to
+-- coalesce a burst of menu taps or nudge-dialog adjustments.
+function Bookends:_scheduleAutosave()
+    self:_cancelAutosave()
     self._pending_autosave = function()
         self._pending_autosave = nil
         if self.settings then pcall(function() self.settings:flush() end) end
         pcall(self.autosaveActivePreset, self)
     end
     UIManager:scheduleIn(2, self._pending_autosave)
+end
+
+function Bookends:_cancelAutosave()
+    if self._pending_autosave then
+        UIManager:unschedule(self._pending_autosave)
+        self._pending_autosave = nil
+    end
 end
 
 -- _edgeStrips() -> top, bottom: the full-width strips the overlay painted
@@ -1289,7 +1306,7 @@ end
 -- whole screen: a whole-screen "ui" merged with a dialog's closing flashui
 -- into a whole-screen flash (maintainer, PW5). With no band painted on
 -- either side, before or after, the whole screen as before.
-function Bookends:markDirty(refresh_mode)
+function Bookends:markDirty(refresh_mode, value_tick)
     local mode = refresh_mode or "ui"
     self:_scheduleRepaint(function()
         local top0, bot0 = self:_edgeStrips()
@@ -1310,7 +1327,7 @@ function Bookends:markDirty(refresh_mode)
         UIManager:setDirty(self.ui, side(top0, 1))
         -- Refresh only: ReaderUI is already flagged for the repaint above.
         UIManager:setDirty(nil, side(bot0, 2))
-    end)
+    end, value_tick)
 end
 
 -- Targeted refresh of just the overlay regions populated by the last paint.
@@ -1392,7 +1409,7 @@ function Bookends:markOverlayDirty()
         return
     end
     if not self._top_paint_rect and not self._bottom_paint_rect then
-        return self:markDirty()
+        return self:markDirty(nil, true)
     end
     self:_scheduleRepaint(function()
         if self._top_paint_rect then
@@ -1401,7 +1418,7 @@ function Bookends:markOverlayDirty()
         if self._bottom_paint_rect then
             UIManager:setDirty(self.ui, "ui", self._bottom_paint_rect)
         end
-    end)
+    end, true)
 end
 
 --- Compute chapter tick fractions for book progress bars (cached per dirty cycle).
@@ -2809,11 +2826,10 @@ function Bookends:onCloseWidget()
     -- The debounced autosave holds this instance, and through self.ui the whole
     -- closed book, until it fires. KOReader has sent FlushSettings by now
     -- (ReaderUI:onClose), so there is nothing left for it to write.
-    for _i, name in ipairs{ "_pending_autosave", "_gated_repaint_pending" } do
-        if self[name] then
-            UIManager:unschedule(self[name])
-            self[name] = nil
-        end
+    self:_cancelAutosave()
+    if self._gated_repaint_pending then
+        UIManager:unschedule(self._gated_repaint_pending)
+        self._gated_repaint_pending = nil
     end
     -- registerWidget() unregisters the InputEvent hook after this returns;
     -- clearing the guard lets the same instance re-register if it is re-inited.
@@ -2848,10 +2864,7 @@ function Bookends:deletePluginSettings()
     -- Cancel before clearing self.settings: the 2 s autosave debounce can
     -- otherwise fire between our delete and the user accepting the restart
     -- prompt, recreating the file we just removed.
-    if self._pending_autosave then
-        UIManager:unschedule(self._pending_autosave)
-        self._pending_autosave = nil
-    end
+    self:_cancelAutosave()
     pcall(require("bookends_page_background").removeStarters, self.settings)
     self.settings = nil
     self.today_marker_settings = nil
