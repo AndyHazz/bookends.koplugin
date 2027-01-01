@@ -335,12 +335,14 @@ end
 function Bookends:registerFolderShortcut()
     local shortcuts = self.ui and self.ui.folder_shortcuts
     if not (shortcuts and shortcuts.registerShortcut) then return end
+    -- KOReader keeps the first registration for the whole session: capture the
+    -- path, not self, or that first book's reader stays in memory with it.
+    local dir = self:presetDir()
     shortcuts.registerShortcut({
         provider = "bookends",
         name = _("Bookends presets folder"),
         get = function()
             local lfs = require("libs/libkoreader-lfs")
-            local dir = self:presetDir()
             -- nil rather than a path that isn't there yet: KOReader's
             -- add-shortcut dialog does `enabled = folder ~= nil`.
             if dir and lfs.attributes(dir, "mode") == "directory" then return dir end
@@ -2804,6 +2806,15 @@ end
 function Bookends:onCloseWidget()
     self:stopRefreshTimer()
     self:stopAutoHideTimer()
+    -- The debounced autosave holds this instance, and through self.ui the whole
+    -- closed book, until it fires. KOReader has sent FlushSettings by now
+    -- (ReaderUI:onClose), so there is nothing left for it to write.
+    for _i, name in ipairs{ "_pending_autosave", "_gated_repaint_pending" } do
+        if self[name] then
+            UIManager:unschedule(self[name])
+            self[name] = nil
+        end
+    end
     -- registerWidget() unregisters the InputEvent hook after this returns;
     -- clearing the guard lets the same instance re-register if it is re-inited.
     self._auto_hide_input_hook = false
