@@ -1200,26 +1200,20 @@ end
 --- the next page turn.
 function Bookends:anyActiveLineUses(token_names)
     if not self.enabled then return false end
+    local wanted = {}
+    for _i, name in ipairs(token_names) do wanted[name] = true end
     for _, pos in ipairs(self.POSITIONS) do
         if self:isPositionActive(pos.key) then
             for _, line in ipairs(self.positions[pos.key].lines) do
-                for _, name in ipairs(token_names) do
-                    if line:find("%%" .. name .. "[^%w_]") or line:match("%%" .. name .. "$") then
-                        return true
-                    end
+                for name in line:gmatch("%%([%w_]+)") do
+                    if wanted[name] then return true end
                 end
-                -- [if:cond] bodies reference token names as condition keys,
-                -- not as %name substitutions. Pad with \0 so names at the
-                -- start/end of the body still get the boundary check, then
-                -- mirror Tokens.expand's `refs()` non-ident boundary rule
-                -- (bookends_tokens.lua:893-902) so a substring like
-                -- "warmth" inside "warmth_pct" doesn't false-positive.
+                -- [if:cond] bodies name tokens as condition keys, not as
+                -- %name. Whole identifiers only, as in Tokens.expand's refs(),
+                -- so "warmth" is not found inside "warmth_pct".
                 for cond in line:gmatch("%[if:([^%]]+)%]") do
-                    local padded = "\0" .. cond .. "\0"
-                    for _, name in ipairs(token_names) do
-                        if padded:find("[^%w_]" .. name .. "[^%w_]", 1, false) then
-                            return true
-                        end
+                    for name in cond:gmatch("[%w_]+") do
+                        if wanted[name] then return true end
                     end
                 end
             end

@@ -1549,7 +1549,7 @@ end
 --   3. That pair is the innermost block (no nested [if:] can sit between them)
 --   4. Evaluate its predicate, substitute the chosen branch, repeat
 -- Unbalanced tags are left in place (no [/if] → break; orphan closer → break).
-local function processConditionals(format_str, state)
+local function peelConditionals(format_str, state)
     local result = format_str
     while true do
         local close_s, close_e = result:find("%[/if%]", 1, false)
@@ -1577,6 +1577,61 @@ local function processConditionals(format_str, state)
         result = result:sub(1, open_s - 1) .. chosen .. result:sub(close_e + 1)
     end
     return result
+end
+
+--- The same answer as peelConditionals in one pass over the string, outermost
+-- block first, so a branch that is not shown is stepped over and its
+-- predicates are never evaluated. Peeling evaluates every block there is and
+-- rebuilds the string for each: on a preset that draws digits out of some 600
+-- of them that was most of a page turn.
+--
+-- Returns nil for any string where the order could matter, and the caller
+-- peels instead: unbalanced tags, a second [else] in one block, and a "[" not
+-- closed by its own "]". The last covers a predicate built from another block,
+-- as in [if:time>[if:day=Sat]9[else]7[/if]].
+local function walkConditionals(s, state)
+    local out, stack, depth = {}, {}, 0
+    local live, from = true, 1
+    local open = s:find("[", 1, true)
+    while open do
+        local close = s:find("]", open + 1, true)
+        if not close then return nil end
+        local next_open = s:find("[", open + 1, true)
+        if next_open and next_open < close then return nil end
+        local kind = s:sub(open + 1, open + 3)
+        local block = stack[depth]
+        local was_live = live
+        local is_tag = true
+        if kind == "if:" then
+            depth = depth + 1
+            local met = live and evaluateExpression(s:sub(open + 4, close - 1), state)
+            stack[depth] = { live = live, met = met }
+            live = met
+        elseif kind == "/if" and close == open + 4 then
+            if not block then return nil end
+            live = block.live
+            stack[depth] = nil
+            depth = depth - 1
+        elseif kind == "els" and block and s:sub(open, close) == "[else]" then
+            if block.past_else then return nil end
+            block.past_else = true
+            live = block.live and not block.met
+        else
+            is_tag = false
+        end
+        if is_tag then
+            if was_live then out[#out + 1] = s:sub(from, open - 1) end
+            from = close + 1
+        end
+        open = next_open
+    end
+    if depth > 0 then return nil end
+    out[#out + 1] = s:sub(from)
+    return table.concat(out)
+end
+
+local function processConditionals(format_str, state)
+    return walkConditionals(format_str, state) or peelConditionals(format_str, state)
 end
 
 --- Build a state table of raw values for conditional evaluation.
@@ -1798,22 +1853,20 @@ function Tokens.buildConditionState(ui, session_elapsed, session_pages_read, pai
     -- compat behaviour). Issue #36: a preset with one [if:title] used to
     -- fire ~7 SQLite queries per page turn, dominating the ~200ms expand
     -- cost on a Clara BW. Gating drops that to 0 for stats-free conditionals.
-    local cond_region
+    -- The names are read off the predicates once; a name counts only as a whole
+    -- identifier, so "warmth" is not found inside "warmth_pct".
+    local cond_names
     local gating_source = (paint_ctx and paint_ctx._cond_format_union) or format_str
     if gating_source then
-        local parts = {}
+        cond_names = {}
         for cond in gating_source:gmatch("%[if:([^%]]+)%]") do
-            table.insert(parts, cond)
+            for name in cond:gmatch("[%w_]+") do cond_names[name] = true end
         end
-        cond_region = "\0" .. table.concat(parts, "\0") .. "\0"
     end
     local function refs(...)
-        if not cond_region then return true end
+        if not cond_names then return true end
         for i = 1, select("#", ...) do
-            local name = select(i, ...)
-            if cond_region:find("[^%w_]" .. name .. "[^%w_]", 1, false) then
-                return true
-            end
+            if cond_names[(select(i, ...))] then return true end
         end
         return false
     end
@@ -4081,6 +4134,8 @@ end
 -- they are exposed solely so tests/_test_conditionals.lua can exercise the parser
 -- without needing a running KOReader. Not stable API; may change without notice.
 Tokens._processConditionals = processConditionals
+Tokens._peelConditionals    = peelConditionals
+Tokens._walkConditionals    = walkConditionals
 Tokens._evaluateCondition   = evaluateCondition
 Tokens._evaluateExpression  = evaluateExpression
 Tokens._rewriteLegacyTokens = rewriteLegacyTokens
