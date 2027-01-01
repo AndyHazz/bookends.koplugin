@@ -2705,16 +2705,16 @@ function Tokens.expand(format_str, ui, session_elapsed, session_pages_read, prev
         return r
     end
 
-    -- Helper: check if any of the given v5 bareword tokens appear in the format string.
-    -- Uses a non-ident trailing char (or end-of-string) as the word boundary so
-    -- e.g. "page_num" doesn't accidentally match "page_num_foo".
+    -- The v5 bareword tokens this format string names, read off it once. Each
+    -- needs() call used to build two patterns and search the string per name,
+    -- and a paint asks about some 110 names a line: most of what an overlay
+    -- paint cost. A name counts only as the whole identifier after its "%", so
+    -- "page_num" does not match inside "page_num_foo".
+    local named = {}
+    for name in format_str:gmatch("%%([%w_]+)") do named[name] = true end
     local function needs(...)
         for i = 1, select("#", ...) do
-            local name = select(i, ...)
-            if format_str:find("%%" .. name .. "[^%w_]")
-                    or format_str:match("%%" .. name .. "$") then
-                return true
-            end
+            if named[(select(i, ...))] then return true end
         end
         return false
     end
