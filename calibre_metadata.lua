@@ -68,8 +68,8 @@ local CALIBRE_TTL = 60
 -- CalibreMetadata:init + cleanUnused over a genuine Calibre file: its
 -- used_metadata list only (uuid, lpath, last_modified, size, title, authors,
 -- author_sort, tags, series, series_index), every one written as
--- `book[k] or rapidjson.null` - and author_sort arrives as null anyway, its
--- value already dropped by load_calibre. So title_sort, pubdate, publisher,
+-- `book[k] or rapidjson.null` - and author_sort becomes null on the first
+-- reload, its value dropped by load_calibre. So title_sort, pubdate, publisher,
 -- rating, keywords, languages, comments and user_metadata are all gone after
 -- a sync, and the keys that remain can be null. So when a
 -- calibre-written file passes through here, the two fields with NO other
@@ -81,11 +81,13 @@ local CALIBRE_TTL = 60
 -- back to the book's own embedded metadata through BIM, so the sidecar stays
 -- a few KB instead of duplicating every description in the library.
 --
--- WHICH KIND OF FILE is decided by evidence, not mtime: a calibre-written
--- file carries user_metadata or author_sort keys on its entries (calibre
--- writes them for every book once the columns exist); a file where NO entry
--- has either has been through KOReader's plugin. Trusting a calibre-written
--- file wholly is what lets a user genuinely clearing a column see it clear.
+-- WHICH KIND OF ENTRY is decided by evidence, not mtime, and PER BOOK. Calibre
+-- writes the same keys for every book, null or not, so only values count, and
+-- an author_sort is not proof: KOReader 2026.07 and later keep it on a book
+-- sent wirelessly. It used to be proof, for the whole file at once, and one
+-- such book then wiped the harvest of the entire library. See writtenByCalibre
+-- below. Trusting a calibre-written entry wholly is what lets a user genuinely
+-- clearing a column see it clear.
 local HARVEST_NAME = "calibre.bookshelf.json"
 
 local function _harvestPath(meta_path)
@@ -256,8 +258,9 @@ local function _calibreMetadataFor(filepath, enabled)
     -- calibre plugin loads this file through load_calibre and its
     -- saveBookList() dumps those slimmed tables straight back -- so the first
     -- WIRELESS calibre sync rewrites metadata.calibre without user_metadata,
-    -- permanently, and secondary series silently degrade to the primary until
-    -- a USB sync regenerates the file. Reading here cannot defend against a
+    -- permanently, and only the harvest still has them until Calibre sends the
+    -- book again over USB (or refreshes it, with metadata management set to
+    -- automatic; on manual it saves the stripped entry back). Reading here cannot defend against a
     -- writer elsewhere; the durable fix is upstream, adding user_metadata to
     -- load_calibre's whitelist beside author_sort (NiLuJe/lua-rapidjson#1,
     -- dormant). USB-sync libraries -- where calibre writes the file and the
@@ -417,86 +420,89 @@ local function _calibreMetadataFor(filepath, enabled)
         return out
     end
     local lib_root = meta_path:gsub("/[^/]+$", "")
-    local map = {}
-    local calibre_written = false
-    for _i, book in ipairs(data) do
-        if type(book) == "table" and book.lpath then
-            -- present(), not ~= nil: a synced file carries "author_sort": null.
-            if present(book.user_metadata) or present(book.author_sort) then
-                calibre_written = true
-            end
-            map[_normPath(lib_root .. "/" .. book.lpath)] = full and slim(book) or book
+    -- Did Calibre itself fill this entry in, or has KOReader stripped it?
+    -- A stripped entry has no column definitions, and it keeps having none
+    -- when Calibre reads it back over USB and saves it again, which it does
+    -- without refreshing it unless metadata management is automatic: that
+    -- leaves user_metadata {} and title_sort null. A library with no custom
+    -- columns also says {}, but its books always have a title_sort. A cleared
+    -- column still has its definition, with a null value.
+    local function writtenByCalibre(book)
+        local um = book.user_metadata
+        return present(um) and type(um) == "table"
+               and (next(um) ~= nil or present(book.title_sort))
+    end
+    -- What was harvested before, keyed like the map, so an lpath saved with a
+    -- leading slash still finds its book.
+    local previous = _loadHarvest(meta_path)
+    local saved_at = {}
+    for lpath, saved in pairs(previous or {}) do
+        if type(saved) == "table" then
+            saved_at[_normPath(lib_root .. "/" .. lpath)] = saved
         end
     end
-    if full and calibre_written then
-        -- A calibre-written file: harvest everything with no other source.
-        -- Each entry starts from what is already on disk, so a field written
-        -- by a NEWER copy of this module survives this copy's rewrite, and
-        -- then every field this copy owns is replaced with the live value -
-        -- nil included, so a field Calibre has cleared is cleared here too.
-        -- A book no longer in the file is dropped, as before: carrying
-        -- forward is per field, never per book.
-        local previous = _loadHarvest(meta_path)
-        local harvest = {}
-        for _i, book in ipairs(data) do
-            if type(book) == "table" and book.lpath then
-                local entry = map[_normPath(lib_root .. "/" .. book.lpath)]
-                if entry then
-                    local merged = {}
-                    local prev = previous and previous[book.lpath]
-                    if type(prev) == "table" then
-                        for k, v in pairs(prev) do merged[k] = v end
+    -- Put the harvested fields back on a stripped entry. EVERY harvested
+    -- field, not a list of them, so a field a newer copy added is restored
+    -- too. A value still present in the file wins, per key for the calibre
+    -- fields. A null saved by an old bug is nothing to restore.
+    local function restore(entry, saved, book)
+        for k, v in pairs(saved) do
+            if k == "calibre" then
+                if type(v) == "table" and present(v) then
+                    entry.calibre = entry.calibre or {}
+                    for ck, cv in pairs(v) do
+                        if present(cv) and not present(entry.calibre[ck]) then
+                            entry.calibre[ck] = cv
+                        end
                     end
-                    for _j, k in ipairs(HARVEST_OWNED) do merged[k] = entry[k] end
-                    if next(merged) ~= nil then harvest[book.lpath] = merged end
+                end
+            elseif present(v) and not present(entry[k]) then
+                entry[k] = v
+            end
+        end
+        -- The exception: Calibre re-saving a stripped entry (the {} above)
+        -- fills in a missing author_sort with its word for "Unknown", in the
+        -- language Calibre runs in.
+        if present(book.user_metadata) and present(saved.author_sort) then
+            entry.author_sort = saved.author_sort
+        end
+    end
+    local map, harvest = {}, {}
+    local any_written = false
+    for _i, book in ipairs(data) do
+        if type(book) == "table" and book.lpath then
+            local path    = _normPath(lib_root .. "/" .. book.lpath)
+            local entry   = full and slim(book) or book
+            local saved   = saved_at[path]
+            local written = writtenByCalibre(book)
+            any_written = any_written or written
+            if saved and not written then restore(entry, saved, book) end
+            map[path] = entry
+            -- Start from what is already saved, so a field written by a NEWER
+            -- copy of this module survives this copy's rewrite, then replace
+            -- every field this copy owns with the entry's - nil included, so
+            -- a field Calibre has cleared is cleared here too. A stripped
+            -- entry has just been restored, so it saves what it had, plus
+            -- anything only this file still holds (the author_sort of a book
+            -- sent wirelessly is gone at KOReader's next reload).
+            local merged = {}
+            for k, v in pairs(saved or {}) do merged[k] = v end
+            for _j, k in ipairs(HARVEST_OWNED) do merged[k] = entry[k] end
+            if next(merged) ~= nil then harvest[book.lpath] = merged end
+        end
+    end
+    -- Only the full parse sees everything worth saving.
+    if full then
+        -- Calibre lists every book on the device, so one missing from its file
+        -- is gone. KOReader's own list can be short: keep what it leaves out.
+        if not any_written then
+            for lpath, saved in pairs(previous or {}) do
+                if map[_normPath(lib_root .. "/" .. lpath)] == nil then
+                    harvest[lpath] = saved
                 end
             end
         end
         _saveHarvest(meta_path, harvest, previous)
-    elseif not calibre_written then
-        -- KOReader's plugin has rewritten the file: merge what was harvested
-        -- back over the survivors, by lpath.
-        local harvest = _loadHarvest(meta_path)
-        if harvest then
-            for lpath, saved in pairs(harvest) do
-                -- Normalised like every other lookup into this map, which is
-                -- keyed through _normPath: an lpath with a leading slash
-                -- would otherwise miss and drop the whole restore silently.
-                local entry = map[_normPath(lib_root .. "/" .. lpath)]
-                if entry and type(saved) == "table" then
-                    -- EVERY harvested field, not a list of them, so a field a
-                    -- newer copy added is restored too and adding one to
-                    -- HARVEST_OWNED needs no change here. A value still present
-                    -- in the file always wins.
-                    for k, v in pairs(saved) do
-                        if not present(v) then
-                            -- A null saved by the bug this fixes; nothing to
-                            -- restore. Skip rather than write it back as a value.
-                        elseif k == "calibre" then
-                            -- Per-KEY merge, not all-or-nothing, so any key
-                            -- still present in the file wins over the harvest.
-                            -- (An earlier all-or-nothing check was fixed for
-                            -- books whose pubdate/publisher/rating survived a
-                            -- strip. KOReader's REAL rewrite keeps none of
-                            -- those - see the header - so on a genuinely synced
-                            -- file entry.calibre starts empty and per-key and
-                            -- whole-table agree. Per-key stays: it is the
-                            -- correct rule for any file that keeps some.)
-                            if type(v) == "table" then
-                                entry.calibre = entry.calibre or {}
-                                for ck, cv in pairs(v) do
-                                    if present(cv) and not present(entry.calibre[ck]) then
-                                        entry.calibre[ck] = cv
-                                    end
-                                end
-                            end
-                        elseif not present(entry[k]) then
-                            entry[k] = v
-                        end
-                    end
-                end
-            end
-        end
     end
     _calibre_state.file_path  = meta_path
     _calibre_state.file_mtime = mtime
