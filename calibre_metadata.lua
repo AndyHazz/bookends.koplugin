@@ -259,8 +259,10 @@ local function _calibreMetadataFor(filepath, enabled)
     -- saveBookList() dumps those slimmed tables straight back -- so the first
     -- WIRELESS calibre sync rewrites metadata.calibre without user_metadata,
     -- permanently, and only the harvest still has them until Calibre sends the
-    -- book again over USB (or refreshes it, with metadata management set to
-    -- automatic; on manual it saves the stripped entry back). Reading here cannot defend against a
+    -- book again. Connecting over USB does not bring them back: on manual
+    -- metadata management Calibre saves the stripped entry as it is, and on
+    -- automatic it only refreshes a book edited since, because KOReader keeps
+    -- the last_modified it compares. Reading here cannot defend against a
     -- writer elsewhere; the durable fix is upstream, adding user_metadata to
     -- load_calibre's whitelist beside author_sort (NiLuJe/lua-rapidjson#1,
     -- dormant). USB-sync libraries -- where calibre writes the file and the
@@ -423,10 +425,11 @@ local function _calibreMetadataFor(filepath, enabled)
     -- Did Calibre itself fill this entry in, or has KOReader stripped it?
     -- A stripped entry has no column definitions, and it keeps having none
     -- when Calibre reads it back over USB and saves it again, which it does
-    -- without refreshing it unless metadata management is automatic: that
-    -- leaves user_metadata {} and title_sort null. A library with no custom
-    -- columns also says {}, but its books always have a title_sort. A cleared
-    -- column still has its definition, with a null value.
+    -- without refreshing it unless metadata management is automatic and the
+    -- book was edited since: that leaves user_metadata {} and title_sort null.
+    -- A library with no custom columns also says {}, but its books always have
+    -- a title_sort. A cleared column still has its definition, with a null
+    -- value.
     local function writtenByCalibre(book)
         local um = book.user_metadata
         return present(um) and type(um) == "table"
