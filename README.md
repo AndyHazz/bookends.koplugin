@@ -142,7 +142,7 @@ Tokens are placeholders that expand to live values. Type `%` followed by a name,
 | `%file_count` | Documents in this file's folder | *10* |
 | `%author_count` | Number of authors | *3* |
 | `%authors_short` | Short author list, collapsing to "et al." at three or more | *Frank Herbert, Brian Herbert, et al.* |
-| `%status` | Reading status value: `unread`, `reading`, `on_hold`, `finished` (never translated, so conditionals stay reliable) | *finished* |
+| `%status` | Reading status value: `unread`, `reading`, `on_hold`, `finished`, or `dnf` for KOReader's Abandoned (never translated, so conditionals stay reliable) | *finished* |
 | `%status_label` | The same status as a word, translated | *Finished* |
 | `%rating` | Your rating as stars | *★★★★☆* |
 | `%rating_number` | Your rating as a number | *4* |
@@ -353,6 +353,22 @@ Comparison operators: `=` (equals), `!=` (not equals), `<` (less than), `>` (gre
 | `invert` | yes / no | Page-turn direction flipped |
 | `title` | string | Book title (matches `%title`) — test with `[if:not title]` or `[if:title="A Book"]` |
 | `author` | string | Author (matches `%author`) |
+| `author_count` | count | Number of authors, so `[if:author_count>1]` means "more than one" (matches `%author_count`) |
+| `authors_short` | string | The short author list (matches `%authors_short`) |
+| `status` | unread / reading / on_hold / finished / dnf | Reading status (matches `%status`), e.g. `[if:status=finished]`. `dnf` is KOReader's Abandoned |
+| `status_label` | string | The status as shown, in your language (matches `%status_label`) |
+| `rating` | 1-5 | Your rating as a number, e.g. `[if:rating>=4]`. Empty when you haven't rated the book, so `[if:rating<3]` leaves those out |
+| `rating_number` | 1-5 | The same as `rating` |
+| `description` | string | Book description (matches `%description`). `[if:description]` means it has one |
+| `size` | string | File size as shown, e.g. `"1.4 MB"` (matches `%size`), so it can't be compared with `<` or `>` |
+| `added` | YYYY-MM-DD | The file's own date (matches `%added`). Works with `=`, not `<` or `>` |
+| `opened` | YYYY-MM-DD | When the book was last opened (matches `%opened`). Works with `=`, not `<` or `>` |
+| `favourite` | star or empty | `[if:favourite]` means the book is in Favourites (`favorite` works too) |
+| `quote` | string | A highlight from this book (matches `%quote`). `[if:quote]` means there is one |
+| `quote_source` | string | Title and author, to caption `%quote` (matches `%quote_source`) |
+| `file_num` | 1-N | This file's position in its folder (matches `%file_num`) |
+| `file_count` | count | Documents in this file's folder, so `[if:file_count>1]` hides a line for a book on its own (matches `%file_count`) |
+| `annotations` | count | Highlights, notes and bookmarks together (matches `%annotations`) |
 | `series` | string | Series, e.g. `"Foo #2"` (matches `%series`) — empty when not in a series |
 | `series_name` | string | Series name without index (matches `%series_name`) |
 | `series_num` | string | Series index, e.g. `"2"` (matches `%series_num`) |
@@ -497,6 +513,7 @@ The Bookends menu separates **global** settings (apply everywhere, never saved w
 | Bottom center tap gesture | Off | Action when you tap the bottom centre of the screen: toggle Bookends, cycle starred presets or open the preset library |
 | Bottom center long-press gesture | Skim document | Action when you long-press below the text, or on a progress bar at the bottom. Choices as above, plus KOReader's skim dialog |
 | Include current page in pages-left tokens | Off | Affects `%pages_left` and `%chap_pages_left` |
+| Author name formatting | Unchanged | How every author token shows a name: **Unchanged** (as the book stores it), **First Last** (*Stephen King*) or **Last, First** (*King, Stephen*). A name stored surname first needs its comma to be recognised |
 | Notify on wake when update available | Off | Show a notification when a new release is published on GitHub |
 | Check for updates | — | Manual one-tap install from GitHub |
 
